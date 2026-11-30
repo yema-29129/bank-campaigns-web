@@ -54,7 +54,7 @@ function render() {
     const row = document.createElement('li');
     const details = document.createElement('div');
     const link = document.createElement('a');
-    link.href = 'https://bank.vooqqqm.com/detail.html?web=' + encodeURIComponent(item.id);
+    link.href = 'https://bank.vooqqqm.com/activities/topics/black-friday-2026.html#' + encodeURIComponent(item.id);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = item.title;

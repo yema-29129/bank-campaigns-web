@@ -3,13 +3,14 @@
 directories, sitemap.xml, and LLM feeds from the public campaign API feed.
 
 From the site checkout:
-  curl --fail --silent --show-error https://mini.vooqqqm.com/api/campaigns.php -o /tmp/bank-seo-feed.json
-  python3 tools/generate-activity-pages.py /tmp/bank-seo-feed.json --as-of YYYY-MM-DD
+  curl -fsS 'https://mini.vooqqqm.com/api/campaigns.php?view=web-list' -o /tmp/bank-web-list.json
+  curl -fsS 'https://mini.vooqqqm.com/api/campaigns.php' -o /tmp/bank-activity-rules.json
+  python3 tools/generate-activity-pages.py /tmp/bank-web-list.json --rules-feed /tmp/bank-activity-rules.json --as-of YYYY-MM-DD
 """
 
 import argparse
 from datetime import date
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 import ipaddress
 import json
@@ -19,6 +20,8 @@ import sys
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from seo_geo import TITLES, llms_full, llms_index, prerender_home, revise_metadata, sitemap_xml, write_llms
+from seo_guides import GUIDES, build_guides
 from site_topic_menu import MENU_ASSETS, topic_menu
 
 SITE = "https://bank.vooqqqm.com"
@@ -518,33 +521,28 @@ def bank_name_is_generic(bank_name):
     ))
 
 
+ENABLE_ACTION_NOSNIPPET = True
+
+
+def short_title(title):
+    title = re.sub(r"[:：]+", "：", title).strip("： ")
+    return f"{title[:29].rstrip('：，、 ·')}｜羊毛助手"
+
+
 def build_seo_title(entry, search_title):
-    year = entry["validTo"][:4] if entry.get("validTo") else "2026"
-    if entry["status"] == "ended":
-        base = f"{search_title}（已结束历史规则查询）"
-    else:
-        base = search_title
-        if len(base) < 24:
-            base = f"{base}：{year}领取入口与活动规则"
-        elif len(base) < 32 and "规则" not in base and "入口" not in base:
-            base = f"{base}（领取入口与规则）"
-    full = f"{base}{TITLE_SUFFIX}"
-    if len(full) < 30:
-        full = f"{base}｜{BRAND_MAIN}"
-    return full
+    if entry["id"] == "759":
+        return "吉林冰雪旅游消费券85折领取入口｜羊毛助手"
+    return short_title(entry["title"] if len(search_title) > 29 else search_title)
 
 
 def build_seo_description(entry, search_title):
-    status_intro = "【已结束历史归档】" if entry["status"] == "ended" else "【官方公开规则核验】"
-    region_txt = entry["region"] or "全国适用"
-    channel_txt = entry["channel"] or entry["consumeChannel"] or "银行指定App或支付渠道"
-    short_path = truncate_clean(entry["pathDesc"].replace("→", "，"), 52)
-    raw_desc = (
-        f"{status_intro}{search_title}：{clean_line(entry['desc'])} "
-        f"活动有效期：{entry['validFrom']}至{entry['validTo']}；适用地区：{region_txt}；"
-        f"参与及支付渠道：{channel_txt}；参与路径：{short_path}。参加前请核对名额与卡种限制。"
+    status = "已结束，供查阅历史规则。" if entry["status"] == "ended" else ""
+    return truncate_clean(
+        f"{status}{clean_line(entry['desc']).lstrip('：: ')} "
+        f"{entry['region'] or '地区以官方规则为准'}，截止 {entry['validTo']}。"
+        "查看适用卡种、参与入口及名额限制。",
+        150,
     )
-    return truncate_clean(raw_desc, 154)
 
 
 def build_discount_phrase(entry):
@@ -859,7 +857,7 @@ def select_activities(feed, as_of):
     return selected, rejected
 
 
-def document(page_title, summary, url, kind, body, lastmod=None, date_published=None, indexable=True, keywords="", extra_graph=None, canonical_url=None):
+def document(page_title, summary, url, kind, body, lastmod=None, date_published=None, indexable=True, keywords="", extra_graph=None, canonical_url=None, lang="zh-CN"):
     canonical_url = canonical_url or url
     base_node = {
         "@type": kind,
@@ -867,7 +865,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
         "name": page_title,
         "description": summary,
         "url": canonical_url,
-        "inLanguage": "zh-CN",
+        "inLanguage": lang,
         "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "name": BRAND_MAIN, "alternateName": SITE_NAME, "url": f"{SITE}/"},
         "publisher": {"@type": "Organization", "@id": f"{SITE}/#org", "name": BRAND_MAIN, "url": f"{SITE}/"},
         "author": {"@type": "Organization", "@id": f"{SITE}/#editorial-team", "name": "羊毛助手编辑组", "url": f"{SITE}/about.html"},
@@ -899,7 +897,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
     )
 
     return f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -909,7 +907,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <meta name="msvalidate.01" content="C09F13C155CD1821058CACBCDCA96FDE">
   <meta name="google-adsense-account" content="ca-pub-4665323446483162">
   <link rel="canonical" href="{canonical_url}">
-  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale" content="{lang.replace(chr(45), chr(95))}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="{BRAND_MAIN}">
   <meta property="og:title" content="{escape(page_title)}">
@@ -927,7 +925,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <link rel="stylesheet" href="{styles}">
   <link rel="stylesheet" href="/activities/styles.css?v=20261119-topiccards1">
   <script type="application/ld+json">{schema_text}</script>{adsense_script}
-  <script defer src="/assets/privacy-consent.js?v=20261122-ai1"></script>
+  <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
 {MENU_ASSETS}
 </head>
@@ -970,7 +968,6 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
       <span>© 2026 {BRAND_MAIN}</span>
       <a href="/activities/">精选活动目录</a>
       <a href="/activities/topics/">银行与渠道专题</a>
-      <a href="/activities/archive.html">历史活动归档</a>
       <a href="/sitemap.xml">站点地图</a>
       <a href="/llms.txt">AI 索引</a>
       <a href="/about.html">关于我们</a>
@@ -981,7 +978,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
       <a href="/contact.html">联系方式</a>
     </div>
   </footer>
-  <script>(function(){{function openM(){{var m=document.getElementById("mpQrModal");if(!m){{m=document.createElement("div");m.id="mpQrModal";m.className="mp-qr-modal hidden";m.setAttribute("aria-hidden","true");m.innerHTML='<div class="mp-qr-backdrop" data-close-mp-qr="true"></div><div class="mp-qr-dialog" role="dialog" aria-modal="true" aria-label="微信小程序二维码"><img src="/assets/miniprogram-qr.jpg" alt="好羊毛助手微信小程序码" width="250" height="264"><p class="mp-qr-title">好羊毛助手小程序</p><p class="mp-qr-hint">微信内可长按图片识别 · 或微信扫一扫</p><button type="button" class="mp-qr-close" data-close-mp-qr="true">关闭</button></div>';document.body.appendChild(m);}}m.classList.remove("hidden");m.setAttribute("aria-hidden","false");}}function closeM(){{var m=document.getElementById("mpQrModal");if(m){{m.classList.add("hidden");m.setAttribute("aria-hidden","true");}}}}document.addEventListener("click",function(e){{var pb=e.target.closest("[data-open-poster-id]");if(pb){{var pid=pb.getAttribute("data-open-poster-id");try{{sessionStorage.setItem("ym_interactive",pid);}}catch(_){{}}window.location.assign("/det"+"ail.html?id="+encodeURIComponent(pid));return;}}if(e.target.closest('[data-close-mp-qr="true"]')){{closeM();return;}}var q=e.target.closest(".site-nav-qr");document.querySelectorAll(".site-nav-qr.is-open").forEach(function(el){{if(el!==q)el.classList.remove("is-open");}});if(q&&e.target.closest(".site-nav-qr-btn")){{if(window.matchMedia("(max-width: 860px)").matches){{openM();return;}}var o=q.classList.toggle("is-open");var b=q.querySelector(".site-nav-qr-btn");if(b)b.setAttribute("aria-expanded",String(o));}}}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")closeM();}});}})();</script>
+  <script>(function(){{function openM(){{var m=document.getElementById("mpQrModal");if(!m){{m=document.createElement("div");m.id="mpQrModal";m.className="mp-qr-modal hidden";m.setAttribute("aria-hidden","true");m.innerHTML='<div class="mp-qr-backdrop" data-close-mp-qr="true"></div><div class="mp-qr-dialog" role="dialog" aria-modal="true" aria-label="微信小程序二维码"><img src="/assets/miniprogram-qr.jpg" alt="好羊毛助手微信小程序码" width="250" height="264"><p class="mp-qr-title">好羊毛助手小程序</p><p class="mp-qr-hint">微信内可长按图片识别 · 或微信扫一扫</p><button type="button" class="mp-qr-close" data-close-mp-qr="true">关闭</button></div>';document.body.appendChild(m);}}m.classList.remove("hidden");m.setAttribute("aria-hidden","false");}}function closeM(){{var m=document.getElementById("mpQrModal");if(m){{m.classList.add("hidden");m.setAttribute("aria-hidden","true");}}}}document.addEventListener("click",function(e){{var pb=e.target.closest("[data-open-poster-id]");if(pb){{var pid=pb.getAttribute("data-open-poster-id");window.location.assign("/activity-view.html?id="+encodeURIComponent(pid));return;}}if(e.target.closest('[data-close-mp-qr="true"]')){{closeM();return;}}var q=e.target.closest(".site-nav-qr");document.querySelectorAll(".site-nav-qr.is-open").forEach(function(el){{if(el!==q)el.classList.remove("is-open");}});if(q&&e.target.closest(".site-nav-qr-btn")){{if(window.matchMedia("(max-width: 860px)").matches){{openM();return;}}var o=q.classList.toggle("is-open");var b=q.querySelector(".site-nav-qr-btn");if(b)b.setAttribute("aria-expanded",String(o));}}}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")closeM();}});}})();</script>
 </body>
 </html>
 """
@@ -1016,7 +1013,7 @@ def extract_rule_section(value, labels, limit=180):
     return ""
 
 
-def build_editorial_review(entry):
+def build_editorial_review(entry, action_attribute=""):
     """Create website-only interpretation without duplicating the top summary verbatim."""
     seo = entry["seo"]
     audience = extract_rule_section(
@@ -1066,7 +1063,7 @@ def build_editorial_review(entry):
         reminders.insert(0, f"该活动计划于 {entry['validFrom']} 开始，开放时间和实际名额以官方页面为准。")
     reminder_html = "\n".join(f"                  <li>{escape(note)}</li>" for note in reminders[:4])
 
-    return f"""              <section class="detail-section editorial-review" id="editorial-review" aria-label="羊毛助手编辑解读">
+    return f"""              <section class="detail-section editorial-review" id="editorial-review" aria-label="羊毛助手编辑解读"{action_attribute}>
                 <div class="detail-section-head"><h2>羊毛助手编辑解读</h2></div>
                 <p class="editorial-review-note">以下内容由本站根据已核验的结构化字段重新归纳，帮助快速判断，不替代银行或活动主办方的官方规则。</p>
                 <div class="editorial-review-grid">
@@ -1109,9 +1106,6 @@ def build_faq_items(entry):
     status_txt = "当前在有效期内" if entry["status"] == "current" else ("即将开始" if entry["status"] == "upcoming" else "目前已结束（仅供历史查询）")
 
     q1 = f"{bank_short}「{title}」活动怎么参加、在哪里领取？"
-    a1 = f"参与路径：{clean_line(entry['pathDesc'])}。主要参与/支付渠道为：{channel_txt}。"
-    if entry["status"] == "ended":
-        a1 = f"该活动已于 {entry['validTo']} 结束。原参与路径为：{clean_line(entry['pathDesc'])}。如需查看最新可领活动，请访问羊毛助手·羊毛线报活动站「{bank_short}优惠专区」。"
 
     q2 = f"「{title}」优惠力度是多少？有什么门槛或次数限制？"
     rule_excerpt = extract_rule_section(
@@ -1132,29 +1126,29 @@ def build_faq_items(entry):
         f"活动有效期为 {entry['validFrom']} 至 {entry['validTo']}（{status_txt}）。"
         f"适用机构与卡种：{entry['bankName']}（{seo['card_label']}）；适用地区：{region_txt}。"
     )
+    a1 = f"活动支付渠道为{channel_txt}。请查看本页参与步骤，并以活动主办方显示的资格和名额为准。"
+    if entry["status"] == "ended":
+        a1 = f"该活动已于 {entry['validTo']} 结束。可查询本页历史规则或打开活动目录查看有效优惠。"
     return [(q1, a1), (q2, a2), (q3, a3)]
 
 
 def pick_related(entry, active_entries, limit=6):
     same_bank = []
     same_channel = []
-    other = []
     my_id = entry["id"]
     my_bank = entry["seo"]["bank_short"]
-    my_benefit = entry["seo"]["primary_benefit"]
+    channel_tokens = re.split(r"[,，、／/]", entry["channel"])
+    channels = {channel.strip() for channel in channel_tokens if channel.strip()}
     for cand in active_entries:
-        if cand["id"] == my_id:
+        if cand["id"] == my_id or cand["status"] != "current":
             continue
         if cand["seo"]["bank_short"] == my_bank:
             same_bank.append(cand)
-        elif cand["seo"]["primary_benefit"] == my_benefit or (entry["channel"] and entry["channel"] == cand["channel"]):
+        elif channels.intersection(part.strip() for part in re.split(r"[,，、／/]", cand["channel"])):
             same_channel.append(cand)
-        elif len(other) < limit:
-            other.append(cand)
         if len(same_bank) >= limit:
             break
-    chosen = (same_bank + same_channel + other)[:limit]
-    return chosen
+    return (same_bank + same_channel)[:limit]
 
 
 def matching_topics_for_entry(entry):
@@ -1316,6 +1310,8 @@ def detail(entry, active_entries, page_published=None):
     seo = entry["seo"]
     title = seo["search_title"]
     activity_id = entry["id"]
+    year = entry["validFrom"][:4]
+    heading = title if re.search(r"20\d{2}", title) else f"{title}（{year}年）"
     url = f"{DIRECTORY}{activity_id}.html"
 
     if entry["sources"]:
@@ -1328,7 +1324,7 @@ def detail(entry, active_entries, page_published=None):
     jtk_inline_html = ""
     if jtk_matches:
         side_items = "\n".join(
-            f'                <li><a class="detail-link" href="{escape(href)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#c2410c;font-weight:600;">🎁 {escape(label)}</a></li>'
+            f'                <li><a class="detail-link" data-deal-cta="affiliate" href="{escape(href)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#c2410c;font-weight:600;">🎁 {escape(label)}</a></li>'
             for label, href in jtk_matches
         )
         jtk_side_html = (
@@ -1360,9 +1356,17 @@ def detail(entry, active_entries, page_published=None):
         if entry.get(key):
             facts.append(fact(label, escape(entry[key])))
     facts_markup = "\n".join(facts)
+    action_attribute = " data-nosnippet" if ENABLE_ACTION_NOSNIPPET else ""
+    status_labels = {"current": "当前有效", "upcoming": "即将开始", "ended": "已结束"}
+    quick_facts = (
+        ("优惠力度", seo["discount_phrase"]),
+        ("适用卡种／地区", f"{seo['card_label']} · {entry['region'] or '以官方规则为准'}"),
+        ("截止日期", entry["validTo"]),
+        ("当前状态", status_labels[entry["status"]]),
+    )
+    quick_table = "".join(f'<tr><th scope="row">{label}</th><td>{escape(value)}</td></tr>' for label, value in quick_facts)
 
     status = entry["status"]
-    status_badge = "当前有效" if status == "current" else ("即将开始" if status == "upcoming" else "已结束")
     publication_meta_html = ""
     if page_published is None and entry["datePublished"] == SEO_REVISION_DATE.isoformat():
         page_published = entry["datePublished"]
@@ -1403,18 +1407,12 @@ def detail(entry, active_entries, page_published=None):
         )
         topic_pills_html = f'<div class="seo-topic-pills" aria-label="所属优惠专题">{pills}</div>'
 
-    # AI Direct Summary Box
-    ai_summary_html = f"""              <section class="detail-section seo-ai-summary" id="ai-summary" aria-label="活动核心要点速览">
-                <div class="detail-section-head"><h2>活动核心要点速览</h2></div>
-                <p class="detail-section-copy"><strong>{escape(entry["bankName"])} · {escape(seo["card_label"])}优惠档案</strong>（当前状态：{status_badge} · 核验编号 #{activity_id}）：</p>
-                <ul class="seo-bullet-list">
-                  <li><strong>核心优惠：</strong>{escape(seo["discount_phrase"])}（适用卡种：{escape(seo["card_label"])}）</li>
-                  <li><strong>有效期限：</strong>{entry["validFrom"]} 至 {entry["validTo"]}</li>
-                  <li><strong>适用地区与渠道：</strong>{escape(entry["region"] or "全国")} · {escape(entry["channel"] or entry["consumeChannel"] or "官方渠道")}</li>
-                  <li><strong>快速参与路径：</strong>{escape(clean_line(entry["pathDesc"]))}</li>
-                </ul>
+    # Summary based on public offer terms
+    ai_summary_html = f"""              <section class="detail-section seo-ai-summary" id="ai-summary">
+                <div class="detail-section-head"><h2>活动速查</h2></div>
+                <table class="seo-facts"><tbody>{quick_table}</tbody></table>
               </section>"""
-    editorial_review_html = build_editorial_review(entry)
+    editorial_review_html = build_editorial_review(entry, action_attribute)
 
     # FAQ Section + JSON-LD
     faq_items = build_faq_items(entry)
@@ -1459,7 +1457,11 @@ def detail(entry, active_entries, page_published=None):
 
     related = pick_related(entry, active_entries, limit=6)
     related_html = ""
-    if related:
+    topic_links = " · ".join(
+        f'<a href="/activities/topics/{item["slug"]}.html">{escape(item["short"])}优惠</a>'
+        for item in entry_topics[:2]
+    )
+    if related or topic_links:
         rel_items = "\n".join(
             f"""                  <li>
                     <a href="/activities/{r["id"]}.html">{escape(r["seo"]["search_title"])}</a>
@@ -1472,6 +1474,7 @@ def detail(entry, active_entries, page_published=None):
                 <ul class="seo-related-list">
 {rel_items}
                 </ul>
+                <p>{topic_links}</p>
               </section>"""
 
     body = f"""  <div class="detail-shell">
@@ -1488,7 +1491,7 @@ def detail(entry, active_entries, page_published=None):
         <header class="detail-hero">
           <div class="detail-hero-copy">
             {topic_pills_html}
-            <h1>{escape(title)}</h1>
+            <h1>{escape(heading)}</h1>
             <p class="detail-desc">{escape(entry["desc"])}</p>
           </div>
           <dl class="detail-metric-grid">
@@ -1496,6 +1499,7 @@ def detail(entry, active_entries, page_published=None):
           </dl>
         </header>
         {STATUS_MARKER}{status_notice(status)}
+{ai_summary_html}
         <div class="detail-layout">
           <nav class="detail-section-nav" aria-label="活动详情目录">
             <p class="detail-section-nav-title">本页内容</p>
@@ -1509,14 +1513,13 @@ def detail(entry, active_entries, page_published=None):
           </nav>
           <div class="detail-layout-content">
             <div class="detail-main">
-{ai_summary_html}
 {editorial_review_html}
-              <section class="detail-section detail-section-emphasis" id="offer-details">
-                <div class="detail-section-head"><h2>优惠内容与条件</h2></div>
+              <section class="detail-section detail-section-emphasis" id="offer-details"{action_attribute}>
+                <div class="detail-section-head"><h2>活动规则、达标门槛与注意事项</h2></div>
 {prose(entry["awardDesc"])}
               </section>
-              <section class="detail-section" id="participation">
-                <div class="detail-section-head"><h2>参与方式与领取路径</h2></div>
+              <section class="detail-section" id="participation"{action_attribute}>
+                <div class="detail-section-head"><h2>怎么领取？参与入口与步骤</h2></div>
 {prose(entry["pathDesc"])}{jtk_inline_html}
               </section>
               <section class="detail-section" id="faq">
@@ -1529,14 +1532,14 @@ def detail(entry, active_entries, page_published=None):
 {related_html}
             </div>
             <aside class="detail-side">
-              <section class="detail-side-panel" id="activity-notes">
+              <section class="detail-side-panel" id="activity-notes"{action_attribute}>
                 <div class="detail-side-head"><h2>活动来源与核对</h2></div>
                 <ul class="activity-sources">
 {sources}{jtk_side_html}
                 </ul>
                 <p class="detail-section-copy">本站按公开活动信息核验整理，最近更新于 {time_element(entry["lastmod"])}。活动资格、名额和领取入口以所属机构最新规则为准。</p>
 {publication_meta_html}                <p class="seo-card-meta">编辑与复核：羊毛助手编辑组 · <a class="detail-link" href="/editorial-policy.html">查看核验、更正与发布规范</a></p>
-                <button type="button" class="detail-link" data-open-poster-id="{activity_id}" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left;">查看交互式详情与活动海报图片</button>
+                <button type="button" class="detail-link" data-open-poster-id="{activity_id}" data-deal-cta="poster" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left;">查看交互式详情与活动海报图片</button>
               </section>
               <aside class="telegram-subscribe detail-telegram-reminder" id="telegram-reminder" aria-label="订阅优惠更新">
                 <p>信用卡返现、微信立减金和港卡优惠更新。</p>
@@ -1548,6 +1551,18 @@ def detail(entry, active_entries, page_published=None):
       </article>
     </main>
   </div>"""
+    article_schema = {
+        "@type": "Article", "@id": f"{url}#article", "mainEntityOfPage": url,
+        "headline": title, "datePublished": page_published or entry["datePublished"],
+        "dateModified": entry["lastmod"], "inLanguage": "zh-CN",
+        "author": {"@type": "Organization", "name": "羊毛助手编辑组", "url": f"{SITE}/about.html"},
+        "citation": list(entry["sources"]),
+    }
+    offer_schema = {
+        "@type": "Offer", "@id": f"{url}#offer", "name": title, "url": url,
+        "description": seo["discount_phrase"], "validFrom": entry["validFrom"],
+        "validThrough": entry["validTo"], "areaServed": entry["region"] or "以官方规则为准",
+    }
     duplicate_of = entry.get("duplicate_of")
     canonical_url = f"{DIRECTORY}{duplicate_of}.html" if duplicate_of else url
     return document(
@@ -1560,12 +1575,21 @@ def detail(entry, active_entries, page_published=None):
         date_published=page_published,
         indexable=(entry["status"] != "ended" and not bool(duplicate_of)),
         keywords=seo["keywords"],
-        extra_graph=[breadcrumb_schema, faq_schema],
+        extra_graph=[breadcrumb_schema, faq_schema, article_schema, offer_schema],
         canonical_url=canonical_url,
     )
 
 
 def preserve_detail(html, status):
+    match = re.search(r"<title>(.*?)</title>", html, re.S)
+    if match:
+        base = unescape(match[1]).split("｜")[0].split(" | ")[0]
+        html = html[:match.start(1)] + escape(short_title(base)) + html[match.end(1):]
+    html = html.replace("【官方公开规则核验】", "")
+    html = re.sub(r'[^\n]*<a[^>]*href="/activities/archive\.html"[^>]*>[^<]*</a>\n', '', html)
+    html = html.replace('try{sessionStorage.setItem("ym_interactive",pid);}catch(_){}window.location.assign("/det"+"ail.html?id="+encodeURIComponent(pid));', 'window.location.assign("/activity-view.html?id="+encodeURIComponent(pid));')
+    html = re.sub(r'href="/detail\.html\?id=([1-9][0-9]*)"', r'href="/activities/\1.html"', html)
+
     html = html.replace(f'content="{INDEX_ROBOTS}"', f'content="{ARCHIVE_ROBOTS}"', 1)
     html = html.replace('content="index,follow,max-image-preview:large"', f'content="{ARCHIVE_ROBOTS}"', 1)
     html = html.replace('href="/index.html?menu=1"', 'href="/#menu"').replace('href="/index.html?view=credit"', 'href="/activities/topics/credit-card.html"')
@@ -1897,9 +1921,8 @@ def overseas_hub_page(activities, as_of):
                     "CollectionPage", body, lastmod=today, keywords=overseas_kw, extra_graph=[breadcrumb, items])
 
 
-def build_topic_page(spec, active_entries, ended_entries, generated_on):
+def build_topic_page(spec, active_entries, generated_on):
     matched_active = [e for e in active_entries if spec["match"](e)]
-    matched_ended = [e for e in ended_entries if spec["match"](e)][:12]
     url = f'{TOPICS_URL}{spec["slug"]}.html'
     lastmod = matched_active[0]["lastmod"] if matched_active else generated_on.isoformat()
     page_title = f'{spec["title"]}{TITLE_SUFFIX}'
@@ -2008,19 +2031,6 @@ def build_topic_page(spec, active_entries, ended_entries, generated_on):
           </a>
         </li>""" for e in matched_active)
 
-    ended_block = ""
-    if matched_ended:
-        ended_items = "\n".join(
-            f'        <li><a href="/activities/{e["id"]}.html">{escape(e["seo"]["search_title"])}</a>（已于 {e["validTo"]} 结束）</li>'
-            for e in matched_ended
-        )
-        ended_block = f"""      <section class="seo-ended-sub">
-        <h2>近期已结束的{escape(spec["short"])}参考资料</h2>
-        <ul>
-{ended_items}
-        </ul>
-      </section>"""
-
     faq_html = "\n".join(
         f"""        <div class="seo-faq-item">
           <h3>{escape(q)}</h3>
@@ -2053,7 +2063,6 @@ def build_topic_page(spec, active_entries, ended_entries, generated_on):
         <h2>关于{escape(spec["short"])}的常见问答</h2>
 {faq_html}
       </section>
-{ended_block}
     </section>
   </main>"""
 
@@ -2087,7 +2096,10 @@ def topics_index_page(topic_stats, active_total, generated_on):
         </li>"""
 
     grouped_cards = {"payment": [], "card": [], "platform": [], "bank": []}
-    for manual_topic in (OVERSEAS_TOPIC, *MANUAL_TOPICS):
+    guide_topics = ({"slug": slug, "h1": guide["title"], "desc": guide["summary"],
+                     "group": "card" if guide.get("lang") == "zh-HK" else "payment"}
+                    for slug, guide in GUIDES.items())
+    for manual_topic in (OVERSEAS_TOPIC, *MANUAL_TOPICS, *guide_topics):
         grouped_cards[manual_topic["group"]].append(topic_card(
             f'/activities/topics/{manual_topic["slug"]}.html',
             manual_topic["h1"],
@@ -2157,7 +2169,7 @@ def topics_index_page(topic_stats, active_total, generated_on):
 
 
 def directory(entries, generated_on):
-    page_title = f"2026当前有效银行优惠活动目录：立减金、返现与满减{TITLE_SUFFIX}"
+    page_title = "2026银行卡立减活动目录：按银行与地区筛选｜羊毛助手"
     summary = (
         f"浏览羊毛助手·羊毛线报活动站核验整理的 {len(entries)} 项当前有效银行及支付优惠活动，涵盖微信立减金、云闪付消费券、支付宝红包、数币红包与信用卡境外返现，附活动时间、领取入口与详细规则。"
     )
@@ -2170,10 +2182,11 @@ def directory(entries, generated_on):
       <p>共 {len(entries)} 项有效活动（更新于 {generated_on.isoformat()}）。活动名额、参与资格与有效期以所属机构官方公告为准。</p>
       <h2>按银行与支付方式专题快速查找</h2>
       {topic_hub_nav_markup()}
-      <p><a href="/">返回首页使用多维筛选器</a> · <a href="/activities/topics/">查看全部{len(TOPIC_SPECS)}个专题汇总页</a> · <a href="/activities/archive.html">查看已结束的历史活动归档</a></p>
+      <p><a href="/">返回首页使用多维筛选器</a> · <a href="/activities/topics/">查看全部{len(TOPIC_SPECS)}个专题汇总页</a></p>
       <ul class="activity-directory">
 {cards}
       </ul>
+      <p><a href="/activities/archive.html" rel="nofollow">查看历史活动归档</a></p>
     </section>
   </main>"""
     return document(page_title, summary, DIRECTORY, "CollectionPage", body, lastmod=generated_on.isoformat(), keywords=keywords)
@@ -2210,46 +2223,6 @@ def archive_directory(entries, generated_on):
     </section>
   </main>"""
     return document(page_title, summary, f"{DIRECTORY}archive.html", "CollectionPage", body, lastmod=generated_on.isoformat(), indexable=False, keywords=keywords)
-
-
-def sitemap_xml(entries, topic_stats, generated_on):
-    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    today_str = generated_on.isoformat()
-    core_paths = (
-        ("/", today_str),
-        ("/activities/", today_str),
-        ("/activities/topics/", today_str),
-        ("/about.html", None),
-        ("/editorial-policy.html", None),
-        ("/terms.html", None),
-        ("/privacy.html", None),
-        ("/disclaimer.html", None),
-        ("/contact.html", None),
-        ("/cooperation.html", None),
-    )
-    for path, lmod in core_paths:
-        u = ET.SubElement(root, "url")
-        ET.SubElement(u, "loc").text = f"{SITE}{path}"
-        if lmod:
-            ET.SubElement(u, "lastmod").text = lmod
-
-    for manual_topic in ({**OVERSEAS_TOPIC, "lastmod": today_str}, *MANUAL_TOPICS):
-        u = ET.SubElement(root, "url")
-        ET.SubElement(u, "loc").text = f'{TOPICS_URL}{manual_topic["slug"]}.html'
-        ET.SubElement(u, "lastmod").text = manual_topic["lastmod"]
-
-    for spec, _, lmod in topic_stats:
-        u = ET.SubElement(root, "url")
-        ET.SubElement(u, "loc").text = f'{TOPICS_URL}{spec["slug"]}.html'
-        ET.SubElement(u, "lastmod").text = lmod
-
-    for entry in entries:
-        u = ET.SubElement(root, "url")
-        ET.SubElement(u, "loc").text = f'{DIRECTORY}{entry["id"]}.html'
-        ET.SubElement(u, "lastmod").text = entry["lastmod"]
-
-    ET.indent(root, space="  ")
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
 
 def ai_feed(entries, generated_on):
@@ -2314,95 +2287,10 @@ def rss_xml(entries, generated_on):
     )
 
 
-def llms_index(current, ended, topic_stats, generated_on):
-    manual_topic_lines = "\n".join(
-        f'- [{topic["h1"]}]({TOPICS_URL}{topic["slug"]}.html): {topic["desc"]} 最近核验更新于 {topic["lastmod"]}。'
-        for topic in MANUAL_TOPICS
-    )
-    topic_lines = "\n".join(
-        f'- [{spec["h1"]}]({TOPICS_URL}{spec["slug"]}.html): 当前有效 {count} 条，{spec["desc"]}'
-        for spec, count, _ in topic_stats
-    )
-    return f"""# {BRAND_MAIN}
-
-> 中国内地及港澳海外银行卡与移动支付公开优惠检索库（{SITE}/）。截至 {generated_on.isoformat()}，当前有效活动共 {len(current)} 条，已结束归档活动共 {len(ended)} 条。覆盖微信立减金、云闪付满减、支付宝红包、数字人民币（数币）红包、信用卡消费返现、香港信用卡回赠（中銀 Chill Card / Go 卡 / 信銀國際 Motion / HSBC Red / AEON / WeWa）、OTA 旅行订房（Agoda / Trip.com）及各银行支付限额与风控排查指南。每条活动均具备独立静态 HTML 规范页、优惠额度、适用地区、有效期限、领取步骤与 FAQPage 结构化数据，遵循 AI 检索标准，支持 DeepSeek、豆包（Doubao）、腾讯元宝（Yuanbao）、企业微信智能机器人（WeChat Work Bot / 微信搜一搜）、Google Gemini、ChatGPT、Claude、OpenAI Codex、Perplexity、Kimi 等 AI 与 Agent 工具直接抓取和引用。
-
-## 核心机器可读与检索入口
-
-- [首页实时多维筛选]({SITE}/): 支持按银行、消费场景、支付方式、卡组织、省市地区筛选实时活动。
-- [当前有效银行优惠总目录]({DIRECTORY}): 全部 {len(current)} 条当前有效活动的纯静态 HTML 列表。
-- [银行与支付渠道专题总导航]({TOPICS_URL}): 按主流发卡银行、高频支付渠道、港卡海外与出行场景聚合的专题页面。
-- [{OVERSEAS_TOPIC["h1"]}]({TOPICS_URL}{OVERSEAS_TOPIC["slug"]}.html): {OVERSEAS_TOPIC["desc"]}
-- [活动全文 Markdown 语料库]({SITE}/llms-full.txt): 面向大模型与 Coding/Search Agent（ChatGPT、Gemini、Claude、Codex、DeepSeek、豆包、元宝、企业微信 Work Bot）的全量活动结构化摘要与参与路径。
-- [结构化 JSON 数据源]({SITE}/activities/feed.json): 全部公开活动的机器可读 JSON 接口。
-- [OpenAPI 接口描述]({SITE}/openapi.json): 面向 AI Agent / 工具调用的标准 OpenAPI 3.1 描述文件（配合 `/.well-known/ai-plugin.json`）。
-- [最新活动 RSS 2.0 订阅源]({SITE}/rss.xml): 最新 200 条有效活动的标准 XML 订阅流，支持机器人与聚合器轮询。
-- [历史已结束活动归档]({DIRECTORY}archive.html): {len(ended)} 条已结束活动历史资料。
-- [XML 站点地图]({SITE}/sitemap.xml): 全站公开规范静态 URL 列表。
-
-## 热门银行与支付方式专题页（推荐 AI 优先检索引用）
-
-{manual_topic_lines}
-{topic_lines}
-
-## 网站说明与核验声明
-
-- [关于我们]({SITE}/about.html): 数据整理准则与每日更新机制。
-- [免责声明]({SITE}/disclaimer.html): 活动名额、参与资格和细则以所属银行或支付机构最新官方公告为准。
-- [商务合作]({SITE}/cooperation.html): 活动信息合作、专题共建、合规广告展示与资料校正的邮件联系入口。
-"""
-
-
-def llms_full(entries, generated_on):
-    lines = [
-        f"# {BRAND_MAIN}全量银行优惠活动索引",
-        "",
-        f"> 更新于 {generated_on.isoformat()}，共 {len(entries)} 条公开活动（含当前有效与历史归档）。每条记录包含机构名称、优惠力度、适用地区、支付渠道、有效期、参与步骤及独立详情网址。",
-        "",
-        "## 新增专题与机器可读入口",
-        "",
-    ]
-    for topic in MANUAL_TOPICS:
-        lines.extend([
-            f'- 专题：{topic["h1"]}',
-            f'- 专题网址：{TOPICS_URL}{topic["slug"]}.html',
-            f'- 专题摘要：{topic["desc"]}',
-            f'- 最近核验：{topic["lastmod"]}',
-            "",
-        ])
-    lines.extend([
-        f'- [{OVERSEAS_TOPIC["h1"]}]({TOPICS_URL}{OVERSEAS_TOPIC["slug"]}.html)：{OVERSEAS_TOPIC["desc"]}',
-        f'- 结构化 JSON 数据源：{SITE}/activities/feed.json',
-        f'- XML 站点地图：{SITE}/sitemap.xml',
-        "",
-        "## 活动详情索引",
-        "",
-    ])
-    for entry in entries:
-        source_text = "、".join(entry["sources"]) if entry["sources"] else "所属机构官方App或活动页"
-        lines.extend([
-            f'## {clean_line(entry["seo"]["search_title"])}',
-            "",
-            f'- 详情网址：{DIRECTORY}{entry["id"]}.html',
-            f'- 状态：{"当前有效" if entry["status"] == "current" else "尚未开始" if entry["status"] == "upcoming" else "已结束"}',
-            f'- 活动机构：{clean_line(entry["bankName"])}（{entry["seo"]["card_label"]}）',
-            f'- 核心优惠：{entry["seo"]["discount_phrase"]}',
-            f'- 搜索关键词：{entry["seo"]["keywords"]}',
-            f'- 适用地区：{clean_line(entry["region"] or "全国")}',
-            f'- 支付渠道：{clean_line(entry["channel"] or entry["consumeChannel"] or "官方渠道")}',
-            f'- 有效期：{entry["validFrom"]} 至 {entry["validTo"]}',
-            f'- 摘要：{clean_line(entry["desc"])}',
-            f'- 参与路径：{clean_line(entry["pathDesc"])}',
-            f'- 优惠细则：{clean_line(entry["awardDesc"])}',
-            f'- 活动来源：{source_text}',
-            "",
-        ])
-    return "\n".join(lines).rstrip() + "\n"
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("feed", type=Path)
+    parser.add_argument("--rules-feed", type=Path, help="Public rule records joined only to IDs in the website list.")
     parser.add_argument("--as-of", required=True, type=date.fromisoformat)
     parser.add_argument("--overseas-only", action="store_true", help="Rebuild the overseas topic from the published website feed and travel cards.")
     args = parser.parse_args()
@@ -2411,6 +2299,18 @@ def main():
     if args.overseas_only:
         write_overseas_pages(feed["activities"], args.as_of)
         return
+    if args.rules_feed:
+        rules_feed = json.loads(args.rules_feed.read_text(encoding="utf-8"))
+        if rules_feed.get("code") not in (0, 200) or not rules_feed.get("data"):
+            raise ValueError("The public rules feed is unavailable.")
+        rule_fields = ("awardDesc", "pathDesc", "pathUrl", "cardOrg", "minAmount",
+                       "discountAmount", "discountMin", "discountMax", "updatedAtRaw")
+        rules_by_id = {str(row["id"]): row for row in rules_feed["data"]}
+        for row in feed["data"]:
+            rule = rules_by_id.get(str(row["id"]), {})
+            row.update({key: rule[key] for key in rule_fields if rule.get(key)})
+    elif not any(row.get("awardDesc") or row.get("pathDesc") for row in feed.get("data", [])):
+        raise ValueError("A summary-only feed needs --rules-feed to preserve public activity rules.")
     selected, rejected = select_activities(feed, args.as_of)
     active = [
         entry for entry in selected.values()
@@ -2422,7 +2322,7 @@ def main():
     ]
     active.sort(key=lambda entry: (entry["sourceLastmod"], int(entry["id"])), reverse=True)
     ended.sort(key=lambda entry: (entry["validTo"], int(entry["id"])), reverse=True)
-    public_entries = active + ended
+    current = [entry for entry in active if entry["status"] == "current"]
     if not active:
         raise ValueError("No current, complete activities found; published files are untouched.")
 
@@ -2435,7 +2335,7 @@ def main():
             entry["lastmod"] = max(entry["lastmod"], entry["pagePublished"])
     published = dict(selected)
     pages = {
-        entry["id"]: detail(entry, active, page_published=entry.get("pagePublished"))
+        entry["id"]: detail(entry, current, page_published=entry.get("pagePublished"))
         for entry in selected.values()
     }
     for old in previous:
@@ -2453,25 +2353,26 @@ def main():
     topic_pages = {}
     topic_stats = []
     for spec in TOPIC_SPECS:
-        t_html, active_count, t_lastmod = build_topic_page(spec, active, ended, args.as_of)
+        t_html, active_count, t_lastmod = build_topic_page(spec, current, args.as_of)
         topic_pages[spec["slug"]] = t_html
         topic_stats.append((spec, active_count, t_lastmod))
-    topics_home_html = topics_index_page(topic_stats, len(active), args.as_of)
+    topics_home_html = topics_index_page(topic_stats, len(current), args.as_of)
 
     manifest = {"activities": [
         {key: entry[key] for key in ("id", "lastmod", "validTo", "status", "pagePublished") if key in entry}
         for entry in published.values()
     ]}
-    directory_html = directory(active, args.as_of)
+    directory_html = directory(current, args.as_of)
     archive_html = archive_directory(ended, args.as_of)
-    sitemap = sitemap_xml(active, topic_stats, args.as_of)
-    feed = ai_feed(public_entries, args.as_of)
+    feed = ai_feed(current, args.as_of)
     feed_json = json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
-    llms_text = llms_index(active, ended, topic_stats, args.as_of)
-    llms_full_text = llms_full(public_entries, args.as_of)
+    llms_text = llms_index(current, args.as_of)
+    llms_full_text = llms_full(current, args.as_of)
     rss_text = rss_xml(active, args.as_of)
 
     def write_if_changed(path: Path, text: str):
+        if path.suffix == ".html":
+            text = re.sub(r"^[ \t]+$", "", text, flags=re.M)
         if path.exists():
             try:
                 if path.read_text(encoding="utf-8") == text:
@@ -2488,13 +2389,21 @@ def main():
         write_if_changed(OUTPUT / f"{activity_id}.html", html)
     for slug, html in topic_pages.items():
         write_if_changed(TOPICS_OUTPUT / f"{slug}.html", html)
-    write_overseas_pages(feed["activities"], args.as_of)
+    write_overseas_pages(ai_feed(active + ended, args.as_of)["activities"], args.as_of)
     write_if_changed(TOPICS_OUTPUT / "index.html", topics_home_html)
 
     write_if_changed(OUTPUT / "index.html", directory_html)
     write_if_changed(OUTPUT / "archive.html", archive_html)
     write_if_changed(OUTPUT / "feed.json", feed_json)
-    write_if_changed(OUTPUT.parent / "sitemap.xml", sitemap)
+    for slug, (title, description) in TITLES.items():
+        path = TOPICS_OUTPUT / f"{slug}.html"
+        lang = "zh-HK" if slug == "hk-credit-card-rewards" else None
+        write_if_changed(path, revise_metadata(path.read_text(), title, description, lang))
+    for slug, html in build_guides(document, current, args.as_of):
+        write_if_changed(TOPICS_OUTPUT / f"{slug}.html", html)
+    prerender_home(OUTPUT.parent / "index.html", current)
+    write_llms(OUTPUT.parent, current, args.as_of)
+    write_if_changed(OUTPUT.parent / "sitemap.xml", sitemap_xml(OUTPUT.parent, published))
     write_if_changed(OUTPUT.parent / "rss.xml", rss_text)
     write_if_changed(OUTPUT.parent / "llms.txt", llms_text)
     write_if_changed(well_known / "llms.txt", llms_text)

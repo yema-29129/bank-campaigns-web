@@ -1,9 +1,10 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v48';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v48';
+const STATIC_CACHE = 'yangmao-assistant-static-v49';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v49';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/detail.html',
+  '/activity-view.html',
   '/about.html',
   '/editorial-policy.html',
   '/terms.html',
@@ -22,17 +23,17 @@ const STATIC_ASSETS = [
   new Request('/assets/site-topic-menu.css?v=1', { cache: 'reload' }),
   '/assets/site-topic-menu.js?v=1',
   '/assets/detail-v2.css?v=20261117-radar10',
-  '/assets/app.js?v=20261122-seo2',
+  '/assets/app.js?v=20261201-seo3',
   '/assets/china-regions.js?v=20261121-bank-lookup',
   '/assets/today-deals.js?v=20261121-lookup-layout',
-  '/assets/detail.js?v=20261122-seo2',
+  '/assets/detail.js?v=20261201-seo3',
   '/assets/black-friday-pricing.js?v=20261118-price1',
-  '/assets/privacy-consent.js?v=20261122-ai1',
+  '/assets/privacy-consent.js?v=20261201-seo3',
   '/assets/privacy-consent.css?v=20261118-consent1',
   '/assets/mobile-back.js?v=20261118-back1',
   '/assets/mobile-back.css?v=20261118-back1',
   '/assets/contact.js?v=20261118-contactfix1',
-  '/assets/topic-card-links.js?v=20261119-topiccards1',
+  '/assets/topic-card-links.js?v=20261201-seo3',
   '/assets/group-wechat-qr.webp?v=20261118-contactfix1',
   '/assets/miniprogram-qr.jpg',
   '/assets/wechat-contact-qr.jpg',

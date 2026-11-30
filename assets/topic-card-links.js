@@ -14,21 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!href) return;
     const detailId = card.dataset.detailId || '';
     const detailTopic = card.dataset.detailTopic || sourceTopic;
-    let detailHref = href;
-    if (/^\d+$/.test(detailId)) {
-      detailHref = `/detail.html?id=${encodeURIComponent(detailId)}`;
-    } else if (card.matches('[data-website-only]') && /^[a-z0-9-]+$/.test(card.id)) {
-      const topicQuery = /^[a-z0-9-]+$/.test(detailTopic)
-        ? `&topic=${encodeURIComponent(detailTopic)}`
-        : '';
-      detailHref = `/detail.html?web=${encodeURIComponent(card.id)}${topicQuery}`;
-    } else if (detailTopic && /^[a-z0-9-]+$/.test(card.id)) {
-      detailHref = `/detail.html?web=${encodeURIComponent(card.id)}&topic=${encodeURIComponent(detailTopic)}`;
-    }
+    const detailHref = /^[1-9][0-9]*$/.test(detailId)
+      ? `/activities/${encodeURIComponent(detailId)}.html`
+      : detailTopic && /^[a-z0-9-]+$/.test(detailTopic) && /^[a-z0-9-]+$/.test(card.id)
+        ? `/activities/topics/${detailTopic}.html#${card.id}`
+        : href;
 
     card.querySelectorAll('a[href]').forEach((link) => {
       link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      link.relList.add('noopener', 'noreferrer');
     });
 
     if (!title.querySelector('a')) {

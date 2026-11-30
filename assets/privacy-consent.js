@@ -74,6 +74,14 @@
     }
   }
 
+  function pageContext() {
+    var path = window.location.pathname;
+    var topic = path.match(/^\/activities\/topics\/([a-z0-9-]+)\.html$/);
+    var type = topic ? "topic" : /^\/activities\/\d+\.html$/.test(path) || path === "/activity-view.html"
+      ? "activity" : path === "/" || path === "/index.html" ? "home" : "directory_or_info";
+    return { page_type: type, topic_slug: topic ? topic[1] : "" };
+  }
+
   function loadAnalytics() {
     if (document.documentElement.dataset.analyticsLoaded === "true") return;
     document.documentElement.dataset.analyticsLoaded = "true";
@@ -96,9 +104,21 @@
       window.gtag("event", "ai_referral_visit", {
         ai_platform: aiPlatform,
         referrer_url: document.referrer || "(in-app-or-direct)",
-        landing_path: window.location.pathname
+        landing_path: window.location.pathname,
+        ...pageContext()
       });
     }
+    document.addEventListener("click", function (event) {
+      var action = event.target.closest("[data-deal-cta], #drawerOpenPage, .topic-card-action-link");
+      if (action) {
+        window.gtag("event", "deal_cta_click", {
+          ...pageContext(),
+          ai_platform: aiPlatform || "",
+          cta_type: action.dataset.dealCta || "detail",
+          landing_path: window.location.pathname
+        });
+      }
+    });
     addScript("googleAnalyticsScript", "https://www.googletagmanager.com/gtag/js?id=" + GA_ID);
 
     window._hmt = window._hmt || [];

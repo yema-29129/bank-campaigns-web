@@ -1,0 +1,9 @@
+# 银行卡限额与付款失败
+
+活动快照日期：2026-12-01。
+
+- 主题指南 https://bank.vooqqqm.com/activities/topics/payment-limits.html
+
+先按收银台提示判断是额度、账户类型或身份核验，再按银行和付款渠道核对。
+- [六家银行核对入口](https://bank.vooqqqm.com/activities/topics/payment-limits.html#bank-limit-lookup)
+- [支付失败提示排查](https://bank.vooqqqm.com/activities/topics/payment-limits.html#payment-message)

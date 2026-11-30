@@ -527,6 +527,7 @@ const state = {
   cardOrg: '全部',      // CARD_ORG_OPTIONS.key
   bank: '全部',         // '全部' | 'group:<key>' | '<subKey>'
   bankLookup: null,
+  linkFilters: {},
   pay: '全部',          // PAY_OPTIONS.key
   regionGroup: '全部',  // REGION_OPTIONS.key
   scene: '全部',        // SCENE_OPTIONS
@@ -988,11 +989,35 @@ function matchesQuick(item, quick = state.quick) {
   return true;
 }
 
+function matchesLinkFilters(item) {
+  const { bank, region, channel } = state.linkFilters;
+  if (bank) {
+    const issuer = classifyBank(bank).sub;
+    const knownIssuer = !['其他机构', '其他城商行'].includes(issuer);
+    if (!(knownIssuer && item.bankSub === issuer) &&
+        !String(item.bankName || '').toLowerCase().includes(bank.toLowerCase())) return false;
+  }
+  if (region) {
+    const place = window.ChinaRegions?.fromLegacyCity(region);
+    const regionalMatch = place
+      ? window.ChinaRegions.matches(item.regionText, place, { includeOverseas: true })
+      : item.regionText.includes(region.replace(/省$|市$/g, ''));
+    if (!regionalMatch) return false;
+  }
+  if (channel) {
+    const aliases = { 微信: '微信支付', 云闪付: '云闪付/银联', 银联: '云闪付/银联' };
+    const payment = PAY_OPTIONS.find((option) => option.key === (aliases[channel] || channel));
+    if (!(payment ? payment.test(item.payText) : item.payText.toLowerCase().includes(channel.toLowerCase()))) return false;
+  }
+  return true;
+}
+
 function matchesAll(item, override = {}) {
   const selectedScene = 'scene' in override ? override.scene : state.scene;
   const selectedCashback = 'cashback' in override ? override.cashback : state.cashback;
   return (
     (!state.bankLookup || window.BankLookup.matches(item, state.bankLookup)) &&
+    matchesLinkFilters(item) &&
     matchesKeyword(item) &&
     matchesView(item) &&
     matchesCardOrg(item, 'cardOrg' in override ? override.cardOrg : state.cardOrg) &&
@@ -1017,6 +1042,7 @@ function hasDefaultFilters() {
     state.cardOrg === '全部' &&
     state.bank === '全部' &&
     !state.bankLookup &&
+    !Object.keys(state.linkFilters).length &&
     state.pay === '全部' &&
     state.regionGroup === '全部' &&
     state.scene === '全部' &&
@@ -1032,6 +1058,7 @@ function countActiveExtraFilters() {
   if (state.cardOrg !== '全部') n++;
   if (state.bank !== '全部') n++;
   if (state.bankLookup) n++;
+  n += Object.keys(state.linkFilters).length;
   if (state.pay !== '全部') n++;
   if (state.regionGroup !== '全部') n++;
   if (state.scene !== '全部' || state.cashback) n++;
@@ -1046,6 +1073,7 @@ function resetFilters() {
     cardOrg: '全部',
     bank: '全部',
     bankLookup: null,
+    linkFilters: {},
     pay: '全部',
     regionGroup: '全部',
     scene: '全部',
@@ -1474,7 +1502,7 @@ function buildRow(item, index) {
   const idStr = String(item.id);
   row.href = item.websiteDetailPath || (/^[1-9][0-9]*$/.test(idStr)
     ? `./activities/${encodeURIComponent(idStr)}.html`
-    : `./detail.html?id=${encodeURIComponent(idStr)}`);
+    : '/activities/');
 
   const tags = [];
   if (item.isExpired) {
@@ -1547,6 +1575,12 @@ function applyFilters() {
     .filter((item) => matchesAll(item))
     .sort((a, b) => compareCampaign(a, b, state.sortMode));
   state.filtered = result;
+  const linkFilterStatus = document.getElementById('linkFilterStatus');
+  if (linkFilterStatus) {
+    const labels = Object.values(state.linkFilters);
+    linkFilterStatus.hidden = !labels.length;
+    linkFilterStatus.textContent = labels.length ? `链接筛选：${labels.join(' · ')}` : '';
+  }
 
   const activeCount = result.filter((item) => !item.isExpired).length;
   if (els.resultSummary) {
@@ -1778,7 +1812,7 @@ function renderCleanDetailBody(data, rulesNotice = '') {
 
       ${(pathUrl || posterUrl) ? `
         <div class="clean-actions">
-          ${isHttpPath ? `<a class="clean-btn is-primary" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>` : ''}
+          ${isHttpPath ? `<a class="clean-btn is-primary" data-deal-cta="official_entry" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>` : ''}
           ${pathUrl ? `<button class="clean-btn" type="button" data-copy-path>复制${isHttpPath ? '链接' : '路径'}</button>` : ''}
           ${posterUrl ? `<button class="clean-btn" type="button" data-open-poster>查看活动图片 / 二维码</button>` : ''}
         </div>
@@ -1929,7 +1963,7 @@ function renderDrawerActivity(data, notice = '') {
 
 async function loadDrawerRules(listItem) {
   const version = ++drawerRequest;
-  const detailPath = `./detail.html?id=${encodeURIComponent(listItem.id)}`;
+  const detailPath = listItem.websiteDetailPath || `/activities/${encodeURIComponent(listItem.id)}.html`;
   const detailAction = `<a class="clean-btn" href="${escapeAttribute(detailPath)}" target="_blank" rel="noopener noreferrer">查看独立详情 ↗</a>`;
   const id = String(listItem.id);
 
@@ -1984,7 +2018,7 @@ async function openDetailDrawer(listItem, { syncHistory = true } = {}) {
   if (els.drawerOpenPage) {
     els.drawerOpenPage.href = listItem.websiteDetailPath || (/^[1-9][0-9]*$/.test(id)
       ? `./activities/${encodeURIComponent(id)}.html`
-      : `./detail.html?id=${encodeURIComponent(id)}`);
+      : '/activities/');
   }
 
   els.detailDrawer.classList.remove('hidden');
@@ -2482,8 +2516,8 @@ async function fetchCampaigns() {
   if (els.refreshBtn) els.refreshBtn.disabled = true;
   if (!hadData) {
     state.loadStatus = 'loading';
-    if (els.resultSummary) els.resultSummary.textContent = '正在加载…';
-    if (els.mobileResultCount) els.mobileResultCount.textContent = '—';
+    if (els.resultSummary && !els.grid?.children.length) els.resultSummary.textContent = '正在加载…';
+    if (els.mobileResultCount && !els.grid?.children.length) els.mobileResultCount.textContent = '—';
     setLoadingState({ loading: true });
   }
 
@@ -2639,6 +2673,10 @@ function initializeCampaignPage() {
   const params = new URLSearchParams(window.location.search);
   const rawHash = (window.location.hash || '').replace(/^#/, '');
   const hashParams = rawHash.includes('=') ? new URLSearchParams(rawHash) : new URLSearchParams();
+  for (const name of ['bank', 'region', 'channel']) {
+    const value = params.get(name)?.trim().slice(0, 80);
+    if (value && value !== '全部') state.linkFilters[name] = value;
+  }
   const query = params.get('q') || hashParams.get('q');
   if (query) state.keyword = query;
   const view = params.get('view') || hashParams.get('view');

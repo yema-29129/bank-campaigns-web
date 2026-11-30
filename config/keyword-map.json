@@ -1,0 +1,24 @@
+{
+  "香港信用卡": {
+    "/activities/topics/hk-credit-card-rewards.html": ["香港信用卡回贈", "建行eye 信用卡", "hsbc/red 信用卡 apple pay"],
+    "/activities/topics/boc-chill-card.html": ["chill card", "中銀chill card"],
+    "/activities/topics/aeon-card.html": ["aeon 信用卡積分"],
+    "/activities/topics/citic-motion.html": ["信銀國際motion信用卡"]
+  },
+  "境外与订房": {
+    "/activities/topics/travel-card-offers.html": ["agoda mastercard 88 折", "trip.com 信用卡", "安信 agoda", "trip.com hsbc"],
+    "/activities/topics/sg-banks.html": ["中国工商银行新加坡分行", "新加坡银行卡优惠"],
+    "/activities/topics/hk-overseas.html": ["内地信用卡境外返现"]
+  },
+  "支付限额": {
+    "/activities/topics/payment-limits.html": ["邮储 微信 风控", "农行 京东 限额", "农行 支付宝 风控", "邮储 微信 限额", "交行 微信 风控", "工行 微信 风控", "交行 拼多多 限额", "邮储 拼多多 限额"]
+  },
+  "生活缴费": {
+    "/activities/topics/utility-bills.html": ["微信支付 生活缴费 优惠 红包 立减 2026年11月 最新", "云闪付 缴费 优惠 吉林", "建行生活 缴费 立减", "网上国网 电费 缴费 立减"]
+  },
+  "平台与活动": {
+    "/activities/": ["银行卡立减活动"],
+    "/activities/topics/alipay-rules.html": ["支付宝百次立减规则", "网商银行福利金怎么领取"],
+    "/activities/topics/boc.html": ["中国银行立减金在哪里领"]
+  }
+}

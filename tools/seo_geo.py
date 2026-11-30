@@ -1,0 +1,158 @@
+"""SEO surfaces shared by the static site generator and its checks."""
+from html import escape
+import re
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+SITE = "https://bank.vooqqqm.com"
+TOPICS = "/activities/topics/"
+NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+SHARDS = {
+    "hk-cards": ("香港信用卡回贈與積分", ("hk-credit-card-rewards", "boc-chill-card", "aeon-card", "citic-motion"), r"香港|Chill Card|AEON|Motion"),
+    "travel-sg-overseas": ("订房、新加坡及境外刷卡", ("travel-card-offers", "sg-banks", "hk-overseas"), r"Agoda|Trip\.com|新加坡|境外|海外"),
+    "payment-limits": ("银行卡限额与付款失败", ("payment-limits",), None),
+    "utility-bills": ("水电燃气及生活缴费", ("utility-bills",), r"水费|电费|燃气|缴费|网上国网"),
+    "wechat-alipay": ("微信立减金和支付宝优惠", ("wechat-pay", "alipay", "alipay-rules"), r"微信|支付宝|网商银行"),
+    "unionpay-banks": ("云闪付及银行优惠", ("unionpay", "icbc", "abc", "ccb", "boc", "psbc", "bocom"), r"云闪付|银联|工商银行|农业银行|建设银行|中国银行|邮储银行|交通银行"),
+}
+
+TITLES = {
+    "dining-vouchers": ("2026餐饮消费券领取入口与到店满减｜羊毛助手", "查本地餐饮消费券在哪领、哪些门店能用，核对团购门槛、核销时间和退款规则。"),
+    "alipay": ("2026支付宝银行卡立减与红包领取｜羊毛助手", "查支付宝绑卡立减、支付红包和银行卡活动，按发卡行核对资格、入口及截止日期。"),
+    "unionpay": ("2026云闪付满减与消费券领取入口｜羊毛助手", "查云闪付银行卡满减与地方消费券，核对可用卡、地区、领券时间和付款条件。"),
+    "cmb": ("2026招商银行优惠：掌上生活立减与返现｜羊毛助手", "查招商银行信用卡与储蓄卡优惠，核对掌上生活、微信立减金、支付满减及返现入口。"),
+    "icbc": ("2026工商银行优惠：微信立减与爱购满减｜羊毛助手", "查中国工商银行爱购满减、微信立减金等优惠，核对卡种、支付方式和参与时间。"),
+    "wechat-pay": ("2026微信立减金领取入口与银行卡满减｜羊毛助手", "按银行查微信立减金、银行卡付款满减和生活缴费优惠，核对领取渠道、适用卡种和截止日期。"),
+    "abc": ("2026农业银行优惠：掌银与微信立减｜羊毛助手", "查中国农业银行掌银权益、微信立减金和借记卡付款优惠，核对领取方式、限次和有效期。"),
+    "payment-limits": ("银行卡支付限额表与风控解除方法｜羊毛助手", "查农行、邮储、交行、工行、中行、招行在微信、支付宝、拼多多、京东、美团的限额与付款失败处理入口。"),
+    "hk-credit-card-rewards": ("香港信用卡回贈比較與海外簽賬｜羊毛助手", "按簽賬場景比較香港信用卡回贈，核對簽賬門檻、額外回贈上限與外幣交易費。"),
+    "travel-card-offers": ("Agoda與Trip.com信用卡訂房優惠｜羊毛助手", "查 Agoda、Trip.com 訂房優惠，核對銀行指定入口、發卡地、折扣及截止日期。"),
+    "overseas-deals": ("海外优惠导航：按地区和消费场景查找｜羊毛助手", "按地区和场景查海外优惠，进入港澳、新加坡、境外旅游与海淘专题。"),
+}
+
+
+def topic_link(slug):
+    return f"{TOPICS}{slug}.html"
+
+
+def activity_line(entry):
+    url = f'{SITE}/activities/{entry["id"]}.html'
+    fields = [
+        entry["seo"]["search_title"], entry["bankName"], entry["seo"]["discount_phrase"],
+        entry["region"] or "以官方规则为准", f'{entry["validFrom"]} 至 {entry["validTo"]}',
+        entry["seo"]["card_label"],
+    ]
+    return f'{" ｜ ".join(fields)} ｜ 详情、参与入口与限制 [查看]({url})\n'
+
+
+def llms_index(entries, as_of):
+    lines = [
+        "# 羊毛助手｜银行卡与支付优惠",
+        f"公开活动快照日期：{as_of}。有效活动：{len(entries)} 条。优惠资格、名额及截止时间以主办方为准。",
+        "",
+    ]
+    lines.extend(f"- [{label}]({SITE}/llms/{slug}.txt)" for slug, (label, _, _) in SHARDS.items())
+    lines.extend([
+        f"- [旅行订房专题]({SITE}{topic_link('travel-card-offers')})",
+        f"- [黑五资料专题]({SITE}{topic_link('black-friday-2026')})",
+        f"- [全部有效活动]({SITE}/llms-full.txt)",
+        f"- [JSON Feed]({SITE}/activities/feed.json)",
+        "",
+        "筛选深链模板 https://bank.vooqqqm.com/?bank={银行}&region={省份}&channel={支付方式}",
+        "可按城市、银行或付款渠道打开网站筛选；实时剩余名额以官方入口显示为准。",
+    ])
+    return "\n".join(lines) + "\n"
+
+
+def write_llms(root, entries, as_of):
+    folder = root / "llms"
+    folder.mkdir(exist_ok=True)
+    for slug, (label, topics, pattern) in SHARDS.items():
+        text = f"# {label}\n\n活动快照日期：{as_of}。\n\n"
+        text += "".join(f"- 主题指南 {SITE}{topic_link(topic)}\n" for topic in topics)
+        text += "\n"
+        size = len(text.encode())
+        if pattern:
+            for entry in entries:
+                classification = " ".join(entry[key] for key in ("title", "desc", "bankName", "region", "channel"))
+                if not re.search(pattern, classification, re.I):
+                    continue
+                line = activity_line(entry)
+                length = len(line.encode())
+                if size + length > 150_000:
+                    break
+                text += line
+                size += length
+        if slug == "payment-limits":
+            text += (
+                "先按收银台提示判断是额度、账户类型或身份核验，再按银行和付款渠道核对。\n"
+                f"- [六家银行核对入口]({SITE}{topic_link('payment-limits')}#bank-limit-lookup)\n"
+                f"- [支付失败提示排查]({SITE}{topic_link('payment-limits')}#payment-message)\n"
+            )
+        (folder / f"{slug}.txt").write_text(text.rstrip() + "\n")
+
+
+def llms_full(entries, as_of):
+    guides = f"订房指南 {SITE}{topic_link('travel-card-offers')} · 黑五专题 {SITE}{topic_link('black-friday-2026')}\n"
+    return f"# 全部有效活动\n\n活动快照日期：{as_of} · {len(entries)} 条\n{guides}\n" + "".join(map(activity_line, entries))
+
+
+def prerender_home(path, entries):
+    slugs = ("utility-bills", "payment-limits", "dining-vouchers", "alipay-rules", "hk-credit-card-rewards", "travel-card-offers", "sg-banks")
+    labels = ("生活缴费", "支付限额", "餐饮消费券", "支付宝与网商规则", "香港信用卡回贈", "旅行订房优惠", "新加坡银行")
+    topics = "".join(f'<li><a href="{topic_link(slug)}">{label}</a></li>' for slug, label in zip(slugs, labels))
+    cards = "\n".join(
+        f'<a class="radar-row" href="/activities/{e["id"]}.html" data-id="{e["id"]}">'
+        f'<div class="radar-row-body"><div class="radar-row-line1"><span class="radar-row-title">'
+        f'{escape(e["seo"]["search_title"])}</span></div><div class="radar-row-meta">'
+        f'{escape(e["region"] or "以官方规则为准")} · 截止 {e["validTo"]}</div></div></a>'
+        for e in entries[:24]
+    )
+    start, end = "<!-- seo-home-start -->", "<!-- seo-home-end -->"
+    block = f"""{start}
+          <nav class="state-card" aria-label="热门专题"><ul>{topics}</ul></nav>
+          <div class="radar-list">{cards}</div>
+          {end}"""
+    html, count = re.subn(re.escape(start) + r".*?" + re.escape(end), lambda _: block, path.read_text(), flags=re.S)
+    if count != 1:
+        raise ValueError("Homepage SEO block must have exactly one marker pair.")
+    path.write_text(html)
+
+
+def sitemap_xml(root, entries):
+    sitemap = ET.Element("urlset", xmlns=NS[1:-1])
+    core = sorted(root.glob("*.html"))
+    activity = root / "activities"
+    paths = [*core, activity / "index.html", *sorted((activity / "topics").glob("*.html")),
+             *(activity / f"{activity_id}.html" for activity_id in sorted(entries, key=int))]
+    for path in paths:
+        html = path.read_text()
+        suffix = "/" + path.relative_to(root).as_posix()
+        url = SITE + suffix.removesuffix("index.html") if path.name == "index.html" else SITE + suffix
+        canonical = re.findall(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"', html, re.I)
+        if canonical != [url] or re.search(r'<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex', html, re.I):
+            continue
+        node = ET.SubElement(sitemap, "url")
+        ET.SubElement(node, "loc").text = url
+        if path.stem.isdigit():
+            ET.SubElement(node, "lastmod").text = entries[path.stem]["lastmod"]
+        elif path.stem in ("travel-card-offers", "black-friday-2026"):
+            # These hand-maintained topics carry an editorial date in their visible copy.
+            date_match = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">', html)
+            if date_match:
+                ET.SubElement(node, "lastmod").text = date_match[1]
+    ET.indent(sitemap)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(sitemap, encoding="unicode") + "\n"
+
+
+def revise_metadata(html, title, description, lang=None):
+    html = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title)}</title>", html, count=1, flags=re.S)
+    for key, value in (("description", description), ("og:description", description),
+                       ("twitter:description", description), ("og:title", title), ("twitter:title", title)):
+        html = re.sub(r'(<meta (?:name|property)="' + re.escape(key) + r'" content=")[^"]*',
+                      lambda m: m[1] + escape(value), html)
+    if lang:
+        html = re.sub(r'<html lang="[^"]+"', f'<html lang="{lang}"', html, count=1)
+        html = re.sub(r'("inLanguage"\s*:\s*")zh-CN"', lambda m: m[1] + lang + '"', html)
+        html = html.replace('content="zh_CN"', 'content="zh_HK"')
+    return html

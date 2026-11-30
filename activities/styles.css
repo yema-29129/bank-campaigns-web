@@ -374,3 +374,16 @@
   color: #475569;
   line-height: 1.7;
 }
+
+.seo-facts {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 0.75rem 1.25rem;
+}
+.seo-facts th,
+.seo-facts td {
+  border: 1px solid #cbd5e1;
+  padding: 0.55rem 0.7rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}

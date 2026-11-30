@@ -86,14 +86,16 @@ class OverseasSelectionTest(unittest.TestCase):
         self.assertEqual(classify(self.item(*args, distributionScope="web_only"), AS_OF), ("travel", "travel-data"))
 
     def test_website_page_exposes_only_populated_subcategories(self):
-        feed = json.loads((ROOT / "activities/feed.json").read_text())["activities"]
-        html = GENERATOR["overseas_hub_page"](feed, AS_OF)
+        snapshot = json.loads((ROOT / "activities/feed.json").read_text())
+        feed = snapshot["activities"]
+        generated_on = date.fromisoformat(snapshot["generatedAt"])
+        html = GENERATOR["overseas_hub_page"](feed, generated_on)
         categories = {
             (group, child)
             for group, children in GENERATOR["OVERSEAS_SUBCATEGORIES"].items()
             for child, _ in children
         }
-        populated = {classify(item, AS_OF) for item in feed} & categories
+        populated = {classify(item, generated_on) for item in feed} & categories
         for group, child in categories:
             self.assertEqual(f'id="{child}"' in html, (group, child) in populated)
             self.assertEqual(f'href="#{child}"' in html, (group, child) in populated)

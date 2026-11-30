@@ -210,8 +210,8 @@ function getDetailUrl() {
   const webId = String(websiteOfferId || '').trim();
   if (/^[a-z0-9-]+$/.test(webId)) {
     const topic = /^[a-z0-9-]+$/.test(websiteOfferTopic) ? websiteOfferTopic : 'black-friday';
-    const topicQuery = topic === 'black-friday' ? '' : `&topic=${encodeURIComponent(topic)}`;
-    return `https://bank.vooqqqm.com/detail.html?web=${encodeURIComponent(webId)}${topicQuery}`;
+    const slug = topic === 'black-friday' ? 'black-friday-2026' : topic;
+    return `https://bank.vooqqqm.com/activities/topics/${slug}.html#${webId}`;
   }
   const id = String(campaignId || '').trim();
   return /^\d+$/.test(id)
@@ -578,7 +578,7 @@ function renderDetail(activity) {
 
         ${(pathUrl || posterUrl || topicUrl) ? `
           <div class="dx-clean-actions">
-            ${isPathUrlLink ? `<a class="dx-clean-btn is-primary" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>` : ''}
+            ${isPathUrlLink ? `<a class="dx-clean-btn is-primary" data-deal-cta="official_entry" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>` : ''}
             ${pathUrl ? `<button class="dx-clean-btn" type="button" id="copyPathBtn">复制${isPathUrlLink ? '链接' : '路径'}</button>` : ''}
             ${posterUrl ? `<button class="dx-clean-btn" type="button" id="viewPosterBtn">查看活动图片 / 二维码</button>` : ''}
             ${topicUrl ? `<a class="dx-clean-btn" href="${escapeAttribute(topicUrl)}" target="_blank" rel="noopener noreferrer">查看原专题 ↗</a>` : ''}
@@ -608,7 +608,7 @@ function renderDetail(activity) {
         <a class="dx-clean-btn dx-clean-mobile-back" href="./index.html#listTitle">← 返回列表</a>
         <button class="dx-clean-btn" type="button" data-dx-share>分享</button>
         ${isPathUrlLink
-          ? `<a class="dx-clean-btn is-primary" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>`
+          ? `<a class="dx-clean-btn is-primary" data-deal-cta="official_entry" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>`
           : ''}
       </div>
     </div>
