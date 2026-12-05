@@ -1,0 +1,82 @@
+name: Daily sync campaign static pages
+
+on:
+  schedule:
+    - cron: '20 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-sync-activities
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch current public campaign feeds
+        run: |
+          mkdir -p .tmp-sync
+          curl --retry 3 --retry-delay 5 -fsS 'https://mini.vooqqqm.com/api/campaigns.php?view=web-list' -o ".tmp-sync/bank-web-list.json"
+          curl --retry 3 --retry-delay 5 -fsS 'https://mini.vooqqqm.com/api/campaigns.php' -o ".tmp-sync/bank-activity-rules.json"
+
+      - name: Rebuild campaign static pages
+        run: |
+          python3 tools/generate-activity-pages.py ".tmp-sync/bank-web-list.json" --rules-feed ".tmp-sync/bank-activity-rules.json" --as-of "$(TZ=Asia/Shanghai date +%F)"
+          rm -rf .tmp-sync
+
+      - name: Verify SEO and GEO output
+        run: python3 scripts/verify_seo_geo.py --all
+
+      - name: Commit, push, and submit IndexNow URLs when changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No generated changes to publish."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(sync): auto-sync daily campaigns & sitemap [seo-only]"
+          git pull --rebase origin main
+          git push origin main
+
+          python3 - <<'PY'
+          import json
+          import urllib.error
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          key = "aa625855966a884521e7ea6c7c8aa02b3409b011"
+          urls = [node.text for node in ET.parse("sitemap.xml").findall(".//{*}loc") if node.text][:5000]
+          payload = json.dumps({
+              "host": "bank.vooqqqm.com",
+              "key": key,
+              "keyLocation": f"https://bank.vooqqqm.com/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  print(f"IndexNow returned HTTP {response.status} for {len(urls)} URLs.")
+          except (TimeoutError, urllib.error.URLError) as exc:
+              print(f"::warning::IndexNow submission failed without blocking deployment: {exc}")
+          PY

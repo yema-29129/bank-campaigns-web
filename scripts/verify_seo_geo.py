@@ -70,7 +70,9 @@ def title_of(text):
 def external_links(roots):
     findings = []
     for name, root in roots:
-        if root is None or not root.is_dir():
+        if root is None:
+            continue
+        if not root.is_dir():
             findings.append(f"{name} 完整构建目录不可用")
             continue
         site_script = root / "assets/site.js"
@@ -78,7 +80,7 @@ def external_links(roots):
             for index, line in enumerate(site_script.read_text().splitlines(), 1):
                 if "bank.vooqqqm.com" in line and "nofollow" not in line:
                     findings.append(f"{name}/assets/site.js:{index} → 共享脚本注入的活动站链接")
-        files = [p for p in root.rglob("*.html") if ".git" not in p.parts and "node_modules" not in p.parts]
+        files = [p for p in root.rglob("*.html") if not p.name.startswith("._") and ".git" not in p.parts and "node_modules" not in p.parts]
         if not files:
             findings.append(f"{name} 目录中没有 HTML")
             continue
@@ -98,6 +100,8 @@ def root_site_links(root):
         return []
     findings = []
     for path in root.rglob("*.html"):
+        if path.name.startswith("._"):
+            continue
         html = path.read_text()
         count = sum(urlsplit(href).hostname == "bank.vooqqqm.com" for href, _ in Page(html).links)
         if not count:
@@ -115,7 +119,7 @@ def normalize_query(query):
 
 def verify(args):
     activities = ROOT / "activities"
-    html_paths = sorted(ROOT.glob("*.html")) + sorted(activities.rglob("*.html"))
+    html_paths = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("._")) + sorted(p for p in activities.rglob("*.html") if not p.name.startswith("._"))
     texts = {path: path.read_text(encoding="utf-8") for path in html_paths}
     pages = {path: Page(text) for path, text in texts.items()}
     feed = json.loads((activities / "feed.json").read_text())
@@ -125,7 +129,7 @@ def verify(args):
     sitemap = ROOT / "sitemap.xml"
     llms = ROOT / "llms.txt"
     full = ROOT / "llms-full.txt"
-    shards = sorted((ROOT / "llms").glob("*.txt"))
+    shards = sorted(p for p in (ROOT / "llms").glob("*.txt") if not p.name.startswith("._"))
     checks = []
 
     def check(name, issues):
@@ -138,7 +142,8 @@ def verify(args):
 
     legacy = texts[ROOT / "detail.html"]
     route_test = subprocess.run(["node", str(ROOT / "scripts/verify-seo-runtime.mjs")], capture_output=True, text=True)
-    references = [p.relative_to(ROOT) for p in [*texts, *ROOT.glob("assets/*.js"), rss, sitemap, llms, full, *shards]
+    js_assets = [p for p in ROOT.glob("assets/*.js") if not p.name.startswith("._")]
+    references = [p.relative_to(ROOT) for p in [*texts, *js_assets, rss, sitemap, llms, full, *shards]
                   if OLD.search(texts[p] if p in texts else p.read_text())]
     if pages[ROOT / "detail.html"].robots != "noindex,follow" or "location.replace" not in legacy:
         references.append("旧详情页缺少 noindex 或跳转")

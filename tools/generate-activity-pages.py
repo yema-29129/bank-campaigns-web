@@ -525,24 +525,52 @@ ENABLE_ACTION_NOSNIPPET = True
 
 
 def short_title(title):
-    title = re.sub(r"[:：]+", "：", title).strip("： ")
-    return f"{title[:29].rstrip('：，、 ·')}｜羊毛助手"
+    title = re.sub(r"[:：]+", "：", clean_line(title)).strip("：，、 ·|-_")
+    if len(title) > 29:
+        original = title
+        title = title[:29]
+        # Prefer dropping the incomplete trailing number to publishing a cut value.
+        if title[-1:].isdigit() and original[29:30] and re.match(r"[\d.%折元万亿]", original[29]):
+            title = re.sub(r"\d+(?:\.\d*)?$", "", title)
+        title = title.rstrip("：，、 ·|-_")
+    return f"{title}｜羊毛助手"
 
 
-def build_seo_title(entry, search_title):
+def build_seo_title(entry, search_title, bank_short=None):
     if entry["id"] == "759":
-        return "吉林冰雪旅游消费券85折领取入口｜羊毛助手"
-    return short_title(entry["title"] if len(search_title) > 29 else search_title)
+        return "悠游吉林冰雪旅游消费券：云闪付微信85折领取｜羊毛助手"
+    candidate = clean_line(search_title)
+    candidate = re.sub(r"^吉林省文化和旅游厅：吉林省文旅厅：", "吉林省文旅厅：", candidate)
+    candidate = re.sub(r"^([^：]{2,16})：\1：", r"\1：", candidate)
+    if len(candidate) > 29:
+        bank_short = bank_short or entry.get("seo", {}).get("bank_short") or resolve_bank_profile(entry["bankName"])[0]
+        if bank_short and bank_short not in entry["title"] and not bank_name_is_generic(entry["bankName"]):
+            candidate = f"{bank_short}：{entry['title']}"
+        else:
+            candidate = entry["title"]
+    return short_title(candidate)
 
 
-def build_seo_description(entry, search_title):
-    status = "已结束，供查阅历史规则。" if entry["status"] == "ended" else ""
-    return truncate_clean(
-        f"{status}{clean_line(entry['desc']).lstrip('：: ')} "
-        f"{entry['region'] or '地区以官方规则为准'}，截止 {entry['validTo']}。"
-        "查看适用卡种、参与入口及名额限制。",
-        150,
+def build_seo_description(entry, search_title, card_label=None):
+    desc = clean_line(entry["desc"]).lstrip("：: ")
+    bank_name = clean_line(entry["bankName"])
+    card_label = card_label or entry["seo"]["card_label"]
+    if desc.startswith(bank_name):
+        prefix = ""
+        card_part = f"；适用卡种：{card_label}"
+    else:
+        prefix = f"{bank_name}（{card_label}）："
+        card_part = ""
+    channel = truncate_clean(entry["channel"] or entry["consumeChannel"], 36)
+    channel_part = f"；渠道：{channel}" if channel else ""
+    region = truncate_clean(entry["region"] or "全国/以官方规则为准", 48)
+    status_part = "；已结束，仅供查阅历史规则" if entry["status"] == "ended" else ""
+    suffix = (
+        f"{card_part}{channel_part}；地区：{region}；"
+        f"截止 {entry['validTo']}{status_part}。查看领取入口、达标门槛与名额限制。"
     )
+    desc_limit = max(1, 150 - len(prefix) - len(suffix))
+    return f"{prefix}{truncate_clean(desc, desc_limit)}{suffix}"
 
 
 def build_discount_phrase(entry):
@@ -700,8 +728,8 @@ def extract_seo_meta(entry):
     )
 
     search_title = build_search_title(entry, bank_short, bank_aliases, primary_benefit)
-    seo_title = build_seo_title(entry, search_title)
-    seo_desc = build_seo_description(entry, search_title)
+    seo_title = build_seo_title(entry, search_title, bank_short)
+    seo_desc = build_seo_description(entry, search_title, card_label)
     discount_phrase = build_discount_phrase(entry)
     intent_keywords = build_search_intent_keywords(
         entry, combined, bank_short, card_label, benefit_tags, discount_phrase,
@@ -1063,7 +1091,7 @@ def build_editorial_review(entry, action_attribute=""):
         reminders.insert(0, f"该活动计划于 {entry['validFrom']} 开始，开放时间和实际名额以官方页面为准。")
     reminder_html = "\n".join(f"                  <li>{escape(note)}</li>" for note in reminders[:4])
 
-    return f"""              <section class="detail-section editorial-review" id="editorial-review" aria-label="羊毛助手编辑解读"{action_attribute}>
+    return f"""              <section class="detail-section editorial-review" id="editorial-review" aria-label="羊毛助手编辑解读">
                 <div class="detail-section-head"><h2>羊毛助手编辑解读</h2></div>
                 <p class="editorial-review-note">以下内容由本站根据已核验的结构化字段重新归纳，帮助快速判断，不替代银行或活动主办方的官方规则。</p>
                 <div class="editorial-review-grid">
@@ -1359,9 +1387,11 @@ def detail(entry, active_entries, page_published=None):
     action_attribute = " data-nosnippet" if ENABLE_ACTION_NOSNIPPET else ""
     status_labels = {"current": "当前有效", "upcoming": "即将开始", "ended": "已结束"}
     quick_facts = (
+        ("发卡／主办方", entry["bankName"]),
         ("优惠力度", seo["discount_phrase"]),
-        ("适用卡种／地区", f"{seo['card_label']} · {entry['region'] or '以官方规则为准'}"),
-        ("截止日期", entry["validTo"]),
+        ("适用卡种／地区", f"{seo['card_label']} · {entry['region'] or '全国/以官方规则为准'}"),
+        ("支付／参与渠道", entry["channel"] or entry["consumeChannel"] or "以官方页面为准"),
+        ("活动有效期", f"{entry['validFrom']} 至 {entry['validTo']}"),
         ("当前状态", status_labels[entry["status"]]),
     )
     quick_table = "".join(f'<tr><th scope="row">{label}</th><td>{escape(value)}</td></tr>' for label, value in quick_facts)
@@ -1514,7 +1544,7 @@ def detail(entry, active_entries, page_published=None):
           <div class="detail-layout-content">
             <div class="detail-main">
 {editorial_review_html}
-              <section class="detail-section detail-section-emphasis" id="offer-details"{action_attribute}>
+              <section class="detail-section detail-section-emphasis" id="offer-details">
                 <div class="detail-section-head"><h2>活动规则、达标门槛与注意事项</h2></div>
 {prose(entry["awardDesc"])}
               </section>
@@ -1532,7 +1562,7 @@ def detail(entry, active_entries, page_published=None):
 {related_html}
             </div>
             <aside class="detail-side">
-              <section class="detail-side-panel" id="activity-notes"{action_attribute}>
+              <section class="detail-side-panel" id="activity-notes">
                 <div class="detail-side-head"><h2>活动来源与核对</h2></div>
                 <ul class="activity-sources">
 {sources}{jtk_side_html}
@@ -2169,7 +2199,7 @@ def topics_index_page(topic_stats, active_total, generated_on):
 
 
 def directory(entries, generated_on):
-    page_title = "2026银行卡立减活动目录：按银行与地区筛选｜羊毛助手"
+    page_title = f"{generated_on.year}年{generated_on.month}月银行卡立减活动汇总：按行筛选｜羊毛助手"
     summary = (
         f"浏览羊毛助手·羊毛线报活动站核验整理的 {len(entries)} 项当前有效银行及支付优惠活动，涵盖微信立减金、云闪付消费券、支付宝红包、数币红包与信用卡境外返现，附活动时间、领取入口与详细规则。"
     )
