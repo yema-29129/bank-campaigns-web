@@ -8,8 +8,8 @@ GUIDES = {
     "boc-chill-card": {
         "lang": "zh-HK",
         "title": "中銀 Chill Card 回贈、上限與迎新",
-        "summary": "查中銀 Chill World 和 Platinum Mastercard 海外及網購回贈、指定 Chill 商戶簽賬門檻和每月上限。",
-        "as_of": "2026-12-01",
+        "summary": "查中銀 Chill World 及 Chill Platinum Mastercard 網購/海外 5% 與指定商戶 10% 回贈、每月 HK$150 上限及迎新核對。",
+        "as_of": "2026-12-06",
         "rows": (
             ("海外及網購", "World 5%，Platinum 4%（已計基本積分的現金等值）"),
             ("指定 Chill 商戶", "World 10%（每月實體零售簽賬滿 HK$1,500），Platinum 8%（滿 HK$1,000）"),
@@ -32,8 +32,8 @@ GUIDES = {
     "aeon-card": {
         "lang": "zh-HK",
         "title": "AEON 信用卡積分查詢及換領",
-        "summary": "查香港 AEON 信用卡積分結餘、到期日、積分錢及指定簽賬上限。優惠和迎新按各卡條款核對。",
-        "as_of": "2026-12-01",
+        "summary": "查香港 AEON 信用卡積分、10萬分換 HK$400 回贈、紫賞生活額外積分上限，以及 OK 便利店與感謝日優惠。",
+        "as_of": "2026-12-06",
         "rows": (
             ("適用信用卡", "香港 AEON 發行且按個別積分計劃合資格的信用卡"),
             ("積分兌換", "AEON 官方推廣頁列出可於 AEON HK App 以 100,000 積分換 HK$400 消費回贈，兌換時核對最新選項。"),
@@ -57,8 +57,8 @@ GUIDES = {
     "citic-motion": {
         "lang": "zh-HK",
         "title": "信銀國際 Motion 信用卡回贈與上限",
-        "summary": "查 Motion 信用卡餐飲與網購 6% 回贈的每月門檻、額外回贈上限和排除交易。",
-        "as_of": "2026-11-22",
+        "summary": "查信銀國際 Motion 信用卡（inMotion / 中信 Motion）食肆及網購 6% 現金回贈、每月 HK$3,800 門檻與 HK$200 上限。",
+        "as_of": "2026-12-06",
         "rows": (
             ("指定港卡", "香港發行的信銀國際 Motion 信用卡"),
             ("合資格食肆及網購", "每曆月合資格零售簽賬滿 HK$3,800，指定簽賬回贈合計 6%。"),
@@ -121,9 +121,9 @@ GUIDES = {
         "match": r"缴费|网上国网|电费|水费|燃气",
     },
     "alipay-rules": {
-        "title": "支付宝百次立减规则与网商福利金",
-        "summary": "查支付宝卡包里多次立减的面额、限次与有效期，以及网商银行福利金的领取和抵扣规则。",
-        "as_of": "2026-12-01",
+        "title": "支付宝百次立减规则与网商福利金领取",
+        "summary": "详解2026支付宝百次立减怎么开通、每日使用次数限制、活动次数获取方式，以及网商银行福利金领取条件与1万福利金抵1元规则。",
+        "as_of": "2026-12-06",
         "rows": (
             ("支付宝多次立减", "在支付宝卡包打开对应活动，核对每次金额、每日限次、可用商户和有效期。"),
             ("网商银行福利金", "从活动页主动领取。抵现按网商银行规则及结算页的可用额度核对。"),
@@ -134,8 +134,10 @@ GUIDES = {
             ("网商银行福利金怎么领取？", "在支付宝打开网商银行，进入福利和我的福利金，查看待领取权益。逾期未领会失效。官方现行公开规则列明 1 万福利金可抵 1 元，实际可抵扣取决于使用场景和页面上限。"),
         ),
         "faq": (
-            ("支付宝卡包上显示的是每次可以减的金额吗？", "请打开对应红包详情，核对展示总额和单次立减金额。收银台会列出该笔实际优惠。"),
-            ("网商银行福利金可以直接提现吗？", "官方规则列明指定场景抵现或兑换权益，实际用途与限制见福利金页面。"),
+            ("支付宝百次立减怎么开通？活动次数怎么获取？", "从支付宝活动页或合作银行官方 App 指定入口进入，绑定合资格银行卡并确认开通；次数一般来自首次报名、卡种资格或页面列明的任务，成功后以卡包显示为准。"),
+            ("支付宝百次立减/百日立减每日使用次数限制是多少？", "不同银行批次不完全相同，常见为每日 1—2 次，并同时受总次数、累计优惠上限、合资格商户与有效期限制；支付前应打开券面规则核对。"),
+            ("网商银行福利金怎么领取？领取条件是什么？", "在支付宝进入网商银行小程序或打开网商银行 App，到福利金专区查看当前账户任务；完成合资格任务后须在到期前手动领取，账户、地区与任务条件以页面为准。"),
+            ("网商银行福利金可以直接提现吗？怎么抵现？", "不可以直接提现。官方现行规则列明 1 万福利金可抵 1 元，按福利金页面用于指定手续费抵扣或权益兑换，实际用途和单次上限以结算页为准。"),
         ),
         "sources": (("支付宝红包使用规则", "https://render.alipay.com/p/c/180020570000129661/index.html"),
                     ("网商银行福利金规则", "https://render.mybank.cn/p/yuyan/180020590000000069/index.html")),
@@ -151,7 +153,7 @@ def build_guides(document, entries, as_of):
         language = guide.get("lang", "zh-CN")
         title = f"{as_of.year}年{as_of.month}月{guide['title']}" if slug == "utility-bills" else guide["title"]
         table = "".join(f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)}</td></tr>' for label, value in guide["rows"])
-        rules = "".join(f'<section><h2>{escape(heading)}</h2><div data-nosnippet><p>{escape(copy)}</p></div></section>'
+        rules = "".join(f'<section><h2>{escape(heading)}</h2><div><p>{escape(copy)}</p></div></section>'
                         for heading, copy in guide["sections"])
         faq = "".join(f'<div class="seo-faq-item"><h3>{escape(q)}</h3><p>{escape(a)}</p></div>' for q, a in guide["faq"])
         sources = "".join(f'<li><a href="{escape(link)}">{escape(label)}</a></li>' for label, link in guide["sources"])

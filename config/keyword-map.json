@@ -14,11 +14,14 @@
     "/activities/topics/payment-limits.html": ["邮储 微信 风控", "农行 京东 限额", "农行 支付宝 风控", "邮储 微信 限额", "交行 微信 风控", "工行 微信 风控", "交行 拼多多 限额", "邮储 拼多多 限额"]
   },
   "生活缴费": {
-    "/activities/topics/utility-bills.html": ["微信支付 生活缴费 优惠 红包 立减 2026年11月 最新", "云闪付 缴费 优惠 吉林", "建行生活 缴费 立减", "网上国网 电费 缴费 立减"]
+    "/activities/topics/utility-bills.html": ["微信支付 生活缴费 优惠 红包 立减 2026年11月 最新", "云闪付 缴费 优惠 吉林", "网上国网 电费 缴费 立减"]
   },
   "平台与活动": {
     "/activities/": ["银行卡立减活动"],
-    "/activities/topics/alipay-rules.html": ["支付宝百次立减规则", "网商银行福利金怎么领取"],
-    "/activities/topics/boc.html": ["中国银行立减金在哪里领"]
+    "/activities/topics/alipay-rules.html": ["支付宝百次立减规则", "支付宝百次立减怎么开通", "百次立减活动次数怎么获取", "百日立减活动每日使用次数限制", "网商银行福利金怎么领取", "网商银行福利金领取条件"],
+    "/activities/topics/boc.html": ["中国银行立减金在哪里领"],
+    "/activities/topics/ccb.html": ["建设银行天天减奖励怎么领", "建行生活缴费立减"],
+    "/activities/topics/red-packet.html": ["许昌有奖发票", "洛阳有奖发票活动", "彩云美物优惠", "数字人民币月享节怎么参加"],
+    "/activities/topics/travel-fuel.html": ["云南彩云加油券领取方式", "充电桩充值优惠", "12306买火车票优惠"]
   }
 }
