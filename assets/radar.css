@@ -860,6 +860,10 @@ body.radar-page {
   transition: background 0.12s ease, border-color 0.12s ease;
 }
 
+.radar-row > .radar-row-body:first-child {
+  grid-column: 2;
+}
+
 .radar-row:hover {
   background: #f8faff;
 }

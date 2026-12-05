@@ -98,19 +98,48 @@ def llms_full(entries, as_of):
 
 
 def prerender_home(path, entries):
-    slugs = ("utility-bills", "payment-limits", "dining-vouchers", "alipay-rules", "hk-credit-card-rewards", "travel-card-offers", "sg-banks")
-    labels = ("生活缴费", "支付限额", "餐饮消费券", "支付宝与网商规则", "香港信用卡回贈", "旅行订房优惠", "新加坡银行")
-    topics = "".join(f'<li><a href="{topic_link(slug)}">{label}</a></li>' for slug, label in zip(slugs, labels))
-    cards = "\n".join(
-        f'<a class="radar-row" href="/activities/{e["id"]}.html" data-id="{e["id"]}">'
-        f'<div class="radar-row-body"><div class="radar-row-line1"><span class="radar-row-title">'
-        f'{escape(e["seo"]["search_title"])}</span></div><div class="radar-row-meta">'
-        f'{escape(e["region"] or "以官方规则为准")} · 截止 {e["validTo"]}</div></div></a>'
-        for e in entries[:24]
-    )
+    current_year = str(entries[0].get("validFrom") or "")[:4] if entries else ""
+    current_year = current_year if re.fullmatch(r"\d{4}", current_year) else "2026"
+
+    def format_row_date(value):
+        match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(value or ""))
+        if not match:
+            return ""
+        year, month, day = match.groups()
+        return f"{month}-{day}" if year == current_year else f"{year}-{month}-{day}"
+
+    def render_row(entry, index):
+        from_text = format_row_date(entry.get("validFrom"))
+        to_text = format_row_date(entry.get("validTo"))
+        date_range = f"{from_text or '--'} 至 {to_text or '--'}" if from_text or to_text else "长期有效"
+        raw_meta = [
+            entry.get("bankName") or "银行活动",
+            date_range,
+            entry.get("channel") or entry.get("consumeChannel"),
+            entry.get("region"),
+        ]
+        meta_parts = []
+        for value in raw_meta:
+            if value and value not in meta_parts:
+                meta_parts.append(value)
+        credit_text = (entry.get("cardType") or "") + (entry.get("title") or "")
+        credit_tag = '<span class="radar-tag is-credit">信用卡</span>' if "信用卡" in credit_text else ""
+        return (
+            f'<a class="radar-row" href="/activities/{entry["id"]}.html" data-id="{entry["id"]}">\n'
+            '  <span class="radar-rank"><i class="radar-status-dot" aria-hidden="true"></i>'
+            f'<span class="radar-num">{index}</span></span>\n'
+            '  <div class="radar-row-body">\n'
+            f'    <div class="radar-row-line1"><span class="radar-row-title">{escape(entry["title"])}</span>{credit_tag}</div>\n'
+            f'    <div class="radar-row-meta">{escape(" · ".join(meta_parts))}</div>\n'
+            '  </div>\n'
+            '  <div class="radar-row-side"><span class="radar-row-jump" aria-hidden="true">↗</span></div>\n'
+            '</a>'
+        )
+
+    recent_entries = sorted(entries, key=lambda entry: int(entry["id"]), reverse=True)[:24]
+    cards = "\n".join(render_row(entry, index) for index, entry in enumerate(recent_entries, 1))
     start, end = "<!-- seo-home-start -->", "<!-- seo-home-end -->"
     block = f"""{start}
-          <nav class="state-card" aria-label="热门专题"><ul>{topics}</ul></nav>
           <div class="radar-list">{cards}</div>
           {end}"""
     html, count = re.subn(re.escape(start) + r".*?" + re.escape(end), lambda _: block, path.read_text(), flags=re.S)

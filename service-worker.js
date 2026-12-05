@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v49';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v49';
+const STATIC_CACHE = 'yangmao-assistant-static-v50';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v50';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -19,7 +19,7 @@ const STATIC_ASSETS = [
   '/assets/styles.css?v=20261118-price1',
   '/activities/styles.css?v=20261119-topiccards1',
   '/assets/theme.css?v=20261118-contactfix1',
-  '/assets/radar.css?v=20261121-lookup-layout',
+  '/assets/radar.css?v=20261206-fix1',
   new Request('/assets/site-topic-menu.css?v=1', { cache: 'reload' }),
   '/assets/site-topic-menu.js?v=1',
   '/assets/detail-v2.css?v=20261117-radar10',

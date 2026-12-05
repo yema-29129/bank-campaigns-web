@@ -195,9 +195,14 @@ def verify(args):
 
     home = texts[ROOT / "index.html"]
     static_block = re.search(r"<!-- seo-home-start -->(.*?)<!-- seo-home-end -->", home, re.S)
-    static_ids = set(re.findall(r'href="/activities/(\d+)\.html"', static_block[1])) if static_block else set()
+    static_html = static_block[1] if static_block else ""
+    static_ids = set(re.findall(r'href="/activities/(\d+)\.html"', static_html))
     check("首页预渲染与参数筛选", [
         *([] if 20 <= len(static_ids) <= 30 and static_ids <= current_ids else ["首页有效活动链接数量不在 20–30"]),
+        *([] if 'class="state-card"' not in static_html else ["首页预渲染列表混入 state-card"]),
+        *([] if len(re.findall(r'class="radar-rank"', static_html)) == len(static_ids) else ["首页预渲染行缺少 radar-rank"]),
+        *([] if len(re.findall(r'class="radar-row-body"', static_html)) == len(static_ids) else ["首页预渲染行缺少 radar-row-body"]),
+        *([] if len(re.findall(r'class="radar-row-side"', static_html)) == len(static_ids) else ["首页预渲染行缺少 radar-row-side"]),
         *([] if "正在加载活动数据" not in home else ["首页存在空加载占位"]),
         *([] if not route_test.returncode else ["链接运行测试失败"]),
     ])
