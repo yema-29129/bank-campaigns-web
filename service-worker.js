@@ -1,42 +1,12 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v50';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v50';
+const STATIC_CACHE = 'yangmao-assistant-static-v51';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v51';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/detail.html',
-  '/activity-view.html',
-  '/about.html',
-  '/editorial-policy.html',
-  '/terms.html',
-  '/privacy.html',
-  '/disclaimer.html',
-  '/contact.html',
-  '/cooperation.html',
-  '/robots.txt',
-  '/sitemap.xml',
-  '/manifest.webmanifest',
   '/assets/styles.css',
-  '/assets/styles.css?v=20261118-price1',
-  '/activities/styles.css?v=20261119-topiccards1',
   '/assets/theme.css?v=20261118-contactfix1',
-  '/assets/radar.css?v=20261206-fix1',
-  new Request('/assets/site-topic-menu.css?v=1', { cache: 'reload' }),
-  '/assets/site-topic-menu.js?v=1',
-  '/assets/detail-v2.css?v=20261117-radar10',
-  '/assets/app.js?v=20261201-seo3',
-  '/assets/china-regions.js?v=20261121-bank-lookup',
-  '/assets/today-deals.js?v=20261121-lookup-layout',
-  '/assets/detail.js?v=20261201-seo3',
-  '/assets/black-friday-pricing.js?v=20261118-price1',
-  '/assets/privacy-consent.js?v=20261201-seo3',
-  '/assets/privacy-consent.css?v=20261118-consent1',
-  '/assets/mobile-back.js?v=20261118-back1',
-  '/assets/mobile-back.css?v=20261118-back1',
-  '/assets/contact.js?v=20261118-contactfix1',
-  '/assets/topic-card-links.js?v=20261201-seo3',
-  '/assets/group-wechat-qr.webp?v=20261118-contactfix1',
-  '/assets/miniprogram-qr.jpg',
-  '/assets/wechat-contact-qr.jpg',
+  '/assets/radar.css?v=20261207-fast1',
+  '/assets/app.js?v=20261207-fast1',
   '/assets/logo-lijianjin.png'
 ];
 
@@ -66,6 +36,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   const isWebsiteOfferSource =
+    url.pathname === '/activities/web-list.json' ||
+    url.pathname === '/activities/feed.json' ||
     url.pathname === '/activities/overseas-catalog.json' ||
     url.pathname === '/activities/topics/black-friday-2026.html' ||
     url.pathname === '/activities/topics/travel-card-offers.html' ||

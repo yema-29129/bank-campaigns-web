@@ -842,6 +842,18 @@ body.radar-page {
   margin: 24px;
 }
 
+.radar-feed-wrap > #errorState.is-inline-notice:not(.hidden) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  margin: 12px 24px;
+  font-size: 13px;
+  text-align: left;
+}
+
 .radar-list {
   display: flex;
   flex-direction: column;
@@ -1943,6 +1955,10 @@ body.radar-page {
   .radar-feed-wrap > .state-card,
   .radar-feed-wrap .expired-panel {
     margin: 14px;
+  }
+
+  .radar-feed-wrap > #errorState.is-inline-notice:not(.hidden) {
+    margin: 10px 14px;
   }
 
   .radar-footer {

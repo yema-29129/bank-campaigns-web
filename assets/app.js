@@ -1,7 +1,7 @@
 const API_BASE = 'https://mini.vooqqqm.com/api';
 const OVERSEAS_CATALOG_PATH = './activities/overseas-catalog.json';
+const WEB_LIST_SNAPSHOT_PATH = './activities/web-list.json';
 const WEBSITE_BLACK_FRIDAY_PATH = './activities/topics/black-friday-2026.html';
-const CAMPAIGN_LOAD_TIMEOUT = 12000;
 const EXPIRING_SOON_DAYS = 20;
 const DEFAULT_SORT_MODE = 'added';
 const SORT_MODES = new Set([DEFAULT_SORT_MODE, 'recommended', 'ending', 'starting', 'discount', 'merchant']);
@@ -607,6 +607,7 @@ let bankLookupForm;
 let selectedId = null;
 let currentDrawerActivity = null;
 let currentLightboxType = 'poster';
+let campaignRequestVersion = 0;
 
 function isListPage() {
   return !!(els.grid && els.bankGroupRoot && els.topCategoryBar);
@@ -906,10 +907,20 @@ function compareCampaign(a, b, mode = DEFAULT_SORT_MODE) {
 }
 
 function setLoadingState({ loading = false, error = false, empty = false } = {}) {
-  const hasPrerendered = !!(els.grid && els.grid.children.length > 0);
+  const hasPrerendered = !!(els.grid && els.grid.querySelector('.radar-row'));
   if (els.loading) els.loading.classList.toggle('hidden', !(loading && !hasPrerendered));
-  if (els.error) els.error.classList.toggle('hidden', !error);
+  if (els.error) {
+    els.error.classList.toggle('hidden', !error);
+    els.error.classList.toggle('is-inline-notice', error && hasPrerendered);
+  }
   if (els.empty) els.empty.classList.toggle('hidden', !empty);
+  if (error && hasPrerendered) {
+    if (els.loadErrorMessage) {
+      els.loadErrorMessage.textContent = '实时全量活动同步较慢，已先展示最新精选活动。';
+    }
+    if (els.resultSummary) els.resultSummary.textContent = '精选活动预览';
+    els.grid.classList.remove('hidden');
+  }
 }
 
 function matchesKeyword(item) {
@@ -1499,6 +1510,7 @@ function buildRow(item, index) {
   const isSelected = selectedId && String(item.id) === String(selectedId);
   row.className = `radar-row${statusCls ? ` ${statusCls}` : ''}${isSelected ? ' is-selected' : ''}`;
   row.dataset.id = String(item.id);
+  row.dataset.bound = '1';
   const idStr = String(item.id);
   row.href = item.websiteDetailPath || (/^[1-9][0-9]*$/.test(idStr)
     ? `./activities/${encodeURIComponent(idStr)}.html`
@@ -2188,6 +2200,27 @@ function bindEvents() {
     applyFilters();
   };
 
+  if (els.grid) {
+    els.grid.addEventListener('click', (event) => {
+      const row = event.target.closest('.radar-row[data-id]');
+      if (!row || !els.grid.contains(row) || row.dataset.bound === '1' || state.loadStatus === 'ready') return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+
+      event.preventDefault();
+      const title = row.querySelector('.radar-row-title')?.textContent.trim() || '活动详情';
+      const metaText = row.querySelector('.radar-row-meta')?.textContent.trim() || '';
+      const bankName = metaText.split('·')[0]?.trim() || '银行活动';
+      void openDetailDrawer({
+        id: row.dataset.id,
+        title,
+        bankName,
+        validFrom: '',
+        validTo: '',
+        desc: metaText
+      });
+    });
+  }
+
   if (els.searchInput) els.searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
   if (els.mobileSearchInput) els.mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
   if (els.sortSelect) {
@@ -2430,11 +2463,111 @@ function bindEvents() {
   });
 }
 
-async function fetchWebsiteBlackFriday(signal) {
-  const response = await fetch(WEBSITE_BLACK_FRIDAY_PATH, { signal, cache: 'no-cache' });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 10000, parentSignal = null) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  const onParentAbort = () => controller.abort();
+  if (parentSignal) {
+    if (parentSignal.aborted) controller.abort();
+    else parentSignal.addEventListener('abort', onParentAbort, { once: true });
+  }
 
-  const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+    if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+  }
+}
+
+async function fetchTextWithTimeout(url, options = {}, timeoutMs = 10000, parentSignal = null) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  const onParentAbort = () => controller.abort();
+  if (parentSignal) {
+    if (parentSignal.aborted) controller.abort();
+    else parentSignal.addEventListener('abort', onParentAbort, { once: true });
+  }
+
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.text();
+  } finally {
+    clearTimeout(timeout);
+    if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+  }
+}
+
+function parseCampaignListPayload(payload) {
+  if (payload && Number(payload.code) === 0 && Array.isArray(payload.data)) {
+    return payload.data.filter((item) => item && item.id != null);
+  }
+  if (payload && Array.isArray(payload.activities)) {
+    return payload.activities
+      .filter((item) => item && item.id != null && item.status !== 'ended')
+      .map((item) => ({
+        ...item,
+        createdAt: item.datePublished || item.createdAt || '',
+        updatedAt: item.dateModified || item.updatedAt || '',
+        bankName: item.institution || item.bankName || '',
+        desc: item.summary || item.desc || '',
+        discountText: item.discount || item.discountText || '',
+        awardDesc: item.offer || item.awardDesc || item.summary || '',
+        pathDesc: item.participation || item.pathDesc || '',
+        pathUrl: (Array.isArray(item.sources) && item.sources[0]) || item.pathUrl || '',
+        tags: Array.isArray(item.searchKeywords)
+          ? item.searchKeywords.slice(2, 6)
+          : (Array.isArray(item.tags) ? item.tags : [])
+      }));
+  }
+  throw new Error('活动列表格式错误');
+}
+
+function requireCampaignItems(payload) {
+  const items = parseCampaignListPayload(payload);
+  if (!items.length) throw new Error('活动列表为空');
+  return items;
+}
+
+async function fetchLiveWebList() {
+  const payload = await fetchJsonWithTimeout(
+    `${API_BASE}/campaigns.php?view=web-list`,
+    { credentials: 'omit' },
+    8000
+  );
+  return requireCampaignItems(payload);
+}
+
+async function fetchStaticWebList() {
+  try {
+    const snapshot = await fetchJsonWithTimeout(
+      WEB_LIST_SNAPSHOT_PATH,
+      { cache: 'default' },
+      15000
+    );
+    return requireCampaignItems(snapshot);
+  } catch (snapshotError) {
+    console.warn('轻量活动快照暂不可用，自动切换至完整静态 feed.json', snapshotError);
+    const fallback = await fetchJsonWithTimeout(
+      './activities/feed.json',
+      { cache: 'default' },
+      15000
+    );
+    return requireCampaignItems(fallback);
+  }
+}
+
+async function fetchWebsiteBlackFriday(parentSignal = null) {
+  const html = await fetchTextWithTimeout(
+    WEBSITE_BLACK_FRIDAY_PATH,
+    { cache: 'no-cache' },
+    8000,
+    parentSignal
+  );
+  const page = new DOMParser().parseFromString(html, 'text/html');
   const offers = [];
   for (const offer of page.querySelectorAll('[data-campaign][data-website-only]')) {
     const { id } = offer;
@@ -2483,10 +2616,13 @@ async function fetchWebsiteBlackFriday(signal) {
   return offers;
 }
 
-async function fetchOverseasCatalog(signal) {
-  const response = await fetch(OVERSEAS_CATALOG_PATH, { signal, cache: 'no-cache' });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const catalog = await response.json();
+async function fetchOverseasCatalog(parentSignal = null) {
+  const catalog = await fetchJsonWithTimeout(
+    OVERSEAS_CATALOG_PATH,
+    { cache: 'no-cache' },
+    8000,
+    parentSignal
+  );
   if (!catalog.categories || !Array.isArray(catalog.websiteOffers)) {
     throw new Error('海外活动目录格式错误');
   }
@@ -2510,9 +2646,9 @@ function websiteOverseasCampaign(item) {
 async function fetchCampaigns() {
   if (!isListPage() || state.requestPending) return;
   state.requestPending = true;
+  const requestVersion = ++campaignRequestVersion;
   const hadData = state.loadStatus === 'ready';
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), CAMPAIGN_LOAD_TIMEOUT);
+  let hedgeTimer = null;
   if (els.refreshBtn) els.refreshBtn.disabled = true;
   if (!hadData) {
     state.loadStatus = 'loading';
@@ -2522,82 +2658,113 @@ async function fetchCampaigns() {
   }
 
   try {
-    const websiteOffers = fetchWebsiteBlackFriday(controller.signal).catch((error) => {
-      console.warn('网页黑五活动暂未载入', error);
-      return state.campaigns.filter((item) => item.websiteDetailPath && !item.overseasGroup);
+    let liveSettled = false;
+    let staticStarted = false;
+    let startStatic = () => {};
+    const rawLivePromise = fetchLiveWebList();
+    const staticPromise = new Promise((resolve, reject) => {
+      startStatic = () => {
+        if (staticStarted) return;
+        staticStarted = true;
+        fetchStaticWebList().then(resolve, reject);
+      };
+      hedgeTimer = setTimeout(() => {
+        if (!liveSettled) startStatic();
+      }, 1800);
     });
-    const overseasCatalog = fetchOverseasCatalog(controller.signal).catch((error) => {
-      console.warn('海外活动目录暂未载入', error);
-      return state.overseasCatalog;
-    });
-    const sharedOffers = await (async () => {
-      try {
-        const apiCtrl = new AbortController();
-        const apiTimer = setTimeout(() => apiCtrl.abort(), 5000);
-        const onParentAbort = () => apiCtrl.abort();
-        controller.signal.addEventListener('abort', onParentAbort, { once: true });
-        try {
-          const response = await fetch(`${API_BASE}/campaigns.php?view=web-list`, {
-            credentials: 'omit',
-            signal: apiCtrl.signal
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const payload = await response.json();
-          if (!payload || payload.code !== 0 || !Array.isArray(payload.data)) {
-            throw new Error((payload && payload.message) || '接口返回异常');
-          }
-          return payload.data.filter(item => item && item.id != null);
-        } finally {
-          clearTimeout(apiTimer);
-          controller.signal.removeEventListener('abort', onParentAbort);
-        }
-      } catch (apiErr) {
-        console.warn('实时接口暂不可用，自动切换至 GitHub 静态快照 feed.json', apiErr);
-        const fbRes = await fetch('./activities/feed.json', { cache: 'no-cache', signal: controller.signal });
-        if (!fbRes.ok) throw apiErr;
-        const fbJson = await fbRes.json();
-        const list = Array.isArray(fbJson && fbJson.activities) ? fbJson.activities : [];
-        return list
-          .filter(item => item && item.id != null && item.status !== 'ended')
-          .map(item => ({
-            id: item.id,
-            title: item.title,
-            desc: item.summary || '',
-            discount: item.discount || '',
-            bankName: item.institution || '',
-            region: item.region || '',
-            channel: item.channel || '',
-            cardType: item.cardType || '',
-            validFrom: item.validFrom || '',
-            validTo: item.validTo || '',
-            startTime: item.validFrom || '',
-            endTime: item.validTo || '',
-            awardDesc: item.offer || item.summary || '',
-            pathDesc: item.participation || '',
-            pathUrl: (Array.isArray(item.sources) && item.sources[0]) || '',
-            tags: Array.isArray(item.searchKeywords) ? item.searchKeywords.slice(2, 6) : []
-          }));
+    const livePromise = rawLivePromise.then(
+      (items) => {
+        liveSettled = true;
+        clearTimeout(hedgeTimer);
+        return items;
+      },
+      (error) => {
+        liveSettled = true;
+        clearTimeout(hedgeTimer);
+        startStatic();
+        throw error;
       }
-    })();
-    const [blackFriday, overseas] = await Promise.all([websiteOffers, overseasCatalog]);
-    state.overseasCatalog = overseas;
-    state.campaigns = [...sharedOffers, ...blackFriday, ...overseas.websiteOffers.map(websiteOverseasCampaign)]
-      .map((item) => normalizeCampaign({ ...item, overseasGroup: overseas.categories[item.id] }));
-    state.loadStatus = 'ready';
-    applyFilters();
-    bankLookupForm?.syncCampaigns();
+    );
+
+    let latestBlackFriday = state.campaigns.filter((item) => item.websiteDetailPath && !item.overseasGroup);
+    let latestOverseas = state.overseasCatalog;
+    let latestSharedItems = [];
+
+    const websiteOffersPromise = fetchWebsiteBlackFriday().catch((error) => {
+      console.warn('网页黑五活动暂未载入', error);
+      return latestBlackFriday;
+    });
+    const overseasCatalogPromise = fetchOverseasCatalog().catch((error) => {
+      console.warn('海外活动目录暂未载入', error);
+      return latestOverseas;
+    });
+
+    const renderSources = () => {
+      if (requestVersion !== campaignRequestVersion) return;
+      const overseas = latestOverseas && typeof latestOverseas === 'object'
+        ? latestOverseas
+        : { categories: {}, websiteOffers: [] };
+      const categories = overseas.categories || {};
+      const overseasOffers = Array.isArray(overseas.websiteOffers) ? overseas.websiteOffers : [];
+      state.overseasCatalog = { ...overseas, categories, websiteOffers: overseasOffers };
+      state.campaigns = [
+        ...latestSharedItems,
+        ...latestBlackFriday,
+        ...overseasOffers.map(websiteOverseasCampaign)
+      ].map((item) => normalizeCampaign({ ...item, overseasGroup: categories[item.id] }));
+      state.loadStatus = 'ready';
+      applyFilters();
+      bankLookupForm?.syncCampaigns();
+    };
+
+    const winner = await Promise.any([
+      livePromise.then((items) => ({ source: 'live', items })),
+      staticPromise.then((items) => ({ source: 'static', items }))
+    ]);
+    clearTimeout(hedgeTimer);
+    latestSharedItems = winner.items;
+    renderSources();
+
+    if (winner.source === 'static' && !liveSettled) {
+      void livePromise.then((liveItems) => {
+        if (requestVersion !== campaignRequestVersion || selectedId) return;
+        const maxId = (items) => items.reduce((max, item) => {
+          const id = Number(item.id);
+          return Number.isFinite(id) ? Math.max(max, id) : max;
+        }, 0);
+        if (liveItems.length !== latestSharedItems.length || maxId(liveItems) !== maxId(latestSharedItems)) {
+          latestSharedItems = liveItems;
+          renderSources();
+        }
+      }).catch(() => {});
+    } else {
+      void staticPromise.catch(() => {});
+    }
+
+    void Promise.all([websiteOffersPromise, overseasCatalogPromise]).then(([blackFriday, overseas]) => {
+      if (requestVersion !== campaignRequestVersion) return;
+      latestBlackFriday = blackFriday;
+      latestOverseas = overseas;
+      renderSources();
+    }).catch((error) => {
+      console.warn('网站补充活动暂未载入', error);
+    });
   } catch (err) {
-    const message = controller.signal.aborted ? '活动加载超时' : '活动加载失败';
+    const errorList = Array.isArray(err?.errors) ? err.errors : [err];
+    const message = errorList.some((error) => error?.name === 'AbortError')
+      ? '活动加载超时'
+      : '活动加载失败';
     if (!hadData) {
       state.loadStatus = 'error';
-      if (els.resultSummary) els.resultSummary.textContent = '暂未载入';
-      if (els.mobileResultCount) els.mobileResultCount.textContent = '—';
+      const hasPrerendered = !!(els.grid && els.grid.querySelector('.radar-row'));
+      if (!hasPrerendered && els.resultSummary) els.resultSummary.textContent = '暂未载入';
+      if (!hasPrerendered && els.mobileResultCount) els.mobileResultCount.textContent = '—';
       if (els.loadErrorMessage) els.loadErrorMessage.textContent = `${message}，请重试。`;
       setLoadingState({ error: true });
     }
     console.error(message, err);
   } finally {
-    clearTimeout(timeout);
+    clearTimeout(hedgeTimer);
     state.requestPending = false;
     if (els.refreshBtn) els.refreshBtn.disabled = false;
   }

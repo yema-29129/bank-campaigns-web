@@ -3,9 +3,9 @@
 directories, sitemap.xml, and LLM feeds from the public campaign API feed.
 
 From the site checkout:
-  curl -fsS 'https://mini.vooqqqm.com/api/campaigns.php?view=web-list' -o /tmp/bank-web-list.json
-  curl -fsS 'https://mini.vooqqqm.com/api/campaigns.php' -o /tmp/bank-activity-rules.json
-  python3 tools/generate-activity-pages.py /tmp/bank-web-list.json --rules-feed /tmp/bank-activity-rules.json --as-of YYYY-MM-DD
+  curl -fsS 'https://mini.vooqqqm.com/api/campaigns.php?view=web-list' -o .tmp-sync/bank-web-list.json
+  curl -fsS 'https://mini.vooqqqm.com/api/campaigns.php' -o .tmp-sync/bank-activity-rules.json
+  python3 tools/generate-activity-pages.py .tmp-sync/bank-web-list.json --rules-feed .tmp-sync/bank-activity-rules.json --as-of YYYY-MM-DD
 """
 
 import argparse
@@ -853,6 +853,15 @@ def parse_entry(activity_id, row, as_of):
         datePublished=published_on.isoformat(),
         sourceLastmod=lastmod.isoformat(),
         lastmod=page_lastmod.isoformat(),
+        createdAtRaw=str(row.get("createdAt") or published_on.isoformat()).strip(),
+        updatedAtRaw=str(row.get("updatedAt") or row.get("updatedAtRaw") or page_lastmod.isoformat()).strip(),
+        recurringType=str(row.get("recurringType") or "").strip(),
+        cashbackText=normalize_brand(str(row.get("cashbackText") or "").strip()),
+        rawTags=[
+            normalize_brand(str(tag).strip())
+            for tag in (row.get("tags") or [])
+            if str(tag).strip()
+        ] if isinstance(row.get("tags"), list) else [],
         sources=sources,
         status=status,
         isCredit=bool(row.get("isCredit")),
@@ -2317,6 +2326,41 @@ def rss_xml(entries, generated_on):
     )
 
 
+def web_list_feed(entries, generated_on):
+    data = []
+    optional_fields = (
+        "consumeChannel", "cardOrg", "cashbackRate", "cashbackText",
+        "recurringType", "recurringText",
+    )
+    for entry in entries:
+        item = {
+            "id": entry["id"],
+            "title": entry["title"],
+            "desc": entry["desc"],
+            "bankName": entry["bankName"],
+            "region": entry["region"] or "全国",
+            "channel": entry["channel"],
+            "validFrom": entry["validFrom"],
+            "validTo": entry["validTo"],
+            "createdAt": entry["createdAtRaw"],
+            "updatedAt": entry["updatedAtRaw"],
+        }
+        for field in optional_fields:
+            if entry.get(field):
+                item[field] = entry[field]
+        if entry.get("isCredit"):
+            item["isCredit"] = 1
+        if entry.get("rawTags"):
+            item["tags"] = entry["rawTags"]
+        data.append(item)
+    return {
+        "code": 0,
+        "generatedAt": generated_on.isoformat(),
+        "total": len(entries),
+        "data": data,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("feed", type=Path)
@@ -2425,6 +2469,10 @@ def main():
     write_if_changed(OUTPUT / "index.html", directory_html)
     write_if_changed(OUTPUT / "archive.html", archive_html)
     write_if_changed(OUTPUT / "feed.json", feed_json)
+    write_if_changed(
+        OUTPUT / "web-list.json",
+        json.dumps(web_list_feed(active, args.as_of), ensure_ascii=False, separators=(",", ":")) + "\n",
+    )
     for slug, (title, description) in TITLES.items():
         path = TOPICS_OUTPUT / f"{slug}.html"
         lang = "zh-HK" if slug == "hk-credit-card-rewards" else None

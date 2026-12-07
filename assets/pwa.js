@@ -26,9 +26,11 @@ function bindInstallButtons() {
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js').catch((error) => {
-      console.error('Service Worker 注册失败', error);
-    });
+    setTimeout(() => {
+      navigator.serviceWorker.register('/service-worker.js').catch((error) => {
+        console.error('Service Worker 注册失败', error);
+      });
+    }, 2500);
   });
 }
 
