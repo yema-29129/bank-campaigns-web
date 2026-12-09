@@ -1,6 +1,6 @@
 # 银行卡限额与付款失败
 
-活动快照日期：2026-12-09。
+活动快照日期：2026-12-10。
 
 - 主题指南 https://bank.vooqqqm.com/activities/topics/payment-limits.html
 
