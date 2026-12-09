@@ -519,6 +519,27 @@ function classifyBank(bankName) {
   return { group: 'other', sub: '其他机构' };
 }
 
+function parseJsonResilient(rawText) {
+  const text = String(rawText ?? '');
+  try {
+    return JSON.parse(text);
+  } catch (originalError) {
+    const objectStart = text.indexOf('{');
+    const arrayStart = text.indexOf('[');
+    const start = objectStart < 0
+      ? arrayStart
+      : arrayStart < 0
+        ? objectStart
+        : Math.min(objectStart, arrayStart);
+    if (start < 0) throw originalError;
+
+    const closingToken = text[start] === '{' ? '}' : ']';
+    const end = text.lastIndexOf(closingToken);
+    if (end <= start) throw originalError;
+    return JSON.parse(text.slice(start, end + 1));
+  }
+}
+
 const state = {
   campaigns: [],
   filtered: [],
@@ -1919,22 +1940,46 @@ function getLiveCampaignDetail(id) {
   if (detailCache.has(id)) return Promise.resolve(detailCache.get(id));
   if (pendingDetails.has(id)) return pendingDetails.get(id);
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
-  const request = fetch(`${API_BASE}/campaign_detail.php?id=${encodeURIComponent(id)}`, {
-    credentials: 'omit', signal: controller.signal
-  }).then(async (response) => {
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const payload = await response.json();
-    const data = payload?.code === 0 ? payload.data : payload?.code == null ? payload : null;
-    if (String(data?.id) !== id || !data.title || !data.awardDesc?.trim()) {
-      throw new Error('活动规则未返回');
+  const request = (async () => {
+    let data;
+    let liveError;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(`${API_BASE}/campaign_detail.php?id=${encodeURIComponent(id)}`, {
+        credentials: 'omit', signal: controller.signal
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = parseJsonResilient(await response.text());
+      data = payload?.code === 0 ? payload.data : payload?.code == null ? payload : null;
+      if (String(data?.id) !== id || !data.title || !data.awardDesc?.trim()) {
+        throw new Error('活动规则未返回');
+      }
+    } catch (error) {
+      liveError = error;
+    } finally {
+      clearTimeout(timeout);
     }
+
+    if (!data) {
+      try {
+        const payload = await fetchJsonWithTimeout(
+          './activities/feed.json',
+          { cache: 'default' },
+          15000
+        );
+        data = parseCampaignListPayload(payload)
+          .find((item) => String(item.id) === id);
+      } catch (staticError) {
+        console.warn('活动详情静态兜底不可用', staticError);
+      }
+      if (!data) throw liveError || new Error('活动规则未返回');
+    }
+
     const detail = { ...data, tags: normalizeTags(data.tags) };
     detailCache.set(id, detail);
     return detail;
-  }).finally(() => {
-    clearTimeout(timeout);
+  })().finally(() => {
     pendingDetails.delete(id);
   });
 
@@ -2475,7 +2520,7 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 10000, parent
   try {
     const response = await fetch(url, { ...options, signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
+    return parseJsonResilient(await response.text());
   } finally {
     clearTimeout(timeout);
     if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);

@@ -806,6 +806,133 @@ function unwrapDetailPayload(payload) {
   return null;
 }
 
+function parseJsonResilient(rawText) {
+  const text = String(rawText ?? '');
+  try {
+    return JSON.parse(text);
+  } catch (originalError) {
+    const objectStart = text.indexOf('{');
+    const arrayStart = text.indexOf('[');
+    const start = objectStart < 0
+      ? arrayStart
+      : arrayStart < 0
+        ? objectStart
+        : Math.min(objectStart, arrayStart);
+    if (start < 0) throw originalError;
+
+    const closingToken = text[start] === '{' ? '}' : ']';
+    const end = text.lastIndexOf(closingToken);
+    if (end <= start) throw originalError;
+    return JSON.parse(text.slice(start, end + 1));
+  }
+}
+
+async function fetchJsonResilient(url, options = {}, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return parseJsonResilient(await response.text());
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function findCampaignById(payload, id) {
+  const items = Array.isArray(payload?.data)
+    ? payload.data
+    : Array.isArray(payload?.activities)
+      ? payload.activities
+      : [];
+  return items.find((item) => String(item?.id) === String(id)) || null;
+}
+
+function mapStaticCampaignDetail(item) {
+  return {
+    ...item,
+    id: item.id,
+    title: item.title,
+    desc: item.summary || item.desc || '',
+    discount: item.discount || '',
+    bankName: item.institution || item.bankName || '',
+    region: item.region || '',
+    channel: item.channel || '',
+    cardType: item.cardType || '',
+    validFrom: item.validFrom || '',
+    validTo: item.validTo || '',
+    awardDesc: item.offer || item.awardDesc || item.summary || item.desc || '',
+    pathDesc: item.participation || item.pathDesc || '',
+    pathUrl: (Array.isArray(item.sources) && item.sources[0]) || item.pathUrl || '',
+    tags: Array.isArray(item.searchKeywords)
+      ? item.searchKeywords.slice(2, 6)
+      : (Array.isArray(item.tags) ? item.tags : [])
+  };
+}
+
+async function fetchCampaignDetailWithFallback(id) {
+  const errors = [];
+
+  try {
+    const payload = await fetchJsonResilient(
+      `${API_BASE}/campaign_detail.php?id=${encodeURIComponent(id)}`,
+      { credentials: 'omit' },
+      8000
+    );
+    const detail = unwrapDetailPayload(payload);
+    if (!detail) throw new Error(payload?.message || 'not_found');
+    return detail;
+  } catch (error) {
+    errors.push(error);
+    console.warn('详情主接口不可用，切换完整活动接口', error);
+  }
+
+  try {
+    const payload = await fetchJsonResilient(
+      `${API_BASE}/campaigns.php`,
+      { credentials: 'omit' },
+      12000
+    );
+    const detail = findCampaignById({ data: payload?.data }, id);
+    if (!detail) throw new Error('not_found');
+    return detail;
+  } catch (error) {
+    errors.push(error);
+    console.warn('完整活动接口不可用，切换静态快照', error);
+  }
+
+  try {
+    const payload = await fetchJsonResilient(
+      './activities/feed.json',
+      { cache: 'default' },
+      15000
+    );
+    const detail = findCampaignById(payload, id);
+    if (detail) return mapStaticCampaignDetail(detail);
+    throw new Error('not_found');
+  } catch (error) {
+    errors.push(error);
+    console.warn('完整静态快照未命中，切换轻量快照', error);
+  }
+
+  try {
+    const payload = await fetchJsonResilient(
+      './activities/web-list.json',
+      { cache: 'default' },
+      15000
+    );
+    const detail = findCampaignById(payload, id);
+    if (detail) return mapStaticCampaignDetail(detail);
+    throw new Error('not_found');
+  } catch (error) {
+    errors.push(error);
+  }
+
+  const finalError = new Error('all_detail_sources_failed');
+  finalError.hadAbortError = errors.some((error) => error?.name === 'AbortError');
+  throw finalError;
+}
+
 async function fetchWebsiteOfferDetail(id, topic, signal) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('invalid_website_offer_id');
   const config = WEBSITE_TOPIC_CONFIG[topic];
@@ -882,53 +1009,18 @@ async function fetchDetail() {
   detailRequestPending = true;
   if (els.loading) els.loading.classList.remove('hidden');
   if (els.error) els.error.classList.add('hidden');
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), DETAIL_LOAD_TIMEOUT);
   try {
     let data;
     if (websiteOfferId) {
-      data = await fetchWebsiteOfferDetail(websiteOfferId, websiteOfferTopic, controller.signal);
-    } else {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), DETAIL_LOAD_TIMEOUT);
       try {
-        const response = await fetch(`${API_BASE}/campaign_detail.php?id=${encodeURIComponent(campaignId)}`, {
-          credentials: 'omit',
-          signal: controller.signal
-        });
-
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        const payload = await response.json();
-        data = unwrapDetailPayload(payload);
-
-        if (!data) {
-          throw new Error(payload && payload.message ? payload.message : 'not_found');
-        }
-      } catch (apiErr) {
-        console.warn('详情实时接口不可用，切换静态快照 feed.json', apiErr);
-        const fbRes = await fetch('./activities/feed.json', { cache: 'no-cache' });
-        if (!fbRes.ok) throw apiErr;
-        const fbJson = await fbRes.json();
-        const found = (fbJson && Array.isArray(fbJson.activities))
-          ? fbJson.activities.find(x => String(x.id) === String(campaignId))
-          : null;
-        if (!found) throw apiErr;
-        data = {
-          id: found.id,
-          title: found.title,
-          desc: found.summary || '',
-          discount: found.discount || '',
-          bankName: found.institution || '',
-          region: found.region || '',
-          channel: found.channel || '',
-          cardType: found.cardType || '',
-          validFrom: found.validFrom || '',
-          validTo: found.validTo || '',
-          awardDesc: found.offer || found.summary || '',
-          pathDesc: found.participation || '',
-          pathUrl: (Array.isArray(found.sources) && found.sources[0]) || '',
-          tags: Array.isArray(found.searchKeywords) ? found.searchKeywords.slice(2, 6) : []
-        };
+        data = await fetchWebsiteOfferDetail(websiteOfferId, websiteOfferTopic, controller.signal);
+      } finally {
+        clearTimeout(timeout);
       }
+    } else {
+      data = await fetchCampaignDetailWithFallback(campaignId);
     }
 
     data.tags = normalizeTags(data.tags);
@@ -939,11 +1031,10 @@ async function fetchDetail() {
     console.error('加载详情失败', err);
     if (els.loading) els.loading.classList.add('hidden');
     if (els.error) els.error.classList.remove('hidden');
-    if (els.errorMessage) els.errorMessage.textContent = controller.signal.aborted
+    if (els.errorMessage) els.errorMessage.textContent = (err?.name === 'AbortError' || err?.hadAbortError)
       ? '活动详情加载超时，请重试。'
       : '活动详情加载失败，请重试。';
   } finally {
-    clearTimeout(timeout);
     detailRequestPending = false;
   }
 }
