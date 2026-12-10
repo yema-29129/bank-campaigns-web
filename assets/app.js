@@ -1,12 +1,35 @@
 const API_BASE = 'https://mini.vooqqqm.com/api';
 const OVERSEAS_CATALOG_PATH = './activities/overseas-catalog.json';
 const WEB_LIST_SNAPSHOT_PATH = './activities/web-list.json';
-const WEBSITE_BLACK_FRIDAY_PATH = './activities/topics/black-friday-2026.html';
 const EXPIRING_SOON_DAYS = 20;
 const DEFAULT_SORT_MODE = 'added';
 const SORT_MODES = new Set([DEFAULT_SORT_MODE, 'recommended', 'ending', 'starting', 'discount', 'merchant']);
 const GROUP_QR_URL = 'https://github.com/yema-29129/bank-campaigns-web/blob/main/assets/group-wechat-qr.png?raw=true';
 const WECHAT_CONTACT_QR_URL = './assets/wechat-contact-qr.jpg';
+const RETIRED_VPN_OR_BF_RE = /黑[五伍]|黑色星期五|Black[\s-]*Friday|BlackFriday|Cyber[\s-]*Monday|网络星期一|\bVPN\b|Surfshark|NordVPN|CyberGhost|AdGuard|ExpressVPN|Proton\s*VPN|PureVPN/i;
+
+function isRetiredVpnOrBlackFridayItem(item = {}) {
+  const head = [item.title, item.searchTitle, item.bankName, item.institution].filter(Boolean).join(' ');
+  return RETIRED_VPN_OR_BF_RE.test(head);
+}
+
+function sanitizeLegacySeasonalText(text) {
+  if (!text || typeof text !== 'string') return text;
+  return text
+    .replace(/境外（含黑五海淘线上及线下）/g, '境外（含海淘线上及线下）')
+    .replace(/黑五网一海淘大促周期/g, '跨境海淘大促周期')
+    .replace(/黑五网一海淘季/g, '跨境海淘季')
+    .replace(/黑五及年末出境购物季/g, '年末出境购物季')
+    .replace(/黑五海淘商户礼遇/g, '跨境海淘商户礼遇')
+    .replace(/海外黑五海淘网站/g, '海外海淘网站')
+    .replace(/海外黑五线上电商(网站|平台)/g, '海外线上电商$1')
+    .replace(/海外黑五网站/g, '海外电商网站')
+    .replace(/若黑五海淘/g, '若跨境海淘')
+    .replace(/11月27日黑五/g, '指定推广日')
+    .replace(/“黑五海淘季”或/g, '')
+    .replace(/；该活动不是黑五专属活动/g, '')
+    .replace(/黑五(?:网一)?/g, '跨境');
+}
 
 const POSTER_FIELDS = [
   'posterUrl', 'posterPath', 'poster',
@@ -135,7 +158,7 @@ function classifyPublicBenefitType(activity = {}) {
     : '';
 }
 
-const SCENE_OPTIONS = ['全部', '吃喝', '购物', '出行', '境外游', '海外活动', '生活', '发票有奖', '会员权益', '通用优惠', '黑五优惠'];
+const SCENE_OPTIONS = ['全部', '吃喝', '购物', '出行', '境外游', '海外活动', '生活', '发票有奖', '会员权益', '通用优惠'];
 
 const TOP_CATEGORIES = [
   { key: 'all', label: '全部', scene: '全部', cashback: false },
@@ -148,40 +171,7 @@ const TOP_CATEGORIES = [
   { key: 'life', label: '生活', scene: '生活', cashback: false },
   { key: 'invoice-benefit', label: '发票有奖', scene: '发票有奖', cashback: false },
   { key: 'vip', label: '会员权益', scene: '会员权益', cashback: false },
-  { key: 'general', label: '通用优惠', scene: '通用优惠', cashback: false },
-  { key: 'black-friday', label: '黑五优惠', scene: '黑五优惠', cashback: false }
-];
-
-const BLACK_FRIDAY_VPS_RE = /VPS|云主机|云服务器|云服务|独立服务器|虚拟主机|网站托管|主机托管|域名|Hostinger|OVHcloud|Cloudways|Namecheap|Porkbun|ScalaHosting|web\s*hosting/i;
-const BLACK_FRIDAY_DIGITAL_RE = /数码|家电|手机|iPhone|MacBook|Mac\s*mini|AirPods|Apple\s*Watch|电脑|电视|相机|耳机|智能手表|配件|打印机|Dyson|MediaMarkt|Samsung|三星|PB\s*Tech|Best\s*Buy|Currys/i;
-const BLACK_FRIDAY_ECOMMERCE_RE = /海淘|跨境电商|电商|网购|购物|百货|商城|商场|超市|日用品|美妆|护肤|服饰|运动鞋|礼卡|Amazon|亚马逊|Walmart|Target|Bloomingdale|Kohl|LEGO|乐高|Rakuten|乐天|伊藤洋华堂|Green\s*Beans|MUSINSA|Nike|OLIVE\s*YOUNG|Coupang|Costco|Magalu/i;
-const BLACK_FRIDAY_TRAVEL_RE = /旅行|旅游|机票|航空|航班|邮轮|游轮|船票|eSIM|漫游|流量|Airalo|Ubigi|租车|交通|中华航空|国泰航空|皇家加勒比/i;
-const BLACK_FRIDAY_HOTEL_RE = /酒店|住宿|订房|房型|房晚|套房|度假村|Trip\.com|Marriott|万豪|Hilton|希尔顿|Hyatt|凯悦|IHG|洲际|Accor|雅高/i;
-const BLACK_FRIDAY_SOFTWARE_RE = /软件|SaaS|订阅|许可证|license|Creative\s*Cloud|Adobe|Microsoft\s*365|Canva|Notion|Dropbox|云盘/i;
-const BLACK_FRIDAY_GAMING_RE = /游戏|Nintendo|任天堂|Switch|Xbox|PlayStation|PSN|PS\s*Plus|主机游戏|游戏机|手柄/i;
-const BLACK_FRIDAY_PAYMENT_RE = /信用卡|银行卡|卡组织|Visa|万事达|Mastercard|运通|American\s*Express|银联|Apple\s*Pay|支付|返现|刷卡金|账单金|银行/i;
-const KNOWN_BLACK_FRIDAY_TYPE_RE = new RegExp([
-  BLACK_FRIDAY_VPS_RE.source,
-  BLACK_FRIDAY_DIGITAL_RE.source,
-  BLACK_FRIDAY_ECOMMERCE_RE.source,
-  BLACK_FRIDAY_TRAVEL_RE.source,
-  BLACK_FRIDAY_HOTEL_RE.source,
-  BLACK_FRIDAY_SOFTWARE_RE.source,
-  BLACK_FRIDAY_GAMING_RE.source,
-  BLACK_FRIDAY_PAYMENT_RE.source
-].join('|'), 'i');
-
-const BLACK_FRIDAY_TYPE_OPTIONS = [
-  { key: '全部', label: '全部黑五', test: () => true },
-  { key: 'VPS/云服务', label: 'VPS/云服务', test: (text) => BLACK_FRIDAY_VPS_RE.test(text) },
-  { key: '数码家电', label: '数码家电', test: (text) => BLACK_FRIDAY_DIGITAL_RE.test(text) },
-  { key: '海淘电商', label: '海淘电商', test: (text) => BLACK_FRIDAY_ECOMMERCE_RE.test(text) },
-  { key: '旅行出行', label: '旅行出行', test: (text) => BLACK_FRIDAY_TRAVEL_RE.test(text) },
-  { key: '酒店住宿', label: '酒店住宿', test: (text) => BLACK_FRIDAY_HOTEL_RE.test(text) },
-  { key: '软件订阅', label: '软件订阅', test: (text) => BLACK_FRIDAY_SOFTWARE_RE.test(text) },
-  { key: '游戏娱乐', label: '游戏娱乐', test: (text) => BLACK_FRIDAY_GAMING_RE.test(text) },
-  { key: '支付/信用卡', label: '支付/信用卡', test: (text) => BLACK_FRIDAY_PAYMENT_RE.test(text) },
-  { key: '其他黑五', label: '其他黑五', test: (text) => !KNOWN_BLACK_FRIDAY_TYPE_RE.test(text) }
+  { key: 'general', label: '通用优惠', scene: '通用优惠', cashback: false }
 ];
 
 const KNOWN_FOOD_TYPE_RE = /餐饮|餐厅|饭店|酒楼|中餐|西餐|火锅|烤肉|日料|料理|咖啡|星巴克|瑞幸|茶饮|奶茶|喜茶|奈雪|茶百道|霸王茶姬|库迪|Manner|麦当劳|肯德基|汉堡|快餐|小吃|必胜客|汉堡王|达美乐|德克士|外卖|饿了么|美团外卖|到家|配送|烘焙|蛋糕|甜品|面包|糕点|冰淇淋|冰激凌|酒吧|夜宵|啤酒|清吧|烧烤/i;
@@ -421,7 +411,6 @@ const SECONDARY_FILTER_GROUPS = {
       { key: 'travel', label: '出境旅行' }
     ]
   },
-  '黑五优惠': { key: 'black-friday', ariaLabel: '黑五优惠类型筛选', options: BLACK_FRIDAY_TYPE_OPTIONS },
   '吃喝': { key: 'food', ariaLabel: '吃喝类型筛选', options: FOOD_TYPE_OPTIONS },
   '购物': { key: 'shopping', ariaLabel: '购物类型筛选', options: SHOPPING_TYPE_OPTIONS },
   '出行': { key: 'travel', ariaLabel: '出行方式筛选', options: TRAVEL_MODE_OPTIONS },
@@ -460,18 +449,8 @@ function isOverseasTravel(activity, tags) {
   return destinationService.test(serviceText);
 }
 
-function isBlackFridayCampaign(activity = {}) {
-  const tags = Array.isArray(activity.tags) ? activity.tags : [];
-  const text = [
-    activity.title, activity.desc, activity.awardDesc, activity.pathDesc,
-    activity.channel, activity.consumeChannel, ...tags
-  ].filter(Boolean).join(' ');
-  return /黑五|黑色星期五|Black\s*Friday|BlackFriday|Cyber\s*Monday|网络星期一|网一(?:大促|优惠|活动|促销|折扣|海淘|消费)/i.test(text);
-}
-
 function classifyScenes(activity = {}) {
   const publicBenefitType = classifyPublicBenefitType(activity);
-  const isBlackFriday = isBlackFridayCampaign(activity);
   const explicit = activity.scenes || activity.scene || activity.sceneCategory;
   const values = Array.isArray(explicit) ? explicit : String(explicit || '').split(/[,，、|]/);
   const known = values.map(v => String(v).trim())
@@ -479,7 +458,6 @@ function classifyScenes(activity = {}) {
     .filter(v => SCENE_OPTIONS.includes(v) && v !== '全部');
   if (known.length) {
     if (publicBenefitType) known.push('发票有奖');
-    if (isBlackFriday) known.push('黑五优惠');
     return [...new Set(known)];
   }
   const tags = Array.isArray(activity.tags) ? activity.tags : [];
@@ -496,7 +474,6 @@ function classifyScenes(activity = {}) {
   if (!matched.length && /通用优惠|通用立减金|全渠道|任意消费|不限商户/.test(text)) matched.push('通用优惠');
   if (isOverseasTravel(activity, tags)) matched.push('境外游');
   if (publicBenefitType) matched.push('发票有奖');
-  if (isBlackFriday) matched.push('黑五优惠');
   return [...new Set(matched)];
 }
 
@@ -587,7 +564,6 @@ const els = {
   regionFilters: document.getElementById('regionFilters'),
   sceneFilters: document.getElementById('sceneFilters'),
   topCategoryBar: document.getElementById('topCategoryBar'),
-  blackFridayTopicLink: document.getElementById('blackFridayTopicLink'),
   overseasTopicLink: document.getElementById('overseasTopicLink'),
   secondaryFilterBar: document.getElementById('secondaryFilterBar'),
   activeViewBadge: document.getElementById('activeViewBadge'),
@@ -830,7 +806,11 @@ function normalizeCampaign(item) {
   const normalizedTags = normalizeTags(item.tags);
   const normalized = {
     ...item,
-    tags: normalizedTags
+    tags: normalizedTags,
+    region: sanitizeLegacySeasonalText(item.region),
+    desc: sanitizeLegacySeasonalText(item.desc),
+    awardDesc: sanitizeLegacySeasonalText(item.awardDesc),
+    pathDesc: sanitizeLegacySeasonalText(item.pathDesc)
   };
 
   const createdDate = getCreatedDate(normalized);
@@ -983,9 +963,6 @@ function matchesRegion(item, regionKey = state.regionGroup) {
 
 function matchesSceneOrCashback(item, scene = state.scene, cashback = state.cashback) {
   if (scene === '海外活动') return !!item.overseasGroup && !cashback && (state.bankLookup != null || getCampaignStage(item) === 0);
-  if (item.websiteDetailPath && !state.bankLookup) {
-    return !cashback && !item.overseasGroup && scene === '黑五优惠';
-  }
   if (cashback && !item.hasCashback) return false;
   return scene === '全部' || item.sceneLabels.includes(scene);
 }
@@ -1277,10 +1254,6 @@ function mountMiniChips(container, options, stateKey) {
 }
 
 function syncFilterControls() {
-  if (els.blackFridayTopicLink) {
-    els.blackFridayTopicLink.hidden = state.scene !== '黑五优惠' || state.cashback;
-  }
-
   // Top category strip
   if (els.topCategoryBar) {
     els.topCategoryBar.querySelectorAll('[data-top-cat]').forEach((btn) => {
@@ -1841,8 +1814,6 @@ function renderCleanDetailBody(data, rulesNotice = '') {
         </dl>
       ` : ''}
 
-      ${window.BlackFridayPricing ? window.BlackFridayPricing.render(data.pricing) : ''}
-
       ${(pathUrl || posterUrl) ? `
         <div class="clean-actions">
           ${isHttpPath ? `<a class="clean-btn is-primary" data-deal-cta="official_entry" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>` : ''}
@@ -1875,9 +1846,6 @@ function renderCleanDetailBody(data, rulesNotice = '') {
 
 function bindDrawerBodyActions(data) {
   if (!els.drawerBody) return;
-  if (window.BlackFridayPricing) {
-    void window.BlackFridayPricing.hydrate(els.drawerBody, data.pricing);
-  }
   const copyBtn = els.drawerBody.querySelector('[data-copy-path]');
   if (copyBtn && data.pathUrl) {
     copyBtn.addEventListener('click', async () => {
@@ -2548,11 +2516,13 @@ async function fetchTextWithTimeout(url, options = {}, timeoutMs = 10000, parent
 
 function parseCampaignListPayload(payload) {
   if (payload && Number(payload.code) === 0 && Array.isArray(payload.data)) {
-    return payload.data.filter((item) => item && item.id != null);
+    return payload.data.filter((item) =>
+      item && item.id != null && !isRetiredVpnOrBlackFridayItem(item));
   }
   if (payload && Array.isArray(payload.activities)) {
     return payload.activities
-      .filter((item) => item && item.id != null && item.status !== 'ended')
+      .filter((item) =>
+        item && item.id != null && item.status !== 'ended' && !isRetiredVpnOrBlackFridayItem(item))
       .map((item) => ({
         ...item,
         createdAt: item.datePublished || item.createdAt || '',
@@ -2603,62 +2573,6 @@ async function fetchStaticWebList() {
     );
     return requireCampaignItems(fallback);
   }
-}
-
-async function fetchWebsiteBlackFriday(parentSignal = null) {
-  const html = await fetchTextWithTimeout(
-    WEBSITE_BLACK_FRIDAY_PATH,
-    { cache: 'no-cache' },
-    8000,
-    parentSignal
-  );
-  const page = new DOMParser().parseFromString(html, 'text/html');
-  const offers = [];
-  for (const offer of page.querySelectorAll('[data-campaign][data-website-only]')) {
-    const { id } = offer;
-    const { merchant, market, validFrom, validTo } = offer.dataset;
-    const title = offer.querySelector('h2')?.textContent.trim();
-    const paragraphs = [...offer.querySelectorAll(':scope > p')];
-    const schedule = paragraphs[0]?.textContent.trim() || '';
-    const desc = paragraphs[1]?.textContent.trim() || '';
-    const detailLines = paragraphs.slice(1)
-      .filter((paragraph) => !paragraph.querySelector('a[href]'))
-      .map((paragraph) => paragraph.textContent.trim());
-    const sourceLinks = [...offer.querySelectorAll('a[href]')];
-    const pathUrl = sourceLinks[0]?.getAttribute('href') || '';
-    if (!/^[a-z0-9-]+$/.test(id) || !merchant || !market || !title ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(validFrom) || !/^\d{4}-\d{2}-\d{2}$/.test(validTo) ||
-        !parseDate(validFrom) || !parseDate(validTo) || validFrom > validTo || !pathUrl) continue;
-
-    const sourceLines = sourceLinks.flatMap((link) => [
-      link.textContent.trim() || '官方来源',
-      link.getAttribute('href') || ''
-    ]).filter(Boolean);
-
-    offers.push({
-      id: `web-black-friday-${id}`,
-      websiteOfferId: id,
-      websiteDetailPath: `${WEBSITE_BLACK_FRIDAY_PATH}#${id}`,
-      websiteTopicPath: `${WEBSITE_BLACK_FRIDAY_PATH}#${id}`,
-      bankName: merchant,
-      region: market,
-      title,
-      desc,
-      validFrom,
-      validTo,
-      channel: /门店/.test(schedule) ? '官网/门店' : '官网',
-      pathUrl,
-      pathDesc: `打开${merchant}官方活动页面 → 核对商品、日期、地区与结账条件 → 按页面提示参与`,
-      pricing: window.BlackFridayPricing ? window.BlackFridayPricing.fromDataset(offer.dataset) : null,
-      awardDesc: [
-        '【活动时间与范围】', schedule,
-        '【活动说明】', ...detailLines,
-        '【官方来源】', ...sourceLines
-      ].filter(Boolean).join('\n'),
-      tags: ['黑五', '网站专题']
-    });
-  }
-  return offers;
 }
 
 async function fetchOverseasCatalog(parentSignal = null) {
@@ -2731,14 +2645,9 @@ async function fetchCampaigns() {
       }
     );
 
-    let latestBlackFriday = state.campaigns.filter((item) => item.websiteDetailPath && !item.overseasGroup);
     let latestOverseas = state.overseasCatalog;
     let latestSharedItems = [];
 
-    const websiteOffersPromise = fetchWebsiteBlackFriday().catch((error) => {
-      console.warn('网页黑五活动暂未载入', error);
-      return latestBlackFriday;
-    });
     const overseasCatalogPromise = fetchOverseasCatalog().catch((error) => {
       console.warn('海外活动目录暂未载入', error);
       return latestOverseas;
@@ -2754,7 +2663,6 @@ async function fetchCampaigns() {
       state.overseasCatalog = { ...overseas, categories, websiteOffers: overseasOffers };
       state.campaigns = [
         ...latestSharedItems,
-        ...latestBlackFriday,
         ...overseasOffers.map(websiteOverseasCampaign)
       ].map((item) => normalizeCampaign({ ...item, overseasGroup: categories[item.id] }));
       state.loadStatus = 'ready';
@@ -2786,9 +2694,8 @@ async function fetchCampaigns() {
       void staticPromise.catch(() => {});
     }
 
-    void Promise.all([websiteOffersPromise, overseasCatalogPromise]).then(([blackFriday, overseas]) => {
+    void overseasCatalogPromise.then((overseas) => {
       if (requestVersion !== campaignRequestVersion) return;
-      latestBlackFriday = blackFriday;
       latestOverseas = overseas;
       renderSources();
     }).catch((error) => {

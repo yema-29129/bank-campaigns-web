@@ -1,12 +1,12 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v52';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v52';
+const STATIC_CACHE = 'yangmao-assistant-static-v53';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v53';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/assets/styles.css',
   '/assets/theme.css?v=20261118-contactfix1',
-  '/assets/radar.css?v=20261207-fast1',
-  '/assets/app.js?v=20261209-fix1',
+  '/assets/radar.css?v=20261211-nobf1',
+  '/assets/app.js?v=20261211-nobf1',
   '/assets/logo-lijianjin.png'
 ];
 
@@ -39,7 +39,6 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/activities/web-list.json' ||
     url.pathname === '/activities/feed.json' ||
     url.pathname === '/activities/overseas-catalog.json' ||
-    url.pathname === '/activities/topics/black-friday-2026.html' ||
     url.pathname === '/activities/topics/travel-card-offers.html' ||
     url.pathname === '/activities/topics/dining-vouchers.html';
   if (request.mode === 'navigate' || isWebsiteOfferSource) {

@@ -5,8 +5,12 @@
   <meta name="robots" content="noindex,follow">
   <title>页面暂不可用｜羊毛助手</title>
   <script>
-    const activity = location.pathname.match(/^\/activities\/([1-9][0-9]*)\.html$/);
-    if (activity) location.replace('/activity-view.html?id=' + encodeURIComponent(activity[1]));
+    if (location.pathname === '/activities/topics/black-friday-2026.html') {
+      location.replace('/activities/topics/overseas-deals.html');
+    } else {
+      const activity = location.pathname.match(/^\/activities\/([1-9][0-9]*)\.html$/);
+      if (activity) location.replace('/activity-view.html?id=' + encodeURIComponent(activity[1]));
+    }
   </script>
 </head>
 <body><p>页面暂不可用。<a href="/activities/">返回活动目录</a></p></body>

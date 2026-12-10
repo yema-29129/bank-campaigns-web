@@ -3,7 +3,6 @@
 import { execFileSync } from 'node:child_process';
 
 const FEED_PATH = 'activities/feed.json';
-const BLACK_FRIDAY_PATH = 'activities/topics/black-friday-2026.html';
 const beforeSha = process.env.BEFORE_SHA || 'HEAD^';
 const afterSha = process.env.AFTER_SHA || 'HEAD';
 const dryRun = /^(1|true|yes)$/i.test(process.env.DRY_RUN || '');
@@ -57,31 +56,6 @@ function plainText(html) {
 function attrValue(attrs, name) {
   const match = attrs.match(new RegExp(`\\b${name}=["']([^"']*)["']`, 'i'));
   return match ? decodeHtml(match[1]) : '';
-}
-
-function parseBlackFriday(raw) {
-  const offers = [];
-  const itemPattern = /<li\b([^>]*\bdata-campaign\b[^>]*\bdata-website-only\b[^>]*)>([\s\S]*?)<\/li>/gi;
-  let match;
-  while ((match = itemPattern.exec(raw || ''))) {
-    const attrs = match[1];
-    const body = match[2];
-    const paragraphs = [...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((entry) => plainText(entry[1]));
-    const firstLink = body.match(/<a\b[^>]*href=["']([^"']+)["']/i);
-    offers.push({
-      id: `black-friday:${attrValue(attrs, 'id')}`,
-      title: plainText(body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)?.[1]),
-      summary: paragraphs[1] || '',
-      institution: attrValue(attrs, 'data-merchant'),
-      region: attrValue(attrs, 'data-market'),
-      validFrom: attrValue(attrs, 'data-valid-from'),
-      validTo: attrValue(attrs, 'data-valid-to'),
-      status: 'current',
-      url: firstLink?.[1] || '',
-      siteUrl: `https://bank.vooqqqm.com/${BLACK_FRIDAY_PATH}#${attrValue(attrs, 'id')}`
-    });
-  }
-  return offers.filter((offer) => offer.id !== 'black-friday:' && offer.title);
 }
 
 function normalizedRecord(item, fields = semanticFeedFields) {
@@ -171,12 +145,9 @@ async function sendTelegram(text) {
 
 const beforeFeed = parseFeed(readGitFile(beforeSha, FEED_PATH));
 const afterFeed = parseFeed(readGitFile(afterSha, FEED_PATH));
-const beforeBlackFriday = parseBlackFriday(readGitFile(beforeSha, BLACK_FRIDAY_PATH));
-const afterBlackFriday = parseBlackFriday(readGitFile(afterSha, BLACK_FRIDAY_PATH));
 
 const changes = [
-  ...diffRecords(beforeFeed, afterFeed, '公开活动目录'),
-  ...diffRecords(beforeBlackFriday, afterBlackFriday, '黑五专题')
+  ...diffRecords(beforeFeed, afterFeed, '公开活动目录')
 ];
 
 if (!changes.length) {

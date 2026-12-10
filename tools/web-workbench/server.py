@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private mobile operations for the website's independent Black Friday catalogue."""
+"""Private mobile operations for the website's independent overseas catalogue."""
 
 import hashlib
 import hmac
@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
 PREFIX = "/web-activities/"
-TOPIC = "activities/topics/black-friday-2026.html"
+TOPIC = "activities/topics/overseas-deals.html"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ASSETS = Path(__file__).parent
 REPO = Path(os.environ.get("WEBOPS_CHECKOUT", "/var/lib/yangmao-webops/site"))

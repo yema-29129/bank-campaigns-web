@@ -58,7 +58,6 @@ def llms_index(entries, as_of):
     lines.extend(f"- [{label}]({SITE}/llms/{slug}.txt)" for slug, (label, _, _) in SHARDS.items())
     lines.extend([
         f"- [旅行订房专题]({SITE}{topic_link('travel-card-offers')})",
-        f"- [黑五资料专题]({SITE}{topic_link('black-friday-2026')})",
         f"- [全部有效活动]({SITE}/llms-full.txt)",
         f"- [JSON Feed]({SITE}/activities/feed.json)",
         "",
@@ -97,7 +96,7 @@ def write_llms(root, entries, as_of):
 
 
 def llms_full(entries, as_of):
-    guides = f"订房指南 {SITE}{topic_link('travel-card-offers')} · 黑五专题 {SITE}{topic_link('black-friday-2026')}\n"
+    guides = f"订房指南 {SITE}{topic_link('travel-card-offers')}\n"
     return f"# 全部有效活动\n\n活动快照日期：{as_of} · {len(entries)} 条\n{guides}\n" + "".join(map(activity_line, entries))
 
 
@@ -169,7 +168,7 @@ def sitemap_xml(root, entries):
         ET.SubElement(node, "loc").text = url
         if path.stem.isdigit():
             ET.SubElement(node, "lastmod").text = entries[path.stem]["lastmod"]
-        elif path.stem in ("travel-card-offers", "black-friday-2026"):
+        elif path.stem == "travel-card-offers":
             # These hand-maintained topics carry an editorial date in their visible copy.
             date_match = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">', html)
             if date_match:

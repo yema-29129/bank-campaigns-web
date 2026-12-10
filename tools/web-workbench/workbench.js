@@ -48,13 +48,13 @@ function render() {
   const query = el.search.value.trim().toLocaleLowerCase();
   const items = offers.filter(item =>
     [item.title, item.merchant, item.market, item.id].join(' ').toLocaleLowerCase().includes(query));
-  el.count.textContent = query ? `显示 ${items.length} / ${offers.length} 条` : `共 ${offers.length} 条网页专属黑五活动`;
+  el.count.textContent = query ? `显示 ${items.length} / ${offers.length} 条` : `共 ${offers.length} 条网页专属海外活动`;
   const fragment = document.createDocumentFragment();
   for (const item of items) {
     const row = document.createElement('li');
     const details = document.createElement('div');
     const link = document.createElement('a');
-    link.href = 'https://bank.vooqqqm.com/activities/topics/black-friday-2026.html#' + encodeURIComponent(item.id);
+    link.href = 'https://bank.vooqqqm.com/activities/topics/overseas-deals.html#' + encodeURIComponent(item.id);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = item.title;

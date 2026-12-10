@@ -1,5 +1,5 @@
 # 羊毛助手｜银行卡与支付优惠
-公开活动快照日期：2026-12-10。有效活动：2505 条。优惠资格、名额及截止时间以主办方为准。
+公开活动快照日期：2026-12-11。有效活动：2495 条。优惠资格、名额及截止时间以主办方为准。
 
 - [香港信用卡回贈與積分](https://bank.vooqqqm.com/llms/hk-cards.txt)
 - [订房、新加坡及境外刷卡](https://bank.vooqqqm.com/llms/travel-sg-overseas.txt)
@@ -8,7 +8,6 @@
 - [微信立减金和支付宝优惠](https://bank.vooqqqm.com/llms/wechat-alipay.txt)
 - [云闪付及银行优惠](https://bank.vooqqqm.com/llms/unionpay-banks.txt)
 - [旅行订房专题](https://bank.vooqqqm.com/activities/topics/travel-card-offers.html)
-- [黑五资料专题](https://bank.vooqqqm.com/activities/topics/black-friday-2026.html)
 - [全部有效活动](https://bank.vooqqqm.com/llms-full.txt)
 - [JSON Feed](https://bank.vooqqqm.com/activities/feed.json)
 

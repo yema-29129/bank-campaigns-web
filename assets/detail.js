@@ -1,10 +1,5 @@
 const API_BASE = 'https://mini.vooqqqm.com/api';
 const WEBSITE_TOPIC_CONFIG = {
-  'black-friday': {
-    path: './activities/topics/black-friday-2026.html',
-    selector: '[data-campaign][data-website-only]',
-    tags: ['黑五', '网站专题']
-  },
   'dining-vouchers': {
     path: './activities/topics/dining-vouchers.html',
     selector: '[data-valid-from][data-valid-to]',
@@ -16,6 +11,7 @@ const WEBSITE_TOPIC_CONFIG = {
     tags: ['旅行优惠', '信用卡优惠', '网站专题']
   }
 };
+const RETIRED_VPN_OR_BF_RE = /黑[五伍]|黑色星期五|Black[\s-]*Friday|BlackFriday|Cyber[\s-]*Monday|网络星期一|\bVPN\b|Surfshark|NordVPN|CyberGhost|AdGuard|ExpressVPN|Proton\s*VPN|PureVPN/i;
 const DETAIL_LOAD_TIMEOUT = 12000;
 const GROUP_QR_URL = 'https://github.com/yema-29129/bank-campaigns-web/blob/main/assets/group-wechat-qr.png?raw=true';
 
@@ -45,7 +41,25 @@ const POSTER_FIELDS = [
 const params = new URLSearchParams(window.location.search);
 const campaignId = params.get('id');
 const websiteOfferId = params.get('web');
-const websiteOfferTopic = params.get('topic') || 'black-friday';
+const websiteOfferTopic = params.get('topic') || 'travel-card-offers';
+
+function sanitizeLegacySeasonalText(text) {
+  if (!text || typeof text !== 'string') return text;
+  return text
+    .replace(/境外（含黑五海淘线上及线下）/g, '境外（含海淘线上及线下）')
+    .replace(/黑五网一海淘大促周期/g, '跨境海淘大促周期')
+    .replace(/黑五网一海淘季/g, '跨境海淘季')
+    .replace(/黑五及年末出境购物季/g, '年末出境购物季')
+    .replace(/黑五海淘商户礼遇/g, '跨境海淘商户礼遇')
+    .replace(/海外黑五海淘网站/g, '海外海淘网站')
+    .replace(/海外黑五线上电商(网站|平台)/g, '海外线上电商$1')
+    .replace(/海外黑五网站/g, '海外电商网站')
+    .replace(/若黑五海淘/g, '若跨境海淘')
+    .replace(/11月27日黑五/g, '指定推广日')
+    .replace(/“黑五海淘季”或/g, '')
+    .replace(/；该活动不是黑五专属活动/g, '')
+    .replace(/黑五(?:网一)?/g, '跨境');
+}
 
 const els = {
   root: document.getElementById('detailRoot'),
@@ -209,9 +223,8 @@ function buildDiscountText(activity) {
 function getDetailUrl() {
   const webId = String(websiteOfferId || '').trim();
   if (/^[a-z0-9-]+$/.test(webId)) {
-    const topic = /^[a-z0-9-]+$/.test(websiteOfferTopic) ? websiteOfferTopic : 'black-friday';
-    const slug = topic === 'black-friday' ? 'black-friday-2026' : topic;
-    return `https://bank.vooqqqm.com/activities/topics/${slug}.html#${webId}`;
+    const topic = /^[a-z0-9-]+$/.test(websiteOfferTopic) ? websiteOfferTopic : 'travel-card-offers';
+    return `https://bank.vooqqqm.com/activities/topics/${topic}.html#${webId}`;
   }
   const id = String(campaignId || '').trim();
   return /^\d+$/.test(id)
@@ -574,8 +587,6 @@ function renderDetail(activity) {
           </dl>
         ` : ''}
 
-        ${window.BlackFridayPricing ? window.BlackFridayPricing.render(activity.pricing) : ''}
-
         ${(pathUrl || posterUrl || topicUrl) ? `
           <div class="dx-clean-actions">
             ${isPathUrlLink ? `<a class="dx-clean-btn is-primary" data-deal-cta="official_entry" href="${escapeAttribute(pathUrl)}" target="_blank" rel="noopener noreferrer">直达活动入口 ↗</a>` : ''}
@@ -616,9 +627,6 @@ function renderDetail(activity) {
 
   els.root.innerHTML = html;
   document.body.classList.add('dx-clean-page');
-  if (window.BlackFridayPricing) {
-    void window.BlackFridayPricing.hydrate(els.root, activity.pricing);
-  }
 
   const copyBtn = document.getElementById('copyPathBtn');
   if (copyBtn && activity.pathUrl) {
@@ -984,9 +992,6 @@ async function fetchWebsiteOfferDetail(id, topic, signal) {
     channel: offer.dataset.channel || (/门店/.test(schedule) ? '官网/门店' : '官网'),
     pathUrl,
     pathDesc: `打开${merchant}官方活动页面 → 核对商品、日期、地区与结账条件 → 按页面提示参与`,
-    pricing: topic === 'black-friday' && window.BlackFridayPricing
-      ? window.BlackFridayPricing.fromDataset(offer.dataset)
-      : null,
     awardDesc: [
       '【活动时间与范围】', schedule,
       '【活动说明】', ...detailLines,
@@ -1023,6 +1028,14 @@ async function fetchDetail() {
       data = await fetchCampaignDetailWithFallback(campaignId);
     }
 
+    const activityHead = [data.title, data.bankName].join(' ');
+    if (RETIRED_VPN_OR_BF_RE.test(activityHead)) {
+      throw new Error('该活动已结束下线');
+    }
+    data.region = sanitizeLegacySeasonalText(data.region);
+    data.desc = sanitizeLegacySeasonalText(data.desc);
+    data.awardDesc = sanitizeLegacySeasonalText(data.awardDesc);
+    data.pathDesc = sanitizeLegacySeasonalText(data.pathDesc);
     data.tags = normalizeTags(data.tags);
 
     if (els.loading) els.loading.classList.add('hidden');

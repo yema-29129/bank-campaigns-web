@@ -97,13 +97,6 @@ MANUAL_TOPICS = (
         "lastmod": "2026-11-22",
         "group": "card",
     },
-    {
-        "slug": "black-friday-2026",
-        "h1": "2026 海外黑五优惠大全",
-        "desc": "汇总 VPS、苹果数码、旅行 eSIM、美国百货、日本乐天、欧洲亚马逊、韩国电商等海外黑五优惠，附有效期、人民币参考价与官方入口。",
-        "lastmod": "2026-11-26",
-        "group": "platform",
-    },
 )
 
 TEXT_FIELDS = (
@@ -113,6 +106,7 @@ TEXT_FIELDS = (
 )
 REQUIRED_FIELDS = ("title", "desc", "bankName")
 EMBEDDED_URL = re.compile(r'https?://[^\s<>"\u3000-\u303f\uff00-\uffef]+', re.IGNORECASE)
+RETIRED_VPN_OR_BF_RE = re.compile(r"黑[五伍]|黑色星期五|Black[\s-]*Friday|BlackFriday|Cyber[\s-]*Monday|网络星期一|\bVPN\b|Surfshark|NordVPN|CyberGhost|AdGuard|ExpressVPN|Proton\s*VPN|PureVPN", re.I)
 INDEX_ROBOTS = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
 ARCHIVE_ROBOTS = "noindex,follow"
 STATUS_MESSAGES = {
@@ -359,11 +353,25 @@ TOPIC_SPECS = (
 
 
 def normalize_brand(value):
-    return (
+    text = (
         value.replace("好羊毛银行活动站", BRAND_MAIN)
         .replace("好羊毛助手Pro", BRAND_MAIN)
         .replace("羊毛助手Pro", BRAND_MAIN)
+        .replace("境外（含黑五海淘线上及线下）", "境外（含海淘线上及线下）")
+        .replace("黑五网一海淘大促周期", "跨境海淘大促周期")
+        .replace("黑五网一海淘季", "跨境海淘季")
+        .replace("黑五及年末出境购物季", "年末出境购物季")
+        .replace("黑五海淘商户礼遇", "跨境海淘商户礼遇")
+        .replace("海外黑五海淘网站", "海外海淘网站")
+        .replace("海外黑五线上电商网站", "海外线上电商网站")
+        .replace("海外黑五线上电商平台", "海外线上电商平台")
+        .replace("海外黑五网站", "海外电商网站")
+        .replace("若黑五海淘", "若跨境海淘")
+        .replace("11月27日黑五", "指定推广日")
+        .replace("“黑五海淘季”或", "")
+        .replace("；该活动不是黑五专属活动", "")
     )
+    return re.sub(r"黑五(?:网一)?", "跨境", text)
 
 
 def clean_line(value):
@@ -517,7 +525,7 @@ def build_search_title(entry, bank_short, bank_aliases, primary_benefit):
 def bank_name_is_generic(bank_name):
     """Categories such as government coupons must not be prepended as an issuer."""
     return bool(re.fullmatch(
-        r"政府消费券|消费券|优惠活动|有奖发票|惠民活动|境外优惠|黑五优惠|其他",
+        r"政府消费券|消费券|优惠活动|有奖发票|惠民活动|境外优惠|其他",
         clean_line(bank_name),
     ))
 
@@ -620,7 +628,6 @@ def build_search_intent_keywords(entry, combined, bank_short, card_label, benefi
             phrases.append(value)
 
     for pattern, values in (
-        (r"黑五|Black\s*Friday|网一", ("黑五优惠", "2026黑五优惠", "Black Friday优惠")),
         (r"海淘", ("海淘优惠", "信用卡海淘返现")),
         (r"境外|海外|出境", ("境外消费返现", "出境游信用卡优惠")),
         (r"Apple\s*Pay", ("Apple Pay优惠", "Apple Pay返现")),
@@ -633,7 +640,7 @@ def build_search_intent_keywords(entry, combined, bank_short, card_label, benefi
         (r"运通|American\s*Express", ("美国运通信用卡优惠", "运通卡返现")),
         (r"租车", ("境外租车优惠", "租车优惠券")),
         (r"交通|机票|高铁|火车|地铁|公交", ("出行优惠", "交通优惠")),
-        (r"PlayStation|PS\s*Plus|PSN", ("PlayStation黑五优惠", "PS Plus会员优惠")),
+        (r"PlayStation|PS\s*Plus|PSN", ("PlayStation优惠", "PS Plus会员优惠")),
         (r"(?<!手机)电脑|平板|数码|iPhone|iPad|MacBook|AirPods|华为手机|小米手机|三星手机|购机|买手机", ("数码产品优惠", "手机电脑优惠")),
         (r"外卖|美团|饿了么", ("外卖满减", "银行卡外卖优惠")),
         (r"\bChill\b", ("中銀 Chill Card", "Chill Card 10%回贈", "中銀信用卡Chill Card")),
@@ -703,7 +710,6 @@ def extract_seo_meta(entry):
         (r"美团", "美团支付立减"),
     )
     current_batch_benefit_specs = (
-        (r"黑五|Black\s*Friday|网一", "黑五优惠"),
         (r"海淘", "海淘返现"),
         (r"境外|海外|出境", "境外消费优惠"),
         (r"酒店|住宿|房型|客房", "酒店优惠"),
@@ -824,6 +830,10 @@ def disambiguate_search_titles(entries):
 
 
 def parse_entry(activity_id, row, as_of):
+    raw_head = f"{row.get('title', '')} {row.get('bankName', '')}"
+    if RETIRED_VPN_OR_BF_RE.search(raw_head):
+        raise ValueError("Retired VPN or Black Friday campaign.")
+
     start = date.fromisoformat(row["validFrom"])
     end = date.fromisoformat(row["validTo"])
     published_on = date.fromisoformat(row["createdAt"][:10])
@@ -1198,7 +1208,6 @@ def matching_topics_for_entry(entry):
 
 
 TP_SOURCE_MAP = {
-    "https://www.klook.com/zh-HK/tetris/promo/blackfridaycybermonday2026/": "https://klook.tpk.mx/s1G9p4NU",
     "https://www.kkday.com/zh-cn/promo/CNKTO1111": "https://kkday.tpk.mx/ZzXyVZyJ",
     "https://www.kkday.com/zh-hk/promo/hk-double11": "https://kkday.tpk.mx/3zWxQXaL",
 }
@@ -1931,12 +1940,11 @@ def overseas_hub_page(activities, as_of):
       {TP_OVERSEAS_STRIP_HTML}
       <details id="selection-rules">
         <summary>哪些优惠会收录？</summary>
-        <p>收录有官方来源、参与资格、实际优惠和有效期明确的香港、澳门、跨境网购及出境旅行优惠。按实际使用场景归类，发卡地区和账户资格请查看活动详情。常驻列表只展示有效期内的活动，黑五专属促销在季节专题查看。</p>
+        <p>收录有官方来源、参与资格、实际优惠和有效期明确的香港、澳门、跨境网购及出境旅行优惠。按实际使用场景归类，发卡地区和账户资格请查看活动详情。常驻列表只展示有效期内的活动。</p>
       </details>
 {chr(10).join(section_html)}
       <section class="topic-category-section" id="seasonal" aria-labelledby="seasonal-title">
         <h2 id="seasonal-title">季节专题</h2>
-        <p>查看<a href="/activities/topics/black-friday-2026.html">2026 海外黑五优惠专题</a>，按活动日期辨别是否仍可参加。</p>
       </section>
     </article>
   </main>"""
@@ -2422,11 +2430,26 @@ def main():
             raise ValueError("Invalid ID in the activity manifest.")
         if activity_id in published:
             continue
-        html = (OUTPUT / f"{activity_id}.html").read_text(encoding="utf-8")
+        page_path = OUTPUT / f"{activity_id}.html"
+        if not page_path.exists():
+            continue
+        html = page_path.read_text(encoding="utf-8")
+        title_match = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
+        h1_match = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.I | re.S)
+        title_or_h1 = " ".join(
+            match.group(1) for match in (title_match, h1_match) if match
+        )
+        if RETIRED_VPN_OR_BF_RE.search(title_or_h1) or RETIRED_VPN_OR_BF_RE.search(html):
+            page_path.unlink()
+            continue
         status = "ended" if date.fromisoformat(old["validTo"]) < args.as_of else "unavailable"
         entry = {**old, "status": status}
         pages[activity_id] = preserve_detail(html, status)
         published[activity_id] = entry
+
+    for page_path in OUTPUT.glob("*.html"):
+        if page_path.stem.isdigit() and page_path.stem not in pages:
+            page_path.unlink()
 
     topic_pages = {}
     topic_stats = []

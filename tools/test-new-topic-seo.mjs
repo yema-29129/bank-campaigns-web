@@ -26,14 +26,6 @@ const topics = [
     expectedCount: 47,
     lastmod: "2026-11-23",
   },
-  {
-    path: 'activities/topics/black-friday-2026.html',
-    url: `${SITE}/activities/topics/black-friday-2026.html`,
-    countPattern: /<li class="detail-section"[^>]*data-campaign/g,
-    expectedCount: 125,
-    lastmod: "2026-11-26",
-    allWebsiteOnly: true,
-  },
 ];
 
 for (const topic of topics) {
