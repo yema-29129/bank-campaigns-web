@@ -29,6 +29,7 @@ BRAND_MAIN = "羊毛助手·羊毛线报活动站"
 SITE_NAME = "羊毛助手"
 TITLE_SUFFIX = f"｜{SITE_NAME}"
 SEO_REVISION_DATE = date(2026, 11, 22)
+ENABLE_SUBSITE_ADSENSE = False
 DIRECTORY = f"{SITE}/activities/"
 TOPICS_URL = f"{SITE}/activities/topics/"
 OUTPUT = Path(__file__).resolve().parents[1] / "activities"
@@ -928,9 +929,10 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
     kw_tag = f'\n  <meta name="keywords" content="{escape(keywords)}">' if keywords else ""
     published_tag = f'\n  <meta property="article:published_time" content="{date_published}">' if date_published else ""
     modified_tag = f'\n  <meta property="article:modified_time" content="{lastmod}">' if date_published and lastmod else ""
-    adsense_script = (
+    adsense_tags = (
+        '\n  <meta name="google-adsense-account" content="ca-pub-4665323446483162">'
         '\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4665323446483162" crossorigin="anonymous"></script>'
-        if indexable else ""
+        if ENABLE_SUBSITE_ADSENSE and indexable else ""
     )
 
     return f"""<!doctype html>
@@ -941,8 +943,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <title>{escape(page_title)}</title>
   <meta name="description" content="{escape(summary)}">{kw_tag}
   <meta name="robots" content="{robots}">
-  <meta name="msvalidate.01" content="C09F13C155CD1821058CACBCDCA96FDE">
-  <meta name="google-adsense-account" content="ca-pub-4665323446483162">
+  <meta name="msvalidate.01" content="C09F13C155CD1821058CACBCDCA96FDE">{adsense_tags}
   <link rel="canonical" href="{canonical_url}">
   <meta property="og:locale" content="{lang.replace(chr(45), chr(95))}">
   <meta property="og:type" content="{og_type}">
@@ -961,7 +962,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <link rel="alternate" type="application/json" href="https://bank.vooqqqm.com/activities/feed.json" title="银行优惠活动结构化数据">
   <link rel="stylesheet" href="{styles}">
   <link rel="stylesheet" href="/activities/styles.css?v=20261119-topiccards1">
-  <script type="application/ld+json">{schema_text}</script>{adsense_script}
+  <script type="application/ld+json">{schema_text}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
 {MENU_ASSETS}
@@ -1620,6 +1621,9 @@ def detail(entry, active_entries, page_published=None):
 
 
 def preserve_detail(html, status):
+    if not ENABLE_SUBSITE_ADSENSE:
+        html = re.sub(r'<meta name="google-adsense-account"[^>]*>\n?', '', html)
+        html = re.sub(r'<script[^>]*adsbygoogle\.js[^>]*></script>\n?', '', html)
     match = re.search(r"<title>(.*?)</title>", html, re.S)
     if match:
         base = unescape(match[1]).split("｜")[0].split(" | ")[0]
