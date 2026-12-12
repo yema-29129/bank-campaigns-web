@@ -1,6 +1,42 @@
 {
   "activities": [
     {
+      "id": "3134",
+      "lastmod": "2026-12-12",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3133",
+      "lastmod": "2026-12-12",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3132",
+      "lastmod": "2026-12-12",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3131",
+      "lastmod": "2026-12-12",
+      "validTo": "2026-12-30",
+      "status": "current"
+    },
+    {
+      "id": "3130",
+      "lastmod": "2026-12-12",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3129",
+      "lastmod": "2026-12-12",
+      "validTo": "2026-12-16",
+      "status": "current"
+    },
+    {
       "id": "3128",
       "lastmod": "2026-12-12",
       "validTo": "2027-01-31",
@@ -232,19 +268,19 @@
       "id": "3090",
       "lastmod": "2026-12-10",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3089",
       "lastmod": "2026-12-10",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3088",
       "lastmod": "2026-12-10",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3087",
@@ -370,7 +406,7 @@
       "id": "3066",
       "lastmod": "2026-12-09",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3065",
@@ -712,13 +748,13 @@
       "id": "3009",
       "lastmod": "2026-12-09",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3008",
       "lastmod": "2026-12-09",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3007",
@@ -856,7 +892,7 @@
       "id": "2985",
       "lastmod": "2026-12-09",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "2984",
@@ -1078,7 +1114,7 @@
       "id": "2948",
       "lastmod": "2026-12-08",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "2947",
@@ -1864,7 +1900,7 @@
       "id": "2817",
       "lastmod": "2026-12-07",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "2816",
@@ -2266,7 +2302,7 @@
       "id": "2750",
       "lastmod": "2026-12-05",
       "validTo": "2026-12-12",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "2749",
