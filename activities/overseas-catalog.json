@@ -1,7 +1,37 @@
 {
   "categories": {
-    "2686": "macau",
-    "262": "macau",
+    "3344": "hong-kong",
+    "3259": "hong-kong",
+    "2331": "hong-kong",
+    "2064": "hong-kong",
+    "2041": "hong-kong",
+    "1990": "hong-kong",
+    "1920": "hong-kong",
+    "1111": "hong-kong",
+    "1088": "hong-kong",
+    "1087": "hong-kong",
+    "1083": "hong-kong",
+    "1094": "hong-kong",
+    "795": "hong-kong",
+    "488": "hong-kong",
+    "242": "hong-kong",
+    "238": "hong-kong",
+    "207": "hong-kong",
+    "web-overseas-aeon-hk-godiva-christmas-points-2026": "hong-kong",
+    "web-overseas-dbs-hk-apple-flexi-110": "hong-kong",
+    "3340": "travel",
+    "3264": "travel",
+    "2382": "travel",
+    "2372": "travel",
+    "2254": "travel",
+    "2147": "travel",
+    "2056": "travel",
+    "1122": "travel",
+    "1014": "travel",
+    "922": "travel",
+    "921": "travel",
+    "375": "travel",
+    "3265": "travel",
     "2594": "travel",
     "2579": "travel",
     "2571": "travel",
@@ -183,54 +213,7 @@
     "web-overseas-aeon-hk-jcb-jpy-37-5x": "travel",
     "web-overseas-taishin-applecare-dataexpress": "travel",
     "web-overseas-esun-tw-unicard-apple-45": "travel",
-    "2589": "travel",
-    "2321": "travel",
-    "2300": "travel",
-    "2063": "travel",
-    "1661": "travel",
-    "1648": "travel",
-    "978": "travel",
-    "1003": "travel",
-    "997": "travel",
-    "803": "travel",
-    "383": "travel",
-    "367": "travel",
-    "web-overseas-trip-visa-greater-china-2026": "travel",
-    "web-overseas-hsbc-tw-trip-2026": "travel",
-    "web-overseas-bnu-mo-trip-2026": "travel",
-    "web-overseas-hsbc-sg-travelone-trip": "travel",
-    "web-overseas-hsbc-my-visa-trip-2026": "travel",
-    "web-overseas-hang-seng-hk-visa-trip-q4-2026": "travel",
-    "web-overseas-hsbc-sg-trip-friday-2026": "travel",
-    "web-overseas-boc-macau-taobao-trip-2026": "travel",
-    "web-overseas-mastercard-hk-mo-trip-2027": "travel",
-    "2382": "travel",
-    "2372": "travel",
-    "2254": "travel",
-    "2147": "travel",
-    "2056": "travel",
-    "1122": "travel",
-    "1014": "travel",
-    "922": "travel",
-    "921": "travel",
-    "375": "travel",
-    "2331": "hong-kong",
-    "2064": "hong-kong",
-    "2041": "hong-kong",
-    "1990": "hong-kong",
-    "1920": "hong-kong",
-    "1111": "hong-kong",
-    "1088": "hong-kong",
-    "1087": "hong-kong",
-    "1083": "hong-kong",
-    "1094": "hong-kong",
-    "795": "hong-kong",
-    "488": "hong-kong",
-    "242": "hong-kong",
-    "238": "hong-kong",
-    "207": "hong-kong",
-    "web-overseas-aeon-hk-godiva-christmas-points-2026": "hong-kong",
-    "web-overseas-dbs-hk-apple-flexi-110": "hong-kong",
+    "3260": "travel",
     "2310": "travel",
     "2287": "travel",
     "2245": "travel",
@@ -264,6 +247,43 @@
     "web-overseas-hsbc-hk-trip-annual-2026": "travel",
     "web-overseas-bea-hk-trip-annual-2026": "travel",
     "web-overseas-citi-hk-trip-monthly-2027": "travel",
+    "3240": "hong-kong",
+    "1771": "hong-kong",
+    "222": "hong-kong",
+    "221": "hong-kong",
+    "1113": "hong-kong",
+    "1112": "hong-kong",
+    "1105": "hong-kong",
+    "1099": "hong-kong",
+    "1093": "hong-kong",
+    "557": "hong-kong",
+    "301": "hong-kong",
+    "261": "hong-kong",
+    "246": "hong-kong",
+    "206": "hong-kong",
+    "2686": "macau",
+    "262": "macau",
+    "2589": "travel",
+    "2321": "travel",
+    "2300": "travel",
+    "2063": "travel",
+    "1661": "travel",
+    "1648": "travel",
+    "978": "travel",
+    "1003": "travel",
+    "997": "travel",
+    "803": "travel",
+    "383": "travel",
+    "367": "travel",
+    "web-overseas-trip-visa-greater-china-2026": "travel",
+    "web-overseas-hsbc-tw-trip-2026": "travel",
+    "web-overseas-bnu-mo-trip-2026": "travel",
+    "web-overseas-hsbc-sg-travelone-trip": "travel",
+    "web-overseas-hsbc-my-visa-trip-2026": "travel",
+    "web-overseas-hang-seng-hk-visa-trip-q4-2026": "travel",
+    "web-overseas-hsbc-sg-trip-friday-2026": "travel",
+    "web-overseas-boc-macau-taobao-trip-2026": "travel",
+    "web-overseas-mastercard-hk-mo-trip-2027": "travel",
     "2304": "hong-kong",
     "2275": "hong-kong",
     "2274": "hong-kong",
@@ -303,24 +323,53 @@
     "193": "hong-kong",
     "108": "hong-kong",
     "web-overseas-citybus-hkmm-ticket-discount-2026": "hong-kong",
-    "1771": "hong-kong",
-    "222": "hong-kong",
-    "221": "hong-kong",
-    "1113": "hong-kong",
-    "1112": "hong-kong",
-    "1105": "hong-kong",
-    "1099": "hong-kong",
-    "1093": "hong-kong",
-    "557": "hong-kong",
-    "301": "hong-kong",
-    "261": "hong-kong",
-    "246": "hong-kong",
-    "206": "hong-kong",
     "386": "macau",
     "web-overseas-macau-zape-first-stay-vouchers-2026": "macau",
     "224": "shopping"
   },
   "websiteOffers": [
+    {
+      "id": "web-overseas-aeon-hk-godiva-christmas-points-2026",
+      "webId": "aeon-hk-godiva-christmas-points-2026",
+      "url": "/activities/topics/travel-card-offers.html#aeon-hk-godiva-christmas-points-2026",
+      "title": "香港 AEON 信用卡积分 · 26,500 分可换 GODIVA 圣诞巧克力礼盒",
+      "institution": "香港 AEON",
+      "region": "香港 AEON 积分计划持卡人 · 香港指定 GODIVA 门店",
+      "summary": "香港 AEON 持卡人用 26,500 分，或 5,000 分加 HK$90，可换两盒三颗装礼盒券。",
+      "validFrom": "2026-11-05",
+      "validTo": "2026-12-20",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.aeon.com.hk/tc/privilege/promotion-godiva-1126.html"
+      ],
+      "rules": [
+        "在 AEON HK App 或网上客户服务的积分专区兑换，补款用 AEON 信用卡。AEON Card JAL 和 WAKUWAKU 不参加积分计划。",
+        "兑换截至 12 月 20 日，领货截至 12 月 23 日。持 App「我的奖赏」里的电子券到指定 GODIVA 门店领取。礼券不可换现金或叠加其他优惠，指定礼盒缺货时可换同等价值商品。"
+      ]
+    },
+    {
+      "id": "web-overseas-dbs-hk-apple-flexi-110",
+      "webId": "dbs-hk-apple-flexi-110",
+      "url": "/activities/topics/travel-card-offers.html#dbs-hk-apple-flexi-110",
+      "title": "香港 DBS 信用卡 · Apple Store 合资格分期费用回赠最高 HK$110",
+      "institution": "香港 DBS 信用卡",
+      "region": "香港 DBS 指定信用卡 · 香港 Apple Store · 2026-09-01 至 2027-01-15",
+      "summary": "香港 DBS 指定主卡在 Apple Store 消费后用 App 办合资格分期，最高返 HK$110 费用。",
+      "validFrom": "2026-09-01",
+      "validTo": "2027-01-15",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.dbs.com.hk/personal/promotion/flexishopping-apple-2026Q3"
+      ],
+      "rules": [
+        "适用香港 Apple 门店、网店或 Apple Store App。单笔满 HK$500 可申请有一次性手续费的 6 或 12 期，按月收息的 18 至 60 期另有单笔 HK$2,000 门槛。DBS Live Fresh、商业卡及私人品牌卡除外。",
+        "只计活动期内首次成功申请涉及的最高单笔合资格交易，费用回赠最迟 2027 年 3 月 31 日入账。分期仍按银行批准的手续费或利率收费。"
+      ]
+    },
     {
       "id": "web-overseas-fasola-narita-unionpay-preorder-2027",
       "webId": "fasola-narita-unionpay-preorder-2027",
@@ -447,243 +496,6 @@
       "rules": [
         "最高档由一般消费 1% 和 UP 选百大指定消费加码 3.5% 组成。一般消费这一档要求开通电子账单与玉山台币账户自动扣缴。加码每账户每月最多 5,000 点，1 点玉山 e point 抵新台币 1 元。",
         "银行示例：合资格的一次付清 NT$20,000 可得 900 点。分期按另一规则，最高 3.5%。实际积分按所选方案、消费方式和剩余上限计算。"
-      ]
-    },
-    {
-      "id": "web-overseas-trip-visa-greater-china-2026",
-      "webId": "trip-visa-greater-china-2026",
-      "url": "/activities/topics/travel-card-offers.html#trip-visa-greater-china-2026",
-      "title": "Trip.com × Visa · 指定预付酒店 95 折，指定航班 98 折",
-      "institution": "Trip.com × Visa",
-      "region": "中国内地、港澳台发行的合资格 Visa 卡 · Trip.com 香港站",
-      "summary": "内地等地区发行的合资格 Visa 卡经香港站用码，指定酒店减 5%，指定机票减 2%。",
-      "validFrom": "2025-05-01",
-      "validTo": "2026-12-31",
-      "channel": "Trip.com 香港站／App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://hk.trip.com/sale/w/19658/visaapac.html?locale=zh-HK&allianceid=5291896&sid=172769241&curr=HKD",
-        "https://hk.trip.com/ask/questions/Trip.comVisa.html"
-      ],
-      "rules": [
-        "登录 Trip.com 会员，从指定活动页进入香港站，选择港币结账并用合资格 Visa 卡全额付款。指定预付酒店输入 VISAHKTRIPHTL，指定机票输入 VISAHKTRIPFLT。官网列明中国内地、中国香港、中国澳门及中国台湾发行的有效 Visa 卡可参加。",
-        "到店付款房型和部分航线不适用，机票折扣以符合条件的票面价格为准，税费和附加服务不计。每位会员活动期最多共用 5 次，限量，不能与 Trip.com 其他优惠同用。",
-        "已存至账户的券，在预订失败、取消或逾期未付款时按活动规则退回，有效期内可再用。房型和机票的取消收费分别按订单条款。"
-      ]
-    },
-    {
-      "id": "web-overseas-hsbc-tw-trip-2026",
-      "webId": "hsbc-tw-trip-2026",
-      "url": "/activities/topics/travel-card-offers.html#hsbc-tw-trip-2026",
-      "title": "台湾汇丰信用卡 · Trip.com 指定酒店最高 93 折，机票最高减 NT$400",
-      "institution": "台湾汇丰银行",
-      "region": "台湾汇丰信用卡 · Trip.com 台湾站",
-      "summary": "台湾汇丰信用卡订指定酒店最高减 7%，国际成人机票满 NT$10,000 起减。",
-      "validFrom": "2026-01-01",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://shop.hsbc.com.tw/travel/trip/activity/T035?mid=1&store_id=T905000"
-      ],
-      "rules": [
-        "从台湾汇丰活动页进入 Trip.com 台湾站，登录并用台湾汇丰信用卡以新台币结账。酒店码 HSBCTW26H 基础减 5%，满 NT$10,000 减 6%，满 NT$15,000 减 7%。银行正式条款第 5 项说明折扣只抵指定预付房价，税及附加费不抵。活动页的门槛标示为含税酒店价格，实际入档以结账页为准。",
-        "机票码 HSBCTW26F 按成人净票价满 NT$10,000／13,000／16,000，分别减 NT$200／300／400。限指定国际航线。最迟 2027 年 1 月 15 日入住或出发；每单限一码，不能叠加。银行注明新台币支付仍属境外线上交易，须收取境外交易手续费。"
-      ]
-    },
-    {
-      "id": "web-overseas-bnu-mo-trip-2026",
-      "webId": "bnu-mo-trip-2026",
-      "url": "/activities/topics/travel-card-offers.html#bnu-mo-trip-2026",
-      "title": "澳门大西洋银行 · Trip.com 指定酒店 94 折，机票最高减 MOP 200",
-      "institution": "澳门大西洋银行（BNU）",
-      "region": "澳门大西洋银行借记卡或信用卡 · Trip.com 香港站",
-      "summary": "澳门大西洋银行卡订指定预付酒店享 94 折，国际成人机票满 MOP 4,000 起减。",
-      "validFrom": "2026-01-19",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.bnu.com.mo/zh-hant/personal/credit-debit-cards/bnu-trip.com",
-        "https://www.bnu.com.mo/Newsletters/Documents/20260116-CNY-Trip.com-Offer/TC_CN.pdf"
-      ],
-      "rules": [
-        "从银行活动页进入 Trip.com，地区设香港，币种选澳门元（MOP），语言用繁体中文或英文。指定预付房费输入 BNU26H 立减 6%。指定国际成人机票输入 BNU26F，票面满 MOP 4,000 减 100，满 MOP 8,000 减 200。税费和附加费不计。",
-        "酒店入住或机票出发须在 2027 年 1 月 15 日前（含）。每个 Trip.com 账户每个码最多用 10 次，单笔限一码，按名额先到先得，不与其他优惠或 Trip Coins 同享。取消后优惠码可退回，活动期内可再次使用。"
-      ]
-    },
-    {
-      "id": "web-overseas-hsbc-sg-travelone-trip",
-      "webId": "hsbc-sg-travelone-trip",
-      "url": "/activities/topics/travel-card-offers.html#hsbc-sg-travelone-trip",
-      "title": "新加坡汇丰 TravelOne 信用卡 · Trip.com 周四机票满 S$1,000 减 S$120",
-      "institution": "新加坡汇丰 TravelOne 信用卡",
-      "region": "Trip.com 新加坡站（新加坡发行指定卡） · 2026-01-15 至 2026-12-31",
-      "summary": "新加坡汇丰 TravelOne 卡持卡人周四在 Trip.com 新加坡 App 订指定机票满千减 120 新元。",
-      "validFrom": "2026-01-15",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.hsbc.com.sg/card-promotions/travel-leisure/trip-com-3/",
-        "https://sg.trip.com/sale/w/16781/hsbc-thursday.html"
-      ],
-      "rules": [
-        "每周四新加坡时间 12:00 起开放。满 S$1,000 的合资格机票预订可减 S$120，名额按完成结账的先后分配。",
-        "从 Trip.com 新加坡 App 查看当周优惠码和适用航班，付款选新加坡发行的 HSBC TravelOne 信用卡。不能同享其他优惠。"
-      ]
-    },
-    {
-      "id": "web-overseas-hsbc-my-visa-trip-2026",
-      "webId": "hsbc-my-visa-trip-2026",
-      "url": "/activities/topics/travel-card-offers.html#hsbc-my-visa-trip-2026",
-      "title": "马来西亚汇丰 Visa 信用卡 · Trip.com 酒店减 8%、机票减 3%",
-      "institution": "马来西亚汇丰 Visa 信用卡",
-      "region": "马来西亚汇丰及 HSBC Amanah Visa 信用卡 · Trip.com 马来西亚站 · 2025-05-01 至 2026-12-31",
-      "summary": "马来西亚汇丰指定 Visa 卡从 Trip.com 专页订房或订机票，用对应码可减 8% 或 3%。",
-      "validFrom": "2025-05-01",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://sp.hsbc.com.my/offers/1775/trip-com-x-visa"
-      ],
-      "rules": [
-        "合资格酒店用 VISAAPACHTL，按含税费的合资格金额减 8%。合资格机票用 VISAAPACFLT，按税费前票价减 3%。从银行所列马来西亚站入口进入，登录 Trip.com，选马币并直接刷指定 Visa 卡。",
-        "每名合资格会员活动期最多用 5 次，先用先得，不能同享其他优惠。部分航司或产品不参加，实际适用条件及结账折扣以活动页为准。"
-      ]
-    },
-    {
-      "id": "web-overseas-hang-seng-hk-visa-trip-q4-2026",
-      "webId": "hang-seng-hk-visa-trip-q4-2026",
-      "url": "/activities/topics/travel-card-offers.html#hang-seng-hk-visa-trip-q4-2026",
-      "title": "香港恒生 Visa 信用卡 · Trip.com 指定酒店或机票满 HK$2,000 减 HK$180",
-      "institution": "香港恒生 Visa 信用卡",
-      "region": "香港恒生合资格 Visa 信用卡 · Trip.com 香港站 · 2026-11-11 至 2027-01-05",
-      "summary": "香港恒生 Visa 持卡人经 Trip.com 香港活动页用码，指定酒店或机票满两千港元减 180 港元。",
-      "validFrom": "2026-11-11",
-      "validTo": "2027-01-05",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://hk.trip.com/sale/w/whms9rsweo9que4x/hase2026-q4.html?locale=en-HK&transparentBar=1&wkp=1"
-      ],
-      "rules": [
-        "先登录香港站，在活动页领对应优惠码，以港币直接刷卡。每周三 00:00（香港时间）更新，酒店每周 700 份，机票每周 300 份。另有合资格机加酒满 HK$2,000 减 HK$200，每周 230 份。",
-        "指定旅行团满 HK$4,000 减 HK$200 或满 HK$8,000 减 HK$400，指定邮轮满 HK$4,000 减 HK$200，各档每周 15 份。商业卡、美元 Visa 金卡等除外，电子钱包、Trip Coins 及第三方推广渠道不适用。"
-      ]
-    },
-    {
-      "id": "web-overseas-hsbc-sg-trip-friday-2026",
-      "webId": "hsbc-sg-trip-friday-2026",
-      "url": "/activities/topics/travel-card-offers.html#hsbc-sg-trip-friday-2026",
-      "title": "新加坡汇丰卡 · Trip.com 周五指定机票或酒店满 S$500 减 S$50",
-      "institution": "新加坡汇丰卡",
-      "region": "新加坡发行的合资格汇丰信用卡或扣账卡 · Trip.com 新加坡 App · 2026-01-02 至 2026-12-31",
-      "summary": "新加坡汇丰持卡人在 Trip.com App 订指定酒店或机票满 S$500，可用码减 S$50。",
-      "validFrom": "2026-01-02",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://cardpromotions.hsbc.com.sg/travel-leisure/trip-com/",
-        "https://sg.trip.com/sale/w/16767/hsbc.html?locale=en-SG"
-      ],
-      "rules": [
-        "每周五 00:00（新加坡时间）发放限量券。酒店用 HSBCHTL50OFF，机票用 HSBCFLT50OFF，分别按单笔订单核算。登录新加坡版 App，以合资格汇丰卡付款并成功完成订单。",
-        "名额先到先得，优惠不能与其他优惠同用。改订会让原订单优惠失效，重新下单时以券是否仍可用为准。"
-      ]
-    },
-    {
-      "id": "web-overseas-boc-macau-taobao-trip-2026",
-      "webId": "boc-macau-taobao-trip-2026",
-      "url": "/activities/topics/travel-card-offers.html#boc-macau-taobao-trip-2026",
-      "title": "澳門中銀淘寶卡 · Trip.com 滿 HK$2,000 減機票 HK$200 或酒店 HK$250",
-      "institution": "澳門中銀 / Trip.com",
-      "region": "港澳往返指定航班及指定預付酒店 · 澳門發行中銀淘寶卡",
-      "summary": "澳門中銀淘寶卡持卡人在 Trip.com 香港站用碼訂機票或酒店，滿額即減。",
-      "validFrom": "2026-09-11",
-      "validTo": "2026-12-31",
-      "channel": "Trip.com 香港網站或 App",
-      "createdAt": "2026-11-20",
-      "distributionScope": "web_only",
-      "sources": [
-        "https://hk.trip.com/sale/w/hol4ekxlctwoybsh/2026bocmoffer.html?locale=zh-HK"
-      ],
-      "rules": [
-        "登入會員，以港幣直接刷澳門中銀淘寶卡。香港或澳門出發或抵達的指定機票，淨票價滿 HK$2,000 用 BOCMTBFLIGHT 減 HK$200，稅及燃油附加費不計門檻。指定預付酒店及房型含稅滿 HK$2,000，用 BOCMTBHOTEL 減 HK$250。",
-        "香港時間每週五 00:00 放額，機票 105 份、酒店 107 份，先用先得。每名 Trip.com 會員全期每個碼最多用 4 次。其他中銀卡、電子錢包和第三方支付不適用。",
-        "改訂須按機票或房型規則取消後重新預訂，原優惠失效。重新下單時需仍有可用名額，退款按原訂單及供應商條款處理。"
-      ]
-    },
-    {
-      "id": "web-overseas-mastercard-hk-mo-trip-2027",
-      "webId": "mastercard-hk-mo-trip-2027",
-      "url": "/activities/topics/travel-card-offers.html#mastercard-hk-mo-trip-2027",
-      "title": "香港澳门万事达卡 · Trip.com 指定机票或预付酒店满 HK$3,000 减 HK$100",
-      "institution": "香港澳门万事达卡",
-      "region": "香港或澳门发行的合资格万事达卡 · Trip.com 香港站 · 2026-10-12 至 2027-01-10",
-      "summary": "香港或澳门合资格万事达卡，Trip.com 指定机票或预付酒店满 HK$3,000 各减 HK$100。",
-      "validFrom": "2026-10-12",
-      "validTo": "2027-01-10",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://hk.trip.com/sale/w/qtb2r0nfiq4ao99a/hkmastercard26-27.html?locale=zh-HK&transparentBar=1&wkp=1"
-      ],
-      "rules": [
-        "登录香港站或香港版 App，机票用 MCFLIGHT，酒店用 MCHOTEL，以合资格万事达卡直接付港币。每周一 00:00（香港时间）补额，每类每周 175 份，每人每类整个活动最多用 4 次。",
-        "机票门槛按净票价计算，中国大陆境内航班不参加。酒店须预付，Apple Pay、Google Pay、第三方支付或 Trip Coins 不适用。改订须按平台规则重新核算优惠。"
-      ]
-    },
-    {
-      "id": "web-overseas-aeon-hk-godiva-christmas-points-2026",
-      "webId": "aeon-hk-godiva-christmas-points-2026",
-      "url": "/activities/topics/travel-card-offers.html#aeon-hk-godiva-christmas-points-2026",
-      "title": "香港 AEON 信用卡积分 · 26,500 分可换 GODIVA 圣诞巧克力礼盒",
-      "institution": "香港 AEON",
-      "region": "香港 AEON 积分计划持卡人 · 香港指定 GODIVA 门店",
-      "summary": "香港 AEON 持卡人用 26,500 分，或 5,000 分加 HK$90，可换两盒三颗装礼盒券。",
-      "validFrom": "2026-11-05",
-      "validTo": "2026-12-20",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.aeon.com.hk/tc/privilege/promotion-godiva-1126.html"
-      ],
-      "rules": [
-        "在 AEON HK App 或网上客户服务的积分专区兑换，补款用 AEON 信用卡。AEON Card JAL 和 WAKUWAKU 不参加积分计划。",
-        "兑换截至 12 月 20 日，领货截至 12 月 23 日。持 App「我的奖赏」里的电子券到指定 GODIVA 门店领取。礼券不可换现金或叠加其他优惠，指定礼盒缺货时可换同等价值商品。"
-      ]
-    },
-    {
-      "id": "web-overseas-dbs-hk-apple-flexi-110",
-      "webId": "dbs-hk-apple-flexi-110",
-      "url": "/activities/topics/travel-card-offers.html#dbs-hk-apple-flexi-110",
-      "title": "香港 DBS 信用卡 · Apple Store 合资格分期费用回赠最高 HK$110",
-      "institution": "香港 DBS 信用卡",
-      "region": "香港 DBS 指定信用卡 · 香港 Apple Store · 2026-09-01 至 2027-01-15",
-      "summary": "香港 DBS 指定主卡在 Apple Store 消费后用 App 办合资格分期，最高返 HK$110 费用。",
-      "validFrom": "2026-09-01",
-      "validTo": "2027-01-15",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.dbs.com.hk/personal/promotion/flexishopping-apple-2026Q3"
-      ],
-      "rules": [
-        "适用香港 Apple 门店、网店或 Apple Store App。单笔满 HK$500 可申请有一次性手续费的 6 或 12 期，按月收息的 18 至 60 期另有单笔 HK$2,000 门槛。DBS Live Fresh、商业卡及私人品牌卡除外。",
-        "只计活动期内首次成功申请涉及的最高单笔合资格交易，费用回赠最迟 2027 年 3 月 31 日入账。分期仍按银行批准的手续费或利率收费。"
       ]
     },
     {
@@ -939,6 +751,201 @@
       "rules": [
         "普通合资格卡的机票净价满 HK$1,800 减 HK$180，指定高铁、火车票、门票或体验各满 HK$400 减 HK$40。Prestige 信用卡专属档：指定机票或预付酒店净额各满 HK$2,500 减 HK$500。",
         "每月 1 日香港时间 00:00 至 00:30 更新优惠码，普通酒店、机票档分别限 700、650 份，Prestige 两档各限 80 份。登录香港站或香港版 App，领当月码并直接付港币。每人每月每项普通优惠至多用 2 次，Prestige 每项 1 次。酒店和机票最晚 2027 年 6 月 30 日入住或出发。部分航班、税费、Trip Coins 等不适用。"
+      ]
+    },
+    {
+      "id": "web-overseas-trip-visa-greater-china-2026",
+      "webId": "trip-visa-greater-china-2026",
+      "url": "/activities/topics/travel-card-offers.html#trip-visa-greater-china-2026",
+      "title": "Trip.com × Visa · 指定预付酒店 95 折，指定航班 98 折",
+      "institution": "Trip.com × Visa",
+      "region": "中国内地、港澳台发行的合资格 Visa 卡 · Trip.com 香港站",
+      "summary": "内地等地区发行的合资格 Visa 卡经香港站用码，指定酒店减 5%，指定机票减 2%。",
+      "validFrom": "2025-05-01",
+      "validTo": "2026-12-31",
+      "channel": "Trip.com 香港站／App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://hk.trip.com/sale/w/19658/visaapac.html?locale=zh-HK&allianceid=5291896&sid=172769241&curr=HKD",
+        "https://hk.trip.com/ask/questions/Trip.comVisa.html"
+      ],
+      "rules": [
+        "登录 Trip.com 会员，从指定活动页进入香港站，选择港币结账并用合资格 Visa 卡全额付款。指定预付酒店输入 VISAHKTRIPHTL，指定机票输入 VISAHKTRIPFLT。官网列明中国内地、中国香港、中国澳门及中国台湾发行的有效 Visa 卡可参加。",
+        "到店付款房型和部分航线不适用，机票折扣以符合条件的票面价格为准，税费和附加服务不计。每位会员活动期最多共用 5 次，限量，不能与 Trip.com 其他优惠同用。",
+        "已存至账户的券，在预订失败、取消或逾期未付款时按活动规则退回，有效期内可再用。房型和机票的取消收费分别按订单条款。"
+      ]
+    },
+    {
+      "id": "web-overseas-hsbc-tw-trip-2026",
+      "webId": "hsbc-tw-trip-2026",
+      "url": "/activities/topics/travel-card-offers.html#hsbc-tw-trip-2026",
+      "title": "台湾汇丰信用卡 · Trip.com 指定酒店最高 93 折，机票最高减 NT$400",
+      "institution": "台湾汇丰银行",
+      "region": "台湾汇丰信用卡 · Trip.com 台湾站",
+      "summary": "台湾汇丰信用卡订指定酒店最高减 7%，国际成人机票满 NT$10,000 起减。",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://shop.hsbc.com.tw/travel/trip/activity/T035?mid=1&store_id=T905000"
+      ],
+      "rules": [
+        "从台湾汇丰活动页进入 Trip.com 台湾站，登录并用台湾汇丰信用卡以新台币结账。酒店码 HSBCTW26H 基础减 5%，满 NT$10,000 减 6%，满 NT$15,000 减 7%。银行正式条款第 5 项说明折扣只抵指定预付房价，税及附加费不抵。活动页的门槛标示为含税酒店价格，实际入档以结账页为准。",
+        "机票码 HSBCTW26F 按成人净票价满 NT$10,000／13,000／16,000，分别减 NT$200／300／400。限指定国际航线。最迟 2027 年 1 月 15 日入住或出发；每单限一码，不能叠加。银行注明新台币支付仍属境外线上交易，须收取境外交易手续费。"
+      ]
+    },
+    {
+      "id": "web-overseas-bnu-mo-trip-2026",
+      "webId": "bnu-mo-trip-2026",
+      "url": "/activities/topics/travel-card-offers.html#bnu-mo-trip-2026",
+      "title": "澳门大西洋银行 · Trip.com 指定酒店 94 折，机票最高减 MOP 200",
+      "institution": "澳门大西洋银行（BNU）",
+      "region": "澳门大西洋银行借记卡或信用卡 · Trip.com 香港站",
+      "summary": "澳门大西洋银行卡订指定预付酒店享 94 折，国际成人机票满 MOP 4,000 起减。",
+      "validFrom": "2026-01-19",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.bnu.com.mo/zh-hant/personal/credit-debit-cards/bnu-trip.com",
+        "https://www.bnu.com.mo/Newsletters/Documents/20260116-CNY-Trip.com-Offer/TC_CN.pdf"
+      ],
+      "rules": [
+        "从银行活动页进入 Trip.com，地区设香港，币种选澳门元（MOP），语言用繁体中文或英文。指定预付房费输入 BNU26H 立减 6%。指定国际成人机票输入 BNU26F，票面满 MOP 4,000 减 100，满 MOP 8,000 减 200。税费和附加费不计。",
+        "酒店入住或机票出发须在 2027 年 1 月 15 日前（含）。每个 Trip.com 账户每个码最多用 10 次，单笔限一码，按名额先到先得，不与其他优惠或 Trip Coins 同享。取消后优惠码可退回，活动期内可再次使用。"
+      ]
+    },
+    {
+      "id": "web-overseas-hsbc-sg-travelone-trip",
+      "webId": "hsbc-sg-travelone-trip",
+      "url": "/activities/topics/travel-card-offers.html#hsbc-sg-travelone-trip",
+      "title": "新加坡汇丰 TravelOne 信用卡 · Trip.com 周四机票满 S$1,000 减 S$120",
+      "institution": "新加坡汇丰 TravelOne 信用卡",
+      "region": "Trip.com 新加坡站（新加坡发行指定卡） · 2026-01-15 至 2026-12-31",
+      "summary": "新加坡汇丰 TravelOne 卡持卡人周四在 Trip.com 新加坡 App 订指定机票满千减 120 新元。",
+      "validFrom": "2026-01-15",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.hsbc.com.sg/card-promotions/travel-leisure/trip-com-3/",
+        "https://sg.trip.com/sale/w/16781/hsbc-thursday.html"
+      ],
+      "rules": [
+        "每周四新加坡时间 12:00 起开放。满 S$1,000 的合资格机票预订可减 S$120，名额按完成结账的先后分配。",
+        "从 Trip.com 新加坡 App 查看当周优惠码和适用航班，付款选新加坡发行的 HSBC TravelOne 信用卡。不能同享其他优惠。"
+      ]
+    },
+    {
+      "id": "web-overseas-hsbc-my-visa-trip-2026",
+      "webId": "hsbc-my-visa-trip-2026",
+      "url": "/activities/topics/travel-card-offers.html#hsbc-my-visa-trip-2026",
+      "title": "马来西亚汇丰 Visa 信用卡 · Trip.com 酒店减 8%、机票减 3%",
+      "institution": "马来西亚汇丰 Visa 信用卡",
+      "region": "马来西亚汇丰及 HSBC Amanah Visa 信用卡 · Trip.com 马来西亚站 · 2025-05-01 至 2026-12-31",
+      "summary": "马来西亚汇丰指定 Visa 卡从 Trip.com 专页订房或订机票，用对应码可减 8% 或 3%。",
+      "validFrom": "2025-05-01",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://sp.hsbc.com.my/offers/1775/trip-com-x-visa"
+      ],
+      "rules": [
+        "合资格酒店用 VISAAPACHTL，按含税费的合资格金额减 8%。合资格机票用 VISAAPACFLT，按税费前票价减 3%。从银行所列马来西亚站入口进入，登录 Trip.com，选马币并直接刷指定 Visa 卡。",
+        "每名合资格会员活动期最多用 5 次，先用先得，不能同享其他优惠。部分航司或产品不参加，实际适用条件及结账折扣以活动页为准。"
+      ]
+    },
+    {
+      "id": "web-overseas-hang-seng-hk-visa-trip-q4-2026",
+      "webId": "hang-seng-hk-visa-trip-q4-2026",
+      "url": "/activities/topics/travel-card-offers.html#hang-seng-hk-visa-trip-q4-2026",
+      "title": "香港恒生 Visa 信用卡 · Trip.com 指定酒店或机票满 HK$2,000 减 HK$180",
+      "institution": "香港恒生 Visa 信用卡",
+      "region": "香港恒生合资格 Visa 信用卡 · Trip.com 香港站 · 2026-11-11 至 2027-01-05",
+      "summary": "香港恒生 Visa 持卡人经 Trip.com 香港活动页用码，指定酒店或机票满两千港元减 180 港元。",
+      "validFrom": "2026-11-11",
+      "validTo": "2027-01-05",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://hk.trip.com/sale/w/whms9rsweo9que4x/hase2026-q4.html?locale=en-HK&transparentBar=1&wkp=1"
+      ],
+      "rules": [
+        "先登录香港站，在活动页领对应优惠码，以港币直接刷卡。每周三 00:00（香港时间）更新，酒店每周 700 份，机票每周 300 份。另有合资格机加酒满 HK$2,000 减 HK$200，每周 230 份。",
+        "指定旅行团满 HK$4,000 减 HK$200 或满 HK$8,000 减 HK$400，指定邮轮满 HK$4,000 减 HK$200，各档每周 15 份。商业卡、美元 Visa 金卡等除外，电子钱包、Trip Coins 及第三方推广渠道不适用。"
+      ]
+    },
+    {
+      "id": "web-overseas-hsbc-sg-trip-friday-2026",
+      "webId": "hsbc-sg-trip-friday-2026",
+      "url": "/activities/topics/travel-card-offers.html#hsbc-sg-trip-friday-2026",
+      "title": "新加坡汇丰卡 · Trip.com 周五指定机票或酒店满 S$500 减 S$50",
+      "institution": "新加坡汇丰卡",
+      "region": "新加坡发行的合资格汇丰信用卡或扣账卡 · Trip.com 新加坡 App · 2026-01-02 至 2026-12-31",
+      "summary": "新加坡汇丰持卡人在 Trip.com App 订指定酒店或机票满 S$500，可用码减 S$50。",
+      "validFrom": "2026-01-02",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://cardpromotions.hsbc.com.sg/travel-leisure/trip-com/",
+        "https://sg.trip.com/sale/w/16767/hsbc.html?locale=en-SG"
+      ],
+      "rules": [
+        "每周五 00:00（新加坡时间）发放限量券。酒店用 HSBCHTL50OFF，机票用 HSBCFLT50OFF，分别按单笔订单核算。登录新加坡版 App，以合资格汇丰卡付款并成功完成订单。",
+        "名额先到先得，优惠不能与其他优惠同用。改订会让原订单优惠失效，重新下单时以券是否仍可用为准。"
+      ]
+    },
+    {
+      "id": "web-overseas-boc-macau-taobao-trip-2026",
+      "webId": "boc-macau-taobao-trip-2026",
+      "url": "/activities/topics/travel-card-offers.html#boc-macau-taobao-trip-2026",
+      "title": "澳門中銀淘寶卡 · Trip.com 滿 HK$2,000 減機票 HK$200 或酒店 HK$250",
+      "institution": "澳門中銀 / Trip.com",
+      "region": "港澳往返指定航班及指定預付酒店 · 澳門發行中銀淘寶卡",
+      "summary": "澳門中銀淘寶卡持卡人在 Trip.com 香港站用碼訂機票或酒店，滿額即減。",
+      "validFrom": "2026-09-11",
+      "validTo": "2026-12-31",
+      "channel": "Trip.com 香港網站或 App",
+      "createdAt": "2026-11-20",
+      "distributionScope": "web_only",
+      "sources": [
+        "https://hk.trip.com/sale/w/hol4ekxlctwoybsh/2026bocmoffer.html?locale=zh-HK"
+      ],
+      "rules": [
+        "登入會員，以港幣直接刷澳門中銀淘寶卡。香港或澳門出發或抵達的指定機票，淨票價滿 HK$2,000 用 BOCMTBFLIGHT 減 HK$200，稅及燃油附加費不計門檻。指定預付酒店及房型含稅滿 HK$2,000，用 BOCMTBHOTEL 減 HK$250。",
+        "香港時間每週五 00:00 放額，機票 105 份、酒店 107 份，先用先得。每名 Trip.com 會員全期每個碼最多用 4 次。其他中銀卡、電子錢包和第三方支付不適用。",
+        "改訂須按機票或房型規則取消後重新預訂，原優惠失效。重新下單時需仍有可用名額，退款按原訂單及供應商條款處理。"
+      ]
+    },
+    {
+      "id": "web-overseas-mastercard-hk-mo-trip-2027",
+      "webId": "mastercard-hk-mo-trip-2027",
+      "url": "/activities/topics/travel-card-offers.html#mastercard-hk-mo-trip-2027",
+      "title": "香港澳门万事达卡 · Trip.com 指定机票或预付酒店满 HK$3,000 减 HK$100",
+      "institution": "香港澳门万事达卡",
+      "region": "香港或澳门发行的合资格万事达卡 · Trip.com 香港站 · 2026-10-12 至 2027-01-10",
+      "summary": "香港或澳门合资格万事达卡，Trip.com 指定机票或预付酒店满 HK$3,000 各减 HK$100。",
+      "validFrom": "2026-10-12",
+      "validTo": "2027-01-10",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://hk.trip.com/sale/w/qtb2r0nfiq4ao99a/hkmastercard26-27.html?locale=zh-HK&transparentBar=1&wkp=1"
+      ],
+      "rules": [
+        "登录香港站或香港版 App，机票用 MCFLIGHT，酒店用 MCHOTEL，以合资格万事达卡直接付港币。每周一 00:00（香港时间）补额，每类每周 175 份，每人每类整个活动最多用 4 次。",
+        "机票门槛按净票价计算，中国大陆境内航班不参加。酒店须预付，Apple Pay、Google Pay、第三方支付或 Trip Coins 不适用。改订须按平台规则重新核算优惠。"
       ]
     },
     {
