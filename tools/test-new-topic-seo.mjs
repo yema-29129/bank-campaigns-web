@@ -24,7 +24,7 @@ const topics = [
     url: `${SITE}/activities/topics/travel-card-offers.html`,
     countPattern: /<li class="detail-section"/g,
     expectedCount: 47,
-    lastmod: "2026-11-23",
+    lastmod: "2026-12-15",
   },
 ];
 

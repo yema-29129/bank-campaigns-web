@@ -80,14 +80,14 @@ MANUAL_TOPICS = (
         "slug": "payment-limits",
         "h1": "银行卡支付限额与付款失败查询",
         "desc": "查农行、工行、邮储、中行、交行、招行在微信、支付宝、拼多多、抖音、京东与美团的支付限额及风控受限解除路径，核对借记卡与信用卡单笔单日额度。",
-        "lastmod": "2026-11-22",
+        "lastmod": "2026-12-15",
         "group": "payment",
     },
     {
         "slug": "travel-card-offers",
         "h1": "海外旅行、订房与信用卡优惠",
         "desc": "查 Agoda Mastercard 万事达 88 折、WeWa 86 折、香港汇丰 HSBC Trip.com 信用卡优惠码、AEON 信用卡积分兑换与 Apple Pay 绑卡回赠，核对发卡地与截止日期。",
-        "lastmod": "2026-11-23",
+        "lastmod": "2026-12-15",
         "group": "card",
     },
     {
@@ -507,6 +507,17 @@ def build_search_title(entry, bank_short, bank_aliases, primary_benefit):
     title = re.sub(r"信用卡信用卡", "信用卡", title)
     title = clean_line(title).strip("：:|- ")
 
+    full_body = f'{entry.get("desc", "")} {entry.get("awardDesc", "")} {entry.get("pathDesc", "")}'
+    if "易思汇" in full_body and "易思汇" not in title and re.search(r"留学|学费", title):
+        for source, replacement in (
+            ("境外线上交学费", "易思汇留学交学费"),
+            ("境外留学", "易思汇留学"),
+            ("留学", "易思汇留学"),
+        ):
+            if source in title:
+                title = title.replace(source, replacement, 1)
+                break
+
     has_offer_language = bool(re.search(
         r"活动|优惠|優惠|立减|满减|减|減|返现|返現|返|回赠|回贈|红包|消费券|刷卡金|积分|抽|赢|折扣|低至|折|半价|特卖|特价|免费|免|送|領|领|赠|贈|券|礼|禮",
         title,
@@ -627,7 +638,11 @@ def build_search_intent_keywords(entry, combined, bank_short, card_label, benefi
         if value and value not in phrases:
             phrases.append(value)
 
+    full_text = f'{combined} {entry.get("awardDesc", "")} {entry.get("pathDesc", "")}'
     for pattern, values in (
+        (r"易思汇", ("易思汇留学缴费优惠规则", "易思汇优惠次数限制", "易思汇报名方式")),
+        (r"飞汇|Flywire", ("飞汇Flywire留学缴费优惠", "Flywire学费支付优惠", "飞汇报名方式")),
+        (r"mc1percentrebate", ("mc1percentrebate", "Mastercard 1%海外回贈")),
         (r"海淘", ("海淘优惠", "信用卡海淘返现")),
         (r"境外|海外|出境", ("境外消费返现", "出境游信用卡优惠")),
         (r"Apple\s*Pay", ("Apple Pay优惠", "Apple Pay返现")),
@@ -658,7 +673,7 @@ def build_search_intent_keywords(entry, combined, bank_short, card_label, benefi
         (r"华夏银行|华夏信用卡|华夏优享", ("华夏银行信用卡优惠", "办理华夏银行信用卡福利")),
         (r"广州银行", ("广州银行信用卡", "广银信用卡优惠")),
     ):
-        if re.search(pattern, combined, re.I):
+        if re.search(pattern, full_text, re.I):
             for value in values:
                 add(value)
 
@@ -2220,11 +2235,9 @@ def topics_index_page(topic_stats, active_total, generated_on):
 
 
 def directory(entries, generated_on):
-    page_title = f"{generated_on.year}年{generated_on.month}月银行卡立减活动汇总：按行筛选｜羊毛助手"
-    summary = (
-        f"浏览羊毛助手·羊毛线报活动站核验整理的 {len(entries)} 项当前有效银行及支付优惠活动，涵盖微信立减金、云闪付消费券、支付宝红包、数币红包与信用卡境外返现，附活动时间、领取入口与详细规则。"
-    )
-    keywords = "银行优惠活动目录,2026银行羊毛大全,微信立减金目录,信用卡返现汇总,云闪付满减,羊毛助手·羊毛线报活动站,羊毛助手"
+    page_title = f"{generated_on.year}年{generated_on.month}月银行卡立减活动：微信立减金每日领｜羊毛助手"
+    summary = f"2026年{generated_on.month}月最新银行卡立减活动清单（共 {len(entries)} 项当前有效）：每日核验更新工行、建行、农行、中行、招行、邮储等微信立减金、云闪付消费券、支付宝红包、数币红包与信用卡消费返现领取入口及限次规则。"
+    keywords = "银行卡立减活动,立减金最新活动,银行优惠活动目录,2026银行羊毛大全,微信立减金目录,信用卡返现汇总,云闪付满减,羊毛助手·羊毛线报活动站,羊毛助手"
     cards = "\n".join(directory_card(entry) for entry in entries)
     body = f"""  <main class="info-shell">
     <section class="info-card">
