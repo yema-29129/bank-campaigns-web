@@ -1,6 +1,36 @@
 {
   "activities": [
     {
+      "id": "3352",
+      "lastmod": "2026-12-15",
+      "validTo": "2027-02-28",
+      "status": "current"
+    },
+    {
+      "id": "3351",
+      "lastmod": "2026-12-15",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3350",
+      "lastmod": "2026-12-15",
+      "validTo": "2027-02-28",
+      "status": "current"
+    },
+    {
+      "id": "3349",
+      "lastmod": "2026-12-15",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3348",
+      "lastmod": "2026-12-15",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
       "id": "3347",
       "lastmod": "2026-12-14",
       "validTo": "2026-12-31",
