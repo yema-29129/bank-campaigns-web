@@ -155,7 +155,7 @@ def sitemap_xml(root, entries):
     sitemap = ET.Element("urlset", xmlns=NS[1:-1])
     core = sorted(p for p in root.glob("*.html") if not p.name.startswith("._"))
     activity = root / "activities"
-    paths = [*core, activity / "index.html", *sorted(p for p in (activity / "topics").glob("*.html") if not p.name.startswith("._")),
+    paths = [*core, activity / "index.html", *sorted(activity.glob("page-[0-9]*.html")), *sorted(p for p in (activity / "topics").glob("*.html") if not p.name.startswith("._")),
              *(activity / f"{activity_id}.html" for activity_id in sorted(entries, key=int))]
     for path in paths:
         html = path.read_text()

@@ -1199,23 +1199,43 @@ def build_faq_items(entry):
     return [(q1, a1), (q2, a2), (q3, a3)]
 
 
-def pick_related(entry, active_entries, limit=6):
-    same_bank = []
-    same_channel = []
-    my_id = entry["id"]
-    my_bank = entry["seo"]["bank_short"]
-    channel_tokens = re.split(r"[,，、／/]", entry["channel"])
-    channels = {channel.strip() for channel in channel_tokens if channel.strip()}
-    for cand in active_entries:
-        if cand["id"] == my_id or cand["status"] != "current":
+def related_keys(entry):
+    yield ("bank", entry["seo"]["bank_short"])
+    for token in re.split(r"[,，、／/]", entry["channel"]):
+        if token.strip():
+            yield ("channel", token.strip())
+
+
+def related_index(entries):
+    # Keep each current offer reachable from its neighbours even after new arrivals.
+    groups = {}
+    for item in entries:
+        for key in set(related_keys(item)):
+            groups.setdefault(key, []).append(item)
+    return {key: (items, {e["id"]: i for i, e in enumerate(items)})
+            for key, items in groups.items()}
+
+
+def pick_related(entry, groups, limit=6):
+    found = {}
+    lanes = []
+    for key in dict.fromkeys(related_keys(entry)):
+        if key not in groups:
             continue
-        if cand["seo"]["bank_short"] == my_bank:
-            same_bank.append(cand)
-        elif channels.intersection(part.strip() for part in re.split(r"[,，、／/]", cand["channel"])):
-            same_channel.append(cand)
-        if len(same_bank) >= limit:
-            break
-    return (same_bank + same_channel)[:limit]
+        items, positions = groups[key]
+        start = positions.get(entry["id"], -1)
+        lanes.append([items[(start + n) % len(items)]
+                      for n in range(1, min(len(items), limit) + 1)])
+    # Reserve space for both institution and payment method, without self links.
+    for offset in range(limit):
+        for lane in lanes:
+            if offset < len(lane):
+                item = lane[offset]
+                if item["id"] != entry["id"]:
+                    found[item["id"]] = item
+                    if len(found) == limit:
+                        return list(found.values())
+    return list(found.values())
 
 
 def matching_topics_for_entry(entry):
@@ -1427,7 +1447,7 @@ def render_source_item(src):
     return f'                <li><a class="detail-link" href="{escape(src)}" rel="nofollow noopener">查看活动来源（{host}）</a></li>'
 
 
-def detail(entry, active_entries, page_published=None):
+def detail(entry, groups, page_published=None):
     seo = entry["seo"]
     title = seo["search_title"]
     activity_id = entry["id"]
@@ -1578,7 +1598,7 @@ def detail(entry, active_entries, page_published=None):
                 <p class="seo-card-meta">注：若参加本页银行指定联名立减，请按上方「参与方式」从银行指定专属入口下单；本栏通用工具含品牌合作推广链接，不增加您的预订价格（详见<a class="detail-link" href="/disclaimer.html">免责与合作披露</a>）。</p>
               </section>"""
 
-    related = pick_related(entry, active_entries, limit=6)
+    related = pick_related(entry, groups, limit=6)
     related_html = ""
     topic_links = " · ".join(
         f'<a href="/activities/topics/{item["slug"]}.html">{escape(item["short"])}优惠</a>'
@@ -2294,26 +2314,45 @@ def topics_index_page(topic_stats, active_total, generated_on):
     return document(page_title, summary, TOPICS_URL, "CollectionPage", body, lastmod=generated_on.isoformat(), keywords=keywords)
 
 
-def directory(entries, generated_on):
-    page_title = f"{generated_on.year}年{generated_on.month}月银行卡立减活动：微信立减金每日领｜羊毛助手"
-    summary = f"2026年{generated_on.month}月最新银行卡立减活动清单（共 {len(entries)} 项当前有效）：每日核验更新工行、建行、农行、中行、招行、邮储等微信立减金、云闪付消费券、支付宝红包、数币红包与信用卡消费返现领取入口及限次规则。"
-    keywords = "银行卡立减活动,立减金最新活动,银行优惠活动目录,2026银行羊毛大全,微信立减金目录,信用卡返现汇总,云闪付满减,羊毛助手·羊毛线报活动站,羊毛助手"
-    cards = "\n".join(directory_card(entry) for entry in entries)
+DIRECTORY_SIZE = 100
+
+
+def directory(entries, generated_on, number=1):
+    count = max(1, (len(entries) + DIRECTORY_SIZE - 1) // DIRECTORY_SIZE)
+    def href(n):
+        return "/activities/" if n == 1 else f"/activities/page-{n}.html"
+
+    first = (number - 1) * DIRECTORY_SIZE
+    batch = entries[first:first + DIRECTORY_SIZE]
+    heading = f"{generated_on.year}年{generated_on.month}月银行优惠活动目录"
+    if number > 1:
+        heading += f" · 第{number}页"
+    page_title = heading + "｜羊毛助手"
+    summary = f"共 {len(entries)} 项有效优惠，本页展示第 {first + 1 if batch else 0} 至 {first + len(batch)} 项。查看银行、消费地区、支付方式、活动期限和领取条件。"
+    cards = "\n".join(directory_card(entry) for entry in batch)
+    links = " · ".join(
+        f'<strong aria-current="page">{n}</strong>' if n == number else
+        f'<a href="{href(n)}" aria-label="第{n}页">{n}</a>'
+        for n in range(1, count + 1))
+    nav = f'<nav aria-label="活动目录分页" style="line-height:2.5">第 {number}/{count} 页　{links}</nav>'
+    archive = '<p><a href="/activities/archive.html" rel="nofollow">查看历史活动归档</a></p>' if number == 1 else ""
     body = f"""  <main class="info-shell">
     <section class="info-card">
-      <h1>2026当前有效银行优惠活动总目录</h1>
+      <h1>{heading}</h1>
       <p>{escape(summary)}</p>
       <p>共 {len(entries)} 项有效活动（更新于 {generated_on.isoformat()}）。活动名额、参与资格与有效期以所属机构官方公告为准。</p>
       <h2>按银行与支付方式专题快速查找</h2>
       {topic_hub_nav_markup()}
       <p><a href="/">返回首页使用多维筛选器</a> · <a href="/activities/topics/">查看全部{len(TOPIC_SPECS)}个专题汇总页</a></p>
+      {nav}
       <ul class="activity-directory">
 {cards}
       </ul>
-      <p><a href="/activities/archive.html" rel="nofollow">查看历史活动归档</a></p>
+      {nav}
+      {archive}
     </section>
   </main>"""
-    return document(page_title, summary, DIRECTORY, "CollectionPage", body, lastmod=generated_on.isoformat(), keywords=keywords)
+    return document(page_title, summary, SITE + href(number), "CollectionPage", body, lastmod=generated_on.isoformat())
 
 
 def directory_card(entry):
@@ -2496,8 +2535,9 @@ def main():
             entry["pagePublished"] = old["pagePublished"]
             entry["lastmod"] = max(entry["lastmod"], entry["pagePublished"])
     published = dict(selected)
+    groups = related_index(current)
     pages = {
-        entry["id"]: detail(entry, current, page_published=entry.get("pagePublished"))
+        entry["id"]: detail(entry, groups, page_published=entry.get("pagePublished"))
         for entry in selected.values()
     }
     for old in previous:
@@ -2570,6 +2610,12 @@ def main():
     write_if_changed(TOPICS_OUTPUT / "index.html", topics_home_html)
 
     write_if_changed(OUTPUT / "index.html", directory_html)
+    count = (len(current) + DIRECTORY_SIZE - 1) // DIRECTORY_SIZE
+    for number in range(2, count + 1):
+        write_if_changed(OUTPUT / f"page-{number}.html", directory(current, args.as_of, number))
+    for path in OUTPUT.glob("page-*.html"):
+        if re.fullmatch(r"page-[0-9]+", path.stem) and int(path.stem[5:]) > count:
+            path.unlink()
     write_if_changed(OUTPUT / "archive.html", archive_html)
     write_if_changed(OUTPUT / "feed.json", feed_json)
     write_if_changed(
