@@ -1,5 +1,15 @@
 {
   "categories": {
+    "3542": "macau",
+    "2291": "macau",
+    "2269": "macau",
+    "2247": "macau",
+    "2217": "macau",
+    "1767": "macau",
+    "864": "macau",
+    "267": "macau",
+    "106": "macau",
+    "web-overseas-bea-hk-jcb-contactless-10pct-2027": "macau",
     "3466": "travel",
     "3464": "travel",
     "3461": "travel",
@@ -305,15 +315,6 @@
     "2303": "shopping",
     "952": "shopping",
     "213": "shopping",
-    "2291": "macau",
-    "2269": "macau",
-    "2247": "macau",
-    "2217": "macau",
-    "1767": "macau",
-    "864": "macau",
-    "267": "macau",
-    "106": "macau",
-    "web-overseas-bea-hk-jcb-contactless-10pct-2027": "macau",
     "2095": "hong-kong",
     "2094": "hong-kong",
     "2048": "hong-kong",
@@ -332,6 +333,28 @@
     "224": "shopping"
   },
   "websiteOffers": [
+    {
+      "id": "web-overseas-bea-hk-jcb-contactless-10pct-2027",
+      "webId": "bea-hk-jcb-contactless-10pct-2027",
+      "url": "/activities/topics/travel-card-offers.html#bea-hk-jcb-contactless-10pct-2027",
+      "title": "香港东亚银行 JCB 白金卡 · 港澳实体店非接触式付款满 HK$500 回赠 10%",
+      "institution": "香港东亚银行 JCB 白金卡",
+      "region": "香港东亚银行 JCB 非接触式白金卡 · 香港及澳门实体店 · 2026-10-15 至 2027-03-31",
+      "summary": "主卡在 BEA Mall 登记后，港澳合资格非接触付款每月满 HK$500 可获 10% 现金回赠。",
+      "validFrom": "2026-10-15",
+      "validTo": "2027-03-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.hkbea.com/pdf/Usage/JCB/jcbspend-tnc-tc.pdf",
+        "https://www.hkbea.com/html/tc/bea-credit-card-rewards-and-spending-offer-jcbspend.html"
+      ],
+      "rules": [
+        "限最先成功登记的 5,000 名主卡持卡人，从成功登记所在阶段起计。香港实体店用港币、澳门实体店用澳门元，均须符合非接触式付款要求。每个独立账户每月最多返 HK$100，每阶段最多返 HK$300，全期上限 HK$600。",
+        "首阶段至 2026 年 12 月 31 日，次阶段为 2027 年 1 月 1 日至 3 月 31 日。回赠分别最迟于 2027 年 3 月 31 日、6 月 30 日入账。电子钱包、八达通充值、退款等不计。"
+      ]
+    },
     {
       "id": "web-overseas-fasola-narita-unionpay-preorder-2027",
       "webId": "fasola-narita-unionpay-preorder-2027",
@@ -1017,28 +1040,6 @@
         "指定錢包包括澳門 MPay、GCash、Kakao Pay、MoMo、OCBC、Toss Pay、Touch ’n Go eWallet 及 TrueMoney。付款前用錢包掃活動碼領券，OCBC 請從 OCBC Cross Border 領取。使用領券的同一錢包在指定實體門店付款。",
         "每人活動期可領用一次，沒有指定消費門檻，單筆最多扣 HK$100。券發出後 7 日有效，並須於活動期內用完。名額由合作錢包共用，先到先得，實際抵扣以付款頁為準。",
         "一般不可與其他優惠同用。全額或部分退款只退實際付款額，券不補發。涉及換匯時以錢包收據為準。"
-      ]
-    },
-    {
-      "id": "web-overseas-bea-hk-jcb-contactless-10pct-2027",
-      "webId": "bea-hk-jcb-contactless-10pct-2027",
-      "url": "/activities/topics/travel-card-offers.html#bea-hk-jcb-contactless-10pct-2027",
-      "title": "香港东亚银行 JCB 白金卡 · 港澳实体店非接触式付款满 HK$500 回赠 10%",
-      "institution": "香港东亚银行 JCB 白金卡",
-      "region": "香港东亚银行 JCB 非接触式白金卡 · 香港及澳门实体店 · 2026-10-15 至 2027-03-31",
-      "summary": "主卡在 BEA Mall 登记后，港澳合资格非接触付款每月满 HK$500 可获 10% 现金回赠。",
-      "validFrom": "2026-10-15",
-      "validTo": "2027-03-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.hkbea.com/pdf/Usage/JCB/jcbspend-tnc-tc.pdf",
-        "https://www.hkbea.com/html/tc/bea-credit-card-rewards-and-spending-offer-jcbspend.html"
-      ],
-      "rules": [
-        "限最先成功登记的 5,000 名主卡持卡人，从成功登记所在阶段起计。香港实体店用港币、澳门实体店用澳门元，均须符合非接触式付款要求。每个独立账户每月最多返 HK$100，每阶段最多返 HK$300，全期上限 HK$600。",
-        "首阶段至 2026 年 12 月 31 日，次阶段为 2027 年 1 月 1 日至 3 月 31 日。回赠分别最迟于 2027 年 3 月 31 日、6 月 30 日入账。电子钱包、八达通充值、退款等不计。"
       ]
     },
     {
