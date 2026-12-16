@@ -856,7 +856,10 @@ def parse_entry(activity_id, row, as_of):
     if start > end or published_on > as_of or lastmod > as_of:
         raise ValueError("Inconsistent activity dates.")
 
+    related_coupons = extract_explicit_coupon_ids(row)
     entry = {key: normalize_brand(str(row.get(key) or "").strip()) for key in TEXT_FIELDS}
+    entry["awardDesc"] = strip_coupon_jump_block(entry["awardDesc"])
+    entry["pathDesc"] = strip_coupon_jump_block(entry["pathDesc"])
     if not all(entry[key] for key in REQUIRED_FIELDS):
         raise ValueError("Incomplete public activity information.")
     if not entry["awardDesc"]:
@@ -891,6 +894,7 @@ def parse_entry(activity_id, row, as_of):
         sources=sources,
         status=status,
         isCredit=bool(row.get("isCredit")),
+        relatedCoupons=related_coupons,
     )
     entry["seo"] = extract_seo_meta(entry)
     return entry
@@ -1260,6 +1264,47 @@ JTK_OVERSEAS_RE = re.compile(
     re.I,
 )
 
+def _load_jtk_cps_key_map():
+    source = (Path(__file__).resolve().parents[1] / "assets" / "jutuike-partner.js").read_text(encoding="utf-8")
+    pairs = re.findall(r"\b([a-z][a-z0-9_]*):M\('([^']*)','(https://[^']+)'\)", source)
+    result = {key: (label, url) for key, label, url in pairs}
+    scenic_labels = {"scenic_bj_zoo":"去买北京野生动物园及特惠景区门票 ↗","scenic_sh_ocean":"去买上海长风海洋世界及特惠门票 ↗","scenic_gz_tower":"去买广州塔及热门景区特惠门票 ↗","scenic_gz_pearl":"去买珠江夜游及热门景区特惠票 ↗","scenic_sz_folk":"去买深圳锦绣中华及景区特惠门票 ↗","scenic_sz_diwang":"去买深圳地王观光及景区特惠门票 ↗","scenic_cd_happy":"去买成都欢乐谷及乐园特惠门票 ↗","scenic_cd_polar":"去买成都极地海洋公园特惠门票 ↗","scenic_sy_wuzhizhou":"去买三亚蜈支洲岛及景区特惠门票 ↗","scenic_sy_yalong":"去买亚龙湾热带天堂特惠门票 ↗","scenic_hz_tianmu":"去买杭州天目大峡谷及景区特惠门票 ↗","scenic_xa_qinling":"去买西安秦岭欢乐世界特惠门票 ↗"}
+    result.update({key: (label, "https://a.feizhu.com/3Sg31h") for key, label in scenic_labels.items()})
+    return result
+
+JTK_CPS_KEY_MAP = _load_jtk_cps_key_map()
+JTK_CPS_NAME_FALLBACK = {"特惠门票":"scenic_tickets_promotion","飞猪门票":"fliggy_tickets","美团团购":"meituan_tuangou","同程内部价":"tongcheng_internal_hotel","美团酒店":"hotel_distribution","美团外卖":"meituan_waimai","飞猪天天特惠":"fliggy_daily_hotel","天天特惠":"fliggy_daily_hotel","美团闪购":"meituan_shangou","滴滴打车":"didi_taxi","特惠电影票":"movie_tickets","拼多多领券":"pdd_coupon_center","拼多多秒杀":"pdd_flash_sale","京东外卖":"jd_waimai","饿了么":"eleme_waimai","京东团购":"jd_tuangou","瑞幸咖啡":"luckin_coffee","大牌饮品券":"meituan_drinks_hub","京东冰饮":"jd_drinks","滴滴订房":"didi_hotel","奈雪的茶":"nayuki_tea","喜茶点餐":"heytea_order","花小猪打车":"huaxiaozhu_taxi","肯德基点餐":"kfc_order","飞猪民宿特惠":"fliggy_homestay","民宿特惠":"fliggy_homestay","星巴克点餐":"starbucks_order","滴滴代驾":"didi_daijia","百果园水果":"pagoda_fruit","美团屈臣氏":"meituan_watsons","汉堡王点餐":"burgerking_order","必胜客点餐":"pizzahut_order"}
+
+def _coupon_ids_from_text(value):
+    raw = str(value or "").replace("\r\n", "\n").replace("\r", "\n")
+    chunks = re.findall(r"(?:^|\n)\s*【关联领券跳转】([\s\S]*?)(?=\n\s*【|\Z)", raw)
+    chunks.extend(re.findall(r"(?m)^\s*关联领券[：:]\s*(.+)$", raw))
+    if "关联领券" in raw or re.search(r"\([a-z0-9_]+\)", raw, re.I) or re.fullmatch(r"[a-z0-9_,\s，、;；]+", raw.strip(), re.I) or raw.strip() in JTK_CPS_NAME_FALLBACK: chunks.append(raw)
+    out = []
+    for token in re.split(r"[,，、；;\s]+", "、".join(chunks)):
+        token = re.sub(r"^关联领券[：:]", "", token).strip()
+        match = re.search(r"\(([a-z0-9_]+)\)", token, re.I)
+        key = match.group(1).lower() if match else token.lower()
+        name = re.sub(r"\([a-z0-9_]+\)", "", token, flags=re.I).strip()
+        if key not in JTK_CPS_KEY_MAP: key = JTK_CPS_NAME_FALLBACK.get(name, "")
+        if key in JTK_CPS_KEY_MAP and key not in out: out.append(key)
+    return out
+
+def extract_explicit_coupon_ids(raw_or_entry):
+    entry = raw_or_entry if isinstance(raw_or_entry, dict) else {"awardDesc": raw_or_entry}
+    values = entry.get("relatedCoupons") or []
+    if not isinstance(values, list): values = re.split(r"[,，、;；\s]+", str(values))
+    out = []
+    for value in [*values, entry.get("awardDesc") or entry.get("award_desc") or entry.get("offer") or "", entry.get("pathDesc") or entry.get("participation") or ""]:
+        for key in _coupon_ids_from_text(value):
+            if key not in out: out.append(key)
+    return out[:4]
+
+def strip_coupon_jump_block(text):
+    clean = re.sub(r"(?:^|\n)\s*【关联领券跳转】[\s\S]*?(?=\n\s*【|\Z)", "", str(text or ""))
+    clean = re.sub(r"(?m)^\s*关联领券[：:][^\n]*\n?", "", clean)
+    return re.sub(r"\n{3,}", "\n\n", clean).strip()
+
 JTK_RULES = (
     ("watsons", re.compile(r"屈臣氏"), False, (), (("领屈臣氏美团闪购官方红包 ↗", "https://dpurl.cn/4RBDQ7Lz"),)),
     ("coffee_tea", re.compile(r"瑞幸|库迪|星巴克|喜茶|奈雪|霸王茶姬|古茗|茶百道|蜜雪冰城"), True, (), (
@@ -1277,7 +1322,9 @@ JTK_RULES = (
         ("先领美团外卖红包神券 ↗", "https://dpurl.cn/XbWlvzWz"),
         ("美团外卖叠叠券会场 ↗", "https://kurl04.cn/t9v3VS"),
     )),
-    ("dianping", re.compile(r"大众点评|美团团购|美团到店"), True, (), (("领美团到店餐饮团购1折起神券 ↗", "https://dpurl.cn/4eDhTsuz"),)),
+    ("dianping", re.compile(r"大众点评|美团团购|美团到店|米其林|黑珍珠|餐厅周"), True, (), (("去买美团到店餐饮团购优惠券 ↗", "https://dpurl.cn/4eDhTsuz"),)),
+    ("movie_cn", re.compile(r"电影|影院|影城|观影|猫眼|淘票票"), True, (), (("去买特惠电影票与院线团购券 ↗", "https://dpurl.cn/4eDhTsuz"),)),
+    ("scenic_cn", re.compile(r"景区|景点|门票|乐园|动物园|海洋馆|海洋世界|欢乐谷|游船|温泉|滑雪"), True, (), (("去买特惠景点乐园门票优惠券 ↗", "https://a.feizhu.com/3Sg31h"), ("去买美团景区吃喝玩乐团购券 ↗", "https://dpurl.cn/4eDhTsuz"))),
     ("meituan_general", re.compile(r"美团"), True, ("meituan_medicine", "meituan_shangou", "meituan_flight", "meituan_waimai", "dianping", "watsons", "coffee_tea", "fastfood"), (
         ("先领美团外卖红包券（叠加银行立减） ↗", "https://dpurl.cn/XbWlvzWz"),
         ("美团到店吃喝玩乐团购券 ↗", "https://dpurl.cn/4eDhTsuz"),
@@ -1334,10 +1381,22 @@ JTK_DOMESTIC_STRIP_HTML = (
 
 
 def match_jutuike_offers(entry):
+    explicit_ids = entry.get("relatedCoupons") or extract_explicit_coupon_ids(entry)
+    if explicit_ids:
+        out, seen_urls = [], set()
+        for key in explicit_ids:
+            item = JTK_CPS_KEY_MAP.get(key)
+            if item and item[1] not in seen_urls:
+                seen_urls.add(item[1]); out.append(item)
+                if len(out) >= 4: break
+        if len(explicit_ids) == 1 and (explicit_ids[0] == "scenic_tickets_promotion" or explicit_ids[0].startswith("scenic_") or explicit_ids[0] == "fliggy_tickets") and "https://dpurl.cn/4eDhTsuz" not in seen_urls:
+            out.append(("去买美团景区吃喝玩乐团购券 ↗", "https://dpurl.cn/4eDhTsuz"))
+        return out[:4]
     title = entry["seo"]["search_title"]
     region = entry.get("region", "")
     text = f"{title} {entry.get('desc', '')} {entry.get('pathDesc', '')} {entry.get('channel', '')}"
-    is_overseas = bool(JTK_OVERSEAS_RE.search(f"{region} {title}"))
+    clean_geo_title = title.replace("美国运通", "")
+    is_overseas = bool(JTK_OVERSEAS_RE.search(f"{region} {clean_geo_title}"))
     matched_ids = set()
     out = []
     seen_urls = set()
@@ -1395,9 +1454,9 @@ def detail(entry, active_entries, page_published=None):
         )
         inline_btns = " ".join(
             f'<a href="{escape(href)}" target="_blank" rel="sponsored nofollow noopener noreferrer" '
-            f'style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;'
-            f'background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.88rem;font-weight:600;'
-            f'text-decoration:none;margin:0 8px 6px 0;">🎁 {escape(label)}</a>'
+            f'style="display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 14px;border-radius:8px;'
+            f'background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;font-size:0.88rem;font-weight:600;'
+            f'text-decoration:none;line-height:1.35;box-shadow:0 2px 6px rgba(234,88,12,.18);margin:0 8px 6px 0;">🎫 {escape(label)}</a>'
             for label, href in jtk_matches
         )
         jtk_inline_html = (
@@ -1582,7 +1641,7 @@ def detail(entry, active_entries, page_published=None):
                 <div class="detail-section-head"><h2>活动规则、达标门槛与注意事项</h2></div>
 {prose(entry["awardDesc"])}
               </section>
-              <section class="detail-section" id="participation"{action_attribute}>
+              <section class="detail-section" id="participation"{action_attribute}{f' data-related-coupons="{escape(",".join(entry["relatedCoupons"]))}"' if entry.get("relatedCoupons") else ""}>
                 <div class="detail-section-head"><h2>怎么领取？参与入口与步骤</h2></div>
 {prose(entry["pathDesc"])}{jtk_inline_html}
               </section>
@@ -1653,6 +1712,7 @@ def preserve_detail(html, status):
         base = unescape(match[1]).split("｜")[0].split(" | ")[0]
         html = html[:match.start(1)] + escape(short_title(base)) + html[match.end(1):]
     html = html.replace("【官方公开规则核验】", "")
+    html = re.sub(r'\s*<p class="detail-section-copy activity-copy">\s*【关联领券跳转】[\s\S]*?</p>', '', html)
     html = re.sub(r'[^\n]*<a[^>]*href="/activities/archive\.html"[^>]*>[^<]*</a>\n', '', html)
     html = html.replace('try{sessionStorage.setItem("ym_interactive",pid);}catch(_){}window.location.assign("/det"+"ail.html?id="+encodeURIComponent(pid));', 'window.location.assign("/activity-view.html?id="+encodeURIComponent(pid));')
     html = re.sub(r'href="/detail\.html\?id=([1-9][0-9]*)"', r'href="/activities/\1.html"', html)
@@ -2317,6 +2377,7 @@ def ai_feed(entries, generated_on):
             "participation": entry["pathDesc"],
             "url": f'{DIRECTORY}{entry["id"]}.html',
             "sources": list(entry["sources"]),
+            **({"relatedCoupons": list(entry["relatedCoupons"])} if entry.get("relatedCoupons") else {}),
         } for entry in entries],
     }
 
@@ -2377,6 +2438,8 @@ def web_list_feed(entries, generated_on):
             item["isCredit"] = 1
         if entry.get("rawTags"):
             item["tags"] = entry["rawTags"]
+        if entry.get("relatedCoupons"):
+            item["relatedCoupons"] = list(entry["relatedCoupons"])
         data.append(item)
     return {
         "code": 0,

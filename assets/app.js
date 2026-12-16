@@ -1722,7 +1722,7 @@ function renderCleanTopCommunity() {
   `;
 }
 
-function renderCleanRules(text) {
+function renderCleanRules(text, activity = null) {
   const raw = String(text || '').replace(/\r\n?/g, '\n').trim();
   if (!raw || raw === '--') return '<p class="clean-p">暂无详细规则</p>';
 
@@ -1744,12 +1744,20 @@ function renderCleanRules(text) {
   });
 
   return `<div class="clean-rules-list">${groups.map((g) => {
+    if (window.JutuikePartner && window.JutuikePartner.isCouponRuleGroup(g.title, g.items)) {
+      const ctaHtml = window.JutuikePartner.renderRuleCouponButtons(g.items.join('\n'), activity);
+      if (!ctaHtml) return '';
+      return `<div class="clean-rule-group clean-rule-group-coupon"><h4>关联优惠购票 / 领券直达</h4><div class="clean-rule-items">${ctaHtml}</div></div>`;
+    }
     const nonUrlCount = g.items.filter((it) => !PURE_URL_RE.test(it)).length;
     return `
       <div class="clean-rule-group">
         ${g.title ? `<h4>${escapeHtml(g.title)}</h4>` : ''}
         <div class="clean-rule-items">
           ${g.items.map((item) => {
+            if (/^\s*关联领券[：:]/.test(item)) {
+              return window.JutuikePartner ? window.JutuikePartner.renderRuleCouponButtons(item, activity) : '';
+            }
             if (PURE_URL_RE.test(item)) {
               return `<p class="clean-p is-url">${formatRuleInline(item)}</p>`;
             }
@@ -1834,7 +1842,7 @@ function renderCleanDetailBody(data, rulesNotice = '') {
       <section class="clean-section">
         <h3>活动规则</h3>
         ${rulesNotice}
-        ${data.awardDesc ? renderCleanRules(data.awardDesc) : ''}
+        ${data.awardDesc ? renderCleanRules(data.awardDesc, data) : ''}
       </section>
 
       <footer class="clean-foot">
@@ -1967,10 +1975,13 @@ async function getPublishedCampaignDetail(listItem) {
     const rules = [...html.querySelectorAll('#offer-details .activity-copy')].map(node => node.textContent.trim());
     if (!rules.some(Boolean)) return null;
 
+    const relatedAttr = html.querySelector('#participation')?.getAttribute('data-related-coupons') || '';
+    const relatedCoupons = relatedAttr ? relatedAttr.split(',').map((s) => s.trim()).filter(Boolean) : (listItem.relatedCoupons || []);
     return {
       ...listItem,
       awardDesc: rules.join('\n\n'),
       pathDesc: html.querySelector('#participation .activity-copy')?.textContent.trim() || '',
+      relatedCoupons,
       websiteDetailPath: path
     };
   } catch {

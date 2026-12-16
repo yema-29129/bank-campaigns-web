@@ -1,12 +1,13 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v53';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v53';
+const STATIC_CACHE = 'yangmao-assistant-static-v54';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v54';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/assets/styles.css',
   '/assets/theme.css?v=20261118-contactfix1',
   '/assets/radar.css?v=20261211-nobf1',
-  '/assets/app.js?v=20261211-nobf1',
+  '/assets/app.js?v=20261216-cps1',
+  '/assets/jutuike-partner.js?v=20261216-cps1',
   '/assets/logo-lijianjin.png'
 ];
 

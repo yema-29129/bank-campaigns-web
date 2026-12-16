@@ -469,7 +469,7 @@ function dxFormatInline(line) {
   return out;
 }
 
-function dxRenderRules(text) {
+function dxRenderRules(text, activity = null) {
   const raw = String(text || '').replace(/\r\n?/g, '\n').trim();
   if (!raw || raw === '--') return '<p class="dx-clean-p">暂无详细规则</p>';
 
@@ -491,12 +491,20 @@ function dxRenderRules(text) {
   });
 
   return `<div class="dx-clean-rules-list">${groups.map((g) => {
+    if (window.JutuikePartner && window.JutuikePartner.isCouponRuleGroup(g.title, g.items)) {
+      const ctaHtml = window.JutuikePartner.renderRuleCouponButtons(g.items.join('\n'), activity);
+      if (!ctaHtml) return '';
+      return `<div class="dx-clean-rule-group dx-clean-rule-group-coupon"><h3>关联优惠购票 / 领券直达</h3><div class="dx-clean-rule-items">${ctaHtml}</div></div>`;
+    }
     const nonUrlCount = g.items.filter((it) => !DX_PURE_URL_RE.test(it)).length;
     return `
       <div class="dx-clean-rule-group">
         ${g.title ? `<h3>${escapeHtml(g.title)}</h3>` : ''}
         <div class="dx-clean-rule-items">
           ${g.items.map((item) => {
+            if (/^\s*关联领券[：:]/.test(item)) {
+              return window.JutuikePartner ? window.JutuikePartner.renderRuleCouponButtons(item, activity) : '';
+            }
             if (DX_PURE_URL_RE.test(item)) {
               return `<p class="dx-clean-p is-url">${dxFormatInline(item)}</p>`;
             }
@@ -607,7 +615,7 @@ function renderDetail(activity) {
 
         <section class="dx-clean-section" id="offer-details">
           <h2>活动规则</h2>
-          ${dxRenderRules(activity.awardDesc)}
+          ${dxRenderRules(activity.awardDesc, activity)}
         </section>
 
         <footer class="dx-clean-foot">

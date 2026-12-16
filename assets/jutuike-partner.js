@@ -1,230 +1,61 @@
 (function (global) {
   'use strict';
-
-  // Every URL below has been verified in non-WeChat desktop browsers to land on
-  // official 1st-party platform H5 pages (meituan.com, h5.ele.me, u.jd.com,
-  // mobile.yangkeduo.com, didi.cn, huaxz.cn, feizhu.com, mp.elong.com).
-  const RULES = [
-    {
-      id: 'watsons',
-      re: /屈臣氏/,
-      links: [{ label: '领屈臣氏美团闪购官方红包 ↗', url: 'https://dpurl.cn/4RBDQ7Lz' }]
-    },
-    {
-      id: 'coffee_tea',
-      re: /瑞幸|库迪|星巴克|喜茶|奈雪|霸王茶姬|古茗|茶百道|蜜雪冰城/,
-      domesticOnly: true,
-      links: [
-        { label: '领美团咖啡茶饮到店团购券 ↗', url: 'https://dpurl.cn/4eDhTsuz' },
-        { label: '领京东外卖大牌饮品补贴券 ↗', url: 'https://u.jd.com/mGK9jkR' }
-      ]
-    },
-    {
-      id: 'fastfood',
-      re: /肯德基|KFC|麦当劳|金拱门|必胜客|汉堡王|华莱士|萨莉亚|海底捞/i,
-      domesticOnly: true,
-      links: [
-        { label: '领美团大牌餐饮团购优惠券 ↗', url: 'https://dpurl.cn/4eDhTsuz' },
-        { label: '领美团外卖叠叠券红包 ↗', url: 'https://dpurl.cn/XbWlvzWz' }
-      ]
-    },
-    {
-      id: 'meituan_medicine',
-      re: /美团买药/,
-      links: [{ label: '领美团买药官方立减券 ↗', url: 'https://dpurl.cn/CBsTEG2z' }]
-    },
-    {
-      id: 'meituan_shangou',
-      re: /美团闪购|小象超市|美团买菜|百果园/,
-      domesticOnly: true,
-      links: [{ label: '领美团闪购超市便利店红包 ↗', url: 'https://dpurl.cn/oihbt42z' }]
-    },
-    {
-      id: 'meituan_flight',
-      re: /美团机票|美团火车票/,
-      links: [{ label: '领美团机票官方出行补贴券 ↗', url: 'https://dpurl.cn/dp8UNrtz' }]
-    },
-    {
-      id: 'meituan_waimai',
-      re: /美团外卖/,
-      links: [
-        { label: '先领美团外卖红包神券 ↗', url: 'https://dpurl.cn/XbWlvzWz' },
-        { label: '美团外卖叠叠券会场 ↗', url: 'https://kurl04.cn/t9v3VS' }
-      ]
-    },
-    {
-      id: 'dianping',
-      re: /大众点评|美团团购|美团到店/,
-      domesticOnly: true,
-      links: [{ label: '领美团到店餐饮团购1折起神券 ↗', url: 'https://dpurl.cn/4eDhTsuz' }]
-    },
-    {
-      id: 'meituan_general',
-      re: /美团/,
-      domesticOnly: true,
-      skipIfMatched: ['meituan_medicine', 'meituan_shangou', 'meituan_flight', 'meituan_waimai', 'dianping', 'watsons', 'coffee_tea', 'fastfood'],
-      links: [
-        { label: '先领美团外卖红包券（叠加银行立减） ↗', url: 'https://dpurl.cn/XbWlvzWz' },
-        { label: '美团到店吃喝玩乐团购券 ↗', url: 'https://dpurl.cn/4eDhTsuz' }
-      ]
-    },
-    {
-      id: 'eleme',
-      re: /饿了么/,
-      links: [{ label: '先领饿了么官方天天领红包 ↗', url: 'https://u.ele.me/zXKAAwon' }]
-    },
-    {
-      id: 'taobao',
-      re: /淘宝闪购|淘宝|天猫/,
-      domesticOnly: true,
-      links: [
-        { label: '领淘宝闪购活动补贴红包 ↗', url: 'https://kurl04.cn/t9v3fu' },
-        { label: '领饿了么官方红包券 ↗', url: 'https://u.ele.me/zXKAAwon' }
-      ]
-    },
-    {
-      id: 'jd_waimai',
-      re: /京东外卖|京东秒送/,
-      links: [{ label: '领京东外卖官方高额补贴券 ↗', url: 'https://u.jd.com/mGK9jkR' }]
-    },
-    {
-      id: 'jd',
-      re: /京东/,
-      domesticOnly: true,
-      skipIfMatched: ['jd_waimai'],
-      links: [
-        { label: '领京东精选补贴券（叠加京东支付满减） ↗', url: 'https://u.jd.com/mGKFazo' },
-        { label: '京东秒杀特价会场 ↗', url: 'https://u.jd.com/mDKVXbd' }
-      ]
-    },
-    {
-      id: 'pdd',
-      re: /拼多多|多多支付|多多买菜/,
-      domesticOnly: true,
-      links: [{ label: '进拼多多官方领券中心领补贴券 ↗', url: 'https://p.pinduoduo.com/2KYkDekX?sc=EFAC' }]
-    },
-    {
-      id: 'huaxiaozhu',
-      re: /花小猪/,
-      links: [{ label: '领花小猪官方打车立减券包 ↗', url: 'https://kurl05.cn/t9v3QA' }]
-    },
-    {
-      id: 'didi_daijia',
-      re: /代驾/,
-      domesticOnly: true,
-      links: [{ label: '领滴滴代驾官方立减券 ↗', url: 'https://kurl04.cn/t9v3Q6' }]
-    },
-    {
-      id: 'didi',
-      re: /滴滴(?!充电)|高德打车|T3出行|哈啰|曹操出行|享道出行|网约车|打车/,
-      domesticOnly: true,
-      skipIfMatched: ['huaxiaozhu'],
-      links: [
-        { label: '先领滴滴打车官方出行券包 ↗', url: 'https://kurl05.cn/t9v3vo' },
-        { label: '滴滴网约车与代驾联合券包 ↗', url: 'https://kurl05.cn/t9v3pZ' }
-      ]
-    },
-    {
-      id: 'fliggy',
-      re: /飞猪/,
-      links: [
-        { label: '领飞猪酒店渠道专享红包 ↗', url: 'https://a.feizhu.com/25j5zj' },
-        { label: '飞猪大牌乐园景点门票券 ↗', url: 'https://a.feizhu.com/3Sg31h' }
-      ]
-    },
-    {
-      id: 'hotel_cn',
-      re: /同程|艺龙|携程|去哪儿|美团酒店|华住|亚朵|锦江|首旅如家/,
-      domesticOnly: true,
-      links: [
-        { label: '领同程艺龙特价酒店红包券 ↗', url: 'https://kurl05.cn/t9v3Yn' },
-        { label: '领飞猪酒店渠道专享红包 ↗', url: 'https://a.feizhu.com/25j5zj' }
-      ]
-    },
-    {
-      id: 'train_12306',
-      re: /12306|火车票|高铁/,
-      domesticOnly: true,
-      links: [{ label: '领火车票与接送站打车官方券包 ↗', url: 'https://kurl04.cn/t9v3Ql' }]
-    },
-    {
-      id: 'flight_cn',
-      re: /南航|东航|国航|海航|深航|川航|厦航|吉祥航空|春秋航空/,
-      domesticOnly: true,
-      links: [
-        { label: '领美团机票特惠补贴券 ↗', url: 'https://dpurl.cn/dp8UNrtz' },
-        { label: '领滴滴国内特价机票券 ↗', url: 'https://kurl05.cn/t9v3rF' }
-      ]
-    }
-  ];
-
-  const OVERSEAS_REGION_RE = /香港|澳門|澳门|境外|海外|台湾|台灣|日本|韩国|新加坡|美国|英国|欧洲|澳洲|加拿大|Agoda|Expedia|Booking|Klook|KKday/i;
-
-  function escapeHtml(val) {
-    return String(val == null ? '' : val)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function matchOffers(activity) {
-    if (!activity) return [];
-    const region = String(activity.region || '');
-    const title = String(activity.title || '');
-    const desc = String(activity.desc || '');
-    const pathDesc = String(activity.pathDesc || '');
-    const channel = String(activity.channel || '');
-    const tags = Array.isArray(activity.tags) ? activity.tags.join(' ') : String(activity.tags || '');
-
-    const text = [title, desc, pathDesc, channel, tags].join(' ');
-    const isOverseas = OVERSEAS_REGION_RE.test(region + ' ' + title);
-
-    const matchedIds = new Set();
-    const out = [];
-    const seenUrls = new Set();
-
-    for (const rule of RULES) {
-      if (rule.domesticOnly && isOverseas) continue;
-      if (rule.skipIfMatched && rule.skipIfMatched.some((id) => matchedIds.has(id))) continue;
-      if (rule.re.test(text)) {
-        matchedIds.add(rule.id);
-        for (const link of rule.links) {
-          if (!seenUrls.has(link.url)) {
-            seenUrls.add(link.url);
-            out.push(link);
-            if (out.length >= 3) return out;
-          }
-        }
-      }
-    }
-    return out;
-  }
-
-  function render(activity) {
-    const links = matchOffers(activity);
-    if (!links.length) return '';
-
-    const btns = links.map((item) => (
-      `<a href="${escapeHtml(item.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" ` +
-      `style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;` +
-      `background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.86rem;font-weight:600;` +
-      `text-decoration:none;line-height:1.35;">🎁 ${escapeHtml(item.label)}</a>`
-    )).join('');
-
-    return (
-      `<div class="jtk-partner-box" style="margin:10px 0 14px;padding:10px 12px;border-radius:10px;` +
-      `background:#fffaf5;border:1px dashed #fdba74;">` +
-      `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">${btns}</div>` +
-      `<p style="margin:6px 0 0;font-size:0.75rem;color:#9a3412;line-height:1.45;">` +
-      `联盟推广福利：可先领上方官方平台红包券，结账时选择本活动对应银行卡/支付方式享双重叠加省钱。` +
-      `</p></div>`
-    );
-  }
-
-  global.JutuikePartner = {
-    matchOffers,
-    render
+  const M = (label, url) => ({ label, url });
+  const CPS_KEY_MAP = {
+    meituan_waimai:M('去领美团外卖神券红包 ↗','https://dpurl.cn/XbWlvzWz'),meituan_diedie:M('去领美团外卖40元叠叠券 ↗','https://kurl04.cn/t9v3VS'),
+    jd_waimai:M('去领京东外卖百亿补贴券 ↗','https://u.jd.com/mGK9jkR'),jd_waimai_subsidy_draw:M('去抽京东外卖最高20元补贴券 ↗','https://u.jd.com/oghXyR0'),
+    eleme_waimai:M('去领饿了么天天外卖红包 ↗','https://u.ele.me/zXKAAwon'),eleme:M('去领饿了么天天外卖红包 ↗','https://u.ele.me/zXKAAwon'),eleme_friday_redpacket:M('去领饿了么周五5折大额红包 ↗','https://u.ele.me/AOOsZaVT'),
+    taobao_shangou:M('去领淘宝闪购百亿补贴红包 ↗','https://kurl04.cn/t9v3fu'),didi_taxi:M('去领滴滴打车低至5折出行券包 ↗','https://kurl05.cn/t9v3vo'),didi:M('去领滴滴打车低至5折出行券包 ↗','https://kurl05.cn/t9v3vo'),huaxiaozhu_taxi:M('去领花小猪打车特惠一口价券 ↗','https://kurl05.cn/t9v3QA'),huaxiaozhu:M('去领花小猪打车特惠一口价券 ↗','https://kurl05.cn/t9v3QA'),
+    meituan_shangou:M('去领美团闪购商超便利红包 ↗','https://dpurl.cn/oihbt42z'),movie_tickets:M('去买特惠电影票与院线团购券 ↗','https://dpurl.cn/4eDhTsuz'),meituan_tuangou:M('去买美团到店餐饮团购优惠券 ↗','https://dpurl.cn/4eDhTsuz'),kfc_order:M('去领肯德基大牌餐饮团购优惠券 ↗','https://dpurl.cn/4eDhTsuz'),jd_drinks:M('去抢京东大牌冰饮茶咖特惠券 ↗','https://u.jd.com/oghxHLf'),didi_hotel:M('去领酒店订房最高200元立减券 ↗','https://kurl05.cn/t9v3Yn'),
+    fliggy_tickets:M('去买飞猪景区门票5折起优惠券 ↗','https://a.feizhu.com/3Sg31h'),fliggy_ticket:M('去买飞猪景区门票5折起优惠券 ↗','https://a.feizhu.com/3Sg31h'),luckin_coffee:M('去领瑞幸及大牌咖啡特惠饮品券 ↗','https://click.meituan.com/t?t=1&c=2&p=5l9MwL1zrz2w'),starbucks_order:M('去领星巴克及大牌咖啡特惠券 ↗','https://click.meituan.com/t?t=1&c=2&p=5l9MwL1zrz2w'),didi_daijia:M('去领滴滴代驾最高20元立减券 ↗','https://kurl04.cn/t9v3Q6'),
+    tongcheng_internal_hotel:M('去查同程内部专享特价酒店红包 ↗','https://mp.elong.com/tenthousandaura/?activitycode=b2412ec6-09d0-4c59-a929-c83cf250001a&isSocket=HotelActivityId_14013&outToken=0d87b8e391ecbd01&if=5012016&of=5056928&outUserid=10604_487979jutuike123456'),tongcheng_hotel:M('去领同程艺龙特价酒店红包券 ↗','https://kurl05.cn/t9v3Yn'),
+    fliggy_daily_hotel:M('去领飞猪天天特惠6折起订房红包 ↗','https://outfliggys.m.taobao.com/xj/page/pcraft/pcraft/common/jiudianquanyi_copy21?titleBarHidden=2&ttid=12wechat000008258&sht_track_info=uf2iy5w9t2'),fliggy_hotel:M('去领飞猪酒店渠道专享红包 ↗','https://a.feizhu.com/25j5zj'),fliggy_hotel_coupons:M('去领飞猪渠道专享酒店叠加红包 ↗','https://a.feizhu.com/25j5zj'),
+    fliggy_budget_hotel:M('去领飞猪百元住好房200元红包 ↗','https://outfliggys.m.taobao.com/xj/page/pcraft/pcraft/common/baiyuanhaofang-qudao?titleBarHidden=2&disableNav=YES&price=0~100&ttid=12wechat000008258&sht_track_info=xyqol12qvd'),fliggy_hotel_flash:M('去抢飞猪酒店闪购5折起特惠 ↗','https://market.m.taobao.com/app/trip/rx-ft-hotel/pages/home?fpt=hftid(2)&disableNav=YES&titleBarHidden=2&status_bar_transparent=true&spmcnt=181.30461718&ttid=12wechat000034437&sht_track_info=67hxwrlg05'),
+    fliggy_hotel_points:M('去领飞猪酒店积分最高抵200元权益 ↗','https://outfliggys.m.taobao.com/xj/page/pcraft/pcraft/common/gxsc?titleBarHidden=2&disableNav=YES&ttid=12wechat000008258&sht_track_info=oq946lihjy'),fliggy_homestay_flash:M('去抢飞猪民宿低价5折起优惠券 ↗','https://outfliggys.m.taobao.com/wow/pone/pcraft/common/fupr?wh_pid=common%2F7gsyu&ttid=12wechat000008258&sht_track_info=mnhl7kl8m6'),
+    fliggy_flight:M('去领国内特价机票出行补贴券 ↗','https://dpurl.cn/dp8UNrtz'),fliggy_gov_subsidy:M('去领飞猪政府文旅补贴券（最高减600） ↗','https://outfliggys.m.taobao.com/app/trip/rx-vouchers/pages/home?disableNav=YES&titleBarHidden=2&fpt=vcha(5)&ttid=12wechat000008258&sht_track_info=zkni2r1duo'),fliggy_homestay:M('去领飞猪精品民宿3折起特惠券 ↗','https://outfliggys.m.taobao.com/xj/page/pcraft/pcraft/common/minsu-qudao?titleBarHidden=2&disableNav=YES&ttid=12wechat000008258&sht_track_info=yrsql8cdzm'),
+    pdd_flash_sale:M('进拼多多限时秒杀频道抢好价 ↗','https://mobile.yangkeduo.com/duo_transfer_channel.html?resourceType=4&pid=8516041_141204175&customParameters=487979jutuike123456&authDuoId=8516041&cpsSign=CE_261126_8516041_141204175_3b8518bbcca57c6c085ddfc095a6d83b&_x_ddjb_act=%7B%22st%22%3A%226%22%7D&duoduo_type=2'),pdd_coupon_center:M('进拼多多官方领券中心领补贴券 ↗','https://mobile.yangkeduo.com/duo_transfer_channel.html?resourceType=40000&pid=8516041_70976268&customParameters=487979jutuike123456&authDuoId=8516041&cpsSign=CE_261126_8516041_70976268_2693c9fe194b48bc40092a59c5a41d9e&_x_ddjb_act=%7B%22st%22%3A%226%22%7D&duoduo_type=2'),pdd:M('进拼多多官方领券中心领补贴券 ↗','https://p.pinduoduo.com/2KYkDekX?sc=EFAC'),
+    jd_tuangou:M('去领京东到店餐饮团购特价券 ↗','https://u.jd.com/BG9W093'),tongcheng_hotel_presale:M('去抢同程爆款酒店5折起预售套餐 ↗','https://mp.elong.com/tenthousandaura/?activitycode=ab41c82d-d9d2-4d01-be5c-a0cff89a5e60&isSocket=Hotel&outToken=0d87b8e391ecbd01&if=5012016&of=5056928&outUserid=10604_487979jutuike123456'),tongcheng_budget_hotel:M('去查同程百元特价酒店红包 ↗','https://mp.elong.com/tenthousandaura/?activitycode=1df57150-3743-4db0-b2f0-5858e17825bc&isSocket=Hotel&outToken=0d87b8e391ecbd01&if=5012016&of=5056928&outUserid=10604_487979jutuike123456'),tongcheng_homestay:M('去挑同程特惠民宿百元房源 ↗','https://mp.elong.com/tenthousandaura/?activitycode=a2d1e832-4078-4ec2-b855-ebc9fb439c67&isSocket=Hotel&outToken=0d87b8e391ecbd01&if=5012016&of=5056928&outUserid=10604_487979jutuike123456'),
+    scenic_tickets_promotion:M('去买特惠景点乐园门票优惠券 ↗','https://a.feizhu.com/3Sg31h'),hotel_distribution:M('去查特惠酒店订房大额红包券 ↗','https://a.feizhu.com/25j5zj'),meituan_shenquan_pack:M('9.9元抢美团360元神券包 ↗','https://click.meituan.com/t?t=1&c=2&p=gldQwL1zVgNc'),meituan_bounty_redpacket:M('去领美团外卖赏金大额券 ↗','https://offsiteact.meituan.com/act/cps/promotion?p=1178190539339120640'),meituan_bawangcan:M('去抢美团外卖霸王餐试吃返现 ↗','https://offsiteact.meituan.com/act/cps/promotion?p=1178190591586488320'),meituan_watsons:M('去领美团屈臣氏大额满减券 ↗','https://dpurl.cn/4RBDQ7Lz'),watsons:M('去领美团屈臣氏大额满减券 ↗','https://dpurl.cn/4RBDQ7Lz'),meituan_medicine:M('去领美团买药官方立减券 ↗','https://dpurl.cn/CBsTEG2z'),
+    meituan_drinks_hub:M('去领大牌茶饮咖啡特惠商品券 ↗','https://click.meituan.com/t?t=1&c=2&p=5l9MwL1zrz2w'),meituan_shenjia:M('去领美团闪购每日神价红包 ↗','https://click.meituan.com/t?t=1&c=2&p=l4rZwb1zjyLG'),meituan_supermarket:M('去领美团超市便利满减券 ↗','https://click.meituan.com/t?t=1&c=2&p=5rHHwb1zoHnC'),meituan_fruit:M('去领美团水果专场满减券 ↗','https://click.meituan.com/t?t=1&c=2&p=BxbDwb1zRcsr'),meituan_selected_shops:M('去领美团甄选好店大额券 ↗','https://click.meituan.com/t?t=1&c=2&p=7N7Dwb1zeB_L'),meituan_shichiguan:M('去抢美团试吃官低价尝鲜补贴 ↗','https://offsiteact.meituan.com/act/cps/promotion?p=1178190591586488320'),nayuki_tea:M('去领奈雪的茶及大牌茶饮优惠券 ↗','https://click.meituan.com/t?t=1&c=2&p=5l9MwL1zrz2w'),heytea_order:M('去领喜茶及大牌茶饮特惠商品券 ↗','https://click.meituan.com/t?t=1&c=2&p=5l9MwL1zrz2w'),pizzahut_order:M('去领必胜客大牌餐饮团购优惠券 ↗','https://dpurl.cn/4eDhTsuz'),burgerking_order:M('去领汉堡王大牌快餐团购优惠券 ↗','https://dpurl.cn/4eDhTsuz'),pagoda_fruit:M('去领百果园生鲜水果闪购满减券 ↗','https://click.meituan.com/t?t=1&c=2&p=BxbDwb1zRcsr'),
   };
-})(window);
+  const scenicLabels={scenic_bj_zoo:'北京野生动物园及特惠景区',scenic_sh_ocean:'上海长风海洋世界及特惠',scenic_gz_tower:'广州塔及热门景区',scenic_gz_pearl:'珠江夜游及热门景区',scenic_sz_folk:'深圳锦绣中华及景区',scenic_sz_diwang:'深圳地王观光及景区',scenic_cd_happy:'成都欢乐谷及乐园',scenic_cd_polar:'成都极地海洋公园',scenic_sy_wuzhizhou:'三亚蜈支洲岛及景区',scenic_sy_yalong:'亚龙湾热带天堂',scenic_hz_tianmu:'杭州天目大峡谷及景区',scenic_xa_qinling:'西安秦岭欢乐世界'};for(const[k,v]of Object.entries(scenicLabels))CPS_KEY_MAP[k]=M(`去买${v}特惠门票 ↗`,'https://a.feizhu.com/3Sg31h');
+  Object.assign(CPS_KEY_MAP,{jd_double_99:M('进京东9.9元双份凑单专区 ↗','https://u.jd.com/mDKESZa'),jd_seckill:M('进京东限时秒杀特价频道 ↗','https://u.jd.com/mrKJKDo'),jd_miaosha:M('进京东限时秒杀特价频道 ↗','https://u.jd.com/mrKJKDo'),jd_selected:M('去领京东精选好物补贴券 ↗','https://u.jd.com/oGhFU3y'),jd_mall:M('去领京东精选好物补贴券 ↗','https://u.jd.com/oGhFU3y'),didi_car_inspection:M('去领车主自驾租车与出行优惠券 ↗','https://a.feizhu.com/1sX0yP'),fliggy_rent_car:M('去领飞猪自驾租车最高减440元券 ↗','https://a.feizhu.com/1sX0yP'),fliggy_car:M('去领飞猪自驾租车最高减440元券 ↗','https://a.feizhu.com/1sX0yP'),tongcheng_taxi:M('去领同程打车与顺风车立减券 ↗','https://wx.17u.cn/carfe/wechat/slCoupons?mark=t6375313&channel=MAIN_MINI'),didi_bus:M('去领城际出行与打车特惠券包 ↗','https://kurl05.cn/t9v3pZ'),didi_flight:M('去领滴滴国内特价机票立减券 ↗','https://kurl05.cn/t9v3rF'),flight_didi:M('去领滴滴国内特价机票立减券 ↗','https://kurl05.cn/t9v3rF'),jtk_express:M('去领京东生活寄件与好物补贴券 ↗','https://u.jd.com/oGhFU3y'),jtk_member_recharge:M('去领美团生活娱乐会员团购券 ↗','https://dpurl.cn/4eDhTsuz'),
+    pdd_daily_welfare:M('去领拼多多天天福利抵扣券 ↗','https://mobile.yangkeduo.com/duo_theme_activity.html?_pdd_fs=1&__page=ddjb_act_coupon_adv&__mav2=1&traffic=web_gen_url&pid=45024067_319489982&cpsSign=ZXMP_261127_45024067_319489982_803f37a42f81d1f83d7c7b5064bfd3a1&_x_ddjb_act=%7B%22st%22%3A%22168%22%7D&traffic=prom&duoduo_type=2'),pdd_smash_egg:M('去拼多多砸金蛋领立减抵扣券 ↗','https://mobile.yangkeduo.com/duo_nine_nine.html?__page=zjd&pid=45024067_319489982&overdueReopen=1&cpsSign=CGE_261127_45024067_319489982_7795a0db19ef9397056d108192a20614&_x_ddjb_act=%7B%22st%22%3A%2225%22%7D&duoduo_type=2'),pdd_today_deduct:M('去领拼多多今日专享抵扣券 ↗','https://mobile.yangkeduo.com/duo_nine_nine.html?__page=dlc&pid=45024067_319489982&cpsSign=CSC_261127_45024067_319489982_e7a86d86f03ac21e3f0a79d5a187b7a5&_x_ddjb_act=%7B%22st%22%3A%2215%22%7D&duoduo_type=2'),pdd_brand_clearance:M('去领拼多多品牌清仓大额券 ↗','https://mobile.yangkeduo.com/duo_brand_sales.html?pid=45024067_319489982&cpsSign=CM_261127_45024067_319489982_4d2fa6d87ab99b18557d94300d40a5c9&_x_ddjb_act=%7B%22st%22%3A%223%22%7D&duoduo_type=2'),pdd_official_subsidy:M('进拼多多官方百亿补贴会场 ↗','https://mobile.yangkeduo.com/duo_theme_activity.html?__page=duo_tencent_subsidy&pid=45024067_319489982&cpsSign=CSC_261127_45024067_319489982_7ba4b4d7ea0025cbae6f05f9b0c264c5&_x_ddjb_act=%7B%22st%22%3A%2215%22%7D&duoduo_type=2')});
+  const CPS_NAME_FALLBACK={'特惠门票':'scenic_tickets_promotion','飞猪门票':'fliggy_tickets','美团团购':'meituan_tuangou','同程内部价':'tongcheng_internal_hotel','美团酒店':'hotel_distribution','美团外卖':'meituan_waimai','飞猪天天特惠':'fliggy_daily_hotel','天天特惠':'fliggy_daily_hotel','美团闪购':'meituan_shangou','滴滴打车':'didi_taxi','特惠电影票':'movie_tickets','拼多多领券':'pdd_coupon_center','拼多多秒杀':'pdd_flash_sale','京东外卖':'jd_waimai','饿了么':'eleme_waimai','京东团购':'jd_tuangou','瑞幸咖啡':'luckin_coffee','大牌饮品券':'meituan_drinks_hub','京东冰饮':'jd_drinks','滴滴订房':'didi_hotel','奈雪的茶':'nayuki_tea','喜茶点餐':'heytea_order','花小猪打车':'huaxiaozhu_taxi','肯德基点餐':'kfc_order','飞猪民宿特惠':'fliggy_homestay','民宿特惠':'fliggy_homestay','星巴克点餐':'starbucks_order','滴滴代驾':'didi_daijia','百果园水果':'pagoda_fruit','美团屈臣氏':'meituan_watsons','汉堡王点餐':'burgerking_order','必胜客点餐':'pizzahut_order'};
+  const RULES=[
+    {id:'watsons',re:/屈臣氏/,links:[M('领屈臣氏美团闪购官方红包 ↗','https://dpurl.cn/4RBDQ7Lz')]},
+    {id:'coffee_tea',re:/瑞幸|库迪|星巴克|喜茶|奈雪|霸王茶姬|古茗|茶百道|蜜雪冰城/,domesticOnly:true,links:[M('领美团咖啡茶饮到店团购券 ↗','https://dpurl.cn/4eDhTsuz'),M('领京东外卖大牌饮品补贴券 ↗','https://u.jd.com/mGK9jkR')]},
+    {id:'fastfood',re:/肯德基|KFC|麦当劳|金拱门|必胜客|汉堡王|华莱士|萨莉亚|海底捞/i,domesticOnly:true,links:[M('领美团大牌餐饮团购优惠券 ↗','https://dpurl.cn/4eDhTsuz'),M('领美团外卖叠叠券红包 ↗','https://dpurl.cn/XbWlvzWz')]},
+    {id:'meituan_medicine',re:/美团买药/,links:[M('领美团买药官方立减券 ↗','https://dpurl.cn/CBsTEG2z')]},
+    {id:'meituan_shangou',re:/美团闪购|小象超市|美团买菜|百果园/,domesticOnly:true,links:[M('领美团闪购超市便利店红包 ↗','https://dpurl.cn/oihbt42z')]},
+    {id:'meituan_flight',re:/美团机票|美团火车票/,links:[M('领美团机票官方出行补贴券 ↗','https://dpurl.cn/dp8UNrtz')]},
+    {id:'meituan_waimai',re:/美团外卖/,links:[CPS_KEY_MAP.meituan_waimai,CPS_KEY_MAP.meituan_diedie]},
+    {id:'dianping',re:/大众点评|美团团购|美团到店|米其林|黑珍珠|餐厅周/,domesticOnly:true,links:[CPS_KEY_MAP.meituan_tuangou]},
+    {id:'movie_cn',re:/电影|影院|影城|观影|猫眼|淘票票/,domesticOnly:true,links:[CPS_KEY_MAP.movie_tickets]},
+    {id:'scenic_cn',re:/景区|景点|门票|乐园|动物园|海洋馆|海洋世界|欢乐谷|游船|温泉|滑雪/,domesticOnly:true,links:[CPS_KEY_MAP.scenic_tickets_promotion,M('去买美团景区吃喝玩乐团购券 ↗','https://dpurl.cn/4eDhTsuz')]},
+    {id:'meituan_general',re:/美团/,domesticOnly:true,skipIfMatched:['meituan_medicine','meituan_shangou','meituan_flight','meituan_waimai','dianping','watsons','coffee_tea','fastfood'],links:[CPS_KEY_MAP.meituan_waimai,CPS_KEY_MAP.meituan_tuangou]},
+    {id:'eleme',re:/饿了么/,links:[CPS_KEY_MAP.eleme_waimai]},
+    {id:'taobao',re:/淘宝闪购|淘宝|天猫/,domesticOnly:true,links:[CPS_KEY_MAP.taobao_shangou,CPS_KEY_MAP.eleme_waimai]},
+    {id:'jd_waimai',re:/京东外卖|京东秒送/,links:[CPS_KEY_MAP.jd_waimai]},
+    {id:'jd',re:/京东/,domesticOnly:true,skipIfMatched:['jd_waimai'],links:[M('领京东精选补贴券（叠加京东支付满减） ↗','https://u.jd.com/mGKFazo'),M('京东秒杀特价会场 ↗','https://u.jd.com/mDKVXbd')]},
+    {id:'pdd',re:/拼多多|多多支付|多多买菜/,domesticOnly:true,links:[CPS_KEY_MAP.pdd]},
+    {id:'huaxiaozhu',re:/花小猪/,links:[CPS_KEY_MAP.huaxiaozhu_taxi]},
+    {id:'didi_daijia',re:/代驾/,domesticOnly:true,links:[CPS_KEY_MAP.didi_daijia]},
+    {id:'didi',re:/滴滴(?!充电)|高德打车|T3出行|哈啰|曹操出行|享道出行|网约车|打车/,domesticOnly:true,skipIfMatched:['huaxiaozhu'],links:[CPS_KEY_MAP.didi_taxi,CPS_KEY_MAP.didi_bus]},
+    {id:'fliggy',re:/飞猪/,links:[CPS_KEY_MAP.fliggy_hotel,CPS_KEY_MAP.fliggy_tickets]},
+    {id:'hotel_cn',re:/同程|艺龙|携程|去哪儿|美团酒店|华住|亚朵|锦江|首旅如家/,domesticOnly:true,links:[CPS_KEY_MAP.tongcheng_hotel,CPS_KEY_MAP.fliggy_hotel]},
+    {id:'train_12306',re:/12306|火车票|高铁/,domesticOnly:true,links:[M('领火车票与接送站打车官方券包 ↗','https://kurl04.cn/t9v3Ql')]},
+    {id:'flight_cn',re:/南航|东航|国航|海航|深航|川航|厦航|吉祥航空|春秋航空/,domesticOnly:true,links:[M('领美团机票特惠补贴券 ↗','https://dpurl.cn/dp8UNrtz'),CPS_KEY_MAP.didi_flight]}
+  ];
+  const OVERSEAS_REGION_RE=/香港|澳門|澳门|境外|海外|台湾|台灣|日本|韩国|新加坡|美国|英国|欧洲|澳洲|加拿大|Agoda|Expedia|Booking|Klook|KKday/i;
+  const escapeHtml=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  function parseCouponTokensFromText(rawText){const raw=String(rawText||'').replace(/\r\n?/g,'\n'),trimmed=raw.trim(),chunks=[];if(!trimmed)return[];let m;const block=/(?:^|\n)\s*【关联领券跳转】([\s\S]*?)(?=\n\s*【|$)/g;while((m=block.exec(raw)))chunks.push(m[1]);const line=/^\s*关联领券[：:]\s*(.+)$/gm;while((m=line.exec(raw)))chunks.push(m[1]);if(/关联领券|\([a-z0-9_]+\)/i.test(raw)||/^[a-z0-9_,\s，、;；]+$/i.test(trimmed)||CPS_NAME_FALLBACK[trimmed])chunks.push(raw);const out=[];for(const t0 of chunks.join('、').split(/[,，、；;\s]+/)){const t=t0.replace(/^关联领券[：:]/,'').trim(),km=t.match(/\(([a-z0-9_]+)\)/i),low=t.toLowerCase(),name=t.replace(/\([a-z0-9_]+\)/ig,'').trim(),key=(km&&CPS_KEY_MAP[km[1].toLowerCase()]&&km[1].toLowerCase())||(CPS_KEY_MAP[low]&&low)||CPS_NAME_FALLBACK[name];if(key&&!out.includes(key))out.push(key);}return out;}
+  function extractExplicitCouponIds(a){if(!a)return[];const out=[],add=x=>{for(const k of parseCouponTokensFromText(x))if(!out.includes(k))out.push(k);};const r=a.relatedCoupons;Array.isArray(r)?r.forEach(add):add(r);add(a.awardDesc||a.award_desc||a.offer||'');add(a.pathDesc||a.participation||'');return out.filter(k=>CPS_KEY_MAP[k]).slice(0,4);}
+  function linksFromCouponIds(ids){const out=[],seen=new Set();for(const k of ids||[]){const x=CPS_KEY_MAP[k];if(x&&!seen.has(x.url)){seen.add(x.url);out.push(x);if(out.length===4)break;}}if((ids||[]).length===1&&(ids[0]==='scenic_tickets_promotion'||ids[0].startsWith('scenic_')||ids[0]==='fliggy_tickets')&&!seen.has('https://dpurl.cn/4eDhTsuz'))out.push(M('去买美团景区吃喝玩乐团购券 ↗','https://dpurl.cn/4eDhTsuz'));return out.slice(0,4);}
+  function matchOffers(a){if(!a)return[];const ids=extractExplicitCouponIds(a);if(ids.length)return linksFromCouponIds(ids);const title=String(a.title||''),text=[title,a.desc||'',a.pathDesc||'',a.channel||'',Array.isArray(a.tags)?a.tags.join(' '):a.tags||''].join(' '),over=OVERSEAS_REGION_RE.test(String(a.region||'')+' '+title.replace(/美国运通/g,'')),matchedIds=new Set(),out=[],seen=new Set();for(const r of RULES){if(r.domesticOnly&&over)continue;if(r.skipIfMatched&&r.skipIfMatched.some(id=>matchedIds.has(id)))continue;if(r.re.test(text)){matchedIds.add(r.id);for(const x of r.links)if(!seen.has(x.url)){seen.add(x.url);out.push(x);if(out.length===3)return out;}}}return out;}
+  function isCouponRuleGroup(title,items){return/关联领券/.test(String(title||''))||(Array.isArray(items)&&items.length>0&&items.every(x=>/^\s*关联领券[：:]/.test(String(x||''))));}
+  function renderRuleCouponButtons(rawText,a){const ids=parseCouponTokensFromText(rawText),fallback=extractExplicitCouponIds(a),links=ids.length?linksFromCouponIds(ids):(fallback.length?linksFromCouponIds(fallback):matchOffers(a));if(!links.length)return'';const btns=links.map(x=>`<a class="jtk-rule-cta-btn" href="${escapeHtml(x.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 14px;border-radius:8px;background:linear-gradient(135deg,#ea580c,#f97316);color:#ffffff;font-size:0.88rem;font-weight:600;text-decoration:none;line-height:1.35;box-shadow:0 2px 6px rgba(234,88,12,0.18);">🎫 ${escapeHtml(x.label)}</a>`).join('');return `<div class="jtk-rule-cta-wrap" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px;">${btns}</div><p class="clean-p dx-clean-p" style="margin:4px 0 0;font-size:0.78rem;color:#9a3412;line-height:1.45;">点击上方按钮直达官方购票/领券页面，下单支付时选择本活动对应银行卡或支付方式即可叠加优惠。</p>`;}
+  function stripCouponBlock(text){return String(text||'').replace(/(?:^|\n)\s*【关联领券跳转】[\s\S]*?(?=\n\s*【|$)/g,'').replace(/^\s*关联领券[：:][^\n]*$/gm,'').replace(/\n{3,}/g,'\n\n').trim();}
+  function render(a){const links=matchOffers(a);if(!links.length)return'';return `<div class="jtk-partner-box" style="margin:10px 0 14px;padding:10px 12px;border-radius:10px;background:#fffaf5;border:1px dashed #fdba74;"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">${links.map(x=>`<a href="${escapeHtml(x.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:0.86rem;font-weight:600;text-decoration:none;line-height:1.35;">🎁 ${escapeHtml(x.label)}</a>`).join('')}</div><p style="margin:6px 0 0;font-size:0.75rem;color:#9a3412;line-height:1.45;">联盟推广福利：可先领上方官方平台红包券，结账时选择本活动对应银行卡/支付方式享双重叠加省钱。</p></div>`;}
+  const api={CPS_KEY_MAP,CPS_NAME_FALLBACK,RULES,parseCouponTokensFromText,extractExplicitCouponIds,linksFromCouponIds,matchOffers,isCouponRuleGroup,renderRuleCouponButtons,stripCouponBlock,render};global.JutuikePartner=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})(typeof window !== 'undefined' ? window : globalThis);
