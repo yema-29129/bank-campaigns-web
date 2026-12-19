@@ -1,6 +1,24 @@
 {
   "activities": [
     {
+      "id": "3787",
+      "lastmod": "2026-12-19",
+      "validTo": "2027-06-30",
+      "status": "current"
+    },
+    {
+      "id": "3786",
+      "lastmod": "2026-12-19",
+      "validTo": "2027-02-28",
+      "status": "current"
+    },
+    {
+      "id": "3785",
+      "lastmod": "2026-12-19",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
       "id": "3784",
       "lastmod": "2026-12-19",
       "validTo": "2026-12-31",

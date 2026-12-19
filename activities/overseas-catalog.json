@@ -1,5 +1,42 @@
 {
   "categories": {
+    "3787": "travel",
+    "3408": "travel",
+    "3260": "travel",
+    "2310": "travel",
+    "2287": "travel",
+    "2245": "travel",
+    "2069": "travel",
+    "2043": "travel",
+    "2034": "travel",
+    "2026": "travel",
+    "1647": "travel",
+    "1646": "travel",
+    "393": "travel",
+    "156": "travel",
+    "1038": "travel",
+    "1041": "travel",
+    "1037": "travel",
+    "335": "travel",
+    "265": "travel",
+    "257": "travel",
+    "256": "travel",
+    "235": "travel",
+    "170": "travel",
+    "345": "travel",
+    "web-overseas-hsbc-sg-expedia-16-2026": "travel",
+    "web-overseas-taishin-richart-agoda-2026": "travel",
+    "web-overseas-ocbc-hk-hutchgo-2026": "travel",
+    "web-overseas-wewa-hk-hutchgo-2026": "travel",
+    "web-overseas-aeon-hk-klook-hotels-100": "travel",
+    "web-overseas-agoda-tw-mastercard-world-2027": "travel",
+    "web-overseas-agoda-apac-world-legend-2027": "travel",
+    "web-overseas-bochk-agoda-7pct-2028": "travel",
+    "web-overseas-dbs-sg-agoda-sunday-2026": "travel",
+    "web-overseas-hsbc-hk-trip-annual-2026": "travel",
+    "web-overseas-bea-hk-trip-annual-2026": "travel",
+    "web-overseas-citi-hk-trip-monthly-2027": "travel",
+    "3786": "travel",
     "3781": "travel",
     "3749": "travel",
     "1045": "travel",
@@ -219,41 +256,6 @@
     "207": "hong-kong",
     "web-overseas-aeon-hk-godiva-christmas-points-2026": "hong-kong",
     "web-overseas-dbs-hk-apple-flexi-110": "hong-kong",
-    "3408": "travel",
-    "3260": "travel",
-    "2310": "travel",
-    "2287": "travel",
-    "2245": "travel",
-    "2069": "travel",
-    "2043": "travel",
-    "2034": "travel",
-    "2026": "travel",
-    "1647": "travel",
-    "1646": "travel",
-    "393": "travel",
-    "156": "travel",
-    "1038": "travel",
-    "1041": "travel",
-    "1037": "travel",
-    "335": "travel",
-    "265": "travel",
-    "257": "travel",
-    "256": "travel",
-    "235": "travel",
-    "170": "travel",
-    "345": "travel",
-    "web-overseas-hsbc-sg-expedia-16-2026": "travel",
-    "web-overseas-taishin-richart-agoda-2026": "travel",
-    "web-overseas-ocbc-hk-hutchgo-2026": "travel",
-    "web-overseas-wewa-hk-hutchgo-2026": "travel",
-    "web-overseas-aeon-hk-klook-hotels-100": "travel",
-    "web-overseas-agoda-tw-mastercard-world-2027": "travel",
-    "web-overseas-agoda-apac-world-legend-2027": "travel",
-    "web-overseas-bochk-agoda-7pct-2028": "travel",
-    "web-overseas-dbs-sg-agoda-sunday-2026": "travel",
-    "web-overseas-hsbc-hk-trip-annual-2026": "travel",
-    "web-overseas-bea-hk-trip-annual-2026": "travel",
-    "web-overseas-citi-hk-trip-monthly-2027": "travel",
     "3340": "travel",
     "3264": "travel",
     "2382": "travel",
@@ -335,198 +337,6 @@
     "224": "shopping"
   },
   "websiteOffers": [
-    {
-      "id": "web-overseas-fasola-narita-unionpay-preorder-2027",
-      "webId": "fasola-narita-unionpay-preorder-2027",
-      "url": "/activities/topics/travel-card-offers.html#fasola-narita-unionpay-preorder-2027",
-      "title": "成田机场 Fa-So-La · 免税商品官网预约，取货刷银联卡享 95 折",
-      "institution": "Fa-So-La SHOPS / 银联国际",
-      "region": "日本成田机场指定出境免税提货柜台",
-      "summary": "从成田机场出境的旅客先在线预约，出发日到店刷银联卡，合资格商品在免税价上再减 5%。",
-      "validFrom": "2026-10-01",
-      "validTo": "2027-09-30",
-      "channel": "Fa-So-La 官网预约／成田机场柜台刷卡",
-      "createdAt": "2026-11-23",
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.fasola-shop.com/zh-CN/",
-        "https://m.unionpayintl.com/cardholderServ/serviceCenter/wap/merchant/12176438410612?type=1",
-        "https://www.fasola.jp/zh-CN/knowledge.aspx"
-      ],
-      "rules": [
-        "适用于从成田机场搭国际航班出发的旅客。在 Fa-So-La 预约站选择出发日期和商品，当天完成出境检查后到对应航站楼的指定柜台取货，刷银联卡支付日元。银联公告列明各地发行的银联卡均可参加。",
-        "部分品牌和商品不享折扣，个别商品有限购。取货点和预约截止时间以预约页面为准，结账前核对价签及折扣。店方一般不受理个人原因换货，商品有瑕疵可联系 Fa-So-La 客服。"
-      ]
-    },
-    {
-      "id": "web-overseas-aeon-hk-unionpay-travel",
-      "webId": "aeon-hk-unionpay-travel",
-      "url": "/activities/topics/travel-card-offers.html#aeon-hk-unionpay-travel",
-      "title": "香港 AEON 银联信用卡 · 境外及外币消费合共赚 15 倍积分",
-      "institution": "香港 AEON",
-      "region": "境外及外幣交易 · 香港 AEON 發行銀聯信用卡",
-      "summary": "香港 AEON 银联信用卡主卡在 App 登记后刷合资格境外或外币交易，合共赚 15 倍积分。",
-      "validFrom": "2026-11-01",
-      "validTo": "2026-12-31",
-      "channel": "AEON HK App 登記、合資格銀聯簽賬",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.aeon.com.hk/en/privilege/promotion_upi_0226.html"
-      ],
-      "rules": [
-        "适用 AEON Card Premium 银联卡、AEON 银联信用卡及苗圃行动银联信用卡。主卡须于 12 月 31 日前逐卡登记，从登记当月起计算，参加过上一轮也要重登。",
-        "指定内地、澳门及台湾交易每卡每月额外积分上限 25,000，其他合资格境外或外币交易每卡每月上限 50,000。总积分 15 倍按指定兑换比例相当于最多约 6% 回赠，两类额外积分每月合计最多相当于 HK$300。按条款预计 2027 年 2 月或之前入账。"
-      ]
-    },
-    {
-      "id": "web-overseas-aeon-jp-topvalu-waon",
-      "webId": "aeon-jp-topvalu-waon",
-      "url": "/activities/topics/travel-card-offers.html#aeon-jp-topvalu-waon",
-      "title": "日本永旺 TOPVALU 指定商品 · AEON Pay 扫码返 3% 积分",
-      "institution": "日本永旺 TOPVALU 指定商品",
-      "region": "日本 AEON Pay 账户及参与门店 · 2026-11-01 至 2027-01-10",
-      "summary": "日本 AEON Pay 用户在参与门店扫码购指定 TOPVALU 商品，可获 3% WAON 积分。",
-      "validFrom": "2026-11-01",
-      "validTo": "2027-01-10",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.aeon.co.jp/campaign/member/202610-25/"
-      ],
-      "rules": [
-        "限有标记的 TOPVALU 系列指定商品，WAON Touch 不适用。在 Welcia 集团参与店，还要出示可积 WAON POINT 的卡或会员码。",
-        "11 月 11 日至 12 月 10 日合资格交易预计于 2027 年 1 月 25 日左右发积分，12 月 11 日至 1 月 10 日的交易预计于 2 月 25 日左右发放。积分在参与门店按 1 点抵 1 日元使用。"
-      ]
-    },
-    {
-      "id": "web-overseas-aeon-hk-jcb-jpy-37-5x",
-      "webId": "aeon-hk-jcb-jpy-37-5x",
-      "url": "/activities/topics/travel-card-offers.html#aeon-hk-jcb-jpy-37-5x",
-      "title": "香港 AEON JCB 信用卡 · 合资格日圆签账共 37.5 倍积分",
-      "institution": "香港 AEON JCB 信用卡",
-      "region": "香港 AEON 发卡 · 日圆签账 · 2026-10-01 至 2026-12-31",
-      "summary": "香港 AEON JCB 主卡在 App 登记后刷合资格日圆交易，可合计赚 37.5 倍积分。",
-      "validFrom": "2026-10-01",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.aeon.com.hk/en/privilege/promotion_purplejcb.html"
-      ],
-      "rules": [
-        "在 AEON HK App 登记「快闪 15% 回赠」。基本 1 倍加额外 36.5 倍，每张已登记卡整期额外积分最多 75,000 分，按指定兑换比例约 HK$300。港币结算不参加，附属卡签账并入主卡。",
-        "这是积分奖励，等值回赠按兑换选项计算。名额有限，预计 2027 年 2 月入账。同页的日圆常规回赠须另行登记。"
-      ]
-    },
-    {
-      "id": "web-overseas-taishin-applecare-dataexpress",
-      "webId": "taishin-applecare-dataexpress",
-      "url": "/activities/topics/travel-card-offers.html#taishin-applecare-dataexpress",
-      "title": "台湾台新信用卡买指定 Apple 产品加购 AppleCare+ · 赠 NT$300 配件券",
-      "institution": "台湾台新信用卡买指定 Apple 产品加购 AppleCare+",
-      "region": "中国台湾德谊数位实体店 · 2026-11-04 至 2026-12-31",
-      "summary": "台湾台新信用卡持卡人在德谊购指定 Apple 产品并加购 AppleCare+，可领 300 元配件券。",
-      "validFrom": "2026-11-04",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://mkpcard.taishinbank.com.tw/tscccms/promotion/detail/WM_20261029140508573"
-      ],
-      "rules": [
-        "合资格交易可享 3 期零利率并领 NT$300 配件纸券。券有效至 2027 年 3 月 31 日，单笔配件消费满 NT$1,000 才可抵用，每单限一张，不与其他券同用。",
-        "券须由门店当场确认资格并发放。AppleCare+ 费用、适用商品及纸券使用细则以德谊数位为准。"
-      ]
-    },
-    {
-      "id": "web-overseas-esun-tw-unicard-apple-45",
-      "webId": "esun-tw-unicard-apple-45",
-      "url": "/activities/topics/travel-card-offers.html#esun-tw-unicard-apple-45",
-      "title": "台湾玉山 Unicard · Apple Store 指定签账最高回馈 4.5% 积分",
-      "institution": "台湾玉山 Unicard",
-      "region": "台湾玉山 Unicard · Apple 台湾官方商城或直营店 · 2026-07-01 至 2026-12-31",
-      "summary": "台湾玉山 Unicard 持卡人满足 UP 选和扣缴条件，到 Apple 直营渠道一次付清可享最高 4.5% 积分。",
-      "validFrom": "2026-07-01",
-      "validTo": "2026-12-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=0026"
-      ],
-      "rules": [
-        "最高档由一般消费 1% 和 UP 选百大指定消费加码 3.5% 组成。一般消费这一档要求开通电子账单与玉山台币账户自动扣缴。加码每账户每月最多 5,000 点，1 点玉山 e point 抵新台币 1 元。",
-        "银行示例：合资格的一次付清 NT$20,000 可得 900 点。分期按另一规则，最高 3.5%。实际积分按所选方案、消费方式和剩余上限计算。"
-      ]
-    },
-    {
-      "id": "web-overseas-bea-hk-jcb-contactless-10pct-2027",
-      "webId": "bea-hk-jcb-contactless-10pct-2027",
-      "url": "/activities/topics/travel-card-offers.html#bea-hk-jcb-contactless-10pct-2027",
-      "title": "香港东亚银行 JCB 白金卡 · 港澳实体店非接触式付款满 HK$500 回赠 10%",
-      "institution": "香港东亚银行 JCB 白金卡",
-      "region": "香港东亚银行 JCB 非接触式白金卡 · 香港及澳门实体店 · 2026-10-15 至 2027-03-31",
-      "summary": "主卡在 BEA Mall 登记后，港澳合资格非接触付款每月满 HK$500 可获 10% 现金回赠。",
-      "validFrom": "2026-10-15",
-      "validTo": "2027-03-31",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.hkbea.com/pdf/Usage/JCB/jcbspend-tnc-tc.pdf",
-        "https://www.hkbea.com/html/tc/bea-credit-card-rewards-and-spending-offer-jcbspend.html"
-      ],
-      "rules": [
-        "限最先成功登记的 5,000 名主卡持卡人，从成功登记所在阶段起计。香港实体店用港币、澳门实体店用澳门元，均须符合非接触式付款要求。每个独立账户每月最多返 HK$100，每阶段最多返 HK$300，全期上限 HK$600。",
-        "首阶段至 2026 年 12 月 31 日，次阶段为 2027 年 1 月 1 日至 3 月 31 日。回赠分别最迟于 2027 年 3 月 31 日、6 月 30 日入账。电子钱包、八达通充值、退款等不计。"
-      ]
-    },
-    {
-      "id": "web-overseas-aeon-hk-godiva-christmas-points-2026",
-      "webId": "aeon-hk-godiva-christmas-points-2026",
-      "url": "/activities/topics/travel-card-offers.html#aeon-hk-godiva-christmas-points-2026",
-      "title": "香港 AEON 信用卡积分 · 26,500 分可换 GODIVA 圣诞巧克力礼盒",
-      "institution": "香港 AEON",
-      "region": "香港 AEON 积分计划持卡人 · 香港指定 GODIVA 门店",
-      "summary": "香港 AEON 持卡人用 26,500 分，或 5,000 分加 HK$90，可换两盒三颗装礼盒券。",
-      "validFrom": "2026-11-05",
-      "validTo": "2026-12-20",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.aeon.com.hk/tc/privilege/promotion-godiva-1126.html"
-      ],
-      "rules": [
-        "在 AEON HK App 或网上客户服务的积分专区兑换，补款用 AEON 信用卡。AEON Card JAL 和 WAKUWAKU 不参加积分计划。",
-        "兑换截至 12 月 20 日，领货截至 12 月 23 日。持 App「我的奖赏」里的电子券到指定 GODIVA 门店领取。礼券不可换现金或叠加其他优惠，指定礼盒缺货时可换同等价值商品。"
-      ]
-    },
-    {
-      "id": "web-overseas-dbs-hk-apple-flexi-110",
-      "webId": "dbs-hk-apple-flexi-110",
-      "url": "/activities/topics/travel-card-offers.html#dbs-hk-apple-flexi-110",
-      "title": "香港 DBS 信用卡 · Apple Store 合资格分期费用回赠最高 HK$110",
-      "institution": "香港 DBS 信用卡",
-      "region": "香港 DBS 指定信用卡 · 香港 Apple Store · 2026-09-01 至 2027-01-15",
-      "summary": "香港 DBS 指定主卡在 Apple Store 消费后用 App 办合资格分期，最高返 HK$110 费用。",
-      "validFrom": "2026-09-01",
-      "validTo": "2027-01-15",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.dbs.com.hk/personal/promotion/flexishopping-apple-2026Q3"
-      ],
-      "rules": [
-        "适用香港 Apple 门店、网店或 Apple Store App。单笔满 HK$500 可申请有一次性手续费的 6 或 12 期，按月收息的 18 至 60 期另有单笔 HK$2,000 门槛。DBS Live Fresh、商业卡及私人品牌卡除外。",
-        "只计活动期内首次成功申请涉及的最高单笔合资格交易，费用回赠最迟 2027 年 3 月 31 日入账。分期仍按银行批准的手续费或利率收费。"
-      ]
-    },
     {
       "id": "web-overseas-hsbc-sg-expedia-16-2026",
       "webId": "hsbc-sg-expedia-16-2026",
@@ -780,6 +590,198 @@
       "rules": [
         "普通合资格卡的机票净价满 HK$1,800 减 HK$180，指定高铁、火车票、门票或体验各满 HK$400 减 HK$40。Prestige 信用卡专属档：指定机票或预付酒店净额各满 HK$2,500 减 HK$500。",
         "每月 1 日香港时间 00:00 至 00:30 更新优惠码，普通酒店、机票档分别限 700、650 份，Prestige 两档各限 80 份。登录香港站或香港版 App，领当月码并直接付港币。每人每月每项普通优惠至多用 2 次，Prestige 每项 1 次。酒店和机票最晚 2027 年 6 月 30 日入住或出发。部分航班、税费、Trip Coins 等不适用。"
+      ]
+    },
+    {
+      "id": "web-overseas-fasola-narita-unionpay-preorder-2027",
+      "webId": "fasola-narita-unionpay-preorder-2027",
+      "url": "/activities/topics/travel-card-offers.html#fasola-narita-unionpay-preorder-2027",
+      "title": "成田机场 Fa-So-La · 免税商品官网预约，取货刷银联卡享 95 折",
+      "institution": "Fa-So-La SHOPS / 银联国际",
+      "region": "日本成田机场指定出境免税提货柜台",
+      "summary": "从成田机场出境的旅客先在线预约，出发日到店刷银联卡，合资格商品在免税价上再减 5%。",
+      "validFrom": "2026-10-01",
+      "validTo": "2027-09-30",
+      "channel": "Fa-So-La 官网预约／成田机场柜台刷卡",
+      "createdAt": "2026-11-23",
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.fasola-shop.com/zh-CN/",
+        "https://m.unionpayintl.com/cardholderServ/serviceCenter/wap/merchant/12176438410612?type=1",
+        "https://www.fasola.jp/zh-CN/knowledge.aspx"
+      ],
+      "rules": [
+        "适用于从成田机场搭国际航班出发的旅客。在 Fa-So-La 预约站选择出发日期和商品，当天完成出境检查后到对应航站楼的指定柜台取货，刷银联卡支付日元。银联公告列明各地发行的银联卡均可参加。",
+        "部分品牌和商品不享折扣，个别商品有限购。取货点和预约截止时间以预约页面为准，结账前核对价签及折扣。店方一般不受理个人原因换货，商品有瑕疵可联系 Fa-So-La 客服。"
+      ]
+    },
+    {
+      "id": "web-overseas-aeon-hk-unionpay-travel",
+      "webId": "aeon-hk-unionpay-travel",
+      "url": "/activities/topics/travel-card-offers.html#aeon-hk-unionpay-travel",
+      "title": "香港 AEON 银联信用卡 · 境外及外币消费合共赚 15 倍积分",
+      "institution": "香港 AEON",
+      "region": "境外及外幣交易 · 香港 AEON 發行銀聯信用卡",
+      "summary": "香港 AEON 银联信用卡主卡在 App 登记后刷合资格境外或外币交易，合共赚 15 倍积分。",
+      "validFrom": "2026-11-01",
+      "validTo": "2026-12-31",
+      "channel": "AEON HK App 登記、合資格銀聯簽賬",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.aeon.com.hk/en/privilege/promotion_upi_0226.html"
+      ],
+      "rules": [
+        "适用 AEON Card Premium 银联卡、AEON 银联信用卡及苗圃行动银联信用卡。主卡须于 12 月 31 日前逐卡登记，从登记当月起计算，参加过上一轮也要重登。",
+        "指定内地、澳门及台湾交易每卡每月额外积分上限 25,000，其他合资格境外或外币交易每卡每月上限 50,000。总积分 15 倍按指定兑换比例相当于最多约 6% 回赠，两类额外积分每月合计最多相当于 HK$300。按条款预计 2027 年 2 月或之前入账。"
+      ]
+    },
+    {
+      "id": "web-overseas-aeon-jp-topvalu-waon",
+      "webId": "aeon-jp-topvalu-waon",
+      "url": "/activities/topics/travel-card-offers.html#aeon-jp-topvalu-waon",
+      "title": "日本永旺 TOPVALU 指定商品 · AEON Pay 扫码返 3% 积分",
+      "institution": "日本永旺 TOPVALU 指定商品",
+      "region": "日本 AEON Pay 账户及参与门店 · 2026-11-01 至 2027-01-10",
+      "summary": "日本 AEON Pay 用户在参与门店扫码购指定 TOPVALU 商品，可获 3% WAON 积分。",
+      "validFrom": "2026-11-01",
+      "validTo": "2027-01-10",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.aeon.co.jp/campaign/member/202610-25/"
+      ],
+      "rules": [
+        "限有标记的 TOPVALU 系列指定商品，WAON Touch 不适用。在 Welcia 集团参与店，还要出示可积 WAON POINT 的卡或会员码。",
+        "11 月 11 日至 12 月 10 日合资格交易预计于 2027 年 1 月 25 日左右发积分，12 月 11 日至 1 月 10 日的交易预计于 2 月 25 日左右发放。积分在参与门店按 1 点抵 1 日元使用。"
+      ]
+    },
+    {
+      "id": "web-overseas-aeon-hk-jcb-jpy-37-5x",
+      "webId": "aeon-hk-jcb-jpy-37-5x",
+      "url": "/activities/topics/travel-card-offers.html#aeon-hk-jcb-jpy-37-5x",
+      "title": "香港 AEON JCB 信用卡 · 合资格日圆签账共 37.5 倍积分",
+      "institution": "香港 AEON JCB 信用卡",
+      "region": "香港 AEON 发卡 · 日圆签账 · 2026-10-01 至 2026-12-31",
+      "summary": "香港 AEON JCB 主卡在 App 登记后刷合资格日圆交易，可合计赚 37.5 倍积分。",
+      "validFrom": "2026-10-01",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.aeon.com.hk/en/privilege/promotion_purplejcb.html"
+      ],
+      "rules": [
+        "在 AEON HK App 登记「快闪 15% 回赠」。基本 1 倍加额外 36.5 倍，每张已登记卡整期额外积分最多 75,000 分，按指定兑换比例约 HK$300。港币结算不参加，附属卡签账并入主卡。",
+        "这是积分奖励，等值回赠按兑换选项计算。名额有限，预计 2027 年 2 月入账。同页的日圆常规回赠须另行登记。"
+      ]
+    },
+    {
+      "id": "web-overseas-taishin-applecare-dataexpress",
+      "webId": "taishin-applecare-dataexpress",
+      "url": "/activities/topics/travel-card-offers.html#taishin-applecare-dataexpress",
+      "title": "台湾台新信用卡买指定 Apple 产品加购 AppleCare+ · 赠 NT$300 配件券",
+      "institution": "台湾台新信用卡买指定 Apple 产品加购 AppleCare+",
+      "region": "中国台湾德谊数位实体店 · 2026-11-04 至 2026-12-31",
+      "summary": "台湾台新信用卡持卡人在德谊购指定 Apple 产品并加购 AppleCare+，可领 300 元配件券。",
+      "validFrom": "2026-11-04",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://mkpcard.taishinbank.com.tw/tscccms/promotion/detail/WM_20261029140508573"
+      ],
+      "rules": [
+        "合资格交易可享 3 期零利率并领 NT$300 配件纸券。券有效至 2027 年 3 月 31 日，单笔配件消费满 NT$1,000 才可抵用，每单限一张，不与其他券同用。",
+        "券须由门店当场确认资格并发放。AppleCare+ 费用、适用商品及纸券使用细则以德谊数位为准。"
+      ]
+    },
+    {
+      "id": "web-overseas-esun-tw-unicard-apple-45",
+      "webId": "esun-tw-unicard-apple-45",
+      "url": "/activities/topics/travel-card-offers.html#esun-tw-unicard-apple-45",
+      "title": "台湾玉山 Unicard · Apple Store 指定签账最高回馈 4.5% 积分",
+      "institution": "台湾玉山 Unicard",
+      "region": "台湾玉山 Unicard · Apple 台湾官方商城或直营店 · 2026-07-01 至 2026-12-31",
+      "summary": "台湾玉山 Unicard 持卡人满足 UP 选和扣缴条件，到 Apple 直营渠道一次付清可享最高 4.5% 积分。",
+      "validFrom": "2026-07-01",
+      "validTo": "2026-12-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=0026"
+      ],
+      "rules": [
+        "最高档由一般消费 1% 和 UP 选百大指定消费加码 3.5% 组成。一般消费这一档要求开通电子账单与玉山台币账户自动扣缴。加码每账户每月最多 5,000 点，1 点玉山 e point 抵新台币 1 元。",
+        "银行示例：合资格的一次付清 NT$20,000 可得 900 点。分期按另一规则，最高 3.5%。实际积分按所选方案、消费方式和剩余上限计算。"
+      ]
+    },
+    {
+      "id": "web-overseas-bea-hk-jcb-contactless-10pct-2027",
+      "webId": "bea-hk-jcb-contactless-10pct-2027",
+      "url": "/activities/topics/travel-card-offers.html#bea-hk-jcb-contactless-10pct-2027",
+      "title": "香港东亚银行 JCB 白金卡 · 港澳实体店非接触式付款满 HK$500 回赠 10%",
+      "institution": "香港东亚银行 JCB 白金卡",
+      "region": "香港东亚银行 JCB 非接触式白金卡 · 香港及澳门实体店 · 2026-10-15 至 2027-03-31",
+      "summary": "主卡在 BEA Mall 登记后，港澳合资格非接触付款每月满 HK$500 可获 10% 现金回赠。",
+      "validFrom": "2026-10-15",
+      "validTo": "2027-03-31",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.hkbea.com/pdf/Usage/JCB/jcbspend-tnc-tc.pdf",
+        "https://www.hkbea.com/html/tc/bea-credit-card-rewards-and-spending-offer-jcbspend.html"
+      ],
+      "rules": [
+        "限最先成功登记的 5,000 名主卡持卡人，从成功登记所在阶段起计。香港实体店用港币、澳门实体店用澳门元，均须符合非接触式付款要求。每个独立账户每月最多返 HK$100，每阶段最多返 HK$300，全期上限 HK$600。",
+        "首阶段至 2026 年 12 月 31 日，次阶段为 2027 年 1 月 1 日至 3 月 31 日。回赠分别最迟于 2027 年 3 月 31 日、6 月 30 日入账。电子钱包、八达通充值、退款等不计。"
+      ]
+    },
+    {
+      "id": "web-overseas-aeon-hk-godiva-christmas-points-2026",
+      "webId": "aeon-hk-godiva-christmas-points-2026",
+      "url": "/activities/topics/travel-card-offers.html#aeon-hk-godiva-christmas-points-2026",
+      "title": "香港 AEON 信用卡积分 · 26,500 分可换 GODIVA 圣诞巧克力礼盒",
+      "institution": "香港 AEON",
+      "region": "香港 AEON 积分计划持卡人 · 香港指定 GODIVA 门店",
+      "summary": "香港 AEON 持卡人用 26,500 分，或 5,000 分加 HK$90，可换两盒三颗装礼盒券。",
+      "validFrom": "2026-11-05",
+      "validTo": "2026-12-20",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.aeon.com.hk/tc/privilege/promotion-godiva-1126.html"
+      ],
+      "rules": [
+        "在 AEON HK App 或网上客户服务的积分专区兑换，补款用 AEON 信用卡。AEON Card JAL 和 WAKUWAKU 不参加积分计划。",
+        "兑换截至 12 月 20 日，领货截至 12 月 23 日。持 App「我的奖赏」里的电子券到指定 GODIVA 门店领取。礼券不可换现金或叠加其他优惠，指定礼盒缺货时可换同等价值商品。"
+      ]
+    },
+    {
+      "id": "web-overseas-dbs-hk-apple-flexi-110",
+      "webId": "dbs-hk-apple-flexi-110",
+      "url": "/activities/topics/travel-card-offers.html#dbs-hk-apple-flexi-110",
+      "title": "香港 DBS 信用卡 · Apple Store 合资格分期费用回赠最高 HK$110",
+      "institution": "香港 DBS 信用卡",
+      "region": "香港 DBS 指定信用卡 · 香港 Apple Store · 2026-09-01 至 2027-01-15",
+      "summary": "香港 DBS 指定主卡在 Apple Store 消费后用 App 办合资格分期，最高返 HK$110 费用。",
+      "validFrom": "2026-09-01",
+      "validTo": "2027-01-15",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.dbs.com.hk/personal/promotion/flexishopping-apple-2026Q3"
+      ],
+      "rules": [
+        "适用香港 Apple 门店、网店或 Apple Store App。单笔满 HK$500 可申请有一次性手续费的 6 或 12 期，按月收息的 18 至 60 期另有单笔 HK$2,000 门槛。DBS Live Fresh、商业卡及私人品牌卡除外。",
+        "只计活动期内首次成功申请涉及的最高单笔合资格交易，费用回赠最迟 2027 年 3 月 31 日入账。分期仍按银行批准的手续费或利率收费。"
       ]
     },
     {
