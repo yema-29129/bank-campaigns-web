@@ -1,6 +1,78 @@
 {
   "activities": [
     {
+      "id": "3799",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3798",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3797",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3796",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-28",
+      "status": "current"
+    },
+    {
+      "id": "3795",
+      "lastmod": "2026-12-20",
+      "validTo": "2027-03-31",
+      "status": "current"
+    },
+    {
+      "id": "3794",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3793",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3792",
+      "lastmod": "2026-12-20",
+      "validTo": "2027-01-17",
+      "status": "current"
+    },
+    {
+      "id": "3791",
+      "lastmod": "2026-12-20",
+      "validTo": "2027-03-31",
+      "status": "current"
+    },
+    {
+      "id": "3790",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3789",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "3788",
+      "lastmod": "2026-12-20",
+      "validTo": "2026-12-27",
+      "status": "current"
+    },
+    {
       "id": "3787",
       "lastmod": "2026-12-19",
       "validTo": "2027-06-30",
