@@ -995,6 +995,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
 {MENU_ASSETS}
+  <script defer src="https://yunmai.vooqqqm.com/s.js"></script>
 </head>
 <body>
   <header class="site-header">
