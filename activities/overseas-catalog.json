@@ -1,5 +1,6 @@
 {
   "categories": {
+    "4153": "travel",
     "3860": "travel",
     "3838": "travel",
     "3818": "travel",
@@ -189,6 +190,7 @@
     "web-overseas-aeon-hk-jcb-jpy-37-5x": "travel",
     "web-overseas-taishin-applecare-dataexpress": "travel",
     "web-overseas-esun-tw-unicard-apple-45": "travel",
+    "4115": "travel",
     "3787": "travel",
     "3408": "travel",
     "3260": "travel",
@@ -225,19 +227,7 @@
     "web-overseas-hsbc-hk-trip-annual-2026": "travel",
     "web-overseas-bea-hk-trip-annual-2026": "travel",
     "web-overseas-citi-hk-trip-monthly-2027": "travel",
-    "3542": "macau",
-    "2291": "macau",
-    "2269": "macau",
-    "2247": "macau",
-    "2217": "macau",
-    "1767": "macau",
-    "864": "macau",
-    "267": "macau",
-    "106": "macau",
-    "web-overseas-bea-hk-jcb-contactless-10pct-2027": "macau",
-    "3463": "macau",
-    "2686": "macau",
-    "262": "macau",
+    "4081": "hong-kong",
     "3442": "hong-kong",
     "3403": "hong-kong",
     "3344": "hong-kong",
@@ -258,6 +248,19 @@
     "238": "hong-kong",
     "207": "hong-kong",
     "web-overseas-dbs-hk-apple-flexi-110": "hong-kong",
+    "3542": "macau",
+    "2291": "macau",
+    "2269": "macau",
+    "2247": "macau",
+    "2217": "macau",
+    "1767": "macau",
+    "864": "macau",
+    "267": "macau",
+    "106": "macau",
+    "web-overseas-bea-hk-jcb-contactless-10pct-2027": "macau",
+    "3463": "macau",
+    "2686": "macau",
+    "262": "macau",
     "3340": "travel",
     "3264": "travel",
     "2382": "travel",
@@ -722,6 +725,27 @@
       ]
     },
     {
+      "id": "web-overseas-dbs-hk-apple-flexi-110",
+      "webId": "dbs-hk-apple-flexi-110",
+      "url": "/activities/topics/travel-card-offers.html#dbs-hk-apple-flexi-110",
+      "title": "香港 DBS 信用卡 · Apple Store 合资格分期费用回赠最高 HK$110",
+      "institution": "香港 DBS 信用卡",
+      "region": "香港 DBS 指定信用卡 · 香港 Apple Store · 2026-09-01 至 2027-01-15",
+      "summary": "香港 DBS 指定主卡在 Apple Store 消费后用 App 办合资格分期，最高返 HK$110 费用。",
+      "validFrom": "2026-09-01",
+      "validTo": "2027-01-15",
+      "channel": "官网 / App",
+      "createdAt": null,
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.dbs.com.hk/personal/promotion/flexishopping-apple-2026Q3"
+      ],
+      "rules": [
+        "适用香港 Apple 门店、网店或 Apple Store App。单笔满 HK$500 可申请有一次性手续费的 6 或 12 期，按月收息的 18 至 60 期另有单笔 HK$2,000 门槛。DBS Live Fresh、商业卡及私人品牌卡除外。",
+        "只计活动期内首次成功申请涉及的最高单笔合资格交易，费用回赠最迟 2027 年 3 月 31 日入账。分期仍按银行批准的手续费或利率收费。"
+      ]
+    },
+    {
       "id": "web-overseas-bea-hk-jcb-contactless-10pct-2027",
       "webId": "bea-hk-jcb-contactless-10pct-2027",
       "url": "/activities/topics/travel-card-offers.html#bea-hk-jcb-contactless-10pct-2027",
@@ -741,27 +765,6 @@
       "rules": [
         "限最先成功登记的 5,000 名主卡持卡人，从成功登记所在阶段起计。香港实体店用港币、澳门实体店用澳门元，均须符合非接触式付款要求。每个独立账户每月最多返 HK$100，每阶段最多返 HK$300，全期上限 HK$600。",
         "首阶段至 2026 年 12 月 31 日，次阶段为 2027 年 1 月 1 日至 3 月 31 日。回赠分别最迟于 2027 年 3 月 31 日、6 月 30 日入账。电子钱包、八达通充值、退款等不计。"
-      ]
-    },
-    {
-      "id": "web-overseas-dbs-hk-apple-flexi-110",
-      "webId": "dbs-hk-apple-flexi-110",
-      "url": "/activities/topics/travel-card-offers.html#dbs-hk-apple-flexi-110",
-      "title": "香港 DBS 信用卡 · Apple Store 合资格分期费用回赠最高 HK$110",
-      "institution": "香港 DBS 信用卡",
-      "region": "香港 DBS 指定信用卡 · 香港 Apple Store · 2026-09-01 至 2027-01-15",
-      "summary": "香港 DBS 指定主卡在 Apple Store 消费后用 App 办合资格分期，最高返 HK$110 费用。",
-      "validFrom": "2026-09-01",
-      "validTo": "2027-01-15",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.dbs.com.hk/personal/promotion/flexishopping-apple-2026Q3"
-      ],
-      "rules": [
-        "适用香港 Apple 门店、网店或 Apple Store App。单笔满 HK$500 可申请有一次性手续费的 6 或 12 期，按月收息的 18 至 60 期另有单笔 HK$2,000 门槛。DBS Live Fresh、商业卡及私人品牌卡除外。",
-        "只计活动期内首次成功申请涉及的最高单笔合资格交易，费用回赠最迟 2027 年 3 月 31 日入账。分期仍按银行批准的手续费或利率收费。"
       ]
     },
     {
