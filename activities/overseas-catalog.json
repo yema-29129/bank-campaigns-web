@@ -195,7 +195,6 @@
     "3408": "travel",
     "3260": "travel",
     "2310": "travel",
-    "2287": "travel",
     "2245": "travel",
     "2069": "travel",
     "2043": "travel",
@@ -248,6 +247,20 @@
     "238": "hong-kong",
     "207": "hong-kong",
     "web-overseas-dbs-hk-apple-flexi-110": "hong-kong",
+    "4045": "hong-kong",
+    "2095": "hong-kong",
+    "2094": "hong-kong",
+    "2048": "hong-kong",
+    "1104": "hong-kong",
+    "749": "hong-kong",
+    "572": "hong-kong",
+    "462": "hong-kong",
+    "260": "hong-kong",
+    "244": "hong-kong",
+    "211": "hong-kong",
+    "193": "hong-kong",
+    "108": "hong-kong",
+    "web-overseas-citybus-hkmm-ticket-discount-2026": "hong-kong",
     "3542": "macau",
     "2291": "macau",
     "2269": "macau",
@@ -322,19 +335,6 @@
     "2303": "shopping",
     "952": "shopping",
     "213": "shopping",
-    "2095": "hong-kong",
-    "2094": "hong-kong",
-    "2048": "hong-kong",
-    "1104": "hong-kong",
-    "749": "hong-kong",
-    "572": "hong-kong",
-    "462": "hong-kong",
-    "260": "hong-kong",
-    "244": "hong-kong",
-    "211": "hong-kong",
-    "193": "hong-kong",
-    "108": "hong-kong",
-    "web-overseas-citybus-hkmm-ticket-discount-2026": "hong-kong",
     "386": "macau",
     "web-overseas-macau-zape-first-stay-vouchers-2026": "macau",
     "224": "shopping"
@@ -745,6 +745,29 @@
       ]
     },
     {
+      "id": "web-overseas-citybus-hkmm-ticket-discount-2026",
+      "webId": "citybus-hkmm-ticket-discount-2026",
+      "url": "/activities/topics/travel-card-offers.html#citybus-hkmm-ticket-discount-2026",
+      "title": "香港城巴巴士通票 · 凭海事博物馆票尾减 HK$10",
+      "institution": "城巴 / 香港海事博物馆",
+      "region": "香港中环天星码头观光城巴服务站、香港海事博物馆",
+      "summary": "持香港海事博物馆票尾到中环城巴服务站，购买全港游巴士通票可减 HK$10。",
+      "validFrom": "2026-04-17",
+      "validTo": "2026-12-31",
+      "channel": "中环服务站／博物馆售票处",
+      "createdAt": "2026-11-22",
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.hkmaritimemuseum.org/special-ann-12-citybus-promotion/details?lang=zh",
+        "https://www.citybus.com.hk/tc/uploadedPressRelease/22224_20260427_CHI.pdf"
+      ],
+      "rules": [
+        "先参观博物馆：购票日起 7 天内，带门票存根到中环天星码头观光城巴服务站，购买 24、48 或 72 小时城巴全港游通票时减 HK$10。",
+        "先买巴士通票：购票日起 7 天内，到中环 8 号码头的香港海事博物馆售票处出示有效通票二维码，成人门票半价，减 HK$15。",
+        "购票当天计作第 1 天，须在活动结束前兑换。每张票尾限用一次，且不可叠加其他优惠。购票前可向售票处确认票种和退改条件。"
+      ]
+    },
+    {
       "id": "web-overseas-bea-hk-jcb-contactless-10pct-2027",
       "webId": "bea-hk-jcb-contactless-10pct-2027",
       "url": "/activities/topics/travel-card-offers.html#bea-hk-jcb-contactless-10pct-2027",
@@ -1026,29 +1049,6 @@
         "指定錢包包括澳門 MPay、GCash、Kakao Pay、MoMo、OCBC、Toss Pay、Touch ’n Go eWallet 及 TrueMoney。付款前用錢包掃活動碼領券，OCBC 請從 OCBC Cross Border 領取。使用領券的同一錢包在指定實體門店付款。",
         "每人活動期可領用一次，沒有指定消費門檻，單筆最多扣 HK$100。券發出後 7 日有效，並須於活動期內用完。名額由合作錢包共用，先到先得，實際抵扣以付款頁為準。",
         "一般不可與其他優惠同用。全額或部分退款只退實際付款額，券不補發。涉及換匯時以錢包收據為準。"
-      ]
-    },
-    {
-      "id": "web-overseas-citybus-hkmm-ticket-discount-2026",
-      "webId": "citybus-hkmm-ticket-discount-2026",
-      "url": "/activities/topics/travel-card-offers.html#citybus-hkmm-ticket-discount-2026",
-      "title": "香港城巴巴士通票 · 凭海事博物馆票尾减 HK$10",
-      "institution": "城巴 / 香港海事博物馆",
-      "region": "香港中环天星码头观光城巴服务站、香港海事博物馆",
-      "summary": "持香港海事博物馆票尾到中环城巴服务站，购买全港游巴士通票可减 HK$10。",
-      "validFrom": "2026-04-17",
-      "validTo": "2026-12-31",
-      "channel": "中环服务站／博物馆售票处",
-      "createdAt": "2026-11-22",
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.hkmaritimemuseum.org/special-ann-12-citybus-promotion/details?lang=zh",
-        "https://www.citybus.com.hk/tc/uploadedPressRelease/22224_20260427_CHI.pdf"
-      ],
-      "rules": [
-        "先参观博物馆：购票日起 7 天内，带门票存根到中环天星码头观光城巴服务站，购买 24、48 或 72 小时城巴全港游通票时减 HK$10。",
-        "先买巴士通票：购票日起 7 天内，到中环 8 号码头的香港海事博物馆售票处出示有效通票二维码，成人门票半价，减 HK$15。",
-        "购票当天计作第 1 天，须在活动结束前兑换。每张票尾限用一次，且不可叠加其他优惠。购票前可向售票处确认票种和退改条件。"
       ]
     },
     {
