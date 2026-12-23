@@ -126,7 +126,8 @@ def prerender_home(path, entries):
             if value and value not in meta_parts:
                 meta_parts.append(value)
         credit_text = (entry.get("cardType") or "") + (entry.get("title") or "")
-        credit_tag = '<span class="radar-tag is-credit">信用卡</span>' if "信用卡" in credit_text else ""
+        is_credit = bool(entry.get("isCredit")) or ("信用卡" in credit_text)
+        credit_tag = '<span class="radar-tag is-credit">信用卡</span>' if is_credit else ""
         return (
             f'<a class="radar-row" href="/activities/{entry["id"]}.html" data-id="{entry["id"]}">\n'
             '  <span class="radar-rank"><i class="radar-status-dot" aria-hidden="true"></i>'
@@ -139,7 +140,19 @@ def prerender_home(path, entries):
             '</a>'
         )
 
-    recent_entries = sorted(entries, key=lambda entry: int(entry["id"]), reverse=True)[:24]
+    def normalize_added_ts(value):
+        text = str(value or "").strip().replace("/", "-").replace("T", " ")
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+            return text + " 00:00:00"
+        return text[:19] if re.match(r"^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}", text) else text
+
+    def added_sort_key(entry):
+        raw_id = str(entry.get("id") or "0")
+        auto_id = int(raw_id) if raw_id.isdigit() and len(raw_id) <= 10 else 0
+        created_ts = normalize_added_ts(entry.get("createdAtRaw") or entry.get("datePublished"))
+        return (created_ts, auto_id, raw_id)
+
+    recent_entries = sorted(entries, key=added_sort_key, reverse=True)[:24]
     cards = "\n".join(render_row(entry, index) for index, entry in enumerate(recent_entries, 1))
     start, end = "<!-- seo-home-start -->", "<!-- seo-home-end -->"
     block = f"""{start}

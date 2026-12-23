@@ -864,7 +864,10 @@ function compareCampaign(a, b, mode = DEFAULT_SORT_MODE) {
   if (mode === 'added') {
     const timeA = a.addedTime ?? -Infinity;
     const timeB = b.addedTime ?? -Infinity;
-    return timeA === timeB ? 0 : timeB - timeA;
+    if (timeA !== timeB) return timeB - timeA;
+    const idA = /^\d{1,10}$/.test(String(a.id || '')) ? Number(a.id) : 0;
+    const idB = /^\d{1,10}$/.test(String(b.id || '')) ? Number(b.id) : 0;
+    return idA === idB ? 0 : idB - idA;
   }
 
   const stageA = getCampaignStage(a);
@@ -2561,7 +2564,7 @@ function requireCampaignItems(payload) {
 async function fetchLiveWebList() {
   const payload = await fetchJsonWithTimeout(
     `${API_BASE}/campaigns.php?view=web-list`,
-    { credentials: 'omit' },
+    { credentials: 'omit', cache: 'no-store' },
     8000
   );
   return requireCampaignItems(payload);
@@ -2571,7 +2574,7 @@ async function fetchStaticWebList() {
   try {
     const snapshot = await fetchJsonWithTimeout(
       WEB_LIST_SNAPSHOT_PATH,
-      { cache: 'default' },
+      { cache: 'no-cache' },
       15000
     );
     return requireCampaignItems(snapshot);
@@ -2579,7 +2582,7 @@ async function fetchStaticWebList() {
     console.warn('轻量活动快照暂不可用，自动切换至完整静态 feed.json', snapshotError);
     const fallback = await fetchJsonWithTimeout(
       './activities/feed.json',
-      { cache: 'default' },
+      { cache: 'no-cache' },
       15000
     );
     return requireCampaignItems(fallback);
@@ -2613,6 +2616,134 @@ function websiteOverseasCampaign(item) {
   };
 }
 
+const WEBLIST_HEAD_STORAGE_KEY = 'yangmao_latest_head_v1';
+const WEBLIST_SWR_CACHE_NAME = 'yangmao-weblist-swr-v1';
+const WEBLIST_SWR_CACHE_URL = '/__swr__/web-list-v1.json';
+const WEBLIST_SWR_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+
+function buildCampaignListDigest(items) {
+  if (!Array.isArray(items) || !items.length) return '0';
+  let maxAutoId = 0;
+  let maxCreated = '';
+  let maxUpdated = '';
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    if (!item) continue;
+    const rawId = String(item.id ?? '');
+    if (/^\d{1,10}$/.test(rawId)) {
+      const numId = Number(rawId);
+      if (numId > maxAutoId) maxAutoId = numId;
+    }
+    const c = String(item.createdAt || item.datePublished || '');
+    if (c > maxCreated) maxCreated = c;
+    const u = String(item.updatedAt || item.dateModified || '');
+    if (u > maxUpdated) maxUpdated = u;
+  }
+  const headIds = items.slice(0, 6).map((x) => x && x.id).join(',');
+  return `${items.length}|${maxAutoId}|${maxCreated}|${maxUpdated}|${headIds}`;
+}
+
+function readCachedHeadPreview() {
+  try {
+    const raw = window.localStorage && window.localStorage.getItem(WEBLIST_HEAD_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.items) || !parsed.items.length) return null;
+    if (!parsed.savedAt || Date.now() - Number(parsed.savedAt) > WEBLIST_SWR_MAX_AGE_MS) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedHeadPreview(items) {
+  try {
+    if (!window.localStorage || !Array.isArray(items) || !items.length) return;
+    const normalized = items
+      .filter((item) => item && item.id != null && !isRetiredVpnOrBlackFridayItem(item))
+      .map((item) => normalizeCampaign(item))
+      .filter((item) => !item.isExpired)
+      .sort((a, b) => compareCampaign(a, b, DEFAULT_SORT_MODE));
+    if (!normalized.length) return;
+    const compact = normalized.slice(0, 40).map((item) => ({
+      id: item.id,
+      title: item.title,
+      bankName: item.bankName,
+      region: item.region,
+      channel: item.channel,
+      consumeChannel: item.consumeChannel,
+      validFrom: item.validFrom,
+      validTo: item.validTo,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+      isCredit: item.isCredit ? 1 : 0,
+      recurringType: item.recurringType || '',
+      recurringText: item.recurringText || '',
+      desc: item.desc || ''
+    }));
+    window.localStorage.setItem(WEBLIST_HEAD_STORAGE_KEY, JSON.stringify({
+      savedAt: Date.now(),
+      totalActive: normalized.length,
+      items: compact
+    }));
+  } catch {
+    // Ignore storage quota or private mode restrictions.
+  }
+}
+
+function renderInstantHeadPreviewIfNeeded() {
+  if (!els.grid || state.loadStatus === 'ready') return;
+  if (!hasDefaultFilters() || state.sortMode !== DEFAULT_SORT_MODE) return;
+  const preview = readCachedHeadPreview();
+  if (!preview) return;
+  const normalizedPreview = preview.items
+    .map((item) => normalizeCampaign(item))
+    .filter((item) => !item.isExpired);
+  if (!normalizedPreview.length) return;
+
+  const list = document.createElement('div');
+  list.className = 'radar-list';
+  normalizedPreview.forEach((item, idx) => {
+    list.appendChild(buildRow(item, idx + 1));
+  });
+  els.grid.innerHTML = '';
+  els.grid.appendChild(list);
+  if (els.resultSummary && preview.totalActive) {
+    els.resultSummary.textContent = `当前有效 ${preview.totalActive} 条`;
+  }
+  if (els.mobileResultCount && preview.totalActive) {
+    els.mobileResultCount.textContent = String(preview.totalActive);
+  }
+}
+
+async function readSwrCachedWebList() {
+  if (typeof window === 'undefined' || !('caches' in window)) {
+    throw new Error('CacheStorage unavailable');
+  }
+  const cache = await window.caches.open(WEBLIST_SWR_CACHE_NAME);
+  const res = await cache.match(WEBLIST_SWR_CACHE_URL);
+  if (!res) throw new Error('No SWR cache entry');
+  const payload = await res.json();
+  if (!payload || !payload.savedAt || Date.now() - Number(payload.savedAt) > WEBLIST_SWR_MAX_AGE_MS) {
+    throw new Error('SWR cache expired');
+  }
+  return requireCampaignItems({ code: 0, data: payload.items });
+}
+
+async function writeSwrCachedWebList(items) {
+  try {
+    if (typeof window === 'undefined' || !('caches' in window) || !Array.isArray(items) || !items.length) return;
+    const cache = await window.caches.open(WEBLIST_SWR_CACHE_NAME);
+    const body = JSON.stringify({ savedAt: Date.now(), items });
+    await cache.put(
+      WEBLIST_SWR_CACHE_URL,
+      new Response(body, { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
+    );
+  } catch {
+    // Ignore CacheStorage restrictions.
+  }
+}
+
 async function fetchCampaigns() {
   if (!isListPage() || state.requestPending) return;
   state.requestPending = true;
@@ -2622,6 +2753,7 @@ async function fetchCampaigns() {
   if (els.refreshBtn) els.refreshBtn.disabled = true;
   if (!hadData) {
     state.loadStatus = 'loading';
+    renderInstantHeadPreviewIfNeeded();
     if (els.resultSummary && !els.grid?.children.length) els.resultSummary.textContent = '正在加载…';
     if (els.mobileResultCount && !els.grid?.children.length) els.mobileResultCount.textContent = '—';
     setLoadingState({ loading: true });
@@ -2632,6 +2764,7 @@ async function fetchCampaigns() {
     let staticStarted = false;
     let startStatic = () => {};
     const rawLivePromise = fetchLiveWebList();
+    const swrCachePromise = readSwrCachedWebList();
     const staticPromise = new Promise((resolve, reject) => {
       startStatic = () => {
         if (staticStarted) return;
@@ -2640,12 +2773,14 @@ async function fetchCampaigns() {
       };
       hedgeTimer = setTimeout(() => {
         if (!liveSettled) startStatic();
-      }, 1800);
+      }, 350);
     });
     const livePromise = rawLivePromise.then(
       (items) => {
         liveSettled = true;
         clearTimeout(hedgeTimer);
+        writeCachedHeadPreview(items);
+        void writeSwrCachedWebList(items);
         return items;
       },
       (error) => {
@@ -2658,6 +2793,7 @@ async function fetchCampaigns() {
 
     let latestOverseas = state.overseasCatalog;
     let latestSharedItems = [];
+    let latestDigest = '';
 
     const overseasCatalogPromise = fetchOverseasCatalog().catch((error) => {
       console.warn('海外活动目录暂未载入', error);
@@ -2683,27 +2819,32 @@ async function fetchCampaigns() {
 
     const winner = await Promise.any([
       livePromise.then((items) => ({ source: 'live', items })),
+      swrCachePromise.then((items) => ({ source: 'cache', items })),
       staticPromise.then((items) => ({ source: 'static', items }))
     ]);
     clearTimeout(hedgeTimer);
     latestSharedItems = winner.items;
+    latestDigest = buildCampaignListDigest(latestSharedItems);
+    if (winner.source === 'static') {
+      writeCachedHeadPreview(latestSharedItems);
+      void writeSwrCachedWebList(latestSharedItems);
+    }
     renderSources();
 
-    if (winner.source === 'static' && !liveSettled) {
+    if (winner.source !== 'live' && !liveSettled) {
       void livePromise.then((liveItems) => {
-        if (requestVersion !== campaignRequestVersion || selectedId) return;
-        const maxId = (items) => items.reduce((max, item) => {
-          const id = Number(item.id);
-          return Number.isFinite(id) ? Math.max(max, id) : max;
-        }, 0);
-        if (liveItems.length !== latestSharedItems.length || maxId(liveItems) !== maxId(latestSharedItems)) {
+        if (requestVersion !== campaignRequestVersion) return;
+        const liveDigest = buildCampaignListDigest(liveItems);
+        if (liveDigest !== latestDigest) {
           latestSharedItems = liveItems;
-          renderSources();
+          latestDigest = liveDigest;
+          if (!selectedId) renderSources();
         }
       }).catch(() => {});
     } else {
       void staticPromise.catch(() => {});
     }
+    void swrCachePromise.catch(() => {});
 
     void overseasCatalogPromise.then((overseas) => {
       if (requestVersion !== campaignRequestVersion) return;

@@ -800,6 +800,18 @@ def extract_seo_meta(entry):
     }
 
 
+def _safe_auto_id(raw_id):
+    text = str(raw_id or "")
+    return int(text) if text.isdigit() and len(text) <= 10 else 0
+
+
+def _normalized_created_ts(entry):
+    text = str(entry.get("createdAtRaw") or entry.get("datePublished") or "").strip().replace("/", "-").replace("T", " ")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return text + " 00:00:00"
+    return text[:19] if re.match(r"^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}", text) else text
+
+
 def mark_exact_duplicates(entries):
     """Consolidate equivalent campaign records into one canonical page."""
     fields = (
@@ -813,7 +825,7 @@ def mark_exact_duplicates(entries):
     for group in groups.values():
         if len(group) < 2:
             continue
-        primary = max(group, key=lambda item: (item["lastmod"], int(item["id"])))
+        primary = max(group, key=lambda item: (item["lastmod"], _normalized_created_ts(item), _safe_auto_id(item["id"]), str(item["id"])))
         for entry in group:
             if entry is not primary:
                 entry["duplicate_of"] = primary["id"]
@@ -2522,8 +2534,8 @@ def main():
         entry for entry in selected.values()
         if entry["status"] == "ended" and not entry.get("duplicate_of")
     ]
-    active.sort(key=lambda entry: (entry["sourceLastmod"], int(entry["id"])), reverse=True)
-    ended.sort(key=lambda entry: (entry["validTo"], int(entry["id"])), reverse=True)
+    active.sort(key=lambda entry: (entry["sourceLastmod"], _normalized_created_ts(entry), _safe_auto_id(entry["id"]), str(entry["id"])), reverse=True)
+    ended.sort(key=lambda entry: (entry["validTo"], _normalized_created_ts(entry), _safe_auto_id(entry["id"]), str(entry["id"])), reverse=True)
     current = [entry for entry in active if entry["status"] == "current"]
     if not active:
         raise ValueError("No current, complete activities found; published files are untouched.")

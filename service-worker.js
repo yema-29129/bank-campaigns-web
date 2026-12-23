@@ -1,12 +1,12 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v55';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v55';
+const STATIC_CACHE = 'yangmao-assistant-static-v56';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v56';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/assets/styles.css',
   '/assets/theme.css?v=20261118-contactfix1',
   '/assets/radar.css?v=20261211-nobf1',
-  '/assets/app.js?v=20261216-cps1',
+  '/assets/app.js?v=20261224-instant1',
   '/assets/jutuike-partner.js?v=20261216-cps1',
   '/assets/logo-lijianjin.png'
 ];
@@ -22,7 +22,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
       keys
-        .filter((key) => ![STATIC_CACHE, RUNTIME_CACHE].includes(key))
+        .filter((key) => ![STATIC_CACHE, RUNTIME_CACHE].includes(key) && !key.startsWith('yangmao-weblist-swr-'))
         .map((key) => caches.delete(key))
     ))
   );
@@ -44,7 +44,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname === '/activities/topics/dining-vouchers.html';
   if (request.mode === 'navigate' || isWebsiteOfferSource) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           if (response.ok) {
             const cloned = response.clone();
