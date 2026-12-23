@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v56';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v56';
+const STATIC_CACHE = 'yangmao-assistant-static-v57';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v57';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
