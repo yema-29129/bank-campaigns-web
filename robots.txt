@@ -1,148 +1,197 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /go/
 
 User-agent: Googlebot-Image
 Allow: /
+Disallow: /go/
 
 User-agent: GoogleOther
 Allow: /
+Disallow: /go/
 
 User-agent: Google-InspectionTool
 Allow: /
+Disallow: /go/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /go/
 
 User-agent: Google-CloudVertexBot
 Allow: /
+Disallow: /go/
 
 User-agent: GoogleAgent-Mariner
 Allow: /
+Disallow: /go/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /go/
 
 User-agent: adidxbot
 Allow: /
+Disallow: /go/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /go/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /go/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /go/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /go/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /go/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /go/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /go/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /go/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /go/
 
 User-agent: DeepSeekBot
 Allow: /
+Disallow: /go/
 
 User-agent: BochaBot
 Allow: /
+Disallow: /go/
 
 User-agent: MoonshotBot
 Allow: /
+Disallow: /go/
 
 User-agent: Bytespider
 Allow: /
+Disallow: /go/
 
 User-agent: TikTokSpider
 Allow: /
+Disallow: /go/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /go/
 
 User-agent: Baiduspider-render
 Allow: /
+Disallow: /go/
 
 User-agent: Sogou web spider
 Allow: /
+Disallow: /go/
 
 User-agent: Sogou inst spider
 Allow: /
+Disallow: /go/
 
 User-agent: TencentBot
 Allow: /
+Disallow: /go/
 
 User-agent: WeChat
 Allow: /
+Disallow: /go/
 
 User-agent: MicroMessenger
 Allow: /
+Disallow: /go/
 
 User-agent: wxwork
 Allow: /
+Disallow: /go/
 
 User-agent: 360Spider
 Allow: /
+Disallow: /go/
 
 User-agent: HaosouSpider
 Allow: /
+Disallow: /go/
 
 User-agent: YisouSpider
 Allow: /
+Disallow: /go/
 
 User-agent: YodaoBot
 Allow: /
+Disallow: /go/
 
 User-agent: PetalBot
 Allow: /
+Disallow: /go/
 
 User-agent: Applebot
 Allow: /
+Disallow: /go/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /go/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /go/
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /go/
 
 User-agent: YandexBot
 Allow: /
+Disallow: /go/
 
 User-agent: NaverBot
 Allow: /
+Disallow: /go/
 
 User-agent: Yeti
 Allow: /
+Disallow: /go/
 
 User-agent: Slurp
 Allow: /
+Disallow: /go/
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /go/
 
 User-agent: Meta-ExternalFetcher
 Allow: /
+Disallow: /go/
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /go/
 
 User-agent: YouBot
 Allow: /
+Disallow: /go/
 
 User-agent: *
 Allow: /
+Disallow: /go/
 
 Sitemap: https://bank.vooqqqm.com/sitemap.xml
