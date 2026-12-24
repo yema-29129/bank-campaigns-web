@@ -1,6 +1,96 @@
 {
   "activities": [
     {
+      "id": "4241",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4240",
+      "lastmod": "2026-12-24",
+      "validTo": "2027-01-21",
+      "status": "current"
+    },
+    {
+      "id": "4239",
+      "lastmod": "2026-12-24",
+      "validTo": "2027-01-15",
+      "status": "current"
+    },
+    {
+      "id": "4238",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4237",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4236",
+      "lastmod": "2026-12-24",
+      "validTo": "2027-01-10",
+      "status": "current"
+    },
+    {
+      "id": "4235",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4234",
+      "lastmod": "2026-12-24",
+      "validTo": "2027-01-08",
+      "status": "current"
+    },
+    {
+      "id": "4233",
+      "lastmod": "2026-12-24",
+      "validTo": "2027-01-24",
+      "status": "current"
+    },
+    {
+      "id": "4232",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4231",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4230",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4229",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
+      "id": "4228",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-27",
+      "status": "current"
+    },
+    {
+      "id": "4227",
+      "lastmod": "2026-12-24",
+      "validTo": "2026-12-31",
+      "status": "current"
+    },
+    {
       "id": "4226",
       "lastmod": "2026-12-24",
       "validTo": "2027-01-04",
@@ -34,7 +124,7 @@
       "id": "4221",
       "lastmod": "2026-12-24",
       "validTo": "2027-01-03",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4220",
@@ -52,31 +142,31 @@
       "id": "4218",
       "lastmod": "2026-12-24",
       "validTo": "2027-01-03",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4217",
       "lastmod": "2026-12-24",
       "validTo": "2027-01-04",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4216",
       "lastmod": "2026-12-24",
       "validTo": "2026-12-30",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4215",
       "lastmod": "2026-12-24",
       "validTo": "2027-01-03",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4214",
       "lastmod": "2026-12-24",
       "validTo": "2027-01-10",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4213",
@@ -88,7 +178,7 @@
       "id": "4212",
       "lastmod": "2026-12-24",
       "validTo": "2026-12-31",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4211",
@@ -958,7 +1048,7 @@
       "id": "4067",
       "lastmod": "2026-12-22",
       "validTo": "2027-03-31",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4066",
@@ -1072,7 +1162,7 @@
       "id": "4048",
       "lastmod": "2026-12-22",
       "validTo": "2027-02-20",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4047",
@@ -1216,7 +1306,7 @@
       "id": "4024",
       "lastmod": "2026-12-22",
       "validTo": "2027-01-04",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4023",
@@ -1246,7 +1336,7 @@
       "id": "4019",
       "lastmod": "2026-12-22",
       "validTo": "2027-01-03",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "4018",
@@ -1828,7 +1918,7 @@
       "id": "3922",
       "lastmod": "2026-12-22",
       "validTo": "2026-12-27",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "3921",
@@ -1882,7 +1972,7 @@
       "id": "3913",
       "lastmod": "2026-12-22",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3912",
@@ -2350,7 +2440,7 @@
       "id": "3835",
       "lastmod": "2026-12-21",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3834",
@@ -2914,7 +3004,7 @@
       "id": "3741",
       "lastmod": "2026-12-18",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3740",
@@ -3112,7 +3202,7 @@
       "id": "3708",
       "lastmod": "2026-12-18",
       "validTo": "2027-02-21",
-      "status": "upcoming"
+      "status": "current"
     },
     {
       "id": "3707",
@@ -3766,19 +3856,19 @@
       "id": "3599",
       "lastmod": "2026-12-18",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3598",
       "lastmod": "2026-12-18",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3597",
       "lastmod": "2026-12-18",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3596",
@@ -6808,7 +6898,7 @@
       "id": "3092",
       "lastmod": "2026-12-10",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "3091",
@@ -7690,7 +7780,7 @@
       "id": "2944",
       "lastmod": "2026-12-08",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "2943",
@@ -8068,7 +8158,7 @@
       "id": "2881",
       "lastmod": "2026-12-07",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "2880",
@@ -9070,7 +9160,7 @@
       "id": "2714",
       "lastmod": "2026-12-05",
       "validTo": "2026-12-24",
-      "status": "current"
+      "status": "ended"
     },
     {
       "id": "2713",
