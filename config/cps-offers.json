@@ -1,0 +1,708 @@
+{
+  "channel": "yangmaozhushou",
+  "offers": [
+    {
+      "offer_id": "meituan-delivery",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "美团外卖红包",
+      "match_keywords": [
+        "美团外卖"
+      ],
+      "keys": [
+        "meituan_waimai"
+      ],
+      "featured": true,
+      "audience": "准备在美团下外卖单的用户",
+      "discount": "红包金额按账号和商家展示",
+      "coupon_rule_summary": "红包可能限定商家和配送范围。先领券，再用实际餐品核算配送费和起送价。",
+      "stacking": "红包是否可叠加信用卡或支付立减，以结算页为准。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 1,
+        "rate": "比例3%",
+        "url": "https://dpurl.cn/Wa15WK4z",
+        "channel": "yangmaozhushou",
+        "start": "2020-07-15",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/Wa15WK4z",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "jd-delivery",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "京东外卖补贴券",
+      "match_keywords": [
+        "京东外卖",
+        "京东秒送外卖"
+      ],
+      "keys": [
+        "jd_waimai"
+      ],
+      "featured": true,
+      "audience": "使用京东点外卖的用户",
+      "discount": "联盟目录标注 20 元外卖补贴券",
+      "coupon_rule_summary": "先定位配送地址，再比较补贴会场和同店普通下单的应付金额。",
+      "stacking": "查看活动是否要求通过指定支付入口下单。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 23,
+        "rate": "最高20%",
+        "url": "https://u.jd.com/h6NzlOy",
+        "channel": "yangmaozhushou",
+        "start": "2025-04-25",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://u.jd.com/h6NzlOy",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "eleme-delivery",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "饿了么外卖红包",
+      "match_keywords": [
+        "饿了么"
+      ],
+      "keys": [
+        "eleme_waimai"
+      ],
+      "featured": true,
+      "audience": "所在城市和商家支持饿了么外卖的用户",
+      "discount": "金额随账号和店铺变化",
+      "coupon_rule_summary": "领券后确认使用时段和最低消费，换门店时重新看是否可用。",
+      "stacking": "收银台出现两项抵扣后再支付。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 3,
+        "rate": "比例6%",
+        "url": "https://u.ele.me/xXQDjxXE",
+        "channel": "yangmaozhushou",
+        "start": "2020-12-10",
+        "expires": "2030-12-10"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://u.ele.me/xXQDjxXE",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "didi-ride",
+      "category": "rides",
+      "region_scope": "domestic",
+      "title": "滴滴打车红包",
+      "match_keywords": [
+        "滴滴打车",
+        "滴滴出行",
+        "滴滴网约车"
+      ],
+      "keys": [
+        "didi_taxi"
+      ],
+      "featured": true,
+      "audience": "国内日常通勤、临时打车用户",
+      "discount": "以账户领取页面为准",
+      "coupon_rule_summary": "先核对城市、车型及新老客身份，再对照同路线券后价。",
+      "stacking": "检查银行优惠是否限定微信或 App 内支付。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 18,
+        "rate": "2.5%+12元/人",
+        "url": "https://kurl04.cn/thSSDv",
+        "channel": "yangmaozhushou",
+        "start": "2024-07-06",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": {
+        "rate": "新客14元/人+老客2.5%",
+        "url": "https://vv.didi.cn/ykBRR8GR4?source_id=5a0eadccdcaea2959f7a&ref_from=dunion",
+        "channel": "yangmaozhushou",
+        "expires": "2026-12-31"
+      },
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thSSDv",
+      "commission_review": "待核对两渠道相同券面、实际结算及转化"
+    },
+    {
+      "offer_id": "huaxiaozhu-ride",
+      "category": "rides",
+      "region_scope": "domestic",
+      "title": "花小猪出行券包",
+      "match_keywords": [
+        "花小猪"
+      ],
+      "keys": [
+        "huaxiaozhu_taxi"
+      ],
+      "featured": true,
+      "audience": "当地支持花小猪且能使用指定车型的用户",
+      "discount": "券包最高 128 元，按多张券使用",
+      "coupon_rule_summary": "确认每张券的上限、适用里程和起用门槛。",
+      "stacking": "按单张可抵扣额比较实际打车价。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 67,
+        "rate": "新客CPA10+老客CPS5%",
+        "url": "https://kurl04.cn/thSSLC",
+        "channel": "yangmaozhushou",
+        "start": "2022-04-20",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thSSLC",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "didi-designated-driver",
+      "category": "rides",
+      "region_scope": "domestic",
+      "title": "滴滴代驾立减券",
+      "match_keywords": [
+        "滴滴代驾"
+      ],
+      "keys": [
+        "didi_daijia"
+      ],
+      "featured": true,
+      "audience": "使用滴滴预约代驾的用户",
+      "discount": "目录标注最高立减 20 元",
+      "coupon_rule_summary": "查指定代驾订单或地区是否可用，并核对起步费用和超里程价格。",
+      "stacking": "先选代驾券，再查支付方式有没有单独的优惠。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 53,
+        "rate": "CPA30元+5%",
+        "url": "https://kurl05.cn/thSScs",
+        "channel": "yangmaozhushou",
+        "start": "2023-10-20",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl05.cn/thSScs",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "fliggy-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "飞猪酒店红包",
+      "match_keywords": [
+        "飞猪酒店",
+        "飞猪住宿"
+      ],
+      "keys": [
+        "fliggy_hotel",
+        "fliggy_hotel_coupons"
+      ],
+      "featured": true,
+      "audience": "通过飞猪预订国内酒店的用户",
+      "discount": "目录标注 267 元券包，由多项权益组成",
+      "coupon_rule_summary": "输入实际入住和退房日期，查看对应房型和最低消费。",
+      "stacking": "酒店促销和银行支付活动能否同用，以订单页为准。",
+      "action": "优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 29,
+        "rate": "比例3.6-7.5%",
+        "url": "https://a.feizhu.com/3jvNAk",
+        "channel": "yangmaozhushou",
+        "start": "2025-04-25",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/3jvNAk",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "meituan-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "美团酒店红包",
+      "match_keywords": [
+        "美团酒店",
+        "美团住宿"
+      ],
+      "keys": [
+        "hotel_distribution"
+      ],
+      "featured": true,
+      "audience": "比较国内酒店或民宿实时价格的用户",
+      "discount": "金额以美团领取页面为准",
+      "coupon_rule_summary": "先确认适用酒店和入住日期，再看是否可退及取消截止时间。",
+      "stacking": "先比较券后价，再核对银行活动是否要求指定收银台。",
+      "action": "优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 65,
+        "rate": "比例1-5%",
+        "url": "https://kurl05.cn/thSScd",
+        "channel": "yangmaozhushou",
+        "start": "2024-05-17",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl05.cn/thSScd",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "tongcheng-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "同程酒店红包",
+      "match_keywords": [
+        "同程酒店",
+        "同程艺龙酒店"
+      ],
+      "keys": [
+        "tongcheng_hotel",
+        "tongcheng_internal_hotel"
+      ],
+      "featured": true,
+      "audience": "准备通过同程预订国内住宿的用户",
+      "discount": "通用红包和高端酒店红包分开查看，券额随日期变化",
+      "coupon_rule_summary": "确认通用券和高端券分别适用的房型，升级及延迟退房需看酒店条款。",
+      "stacking": "按含早餐和退款条件一致的房型比较应付价。",
+      "action": "优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 19,
+        "rate": "比例3-5%",
+        "url": "https://kurl05.cn/thSSLE",
+        "channel": "yangmaozhushou",
+        "start": "2021-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl05.cn/thSSLE",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "meituan-flight",
+      "category": "flights",
+      "region_scope": "domestic",
+      "title": "美团机票福利券",
+      "match_keywords": [
+        "美团机票"
+      ],
+      "keys": [
+        "meituan_flight"
+      ],
+      "featured": true,
+      "audience": "查看国内机票的用户",
+      "discount": "联盟目录标注最高 100 元福利券包",
+      "coupon_rule_summary": "拆开看每张券的航线、最低消费和出发时段。",
+      "stacking": "核对单程含税价和行李额度，再检查支付立减。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 11,
+        "rate": "最高15元",
+        "url": "https://dpurl.cn/3XPTEndz",
+        "channel": "yangmaozhushou",
+        "start": "2026-01-14",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/3XPTEndz",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "didi-flight",
+      "category": "flights",
+      "region_scope": "domestic",
+      "title": "滴滴机票满减券",
+      "match_keywords": [
+        "滴滴机票"
+      ],
+      "keys": [
+        "didi_flight"
+      ],
+      "featured": true,
+      "audience": "比较滴滴国内机票入口和航司直营价格的用户",
+      "discount": "目录列示南航部分机票满 600 减 20 元、满 400 减 15 元",
+      "coupon_rule_summary": "以实际航班是否命中券门槛为准，预订前核对舱位。",
+      "stacking": "改签退票费用与券面金额一起比较。",
+      "action": "领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 95,
+        "rate": "CPA15元+CPS0.5%",
+        "url": "https://kurl04.cn/thSScN",
+        "channel": "yangmaozhushou",
+        "start": "2026-07-29",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": {
+        "rate": "新客20元/人，老客0.5%",
+        "url": "https://v.didi.cn/Kmprv8R?source_id=5a0eadccdcaea2959f7a&ref_from=dunion",
+        "channel": "yangmaozhushou",
+        "expires": "2026-12-31"
+      },
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thSScN",
+      "commission_review": "待核对两渠道相同券面、实际结算及转化"
+    },
+    {
+      "offer_id": "didi-station-bus",
+      "category": "rides",
+      "region_scope": "domestic",
+      "title": "滴滴站点巴士与网约车",
+      "match_keywords": [
+        "滴滴站点巴士"
+      ],
+      "keys": [
+        "didi_bus"
+      ],
+      "featured": true,
+      "audience": "需要从车站接驳的用户",
+      "discount": "车型和路线优惠以页面展示为准",
+      "coupon_rule_summary": "查清上车站点、发车批次和当日运营范围，预留进站步行时间。",
+      "stacking": "比较巴士票和同路线打车券后的成本。",
+      "action": "班次与优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 156,
+        "rate": "CPA最高10元/人+CPS2%",
+        "url": "https://kurl04.cn/thSSL1",
+        "channel": "yangmaozhushou",
+        "start": "2026-09-30",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thSSL1",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "tongcheng-outbound-hotel",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "同程国际酒店满减券",
+      "match_keywords": [
+        "同程国际酒店",
+        "同程港澳酒店"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "通过同程订港澳及海外酒店的内地旅客",
+      "discount": "目录列示单晚满 300 减 30 元，连住满 3,000 减 300 元等档",
+      "coupon_rule_summary": "按实际入住晚数选择单晚或连住券，确认目的地与房型参与活动。",
+      "stacking": "以含税费及付款币种的总价比价，核对境外刷卡活动是否计算平台预付。",
+      "action": "优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 51,
+        "rate": "CPS2-5%",
+        "url": "https://kurl05.cn/thSSc8",
+        "channel": "yangmaozhushou",
+        "start": "2026-11-06",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": {
+        "rate": "新客8%，老客5%",
+        "url": "https://mp.elong.com/tenthousandaura/?activitycode=226d0cfd-44a5-48ba-bb76-3d2921546c5f&isSocket=HotelActivityId_15700&outToken=0d87b8e391ecbd01&if=5012016&of=5056929&outUserid=10605_5a0eadccdcaea2959f7a",
+        "channel": "yangmaozhushou",
+        "expires": "2026-12-31"
+      },
+      "active_provider": "jutuike",
+      "active_url": "https://kurl05.cn/thSSc8",
+      "commission_review": "待核对两渠道相同券面、实际结算及转化"
+    },
+    {
+      "offer_id": "fliggy-visa",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "飞猪签证服务优惠",
+      "match_keywords": [
+        "飞猪签证"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "正在对比出境签证服务价格的内地旅客",
+      "discount": "目录标注立减 30 元",
+      "coupon_rule_summary": "核对目的地、服务费和官方签证费，查看拒签与撤单的退款条件。",
+      "stacking": "各目的地资格和付款规则不同，请以订单页面为准。",
+      "action": "优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 142,
+        "rate": "佣金0.5-10%",
+        "url": "https://a.feizhu.com/1v5g9o",
+        "channel": "yangmaozhushou",
+        "start": "2026-03-18",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/1v5g9o",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "parcel-shipping",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "特价寄快递",
+      "match_keywords": [
+        "寄件",
+        "寄快递",
+        "快递寄件"
+      ],
+      "keys": [
+        "jtk_express"
+      ],
+      "featured": true,
+      "audience": "寄普通包裹且在服务覆盖范围内的用户",
+      "discount": "目录标注 5 元起、4 折起",
+      "coupon_rule_summary": "确认按实重还是体积重收费，再对照偏远地区和上门取件是否加价。",
+      "stacking": "按实际寄件地址和包裹重量报价比价。",
+      "action": "报价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 122,
+        "rate": "比例10%",
+        "url": "https://kurl04.cn/thSSL0",
+        "channel": "yangmaozhushou",
+        "start": "2023-12-19",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thSSL0",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "movie-tickets",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "特惠电影票",
+      "match_keywords": [
+        "电影票",
+        "影院观影",
+        "猫眼电影",
+        "淘票票"
+      ],
+      "keys": [
+        "movie_tickets"
+      ],
+      "featured": true,
+      "audience": "已确定影院、场次和座位需求的用户",
+      "discount": "目录标注 19.9 元起，按具体场次报价",
+      "coupon_rule_summary": "比较同影院同场次含服务费总价，核对退改规则。",
+      "stacking": "若银行补贴限定官方 App 或指定影院，按银行原入口参与。",
+      "action": "票价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 76,
+        "rate": "平均10%以上，最高50%",
+        "url": "https://kurl04.cn/thSSLB",
+        "channel": "yangmaozhushou",
+        "start": "2022-06-17",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thSSLB",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "member-cards",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "会员卡券充值",
+      "match_keywords": [
+        "影音会员",
+        "视频会员",
+        "会员充值"
+      ],
+      "keys": [
+        "jtk_member_recharge"
+      ],
+      "featured": true,
+      "audience": "准备购买影音等数字会员的用户",
+      "discount": "目录标注最低 3 折，按具体权益定价",
+      "coupon_rule_summary": "先区分直充和兑换码，并核对会员档位、适用账号和到账时间。",
+      "stacking": "对比官方续费价，确认首月特价是否带自动续费。",
+      "action": "权益",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 98,
+        "rate": "最高10%",
+        "url": "https://kurl04.cn/thSScm",
+        "channel": "yangmaozhushou",
+        "start": "2024-07-29",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thSScm",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "ctrip-hk-hotel",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "携程香港酒店比价",
+      "match_keywords": [
+        "携程香港酒店",
+        "香港携程酒店",
+        "携程香港住宿"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "准备赴港过夜、比较港岛和九龙酒店的内地旅客",
+      "discount": "按日期查看券后价，无统一公开券额",
+      "coupon_rule_summary": "比较同房型含税价、取消期限，并核对是否另收早餐或加床费。",
+      "stacking": "银行活动若要求酒店现场刷卡，请核对预付订单是否符合条件。",
+      "action": "酒店价格",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按业务与实际订单结算",
+        "url": "https://t.ctrip.cn/yFwDVe3",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/yFwDVe3",
+      "commission_review": "携程站点转链成功。"
+    },
+    {
+      "offer_id": "ctrip-hk-ocean-park",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "携程香港海洋公园门票",
+      "match_keywords": [
+        "海洋公园门票",
+        "香港海洋公园",
+        "香港海洋公園"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "带孩子赴港、准备购买香港海洋公园门票的旅客",
+      "discount": "按具体日期和成人、儿童票种查看价格",
+      "coupon_rule_summary": "入园前核对票种适用年龄、是否需要提前预约及退改规则。",
+      "stacking": "持香港身份证的旅客可以同时查园区官方资格优惠。",
+      "action": "门票价格",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按业务与实际订单结算",
+        "url": "https://t.ctrip.cn/pQ0yuzS",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/pQ0yuzS",
+      "commission_review": "携程站点转链成功。"
+    },
+    {
+      "offer_id": "ctrip-international-flight",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程国际机票比价",
+      "match_keywords": [
+        "携程国际机票",
+        "携程出境机票"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "从内地出发、以中文和人民币比价的旅客",
+      "discount": "按航线日期报价，无统一公开券额",
+      "coupon_rule_summary": "比较同一航班的含税价、托运行李和退改费，再核对出发机场。",
+      "stacking": "指定银行机票满减以银行规则规定的预订和支付渠道为准。",
+      "action": "机票价格",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按业务与实际订单结算",
+        "url": "https://t.ctrip.cn/cuYVqMg",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": null,
+      "active_url": null,
+      "commission_review": "携程转链成功，公开落地校验返回 HTTP 432，暂停显示。"
+    },
+    {
+      "offer_id": "ctrip-train",
+      "category": "flights",
+      "region_scope": "domestic",
+      "title": "携程火车票查询",
+      "match_keywords": [
+        "携程火车票",
+        "携程高铁"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "需要查询国内高铁、动车或中转班次的旅客",
+      "discount": "票面优惠按车次和账号展示，无统一公开券额",
+      "coupon_rule_summary": "确认发车站和到达站，再核对订单是否包含额外可选服务。",
+      "stacking": "同车次对照 12306 票面价，确认银行优惠是否适用于第三方渠道。",
+      "action": "车次和价格",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按业务与实际订单结算",
+        "url": "https://t.ctrip.cn/vVBkuQT",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/vVBkuQT",
+      "commission_review": "携程站点转链成功。"
+    },
+    {
+      "offer_id": "airalo-hong-kong-esim",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "Airalo 香港 eSIM 套餐",
+      "match_keywords": [
+        "香港eSIM",
+        "香港 eSIM",
+        "香港上网卡",
+        "香港流量卡"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "短期赴港且手机支持 eSIM 的旅客",
+      "discount": "固定流量和不限量套餐分别报价，本入口暂无已核验的统一券额",
+      "coupon_rule_summary": "核对手机的 eSIM 支持情况。香港单地套餐和港澳通用套餐的覆盖范围不同，购买前确认用量、天数和激活规则。",
+      "stacking": "比较同流量、同有效期的到手总价，付款前核对币种和发卡行费用。",
+      "action": "套餐与价格",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Airalo 项目和实际订单结算",
+        "url": "https://airalo.tpk.mx/VU1GVSh2",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://airalo.tpk.mx/VU1GVSh2",
+      "commission_review": "活动站项目生成同名 Sub ID，回测到 Airalo 香港页面。"
+    }
+  ]
+}

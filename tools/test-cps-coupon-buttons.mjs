@@ -1,38 +1,67 @@
 import assert from 'node:assert/strict';
-import partner from '../assets/jutuike-partner.js';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import edge from '../edge/cps-redirect.mjs';
 
-const officialKeys = [
-  'meituan_waimai','meituan_diedie','jd_waimai','jd_waimai_subsidy_draw','eleme_waimai','eleme_friday_redpacket','taobao_shangou','didi_taxi','huaxiaozhu_taxi','meituan_shangou','movie_tickets','meituan_tuangou','kfc_order','jd_drinks','didi_hotel','fliggy_tickets','luckin_coffee','starbucks_order','didi_daijia','tongcheng_internal_hotel','tongcheng_hotel','fliggy_daily_hotel','fliggy_hotel','fliggy_budget_hotel','fliggy_hotel_coupons','fliggy_hotel_flash','fliggy_hotel_points','fliggy_homestay_flash','fliggy_flight','fliggy_gov_subsidy','fliggy_homestay','pdd_flash_sale','pdd_coupon_center','jd_tuangou','tongcheng_hotel_presale','tongcheng_budget_hotel','tongcheng_homestay','scenic_tickets_promotion','hotel_distribution','meituan_shenquan_pack','meituan_bounty_redpacket','meituan_bawangcan','meituan_watsons','meituan_medicine','meituan_drinks_hub','meituan_shenjia','meituan_supermarket','meituan_fruit','meituan_selected_shops','meituan_shichiguan','nayuki_tea','heytea_order','pizzahut_order','burgerking_order','pagoda_fruit','scenic_bj_zoo','scenic_sh_ocean','scenic_gz_tower','scenic_gz_pearl','scenic_sz_folk','scenic_sz_diwang','scenic_cd_happy','scenic_cd_polar','scenic_sy_wuzhizhou','scenic_sy_yalong','scenic_hz_tianmu','scenic_xa_qinling','jd_double_99','jd_seckill','jd_selected','didi_car_inspection','fliggy_rent_car','tongcheng_taxi','didi_bus','didi_flight','jtk_express','jtk_member_recharge'
-];
-assert.equal(officialKeys.length, 77);
-for (const key of officialKeys) {
-  const item = partner.CPS_KEY_MAP[key];
-  assert.ok(item, `missing official coupon key: ${key}`);
-  assert.match(item.url, /^https:\/\//);
-  assert.doesNotMatch(item.url, /(?:jfshou\.cn|qipiao\.net)/i);
+const text = path => readFile(new URL(path, import.meta.url), 'utf8');
+const browser = vm.createContext({ window: {} });
+vm.runInContext(await text('../assets/cps-catalog.js'), browser);
+vm.runInContext(await text('../assets/jutuike-partner.js'), browser);
+const partner = browser.window.JutuikePartner;
+const today = '2026-12-25';
+const ids = entry => Array.from(partner.matchOffers(entry, today), offer => offer.offer_id);
+
+assert.deepEqual(ids({ title: '滴滴打车支付优惠', region: '全国' }), ['didi-ride']);
+assert.deepEqual(ids({ title: '香港滴滴打车与香港海洋公园门票', region: '香港' }), ['ctrip-hk-ocean-park']);
+assert.deepEqual(ids({ title: '携程国际机票', audienceScope: 'international' }), []);
+assert.deepEqual(ids({ title: '京东外卖红包', region: '中国澳门' }), []);
+assert.deepEqual(ids({ title: '某行活动', relatedCoupons: ['meituan_waimai'] }), ['meituan-delivery']);
+assert.deepEqual(ids({ title: '滴滴打车、京东外卖、饿了么', status: 'ended' }), []);
+assert.deepEqual(ids({ title: '滴滴打车、京东外卖、饿了么' }).length, 2);
+assert.deepEqual(ids({ title: '顺手领立减金', category: '通用立减金' }), []);
+assert.equal(partner.renderRuleCouponButtons('关联领券：美团(meituan_waimai)', {}), '');
+
+const center = await text('../coupons.html');
+const routes = JSON.parse(await text('../assets/cps-routes.json')).routes;
+const robotGroups = (await text('../robots.txt')).split(/\n\n+/).filter(group => group.startsWith('User-agent:'));
+assert.ok(robotGroups.length > 0 && robotGroups.every(group => group.includes('Disallow: /go/')));
+assert.match(center, /rel="canonical" href="https:\/\/bank\.vooqqqm\.com\/coupons\.html"/);
+const featured = [...center.matchAll(/<section class="coupon-section" id="([^"]+)">(.*?)<\/section>/gs)]
+  .map(([, category, html]) => [category, (html.match(/class="coupon-card"/g) || []).length]);
+assert.deepEqual(featured.map(([category]) => category), ['food', 'rides', 'hotels', 'flights', 'outbound', 'life']);
+assert.ok(featured.every(([, count]) => count >= 3 && count <= 6));
+for (const [anchor, href] of center.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
+  assert.ok(href.startsWith('/') || href.startsWith('#'), href);
+  if (href.startsWith('/go/')) {
+    assert.match(anchor, /rel="sponsored nofollow noopener"/);
+    assert.ok(routes[href.slice(4)]);
+  }
 }
 
-const scenic = {title:'千岛湖景区',awardDesc:'活动规则\n\n【关联领券跳转】\n关联领券：特惠门票(scenic_tickets_promotion)'};
-assert.deepEqual(partner.extractExplicitCouponIds(scenic), ['scenic_tickets_promotion']);
-assert.deepEqual(partner.matchOffers(scenic).map(x=>x.url), ['https://a.feizhu.com/3Sg31h','https://dpurl.cn/4eDhTsuz']);
-let html = partner.renderRuleCouponButtons(scenic.awardDesc, scenic);
-assert.match(html, /<a /); assert.match(html, /href="https:\/\/a\.feizhu\.com\/3Sg31h"/); assert.doesNotMatch(html, /scenic_tickets_promotion/);
-
-const amex = {title:'宁波百夫长卡·精选餐厅季减300元',region:'全国',awardDesc:'宁波银行美国运通百夫长白金卡可参加\n\n【关联领券跳转】\n关联领券：美团团购(meituan_tuangou)'};
-assert.deepEqual(partner.extractExplicitCouponIds(amex), ['meituan_tuangou']);
-assert.deepEqual(partner.matchOffers(amex).map(x=>x.url), ['https://dpurl.cn/4eDhTsuz']);
-html = partner.renderRuleCouponButtons(amex.awardDesc, amex);
-assert.match(html, /href="https:\/\/dpurl\.cn\/4eDhTsuz"/); assert.doesNotMatch(html, /meituan_tuangou/);
-assert.ok(partner.matchOffers({title:'美国运通百夫长卡境内黑珍珠餐厅立减',region:'全国'}).some(x=>x.url==='https://dpurl.cn/4eDhTsuz'));
-
-const multi = '关联领券：特惠门票(scenic_tickets_promotion)、同程内部价(tongcheng_internal_hotel)、美团酒店(hotel_distribution)';
-assert.deepEqual(partner.parseCouponTokensFromText(multi), ['scenic_tickets_promotion','tongcheng_internal_hotel','hotel_distribution']);
-html = partner.renderRuleCouponButtons(multi, {});
-for (const url of ['https://a.feizhu.com/3Sg31h','https://mp.elong.com/tenthousandaura/','https://a.feizhu.com/25j5zj']) assert.ok(html.includes(url));
-assert.doesNotMatch(partner.stripCouponBlock(`正文\n\n【关联领券跳转】\n${multi}`), /关联领券|scenic_tickets_promotion/);
-assert.deepEqual(partner.extractExplicitCouponIds({ title: '千岛湖景区', relatedCoupons: ['scenic_tickets_promotion'] }), ['scenic_tickets_promotion']);
-assert.deepEqual(partner.extractExplicitCouponIds({ title: '宁波百夫长卡', relatedCoupons: 'meituan_tuangou' }), ['meituan_tuangou']);
-for (const pddKey of ['pdd_daily_welfare','pdd_smash_egg','pdd_today_deduct','pdd_brand_clearance','pdd_official_subsidy']) {
-  assert.match(partner.CPS_KEY_MAP[pddKey].url, /^https:\/\/mobile\.yangkeduo\.com\//);
+const originalFetch = globalThis.fetch;
+try {
+  globalThis.fetch = async url => {
+    assert.equal(url, 'https://bank.vooqqqm.com/assets/cps-routes.json');
+    return Response.json({ routes: {
+      valid: { url: 'https://merchant.example/promo?affiliate=yangmaozhushou', expires: '2099-01-01' },
+      old: { url: 'https://merchant.example/old', expires: '2000-01-01' },
+      insecure: { url: 'http://merchant.example/offer', expires: '2099-01-01' }
+    } });
+  };
+  const call = (path, method = 'GET') => edge.fetch(new Request('https://bank.vooqqqm.com' + path, { method }));
+  const result = await call('/go/valid?url=https://invalid.example');
+  assert.equal(result.status, 302);
+  assert.equal(result.headers.get('Location'), 'https://merchant.example/promo?affiliate=yangmaozhushou');
+  assert.equal(result.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.equal(result.headers.get('Cache-Control'), 'no-store');
+  assert.equal((await call('/go/valid', 'HEAD')).status, 302);
+  assert.equal((await call('/go/valid', 'POST')).status, 405);
+  assert.equal((await call('/go/unknown')).status, 404);
+  assert.equal((await call('/go/old')).status, 404);
+  assert.equal((await call('/go/insecure')).status, 503);
+  assert.equal((await call('/go/valid/extra')).status, 404);
+} finally {
+  globalThis.fetch = originalFetch;
 }
-console.log(`CPS coupon button tests passed (${officialKeys.length} official keys, ${Object.keys(partner.CPS_KEY_MAP).length} including aliases).`);
+
+console.log(`Coupon checks passed: ${featured.map(([key, count]) => key + '=' + count).join(', ')}`);

@@ -1,0 +1,5 @@
+name = "yangmao-cps-redirect"
+main = "cps-redirect.mjs"
+compatibility_date = "2026-12-25"
+workers_dev = false
+routes = [{ pattern = "bank.vooqqqm.com/go/*", zone_name = "vooqqqm.com" }]

@@ -604,7 +604,6 @@ function renderDetail(activity) {
           </div>
           ${(!isPathUrlLink && pathUrl) ? `<div class="dx-clean-path-box">${escapeHtml(pathUrl)}</div>` : ''}
         ` : ''}
-        ${window.JutuikePartner ? window.JutuikePartner.render(activity) : ''}
 
         ${stepsHtml ? `
           <section class="dx-clean-section" id="participation">
@@ -618,6 +617,7 @@ function renderDetail(activity) {
           ${dxRenderRules(activity.awardDesc, activity)}
         </section>
 
+        ${window.JutuikePartner ? window.JutuikePartner.render(activity) : ''}
         <footer class="dx-clean-foot">
           <p class="dx-clean-disclaimer">活动内容归所属机构所有，规则与名额可能变动，实际请以银行官方页面为准。</p>
         </footer>

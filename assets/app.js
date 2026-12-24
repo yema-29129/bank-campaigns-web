@@ -1833,7 +1833,6 @@ function renderCleanDetailBody(data, rulesNotice = '') {
         </div>
         ${(!isHttpPath && pathUrl) ? `<div class="clean-path-box">${escapeHtml(pathUrl)}</div>` : ''}
       ` : ''}
-      ${window.JutuikePartner ? window.JutuikePartner.render(data) : ''}
 
       ${stepsHtml ? `
         <section class="clean-section">
@@ -1848,6 +1847,7 @@ function renderCleanDetailBody(data, rulesNotice = '') {
         ${data.awardDesc ? renderCleanRules(data.awardDesc, data) : ''}
       </section>
 
+      ${window.JutuikePartner ? window.JutuikePartner.render(data) : ''}
       <footer class="clean-foot">
         <p>活动名额与细则可能变动，实际请以银行官方页面为准。</p>
       </footer>

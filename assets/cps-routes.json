@@ -70,19 +70,19 @@
     },
     "ctrip-hk-hotel": {
       "url": "https://t.ctrip.cn/yFwDVe3",
-      "expires": "2027-01-08"
+      "expires": null
     },
     "ctrip-hk-ocean-park": {
       "url": "https://t.ctrip.cn/pQ0yuzS",
-      "expires": "2027-01-08"
+      "expires": null
     },
     "ctrip-train": {
       "url": "https://t.ctrip.cn/vVBkuQT",
-      "expires": "2027-01-08"
+      "expires": null
     },
     "airalo-hong-kong-esim": {
       "url": "https://airalo.tpk.mx/VU1GVSh2",
-      "expires": "2027-01-08"
+      "expires": null
     }
   }
 }

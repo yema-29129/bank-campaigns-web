@@ -20,6 +20,7 @@ import sys
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from coupon_catalog import active_offers, coupon_keys, generate as generate_coupons, read_catalog, render_activity_links
 from seo_geo import TITLES, llms_full, llms_index, prerender_home, revise_metadata, sitemap_xml, write_llms
 from seo_guides import GUIDES, build_guides
 from site_topic_menu import MENU_ASSETS, topic_menu
@@ -1047,6 +1048,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
     <div class="site-footer-bottom">
       <span>© 2026 {BRAND_MAIN}</span>
       <a href="/activities/">精选活动目录</a>
+      <a href="/coupons.html">领券中心</a>
       <a href="/activities/topics/">银行与渠道专题</a>
       <a href="/sitemap.xml">站点地图</a>
       <a href="/llms.txt">AI 索引</a>
@@ -1259,205 +1261,22 @@ def matching_topics_for_entry(entry):
     return matched[:4]
 
 
-TP_SOURCE_MAP = {
-    "https://www.kkday.com/zh-cn/promo/CNKTO1111": "https://kkday.tpk.mx/ZzXyVZyJ",
-    "https://www.kkday.com/zh-hk/promo/hk-double11": "https://kkday.tpk.mx/3zWxQXaL",
-}
-
-TP_OVERSEAS_STRIP_HTML = (
-    '<div class="seo-ai-summary" style="margin:0.85rem 0 1.1rem;padding:0.9rem 1rem;border-radius:10px;'
-    'background:#f8fafc;border:1px solid #e2e8f0;font-size:0.9rem;line-height:1.65;">'
-    '<strong>出境自由行实用预订工具（官方直达）：</strong>'
-    '门票与机场快线 <a href="https://klook.tpk.mx/RncxI8D4" target="_blank" rel="sponsored nofollow noopener noreferrer">Klook 客路港澳海外站</a> · '
-    '<a href="https://kkday.tpk.mx/5bnE1ueR" target="_blank" rel="sponsored nofollow noopener noreferrer">KKday 当地玩乐</a> ｜ '
-    '境外流量卡 <a href="https://airalo.tpk.mx/eQJOJoKm" target="_blank" rel="sponsored nofollow noopener noreferrer">Airalo 全球 eSIM</a> · '
-    '<a href="https://saily.tpk.mx/X3TSLZTC" target="_blank" rel="sponsored nofollow noopener noreferrer">Saily eSIM</a> · '
-    '<a href="https://yesim.tpk.mx/iiBmlqmY" target="_blank" rel="sponsored nofollow noopener noreferrer">Yesim 国际流量</a> ｜ '
-    '国际自驾与航延保障 <a href="https://qeeq.tpk.mx/UjmSxALR" target="_blank" rel="sponsored nofollow noopener noreferrer">QEEQ 租租车国际版</a> · '
-    '<a href="https://airhelp.tpk.mx/sDqPGQU5" target="_blank" rel="sponsored nofollow noopener noreferrer">AirHelp 国际航班延误索赔</a>'
-    '<div style="font-size:0.78rem;color:#64748b;margin-top:0.35rem;">'
-    '提示：若参与下方银行联名立减（如指定银行专属订房入口），请务必点击对应银行活动链接下单以触发满减；上方日常工具含品牌合作推广链接（详见<a href="/disclaimer.html">免责与合作披露</a>）。'
-    '</div></div>'
-)
+REVIEWED_COUPONS = read_catalog()["offers"]
+ACTIVE_COUPONS = []
 
 
-def is_overseas_or_travel_entry(entry, entry_topics):
-    if any(t["slug"] in ("hk-overseas", "travel-fuel") for t in entry_topics):
-        return True
-    haystack = f"{entry['seo']['search_title']} {entry.get('region', '')} {entry.get('desc', '')}"
-    return bool(re.search(
-        r"Klook|KKday|Agoda|Trip\.com|Expedia|Booking|香港|澳門|澳门|境外|海外|海淘|日本|韩国|新加坡|欧洲|签证|八达通|八達通|eSIM",
-        haystack,
-        re.I,
-    ))
+def extract_explicit_coupon_ids(entry):
+    return coupon_keys(entry, REVIEWED_COUPONS)[:4]
 
-
-JTK_OVERSEAS_RE = re.compile(
-    r"香港|澳門|澳门|境外|海外|台湾|台灣|日本|韩国|新加坡|美国|英国|欧洲|澳洲|加拿大|Agoda|Expedia|Booking|Klook|KKday",
-    re.I,
-)
-
-def _load_jtk_cps_key_map():
-    source = (Path(__file__).resolve().parents[1] / "assets" / "jutuike-partner.js").read_text(encoding="utf-8")
-    pairs = re.findall(r"\b([a-z][a-z0-9_]*):M\('([^']*)','(https://[^']+)'\)", source)
-    result = {key: (label, url) for key, label, url in pairs}
-    scenic_labels = {"scenic_bj_zoo":"去买北京野生动物园及特惠景区门票 ↗","scenic_sh_ocean":"去买上海长风海洋世界及特惠门票 ↗","scenic_gz_tower":"去买广州塔及热门景区特惠门票 ↗","scenic_gz_pearl":"去买珠江夜游及热门景区特惠票 ↗","scenic_sz_folk":"去买深圳锦绣中华及景区特惠门票 ↗","scenic_sz_diwang":"去买深圳地王观光及景区特惠门票 ↗","scenic_cd_happy":"去买成都欢乐谷及乐园特惠门票 ↗","scenic_cd_polar":"去买成都极地海洋公园特惠门票 ↗","scenic_sy_wuzhizhou":"去买三亚蜈支洲岛及景区特惠门票 ↗","scenic_sy_yalong":"去买亚龙湾热带天堂特惠门票 ↗","scenic_hz_tianmu":"去买杭州天目大峡谷及景区特惠门票 ↗","scenic_xa_qinling":"去买西安秦岭欢乐世界特惠门票 ↗"}
-    result.update({key: (label, "https://a.feizhu.com/3Sg31h") for key, label in scenic_labels.items()})
-    return result
-
-JTK_CPS_KEY_MAP = _load_jtk_cps_key_map()
-JTK_CPS_NAME_FALLBACK = {"特惠门票":"scenic_tickets_promotion","飞猪门票":"fliggy_tickets","美团团购":"meituan_tuangou","同程内部价":"tongcheng_internal_hotel","美团酒店":"hotel_distribution","美团外卖":"meituan_waimai","飞猪天天特惠":"fliggy_daily_hotel","天天特惠":"fliggy_daily_hotel","美团闪购":"meituan_shangou","滴滴打车":"didi_taxi","特惠电影票":"movie_tickets","拼多多领券":"pdd_coupon_center","拼多多秒杀":"pdd_flash_sale","京东外卖":"jd_waimai","饿了么":"eleme_waimai","京东团购":"jd_tuangou","瑞幸咖啡":"luckin_coffee","大牌饮品券":"meituan_drinks_hub","京东冰饮":"jd_drinks","滴滴订房":"didi_hotel","奈雪的茶":"nayuki_tea","喜茶点餐":"heytea_order","花小猪打车":"huaxiaozhu_taxi","肯德基点餐":"kfc_order","飞猪民宿特惠":"fliggy_homestay","民宿特惠":"fliggy_homestay","星巴克点餐":"starbucks_order","滴滴代驾":"didi_daijia","百果园水果":"pagoda_fruit","美团屈臣氏":"meituan_watsons","汉堡王点餐":"burgerking_order","必胜客点餐":"pizzahut_order"}
-
-def _coupon_ids_from_text(value):
-    raw = str(value or "").replace("\r\n", "\n").replace("\r", "\n")
-    chunks = re.findall(r"(?:^|\n)\s*【关联领券跳转】([\s\S]*?)(?=\n\s*【|\Z)", raw)
-    chunks.extend(re.findall(r"(?m)^\s*关联领券[：:]\s*(.+)$", raw))
-    if "关联领券" in raw or re.search(r"\([a-z0-9_]+\)", raw, re.I) or re.fullmatch(r"[a-z0-9_,\s，、;；]+", raw.strip(), re.I) or raw.strip() in JTK_CPS_NAME_FALLBACK: chunks.append(raw)
-    out = []
-    for token in re.split(r"[,，、；;\s]+", "、".join(chunks)):
-        token = re.sub(r"^关联领券[：:]", "", token).strip()
-        match = re.search(r"\(([a-z0-9_]+)\)", token, re.I)
-        key = match.group(1).lower() if match else token.lower()
-        name = re.sub(r"\([a-z0-9_]+\)", "", token, flags=re.I).strip()
-        if key not in JTK_CPS_KEY_MAP: key = JTK_CPS_NAME_FALLBACK.get(name, "")
-        if key in JTK_CPS_KEY_MAP and key not in out: out.append(key)
-    return out
-
-def extract_explicit_coupon_ids(raw_or_entry):
-    entry = raw_or_entry if isinstance(raw_or_entry, dict) else {"awardDesc": raw_or_entry}
-    values = entry.get("relatedCoupons") or []
-    if not isinstance(values, list): values = re.split(r"[,，、;；\s]+", str(values))
-    out = []
-    for value in [*values, entry.get("awardDesc") or entry.get("award_desc") or entry.get("offer") or "", entry.get("pathDesc") or entry.get("participation") or ""]:
-        for key in _coupon_ids_from_text(value):
-            if key not in out: out.append(key)
-    return out[:4]
 
 def strip_coupon_jump_block(text):
     clean = re.sub(r"(?:^|\n)\s*【关联领券跳转】[\s\S]*?(?=\n\s*【|\Z)", "", str(text or ""))
     clean = re.sub(r"(?m)^\s*关联领券[：:][^\n]*\n?", "", clean)
     return re.sub(r"\n{3,}", "\n\n", clean).strip()
 
-JTK_RULES = (
-    ("watsons", re.compile(r"屈臣氏"), False, (), (("领屈臣氏美团闪购官方红包 ↗", "https://dpurl.cn/4RBDQ7Lz"),)),
-    ("coffee_tea", re.compile(r"瑞幸|库迪|星巴克|喜茶|奈雪|霸王茶姬|古茗|茶百道|蜜雪冰城"), True, (), (
-        ("领美团咖啡茶饮到店团购券 ↗", "https://dpurl.cn/4eDhTsuz"),
-        ("领京东外卖大牌饮品补贴券 ↗", "https://u.jd.com/mGK9jkR"),
-    )),
-    ("fastfood", re.compile(r"肯德基|KFC|麦当劳|金拱门|必胜客|汉堡王|华莱士|萨莉亚|海底捞", re.I), True, (), (
-        ("领美团大牌餐饮团购优惠券 ↗", "https://dpurl.cn/4eDhTsuz"),
-        ("领美团外卖叠叠券红包 ↗", "https://dpurl.cn/XbWlvzWz"),
-    )),
-    ("meituan_medicine", re.compile(r"美团买药"), False, (), (("领美团买药官方立减券 ↗", "https://dpurl.cn/CBsTEG2z"),)),
-    ("meituan_shangou", re.compile(r"美团闪购|小象超市|美团买菜|百果园"), True, (), (("领美团闪购超市便利店红包 ↗", "https://dpurl.cn/oihbt42z"),)),
-    ("meituan_flight", re.compile(r"美团机票|美团火车票"), False, (), (("领美团机票官方出行补贴券 ↗", "https://dpurl.cn/dp8UNrtz"),)),
-    ("meituan_waimai", re.compile(r"美团外卖"), False, (), (
-        ("先领美团外卖红包神券 ↗", "https://dpurl.cn/XbWlvzWz"),
-        ("美团外卖叠叠券会场 ↗", "https://kurl04.cn/t9v3VS"),
-    )),
-    ("dianping", re.compile(r"大众点评|美团团购|美团到店|米其林|黑珍珠|餐厅周"), True, (), (("去买美团到店餐饮团购优惠券 ↗", "https://dpurl.cn/4eDhTsuz"),)),
-    ("movie_cn", re.compile(r"电影|影院|影城|观影|猫眼|淘票票"), True, (), (("去买特惠电影票与院线团购券 ↗", "https://dpurl.cn/4eDhTsuz"),)),
-    ("scenic_cn", re.compile(r"景区|景点|门票|乐园|动物园|海洋馆|海洋世界|欢乐谷|游船|温泉|滑雪"), True, (), (("去买特惠景点乐园门票优惠券 ↗", "https://a.feizhu.com/3Sg31h"), ("去买美团景区吃喝玩乐团购券 ↗", "https://dpurl.cn/4eDhTsuz"))),
-    ("meituan_general", re.compile(r"美团"), True, ("meituan_medicine", "meituan_shangou", "meituan_flight", "meituan_waimai", "dianping", "watsons", "coffee_tea", "fastfood"), (
-        ("先领美团外卖红包券（叠加银行立减） ↗", "https://dpurl.cn/XbWlvzWz"),
-        ("美团到店吃喝玩乐团购券 ↗", "https://dpurl.cn/4eDhTsuz"),
-    )),
-    ("eleme", re.compile(r"饿了么"), False, (), (("先领饿了么官方天天领红包 ↗", "https://u.ele.me/zXKAAwon"),)),
-    ("taobao", re.compile(r"淘宝闪购|淘宝|天猫"), True, (), (
-        ("领淘宝闪购活动补贴红包 ↗", "https://kurl04.cn/t9v3fu"),
-        ("领饿了么官方红包券 ↗", "https://u.ele.me/zXKAAwon"),
-    )),
-    ("jd_waimai", re.compile(r"京东外卖|京东秒送"), False, (), (("领京东外卖官方高额补贴券 ↗", "https://u.jd.com/mGK9jkR"),)),
-    ("jd", re.compile(r"京东"), True, ("jd_waimai",), (
-        ("领京东精选补贴券（叠加京东支付满减） ↗", "https://u.jd.com/mGKFazo"),
-        ("京东秒杀特价会场 ↗", "https://u.jd.com/mDKVXbd"),
-    )),
-    ("pdd", re.compile(r"拼多多|多多支付|多多买菜"), True, (), (("进拼多多官方领券中心领补贴券 ↗", "https://p.pinduoduo.com/2KYkDekX?sc=EFAC"),)),
-    ("huaxiaozhu", re.compile(r"花小猪"), False, (), (("领花小猪官方打车立减券包 ↗", "https://kurl05.cn/t9v3QA"),)),
-    ("didi_daijia", re.compile(r"代驾"), True, (), (("领滴滴代驾官方立减券 ↗", "https://kurl04.cn/t9v3Q6"),)),
-    ("didi", re.compile(r"滴滴|高德打车|T3出行|哈啰|曹操出行|享道出行|网约车|打车"), True, ("huaxiaozhu",), (
-        ("先领滴滴打车官方出行券包 ↗", "https://kurl05.cn/t9v3vo"),
-        ("滴滴网约车与代驾联合券包 ↗", "https://kurl05.cn/t9v3pZ"),
-    )),
-    ("fliggy", re.compile(r"飞猪"), False, (), (
-        ("领飞猪酒店渠道专享红包 ↗", "https://a.feizhu.com/25j5zj"),
-        ("飞猪大牌乐园景点门票券 ↗", "https://a.feizhu.com/3Sg31h"),
-    )),
-    ("hotel_cn", re.compile(r"同程|艺龙|携程|去哪儿|美团酒店|华住|亚朵|锦江|首旅如家"), True, (), (
-        ("领同程艺龙特价酒店红包券 ↗", "https://kurl05.cn/t9v3Yn"),
-        ("领飞猪酒店渠道专享红包 ↗", "https://a.feizhu.com/25j5zj"),
-    )),
-    ("train_12306", re.compile(r"12306|火车票|高铁"), True, (), (("领火车票与接送站打车官方券包 ↗", "https://kurl04.cn/t9v3Ql"),)),
-    ("flight_cn", re.compile(r"南航|东航|国航|海航|深航|川航|厦航|吉祥航空|春秋航空"), True, (), (
-        ("领美团机票特惠补贴券 ↗", "https://dpurl.cn/dp8UNrtz"),
-        ("领滴滴国内特价机票券 ↗", "https://kurl05.cn/t9v3rF"),
-    )),
-)
-
-JTK_DOMESTIC_STRIP_HTML = (
-    '<div class="seo-ai-summary" style="margin:0.85rem 0 1.1rem;padding:0.9rem 1rem;border-radius:10px;'
-    'background:#fffaf5;border:1px dashed #fdba74;font-size:0.9rem;line-height:1.65;">'
-    '<strong>🎁 官方平台红包券叠加银行立减入口（联盟推广）：</strong>'
-    '外卖团购 <a href="https://dpurl.cn/XbWlvzWz" target="_blank" rel="sponsored nofollow noopener noreferrer">美团外卖神券</a> · '
-    '<a href="https://dpurl.cn/oihbt42z" target="_blank" rel="sponsored nofollow noopener noreferrer">美团闪购红包</a> · '
-    '<a href="https://dpurl.cn/4eDhTsuz" target="_blank" rel="sponsored nofollow noopener noreferrer">美团餐饮团购券</a> · '
-    '<a href="https://u.ele.me/zXKAAwon" target="_blank" rel="sponsored nofollow noopener noreferrer">饿了么官方红包</a> · '
-    '<a href="https://u.jd.com/mGK9jkR" target="_blank" rel="sponsored nofollow noopener noreferrer">京东外卖补贴</a> ｜ '
-    '网购出行 <a href="https://u.jd.com/mGKFazo" target="_blank" rel="sponsored nofollow noopener noreferrer">京东精选补贴</a> · '
-    '<a href="https://p.pinduoduo.com/2KYkDekX?sc=EFAC" target="_blank" rel="sponsored nofollow noopener noreferrer">拼多多领券</a> · '
-    '<a href="https://kurl05.cn/t9v3vo" target="_blank" rel="sponsored nofollow noopener noreferrer">滴滴打车券包</a> · '
-    '<a href="https://a.feizhu.com/25j5zj" target="_blank" rel="sponsored nofollow noopener noreferrer">飞猪酒店红包</a>'
-    '<div style="font-size:0.78rem;color:#9a3412;margin-top:0.35rem;">'
-    '省钱技巧：上方均为各平台官方直达领券页，先领平台红包券，结账收银台选对应银行卡/支付渠道可享双重叠加（详见<a href="/disclaimer.html">合作披露</a>）。'
-    '</div></div>'
-)
-
-
-def match_jutuike_offers(entry):
-    explicit_ids = entry.get("relatedCoupons") or extract_explicit_coupon_ids(entry)
-    if explicit_ids:
-        out, seen_urls = [], set()
-        for key in explicit_ids:
-            item = JTK_CPS_KEY_MAP.get(key)
-            if item and item[1] not in seen_urls:
-                seen_urls.add(item[1]); out.append(item)
-                if len(out) >= 4: break
-        if len(explicit_ids) == 1 and (explicit_ids[0] == "scenic_tickets_promotion" or explicit_ids[0].startswith("scenic_") or explicit_ids[0] == "fliggy_tickets") and "https://dpurl.cn/4eDhTsuz" not in seen_urls:
-            out.append(("去买美团景区吃喝玩乐团购券 ↗", "https://dpurl.cn/4eDhTsuz"))
-        return out[:4]
-    title = entry["seo"]["search_title"]
-    region = entry.get("region", "")
-    text = f"{title} {entry.get('desc', '')} {entry.get('pathDesc', '')} {entry.get('channel', '')}"
-    clean_geo_title = title.replace("美国运通", "")
-    is_overseas = bool(JTK_OVERSEAS_RE.search(f"{region} {clean_geo_title}"))
-    matched_ids = set()
-    out = []
-    seen_urls = set()
-    for rule_id, pattern, domestic_only, skip_ids, links in JTK_RULES:
-        if domestic_only and is_overseas:
-            continue
-        if skip_ids and any(sid in matched_ids for sid in skip_ids):
-            continue
-        if pattern.search(text):
-            matched_ids.add(rule_id)
-            for label, href in links:
-                if href not in seen_urls:
-                    seen_urls.add(href)
-                    out.append((label, href))
-                    if len(out) >= 3:
-                        return out
-    return out
-
-
 def render_source_item(src):
-    host = urlsplit(src).hostname
-    partner_href = TP_SOURCE_MAP.get(src)
-    if partner_href:
-        return (
-            f'                <li><a class="detail-link" href="{escape(partner_href)}" '
-            f'target="_blank" rel="sponsored nofollow noopener noreferrer">直达官方活动预订页（{host}）</a></li>'
-        )
-    return f'                <li><a class="detail-link" href="{escape(src)}" rel="nofollow noopener">查看活动来源（{host}）</a></li>'
+    host = urlsplit(src).hostname or ""
+    return f'                <li><a class="detail-link" href="{escape(src)}" rel="nofollow noopener">查看活动来源（{escape(host)}）</a></li>'
 
 
 def detail(entry, groups, page_published=None):
@@ -1473,33 +1292,7 @@ def detail(entry, groups, page_published=None):
     else:
         sources = "                <li>当前记录按机构公开海报或App活动页整理，实际入口请按上方「参与方式」指引前往所属机构官方渠道核实。</li>"
 
-    jtk_matches = match_jutuike_offers(entry)
-    jtk_side_html = ""
-    jtk_inline_html = ""
-    if jtk_matches:
-        side_items = "\n".join(
-            f'                <li><a class="detail-link" data-deal-cta="affiliate" href="{escape(href)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#c2410c;font-weight:600;">🎁 {escape(label)}</a></li>'
-            for label, href in jtk_matches
-        )
-        jtk_side_html = (
-            f"\n{side_items}\n"
-            '                <li style="font-size:0.78rem;color:#9a3412;">联盟推广提示：先领平台优惠券，结账用本活动对应银行卡可享双重叠加优惠。</li>'
-        )
-        inline_btns = " ".join(
-            f'<a href="{escape(href)}" target="_blank" rel="sponsored nofollow noopener noreferrer" '
-            f'style="display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 14px;border-radius:8px;'
-            f'background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;font-size:0.88rem;font-weight:600;'
-            f'text-decoration:none;line-height:1.35;box-shadow:0 2px 6px rgba(234,88,12,.18);margin:0 8px 6px 0;">🎫 {escape(label)}</a>'
-            for label, href in jtk_matches
-        )
-        jtk_inline_html = (
-            '\n                <div class="jtk-partner-box" style="margin-top:0.85rem;padding:0.75rem 0.95rem;'
-            'border-radius:10px;background:#fffaf5;border:1px dashed #fdba74;">'
-            f'<div>{inline_btns}</div>'
-            '<p class="seo-card-meta" style="margin:0.3rem 0 0;color:#9a3412;">'
-            '联盟推广福利：可先点击上方领平台红包券，前往收银台选择本活动对应银行卡付款享双重省钱（详见<a class="detail-link" href="/disclaimer.html">合作披露</a>）。'
-            '</p></div>'
-        )
+    related_coupons_html = render_activity_links(entry, ACTIVE_COUPONS)
 
     facts = [
         fact("活动机构", escape(entry["bankName"])),
@@ -1598,19 +1391,6 @@ def detail(entry, groups, page_published=None):
     }
 
     # Related internal links
-    partner_tools_html = ""
-    if is_overseas_or_travel_entry(entry, entry_topics):
-        partner_tools_html = f"""              <section class="detail-section" id="partner-booking-tools">
-                <div class="detail-section-head"><h2>出境自由行实用预订与比价工具</h2></div>
-                <p class="detail-section-copy">准备前往港澳或海外出行时，可同步比价当地交通门票、境外流量 eSIM 与国际租车服务：</p>
-                <ul class="seo-bullet-list">
-                  <li><strong>当地门票与交通快线：</strong><a href="https://klook.tpk.mx/RncxI8D4" target="_blank" rel="sponsored nofollow noopener noreferrer">Klook 客路香港及海外活动预订</a> · <a href="https://kkday.tpk.mx/5bnE1ueR" target="_blank" rel="sponsored nofollow noopener noreferrer">KKday 景点一日游与交通通票</a> · <a href="https://tiqets.tpk.mx/xlilr903" target="_blank" rel="sponsored nofollow noopener noreferrer">Tiqets 博物馆免排队门票</a></li>
-                  <li><strong>境外上网 eSIM 即买即用：</strong><a href="https://airalo.tpk.mx/eQJOJoKm" target="_blank" rel="sponsored nofollow noopener noreferrer">Airalo 全球 200+ 地区 eSIM</a> · <a href="https://saily.tpk.mx/X3TSLZTC" target="_blank" rel="sponsored nofollow noopener noreferrer">Saily 出境流量 eSIM</a> · <a href="https://yesim.tpk.mx/iiBmlqmY" target="_blank" rel="sponsored nofollow noopener noreferrer">Yesim 国际旅行流量</a></li>
-                  <li><strong>国际租车、接送机与航延维权：</strong><a href="https://qeeq.tpk.mx/UjmSxALR" target="_blank" rel="sponsored nofollow noopener noreferrer">QEEQ 国际租车比价</a> · <a href="https://kiwitaxi.tpk.mx/pdXWt0gH" target="_blank" rel="sponsored nofollow noopener noreferrer">Kiwitaxi 全球专车接送机</a> · <a href="https://airhelp.tpk.mx/sDqPGQU5" target="_blank" rel="sponsored nofollow noopener noreferrer">AirHelp 国际航班延误索赔核查</a></li>
-                </ul>
-                <p class="seo-card-meta">注：若参加本页银行指定联名立减，请按上方「参与方式」从银行指定专属入口下单；本栏通用工具含品牌合作推广链接，不增加您的预订价格（详见<a class="detail-link" href="/disclaimer.html">免责与合作披露</a>）。</p>
-              </section>"""
-
     related = pick_related(entry, groups, limit=6)
     related_html = ""
     topic_links = " · ".join(
@@ -1676,7 +1456,7 @@ def detail(entry, groups, page_published=None):
               </section>
               <section class="detail-section" id="participation"{action_attribute}{f' data-related-coupons="{escape(",".join(entry["relatedCoupons"]))}"' if entry.get("relatedCoupons") else ""}>
                 <div class="detail-section-head"><h2>怎么领取？参与入口与步骤</h2></div>
-{prose(entry["pathDesc"])}{jtk_inline_html}
+{prose(entry["pathDesc"])}
               </section>
               <section class="detail-section" id="faq">
                 <div class="detail-section-head"><h2>常见问题解答（FAQ）</h2></div>
@@ -1684,14 +1464,14 @@ def detail(entry, groups, page_published=None):
 {faq_dom}
                 </div>
               </section>
-{partner_tools_html}
+{related_coupons_html}
 {related_html}
             </div>
             <aside class="detail-side">
               <section class="detail-side-panel" id="activity-notes">
                 <div class="detail-side-head"><h2>活动来源与核对</h2></div>
                 <ul class="activity-sources">
-{sources}{jtk_side_html}
+{sources}
                 </ul>
                 <p class="detail-section-copy">本站按公开活动信息核验整理，最近更新于 {time_element(entry["lastmod"])}。活动资格、名额和领取入口以所属机构最新规则为准。</p>
 {publication_meta_html}                <p class="seo-card-meta">编辑与复核：羊毛助手编辑组 · <a class="detail-link" href="/editorial-policy.html">查看核验、更正与发布规范</a></p>
@@ -1737,6 +1517,11 @@ def detail(entry, groups, page_published=None):
 
 
 def preserve_detail(html, status):
+    # Archived pages can be carried forward without regenerating their original rules.
+    html = re.sub(r'<section\b[^>]*id="partner-booking-tools"[^>]*>.*?</section>', '', html, flags=re.S)
+    html = re.sub(r'<div class="jtk-partner-box"[^>]*><div>.*?</div>\s*<p.*?</p></div>', '', html, flags=re.S)
+    html = re.sub(r'\s*<li[^>]*>\s*<a(?=[^>]*rel="[^"]*sponsored)[^>]*>.*?</a>\s*</li>', '', html, flags=re.S)
+    html = re.sub(r'\s*<li[^>]*>联盟推广提示：[^<]*</li>', '', html)
     if not ENABLE_SUBSITE_ADSENSE:
         html = re.sub(r'<meta name="google-adsense-account"[^>]*>\n?', '', html)
         html = re.sub(r'<script[^>]*adsbygoogle\.js[^>]*></script>\n?', '', html)
@@ -2045,7 +1830,6 @@ def overseas_hub_page(activities, as_of):
       <nav class="topic-category-nav" aria-label="海外活动分类">
 {section_links}
       </nav>
-      {TP_OVERSEAS_STRIP_HTML}
       <details id="selection-rules">
         <summary>哪些优惠会收录？</summary>
         <p>收录有官方来源、参与资格、实际优惠和有效期明确的香港、澳门、跨境网购及出境旅行优惠。按实际使用场景归类，发卡地区和账户资格请查看活动详情。常驻列表只展示有效期内的活动。</p>
@@ -2210,7 +1994,6 @@ def build_topic_page(spec, active_entries, generated_on):
       <div class="seo-ai-summary">
         <p><strong>专题数据速览（更新于 {generated_on.isoformat()}）：</strong>当前共有 <strong>{len(matched_active)}</strong> 项正在进行的{escape(spec["short"])}活动（信用卡专属约 {credit_cnt} 项，借记卡及通用约 {debit_cnt} 项；主要覆盖机构：{escape(top_banks_txt)}）。点击任一活动卡片即可查看完整领取入口、名额限制与核销规则；也可<a href="/">返回首页使用多维实时筛选器</a>。</p>
       </div>
-      {TP_OVERSEAS_STRIP_HTML if spec["slug"] in ("hk-overseas", "travel-fuel") else (JTK_DOMESTIC_STRIP_HTML if spec["slug"] in ("jd-douyin-meituan", "wechat-pay", "alipay", "unionpay", "credit-card") else "")}
       <h2>全部优惠专题快速切换</h2>
       {topic_hub_nav_markup(spec["slug"])}
 {comparison_table_html}
@@ -2502,6 +2285,7 @@ def web_list_feed(entries, generated_on):
 
 
 def main():
+    global ACTIVE_COUPONS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("feed", type=Path)
     parser.add_argument("--rules-feed", type=Path, help="Public rule records joined only to IDs in the website list.")
@@ -2525,6 +2309,8 @@ def main():
             row.update({key: rule[key] for key in rule_fields if rule.get(key)})
     elif not any(row.get("awardDesc") or row.get("pathDesc") for row in feed.get("data", [])):
         raise ValueError("A summary-only feed needs --rules-feed to preserve public activity rules.")
+    ACTIVE_COUPONS = active_offers(args.as_of)
+    generate_coupons(args.as_of)
     selected, rejected = select_activities(feed, args.as_of)
     active = [
         entry for entry in selected.values()
