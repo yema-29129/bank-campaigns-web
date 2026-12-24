@@ -1,0 +1,88 @@
+{
+  "routes": {
+    "meituan-delivery": {
+      "url": "https://dpurl.cn/Wa15WK4z",
+      "expires": "2027-12-31"
+    },
+    "jd-delivery": {
+      "url": "https://u.jd.com/h6NzlOy",
+      "expires": "2027-12-31"
+    },
+    "eleme-delivery": {
+      "url": "https://u.ele.me/xXQDjxXE",
+      "expires": "2030-12-10"
+    },
+    "didi-ride": {
+      "url": "https://kurl04.cn/thSSDv",
+      "expires": "2027-12-31"
+    },
+    "huaxiaozhu-ride": {
+      "url": "https://kurl04.cn/thSSLC",
+      "expires": "2027-12-31"
+    },
+    "didi-designated-driver": {
+      "url": "https://kurl05.cn/thSScs",
+      "expires": "2027-12-31"
+    },
+    "fliggy-hotel": {
+      "url": "https://a.feizhu.com/3jvNAk",
+      "expires": "2027-12-31"
+    },
+    "meituan-hotel": {
+      "url": "https://kurl05.cn/thSScd",
+      "expires": "2027-12-31"
+    },
+    "tongcheng-hotel": {
+      "url": "https://kurl05.cn/thSSLE",
+      "expires": "2027-12-31"
+    },
+    "meituan-flight": {
+      "url": "https://dpurl.cn/3XPTEndz",
+      "expires": "2027-12-31"
+    },
+    "didi-flight": {
+      "url": "https://kurl04.cn/thSScN",
+      "expires": "2027-12-31"
+    },
+    "didi-station-bus": {
+      "url": "https://kurl04.cn/thSSL1",
+      "expires": "2027-12-31"
+    },
+    "tongcheng-outbound-hotel": {
+      "url": "https://kurl05.cn/thSSc8",
+      "expires": "2027-12-31"
+    },
+    "fliggy-visa": {
+      "url": "https://a.feizhu.com/1v5g9o",
+      "expires": "2027-12-31"
+    },
+    "parcel-shipping": {
+      "url": "https://kurl04.cn/thSSL0",
+      "expires": "2027-12-31"
+    },
+    "movie-tickets": {
+      "url": "https://kurl04.cn/thSSLB",
+      "expires": "2027-12-31"
+    },
+    "member-cards": {
+      "url": "https://kurl04.cn/thSScm",
+      "expires": "2027-12-31"
+    },
+    "ctrip-hk-hotel": {
+      "url": "https://t.ctrip.cn/yFwDVe3",
+      "expires": "2027-01-08"
+    },
+    "ctrip-hk-ocean-park": {
+      "url": "https://t.ctrip.cn/pQ0yuzS",
+      "expires": "2027-01-08"
+    },
+    "ctrip-train": {
+      "url": "https://t.ctrip.cn/vVBkuQT",
+      "expires": "2027-01-08"
+    },
+    "airalo-hong-kong-esim": {
+      "url": "https://airalo.tpk.mx/VU1GVSh2",
+      "expires": "2027-01-08"
+    }
+  }
+}
