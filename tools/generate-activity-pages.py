@@ -1002,8 +1002,10 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <link rel="alternate" type="text/plain" href="https://bank.vooqqqm.com/llms.txt" title="LLMs.txt">
   <link rel="alternate" type="text/plain" href="https://bank.vooqqqm.com/llms-full.txt" title="LLMs-Full.txt">
   <link rel="alternate" type="application/json" href="https://bank.vooqqqm.com/activities/feed.json" title="银行优惠活动结构化数据">
+  <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
   <link rel="stylesheet" href="{styles}">
   <link rel="stylesheet" href="/activities/styles.css?v=20261119-topiccards1">
+  <link rel="stylesheet" href="/assets/monetization.css?v=20261225-ux1">
   <script type="application/ld+json">{schema_text}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
@@ -1454,6 +1456,15 @@ def detail(entry, groups, page_published=None):
                 <div class="detail-section-head"><h2>活动规则、达标门槛与注意事项</h2></div>
 {prose(entry["awardDesc"])}
               </section>
+              <div class="ym-coupon-center-wrap">
+                <a class="ym-coupon-center-btn" data-monetization-center href="/coupons.html" target="_blank" rel="noopener noreferrer">
+                  <span class="ym-coupon-center-left">
+                    <span class="ym-coupon-center-title">🎫 优惠领券中心</span>
+                    <span class="ym-coupon-center-tag">外卖 · 打车 · 酒店机票 · 出境叠加神券</span>
+                  </span>
+                  <span class="ym-coupon-center-go">立即领券 ↗</span>
+                </a>
+              </div>
               <section class="detail-section" id="participation"{action_attribute}{f' data-related-coupons="{escape(",".join(entry["relatedCoupons"]))}"' if entry.get("relatedCoupons") else ""}>
                 <div class="detail-section-head"><h2>怎么领取？参与入口与步骤</h2></div>
 {prose(entry["pathDesc"])}
@@ -1465,7 +1476,6 @@ def detail(entry, groups, page_published=None):
                 </div>
               </section>
 {related_coupons_html}
-              <a class="ghost-btn ym-center-link" data-monetization-center href="/coupons.html">领券中心</a>
 {related_html}
             </div>
             <aside class="detail-side">

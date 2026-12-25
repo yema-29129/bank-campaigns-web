@@ -7,10 +7,16 @@
       "region_scope": "domestic",
       "title": "美团外卖红包",
       "match_keywords": [
-        "美团外卖"
+        "美团外卖",
+        "外卖",
+        "点餐",
+        "夜宵"
       ],
       "keys": [
-        "meituan_waimai"
+        "meituan_waimai",
+        "meituan_diedie",
+        "meituan_bounty_redpacket",
+        "meituan_shenquan_pack"
       ],
       "featured": true,
       "audience": "准备在美团下外卖单的用户",
@@ -39,10 +45,17 @@
       "title": "京东外卖补贴券",
       "match_keywords": [
         "京东外卖",
-        "京东秒送外卖"
+        "京东秒送外卖",
+        "京东秒送",
+        "秒送",
+        "外卖",
+        "茶饮",
+        "咖啡"
       ],
       "keys": [
-        "jd_waimai"
+        "jd_waimai",
+        "jd_waimai_subsidy_draw",
+        "jd_drinks"
       ],
       "featured": true,
       "audience": "使用京东点外卖的用户",
@@ -70,10 +83,16 @@
       "region_scope": "domestic",
       "title": "饿了么外卖红包",
       "match_keywords": [
-        "饿了么"
+        "饿了么",
+        "淘宝闪购",
+        "外卖",
+        "餐饮"
       ],
       "keys": [
-        "eleme_waimai"
+        "eleme_waimai",
+        "eleme",
+        "eleme_friday_redpacket",
+        "taobao_shangou"
       ],
       "featured": true,
       "audience": "所在城市和商家支持饿了么外卖的用户",
@@ -103,10 +122,17 @@
       "match_keywords": [
         "滴滴打车",
         "滴滴出行",
-        "滴滴网约车"
+        "滴滴网约车",
+        "滴滴",
+        "打车",
+        "网约车",
+        "出租车",
+        "出行",
+        "通勤"
       ],
       "keys": [
-        "didi_taxi"
+        "didi_taxi",
+        "didi"
       ],
       "featured": true,
       "audience": "国内日常通勤、临时打车用户",
@@ -139,10 +165,14 @@
       "region_scope": "domestic",
       "title": "花小猪出行券包",
       "match_keywords": [
-        "花小猪"
+        "花小猪",
+        "一口价打车",
+        "打车",
+        "网约车"
       ],
       "keys": [
-        "huaxiaozhu_taxi"
+        "huaxiaozhu_taxi",
+        "huaxiaozhu"
       ],
       "featured": true,
       "audience": "当地支持花小猪且能使用指定车型的用户",
@@ -170,7 +200,14 @@
       "region_scope": "domestic",
       "title": "滴滴代驾立减券",
       "match_keywords": [
-        "滴滴代驾"
+        "滴滴代驾",
+        "代驾",
+        "加油",
+        "充电",
+        "停车",
+        "车主",
+        "高速",
+        "ETC"
       ],
       "keys": [
         "didi_daijia"
@@ -202,11 +239,21 @@
       "title": "飞猪酒店红包",
       "match_keywords": [
         "飞猪酒店",
-        "飞猪住宿"
+        "飞猪住宿",
+        "飞猪",
+        "酒店",
+        "住宿",
+        "民宿",
+        "订房",
+        "度假"
       ],
       "keys": [
         "fliggy_hotel",
-        "fliggy_hotel_coupons"
+        "fliggy_hotel_coupons",
+        "fliggy_daily_hotel",
+        "fliggy_budget_hotel",
+        "fliggy_hotel_flash",
+        "fliggy_homestay"
       ],
       "featured": true,
       "audience": "通过飞猪预订国内酒店的用户",
@@ -235,10 +282,15 @@
       "title": "美团酒店红包",
       "match_keywords": [
         "美团酒店",
-        "美团住宿"
+        "美团住宿",
+        "酒店",
+        "民宿",
+        "住宿",
+        "钟点房"
       ],
       "keys": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "didi_hotel"
       ],
       "featured": true,
       "audience": "比较国内酒店或民宿实时价格的用户",
@@ -267,11 +319,21 @@
       "title": "同程酒店红包",
       "match_keywords": [
         "同程酒店",
-        "同程艺龙酒店"
+        "同程艺龙酒店",
+        "同程",
+        "艺龙",
+        "华住",
+        "亚朵",
+        "锦江",
+        "如家",
+        "酒店"
       ],
       "keys": [
         "tongcheng_hotel",
-        "tongcheng_internal_hotel"
+        "tongcheng_internal_hotel",
+        "tongcheng_hotel_presale",
+        "tongcheng_budget_hotel",
+        "tongcheng_homestay"
       ],
       "featured": true,
       "audience": "准备通过同程预订国内住宿的用户",
@@ -299,10 +361,19 @@
       "region_scope": "domestic",
       "title": "美团机票福利券",
       "match_keywords": [
-        "美团机票"
+        "美团机票",
+        "机票",
+        "航班",
+        "航空",
+        "南航",
+        "东航",
+        "国航",
+        "海航",
+        "深航"
       ],
       "keys": [
-        "meituan_flight"
+        "meituan_flight",
+        "fliggy_flight"
       ],
       "featured": true,
       "audience": "查看国内机票的用户",
@@ -330,10 +401,15 @@
       "region_scope": "domestic",
       "title": "滴滴机票满减券",
       "match_keywords": [
-        "滴滴机票"
+        "滴滴机票",
+        "特价机票",
+        "机票",
+        "飞猪机票",
+        "航班"
       ],
       "keys": [
-        "didi_flight"
+        "didi_flight",
+        "flight_didi"
       ],
       "featured": true,
       "audience": "比较滴滴国内机票入口和航司直营价格的用户",
@@ -366,10 +442,17 @@
       "region_scope": "domestic",
       "title": "滴滴站点巴士与网约车",
       "match_keywords": [
-        "滴滴站点巴士"
+        "滴滴站点巴士",
+        "站点巴士",
+        "地铁",
+        "公交",
+        "城际",
+        "接驳",
+        "乘车"
       ],
       "keys": [
-        "didi_bus"
+        "didi_bus",
+        "tongcheng_taxi"
       ],
       "featured": true,
       "audience": "需要从车站接驳的用户",
@@ -398,7 +481,18 @@
       "title": "同程国际酒店满减券",
       "match_keywords": [
         "同程国际酒店",
-        "同程港澳酒店"
+        "同程港澳酒店",
+        "港澳酒店",
+        "澳门",
+        "金沙",
+        "威尼斯人",
+        "银河",
+        "伦敦人",
+        "巴黎人",
+        "香港酒店",
+        "海外酒店",
+        "境外酒店",
+        "日本酒店"
       ],
       "keys": [],
       "featured": true,
@@ -432,7 +526,13 @@
       "region_scope": "outbound",
       "title": "飞猪签证服务优惠",
       "match_keywords": [
-        "飞猪签证"
+        "飞猪签证",
+        "签证",
+        "日签",
+        "韩签",
+        "申根",
+        "出境",
+        "护照"
       ],
       "keys": [],
       "featured": true,
@@ -463,7 +563,13 @@
       "match_keywords": [
         "寄件",
         "寄快递",
-        "快递寄件"
+        "快递寄件",
+        "快递",
+        "顺丰",
+        "生活缴费",
+        "电费",
+        "水费",
+        "燃气"
       ],
       "keys": [
         "jtk_express"
@@ -497,7 +603,12 @@
         "电影票",
         "影院观影",
         "猫眼电影",
-        "淘票票"
+        "淘票票",
+        "电影",
+        "影院",
+        "观影",
+        "猫眼",
+        "演出"
       ],
       "keys": [
         "movie_tickets"
@@ -530,7 +641,14 @@
       "match_keywords": [
         "影音会员",
         "视频会员",
-        "会员充值"
+        "会员充值",
+        "会员",
+        "腾讯视频",
+        "爱奇艺",
+        "优酷",
+        "B站",
+        "话费",
+        "充值"
       ],
       "keys": [
         "jtk_member_recharge"
@@ -563,7 +681,15 @@
       "match_keywords": [
         "携程香港酒店",
         "香港携程酒店",
-        "携程香港住宿"
+        "携程香港住宿",
+        "香港酒店",
+        "香港住宿",
+        "中银香港",
+        "汇丰",
+        "恒生",
+        "渣打",
+        "港卡",
+        "香港"
       ],
       "keys": [],
       "featured": true,
@@ -593,7 +719,13 @@
       "match_keywords": [
         "海洋公园门票",
         "香港海洋公园",
-        "香港海洋公園"
+        "香港海洋公園",
+        "海洋公园",
+        "香港迪士尼",
+        "香港景点",
+        "香港门票",
+        "太平山",
+        "昂坪"
       ],
       "keys": [],
       "featured": true,
@@ -651,9 +783,16 @@
       "title": "携程火车票查询",
       "match_keywords": [
         "携程火车票",
-        "携程高铁"
+        "携程高铁",
+        "12306",
+        "火车票",
+        "高铁",
+        "动车",
+        "铁路"
       ],
-      "keys": [],
+      "keys": [
+        "train_12306"
+      ],
       "featured": true,
       "audience": "需要查询国内高铁、动车或中转班次的旅客",
       "discount": "票面优惠按车次和账号展示，无统一公开券额",
@@ -682,7 +821,12 @@
         "香港eSIM",
         "香港 eSIM",
         "香港上网卡",
-        "香港流量卡"
+        "香港流量卡",
+        "香港上网",
+        "香港流量",
+        "港澳流量",
+        "八达通",
+        "赴港"
       ],
       "keys": [],
       "featured": true,
@@ -703,6 +847,404 @@
       "active_provider": "travelpayouts",
       "active_url": "https://airalo.tpk.mx/VU1GVSh2",
       "commission_review": "活动站项目生成同名 Sub ID，回测到 Airalo 香港页面。"
+    },
+    {
+      "offer_id": "meituan-tuangou",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "美团到店餐饮团购券",
+      "match_keywords": [
+        "美团",
+        "团购",
+        "大众点评",
+        "餐饮",
+        "美食",
+        "火锅",
+        "奶茶",
+        "咖啡",
+        "瑞幸",
+        "星巴克",
+        "喜茶",
+        "奈雪",
+        "肯德基",
+        "麦当劳",
+        "必胜客",
+        "汉堡王"
+      ],
+      "keys": [
+        "meituan_tuangou",
+        "kfc_order",
+        "luckin_coffee",
+        "starbucks_order",
+        "nayuki_tea",
+        "heytea_order",
+        "pizzahut_order",
+        "burgerking_order",
+        "meituan_drinks_hub",
+        "meituan_selected_shops"
+      ],
+      "featured": true,
+      "audience": "到店堂食、下午茶咖啡茶饮及连锁快餐消费用户",
+      "discount": "餐饮茶饮团购低至 5 折起，以门店页面展示为准",
+      "coupon_rule_summary": "下单前确认适用门店、可用时段及是否需提前预约。",
+      "stacking": "购买团购券付款时选择对应活动银行卡或微信/支付宝可享双重立减。",
+      "action": "团购优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 82,
+        "rate": "CPS按单结算",
+        "url": "https://dpurl.cn/4eDhTsuz",
+        "channel": "yangmaozhushou",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/4eDhTsuz",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "meituan-shangou",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "美团闪购商超便利红包",
+      "match_keywords": [
+        "美团闪购",
+        "超市",
+        "商超",
+        "便利店",
+        "生鲜",
+        "买菜",
+        "水果",
+        "百果园",
+        "屈臣氏",
+        "买药"
+      ],
+      "keys": [
+        "meituan_shangou",
+        "pagoda_fruit",
+        "meituan_watsons",
+        "watsons",
+        "meituan_medicine",
+        "meituan_supermarket",
+        "meituan_fruit",
+        "meituan_shenjia"
+      ],
+      "featured": true,
+      "audience": "即时购买超市日用、生鲜水果及便利店商品的用户",
+      "discount": "每日可领商超闪购满减券包，按定位门店展示",
+      "coupon_rule_summary": "核对起送门槛、配送费减免及单笔订单叠加张数限制。",
+      "stacking": "先领闪购平台红包，收银台用活动银行卡支付继续抵扣。",
+      "action": "闪购红包",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 2,
+        "rate": "CPS按单结算",
+        "url": "https://dpurl.cn/oihbt42z",
+        "channel": "yangmaozhushou",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/oihbt42z",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "fliggy-scenic-tickets",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "飞猪景区乐园特惠门票",
+      "match_keywords": [
+        "景区",
+        "景点",
+        "门票",
+        "乐园",
+        "动物园",
+        "海洋馆",
+        "欢乐谷",
+        "温泉",
+        "滑雪",
+        "文旅",
+        "公园",
+        "游船"
+      ],
+      "keys": [
+        "scenic_tickets_promotion",
+        "fliggy_tickets",
+        "fliggy_ticket",
+        "fliggy_gov_subsidy",
+        "fliggy_rent_car",
+        "fliggy_car"
+      ],
+      "featured": true,
+      "audience": "周末出游、亲子乐园、温泉滑雪及国内热门景区购票用户",
+      "discount": "热门景点门票及文旅补贴低至 5 折起",
+      "coupon_rule_summary": "确认入园日期、实名制预约时间及未使用随时退规则。",
+      "stacking": "领门票立减券后，在支付宝收银台叠加银行卡满减更划算。",
+      "action": "门票优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 62,
+        "rate": "CPS按单结算",
+        "url": "https://a.feizhu.com/3Sg31h",
+        "channel": "yangmaozhushou",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/3Sg31h",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "jd-mall-subsidy",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "京东精选好物补贴券",
+      "match_keywords": [
+        "京东",
+        "京东支付",
+        "网购",
+        "电商",
+        "家电",
+        "数码",
+        "手机",
+        "年货",
+        "购物",
+        "超市卡",
+        "猫超"
+      ],
+      "keys": [
+        "jd_mall",
+        "jd_selected",
+        "jd_seckill",
+        "jd_miaosha",
+        "jd_double_99",
+        "jd_tuangou"
+      ],
+      "featured": true,
+      "audience": "京东日常日用百货、数码家电及超市囤货用户",
+      "discount": "官方频道专属满减补贴券与限时秒杀价",
+      "coupon_rule_summary": "先领商品补贴券加入购物车，核对自营或跨店满减门槛。",
+      "stacking": "京东收银台选择京东支付绑定的活动银行卡可叠加银行立减。",
+      "action": "补贴好物",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 102,
+        "rate": "CPS按品类结算",
+        "url": "https://u.jd.com/mGKFazo",
+        "channel": "yangmaozhushou",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://u.jd.com/mGKFazo",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "pdd-coupon-center",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "拼多多百亿补贴领券中心",
+      "match_keywords": [
+        "拼多多",
+        "多多支付",
+        "多多买菜",
+        "百亿补贴",
+        "网购",
+        "电商",
+        "购物"
+      ],
+      "keys": [
+        "pdd_coupon_center",
+        "pdd",
+        "pdd_flash_sale",
+        "pdd_daily_welfare",
+        "pdd_smash_egg",
+        "pdd_today_deduct",
+        "pdd_brand_clearance",
+        "pdd_official_subsidy"
+      ],
+      "featured": true,
+      "audience": "在拼多多购买日用百货、生鲜水果及品牌补贴商品的用户",
+      "discount": "官方百亿补贴会场及专享满减抵扣券",
+      "coupon_rule_summary": "领券后注意券面有效时长及适用商品范围。",
+      "stacking": "结算页使用多多支付或微信支付可叠加对应银行首绑/满减优惠。",
+      "action": "补贴领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 14,
+        "rate": "CPS按单结算",
+        "url": "https://p.pinduoduo.com/2KYkDekX?sc=EFAC",
+        "channel": "yangmaozhushou",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://p.pinduoduo.com/2KYkDekX?sc=EFAC",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "klook-outbound-deals",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 港澳及海外门票交通特惠",
+      "match_keywords": [
+        "Klook",
+        "客路",
+        "澳门",
+        "香港",
+        "港澳",
+        "机场快线",
+        "日本",
+        "新加坡",
+        "泰国",
+        "韩国",
+        "门票",
+        "交通",
+        "出境",
+        "境外"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "赴港澳、日韩新泰及欧美自由行预订景点门票、机场快线与一日游的旅客",
+      "discount": "热门景点门票、交通卡及玩乐套餐专享折扣",
+      "coupon_rule_summary": "下单前确认电子凭证即时出票规则、适用日期及退改政策。",
+      "stacking": "支持银联、Visa、Mastercard、支付宝及港卡结算叠加境外返现。",
+      "action": "门票与交通",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Klook 项目和实际订单结算",
+        "url": "https://klook.tpk.mx/RncxI8D4",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/RncxI8D4",
+      "commission_review": "Travelpayouts 活动站专属项目链接核验通过"
+    },
+    {
+      "offer_id": "kkday-outbound-tours",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "KKday 港澳海外当地玩乐优惠",
+      "match_keywords": [
+        "KKday",
+        "澳门",
+        "香港",
+        "台湾",
+        "日本",
+        "韩国",
+        "东南亚",
+        "一日游",
+        "自助餐",
+        "温泉",
+        "包车",
+        "境外",
+        "海外"
+      ],
+      "keys": [],
+      "featured": false,
+      "audience": "预订港澳餐饮自助、日韩台特色体验、接送机与当地一日游的旅客",
+      "discount": "港澳酒店自助餐、景点套票与交通接驳专属特惠",
+      "coupon_rule_summary": "核对套餐使用日期、集合地点及凭证出示方式。",
+      "stacking": "使用境外高返现信用卡或跨境电子钱包支付可叠加银行回赠。",
+      "action": "玩乐套餐",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 KKday 项目和实际订单结算",
+        "url": "https://kkday.tpk.mx/5bnE1ueR",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://kkday.tpk.mx/5bnE1ueR",
+      "commission_review": "Travelpayouts 活动站专属项目链接核验通过"
+    },
+    {
+      "offer_id": "airalo-global-esim",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Airalo 港澳及全球出境上网 eSIM",
+      "match_keywords": [
+        "Airalo",
+        "eSIM",
+        "上网卡",
+        "流量卡",
+        "漫游",
+        "澳门",
+        "日本",
+        "韩国",
+        "泰国",
+        "新加坡",
+        "欧洲",
+        "美国",
+        "澳洲",
+        "境外"
+      ],
+      "keys": [],
+      "featured": false,
+      "audience": "赴澳门、日韩、东南亚、欧美澳留学或旅行需要免换卡上网的用户",
+      "discount": "覆盖 200+ 国家与地区流量套餐，即买即装免漫游费",
+      "coupon_rule_summary": "购买前确认手机为无锁国行外版或支持 eSIM 机型，落地自动激活。",
+      "stacking": "外币卡或跨境支付结算可同步参与信用卡线上境外消费返现。",
+      "action": "全球流量包",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Airalo 项目和实际订单结算",
+        "url": "https://airalo.tpk.mx/eQJOJoKm",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://airalo.tpk.mx/eQJOJoKm",
+      "commission_review": "Travelpayouts 活动站专属项目链接核验通过"
+    },
+    {
+      "offer_id": "qeeq-global-car",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "QEEQ 国际租车自驾特惠",
+      "match_keywords": [
+        "租车",
+        "自驾",
+        "AVIS",
+        "Hertz",
+        "澳洲",
+        "美国",
+        "欧洲",
+        "新西兰",
+        "台湾",
+        "境外租车"
+      ],
+      "keys": [],
+      "featured": false,
+      "audience": "海外自驾旅行、需要中文比价及全险保障的出境旅客",
+      "discount": "全球主流车行比价特惠及免费取消保障",
+      "coupon_rule_summary": "取车前核对驾照翻译认证件、主驾驶员名下国际信用卡押金要求。",
+      "stacking": "结合卡组织境外租车折扣与境外刷卡笔笔返现双重省钱。",
+      "action": "租车报价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 QEEQ 项目和实际订单结算",
+        "url": "https://qeeq.tpk.mx/UjmSxALR",
+        "channel": "yangmaozhushou",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://qeeq.tpk.mx/UjmSxALR",
+      "commission_review": "Travelpayouts 活动站专属项目链接核验通过"
     }
   ]
 }

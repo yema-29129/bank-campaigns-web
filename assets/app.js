@@ -1720,7 +1720,7 @@ function renderCleanTopCommunity() {
   return `
     <div class="clean-top-links">
       <a class="clean-top-pill is-tg" href="https://t.me/yangmaozhushou" target="_blank" rel="noopener noreferrer">✈ 加入 Telegram 优惠群</a>
-      <button type="button" class="clean-top-pill is-wx" data-open-group-qr>💬 微信群二维码</button>
+      <button type="button" class="clean-top-pill is-wx" data-open-group-qr>💬 加微信进群</button>
     </div>
   `;
 }

@@ -19,12 +19,51 @@ CATEGORIES = {
     "life": ("生活权益", "寄件按实际重量、体积和地区计价。会员卡券先核对直充或兑换方式，电影票先选日期、影院和场次。"),
 }
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-OVERSEAS = re.compile(r"香港|港澳|澳[门門]|台[湾灣]|境外|海外|出[境国]|国际航班|国际酒店|日本|韩国|泰国|新加坡|马来西亚|欧洲|美国|英国|澳洲|加拿大|Trip\.com|Klook|KKday", re.I)
-GENERIC = re.compile(r"^(?:(?:微(?:信|支)|支付[宝寶]|银联|云闪付)?(?:通用)?(?:立减金|支付红包|通用消费券))$")
+OVERSEAS = re.compile(
+    r"香港|港澳|澳[门門]|台[湾灣]|境外|海外|出[境国]|国际航班|国际酒店|日本|韩国|泰国|新加坡|马来西亚|欧洲|美国|英国|澳洲|澳大利亚|新西兰|加拿大|阿联酋|迪拜|Trip\.com|Agoda|Klook|KKday",
+    re.I,
+)
 REGIONS = {"domestic", "hong-kong", "outbound", "international"}
+
+DOMESTIC_FALLBACK_ORDER = (
+    "meituan-delivery",
+    "eleme-delivery",
+    "jd-delivery",
+    "didi-ride",
+    "meituan-tuangou",
+    "jd-mall-subsidy",
+    "pdd-coupon-center",
+    "fliggy-hotel",
+)
+SHOPPING_FALLBACK_ORDER = (
+    "jd-mall-subsidy",
+    "pdd-coupon-center",
+    "meituan-shangou",
+    "meituan-delivery",
+    "eleme-delivery",
+    "didi-ride",
+)
+HK_FALLBACK_ORDER = (
+    "ctrip-hk-hotel",
+    "klook-outbound-deals",
+    "tongcheng-outbound-hotel",
+    "airalo-hong-kong-esim",
+    "kkday-outbound-tours",
+    "ctrip-hk-ocean-park",
+)
+OUTBOUND_FALLBACK_ORDER = (
+    "tongcheng-outbound-hotel",
+    "klook-outbound-deals",
+    "kkday-outbound-tours",
+    "airalo-global-esim",
+    "fliggy-visa",
+    "qeeq-global-car",
+)
+
 
 def read_catalog(root=ROOT):
     return json.loads((root / "config/cps-offers.json").read_text(encoding="utf-8"))
+
 
 def choose_provider(offer, day):
     comparison = offer.get("commission_comparison") or {}
@@ -87,64 +126,110 @@ def active_offers(as_of, root=ROOT):
             offers.append(offer)
     return offers
 
+
 def activity_scope(title, region, entry):
-    if str(entry.get("audienceScope") or "").lower() == "international":
-        return "international"
     text = f"{region} {title}".replace("美国运通", "")
     if re.search(r"香港|港澳", text):
         return "hong-kong"
-    return "outbound" if OVERSEAS.search(text) else "domestic"
+    if str(entry.get("audienceScope") or "").lower() == "international" or OVERSEAS.search(text):
+        return "outbound"
+    return "domestic"
+
 
 def coupon_keys(entry, offers):
     known = {key for offer in offers for key in offer.get("keys", [])}
     values = entry.get("relatedCoupons") or []
     values = list(values) if isinstance(values, list) else [values]
     for field in ("awardDesc", "pathDesc", "offer", "participation"):
-        values.extend(re.findall(r"(?m)^\s*关联领券[：:]\s*(.+)$", str(entry.get(field) or "")))
+        raw = str(entry.get(field) or "")
+        values.extend(re.findall(r"(?m)^\s*关联领券[：:]\s*(.+)$", raw))
+        values.extend(re.findall(r"(?:^|\n)\s*【关联领券跳转】([\s\S]*?)(?=\n\s*【|\Z)", raw))
     return sorted(set(re.findall(r"[a-z][a-z0-9_]+", " ".join(map(str, values)).lower())) & known)
 
-def match_offers(entry, offers):
-    if entry.get("status") in {"ended", "unavailable", "upcoming"}:
+
+def scope_matches(activity, offer):
+    if activity == "hong-kong":
+        return offer in {"hong-kong", "outbound"}
+    if activity == "outbound":
+        return offer == "outbound"
+    return offer == "domestic"
+
+
+def match_offers(entry, offers, min_count=4, max_count=6):
+    if entry.get("status") in {"ended", "unavailable"}:
         return []
     title = str(entry.get("title") or entry.get("seo", {}).get("search_title") or "")
     region = str(entry.get("region") or "")
     scope = activity_scope(title, region, entry)
     keys = set(coupon_keys(entry, offers))
     primary = " ".join(map(str, (title, entry.get("consumeChannel") or "", entry.get("channel") or ""))).lower()
-    tag_values = entry.get("tags") or []
+    tag_values = entry.get("tags") or entry.get("rawTags") or []
     tags = " ".join(map(str, tag_values)) if isinstance(tag_values, list) else str(tag_values)
-    category = str(entry.get("category") or entry.get("categoryName") or "")
     body = f'{entry.get("desc") or ""} {entry.get("pathDesc") or ""} {tags}'.lower()
-    matches = []
+
+    scored = []
     for offer in offers:
-        if not scope_matches(scope, offer["region_scope"]):
+        explicit = bool(keys.intersection(offer.get("keys", [])))
+        if not explicit and not scope_matches(scope, offer["region_scope"]):
             continue
         terms = [word.lower() for word in offer["match_keywords"]]
         direct = any(word in primary for word in terms)
         contextual = any(word in body for word in terms)
-        if keys.intersection(offer.get("keys", [])) or direct or contextual:
-            matches.append((not bool(keys.intersection(offer.get("keys", []))), not direct, offer))
-    matches.sort(key=lambda item: item[:2])
-    if matches:
-        return [item[2] for item in matches[:2]]
-    if scope == "domestic" and GENERIC.fullmatch(category.strip()):
-        # Use this only once a first-party conversion report identifies a leader.
-        return [offer for offer in offers if offer.get("generic_fallback")][:1]
-    return []
+        if explicit or direct or contextual:
+            scored.append((0 if explicit else (1 if direct else 2), offer))
 
-def scope_matches(activity, offer):
-    return activity == offer or (activity == "hong-kong" and offer == "outbound")
+    scored.sort(key=lambda item: item[0])
+    chosen = []
+    seen = set()
+    for _, offer in scored:
+        oid = offer["offer_id"]
+        if oid not in seen:
+            seen.add(oid)
+            chosen.append(offer)
+            if len(chosen) >= max_count:
+                return chosen
+
+    if len(chosen) < min_count:
+        by_id = {offer["offer_id"]: offer for offer in offers}
+        if scope == "hong-kong":
+            fallback_ids = HK_FALLBACK_ORDER
+        elif scope == "outbound":
+            fallback_ids = OUTBOUND_FALLBACK_ORDER
+        elif re.search(r"京东|拼多多|淘宝|天猫|网购|电商|购物|猫超|商超|超市", primary + " " + body):
+            fallback_ids = SHOPPING_FALLBACK_ORDER
+        else:
+            fallback_ids = DOMESTIC_FALLBACK_ORDER
+        target = max(min_count, min(5, max_count))
+        for oid in fallback_ids:
+            offer = by_id.get(oid)
+            if offer and oid not in seen:
+                seen.add(oid)
+                chosen.append(offer)
+                if len(chosen) >= target:
+                    break
+
+    return chosen[:max_count]
+
 
 def render_activity_links(entry, offers):
     matches = match_offers(entry, offers)
     if not matches:
         return ""
-    links = " ".join(f'<a class="detail-link" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">{escape(offer["title"])}</a>' for offer in matches)
-    return (
-        f'<aside class="jtk-partner-box" aria-label="相关领券"><strong>相关领券</strong> {links} '
-        f'<a href="{CENTER}">查看领券中心</a>'
-        '<p class="seo-card-meta">部分链接含推广佣金。能否叠加银行优惠，以券规则和收银台为准。</p></aside>'
+    cards = "".join(
+        f'<a class="jtk-coupon-item" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">'
+        f'<span class="jtk-coupon-label">🎫 {escape(offer["title"])}</span>'
+        '<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>'
+        for offer in matches
     )
+    return (
+        '<aside class="jtk-partner-box" aria-label="相关领券">'
+        '<div class="jtk-partner-head"><strong>🎁 热门叠加领券入口（先领券再支付享双重优惠）</strong>'
+        f'<a class="jtk-partner-more" href="{CENTER}" target="_blank" rel="noopener noreferrer">全部领券 ↗</a></div>'
+        f'<div class="jtk-coupon-grid">{cards}</div>'
+        '<p class="jtk-partner-note">先领上方平台红包/优惠券，结账选择本活动对应银行卡或支付方式可享双重省钱（部分含推广合作，以收银台实际抵扣为准）。</p>'
+        '</aside>'
+    )
+
 
 def coupon_center(offers):
     nav, sections = [], []
@@ -158,8 +243,13 @@ def coupon_center(offers):
                 ("使用规则", offer["coupon_rule_summary"]), ("叠券提示", offer["stacking"]),
                 ("有效状态", f'可查 · 核验日期 {offer["checked"]}'),
             )
+            info = "".join(f"<dt>{label}</dt><dd>{escape(value)}</dd>" for label in () for value in ())
             info = "".join(f"<dt>{label}</dt><dd>{escape(value)}</dd>" for label, value in data)
-            cards.append(f'<article class="coupon-card"><h3>{escape(offer["title"])}</h3><dl>{info}</dl><a class="coupon-cta primary-btn" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">查看{escape(offer["action"])}</a></article>')
+            cards.append(
+                f'<article class="coupon-card"><h3>{escape(offer["title"])}</h3><dl>{info}</dl>'
+                f'<a class="coupon-cta primary-btn" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">'
+                f'查看{escape(offer["action"])}</a></article>'
+            )
         content = f'<div class="coupon-grid">{"".join(cards)}</div>' if cards else '<p>暂无已核验的推广入口。</p>'
         sections.append(f'<section class="coupon-section" id="{key}"><h2>{heading}</h2><p>{intro}</p>{content}</section>')
     description = "按餐饮、打车、住宿、交通、港澳出境和生活权益整理领券入口。先查使用门槛、有效状态和支付优惠叠加条件，再决定下单。"
@@ -236,14 +326,18 @@ def generate(as_of, root=ROOT):
             "expires": offer[f'{offer["active_provider"]}_rate_and_url'].get("expires"),
         }
         routes[offer["offer_id"]] = route
-        public.append({**{k: offer[k] for k in ("offer_id", "title", "match_keywords", "region_scope")},
-                       "keys": offer.get("keys", []), "expires": route["expires"],
-                       "generic_fallback": offer.get("generic_fallback", False)})
+        public.append({
+            **{k: offer[k] for k in ("offer_id", "title", "match_keywords", "region_scope")},
+            "keys": offer.get("keys", []),
+            "expires": route["expires"],
+            "generic_fallback": offer.get("generic_fallback", False),
+        })
     extend_evergreen_routes(root, routes)
     (root / "assets/cps-routes.json").write_text(json.dumps({"routes": routes}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (root / "assets/cps-catalog.js").write_text(
         "window.CPS_OFFERS = " + json.dumps(public, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
     (root / CENTER.lstrip("/")).write_text(coupon_center(offers), encoding="utf-8")
+
 
 if __name__ == "__main__":
     import argparse

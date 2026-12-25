@@ -1,45 +1,175 @@
 (function (global) {
   'use strict';
 
-  const overseas = /香港|港澳|澳[门門]|台[湾灣]|境外|海外|出[境国]|国际航班|国际酒店|日本|韩国|泰国|新加坡|马来西亚|欧洲|美国|英国|澳洲|加拿大|Trip\.com|Klook|KKday/i;
-  const generic = /^(?:(?:微(?:信|支)|支付[宝寶]|银联|云闪付)?(?:通用)?(?:立减金|支付红包|通用消费券))$/;
+  const overseas = /香港|港澳|澳[门門]|台[湾灣]|境外|海外|出[境国]|国际航班|国际酒店|日本|韩国|泰国|新加坡|马来西亚|欧洲|美国|英国|澳洲|澳大利亚|新西兰|加拿大|阿联酋|迪拜|Trip\.com|Agoda|Klook|KKday/i;
+  const shoppingHint = /京东|拼多多|淘宝|天猫|网购|电商|购物|猫超|商超|超市/i;
+  const DOMESTIC_FALLBACK = [
+    'meituan-delivery',
+    'eleme-delivery',
+    'jd-delivery',
+    'didi-ride',
+    'meituan-tuangou',
+    'jd-mall-subsidy',
+    'pdd-coupon-center',
+    'fliggy-hotel'
+  ];
+  const SHOPPING_FALLBACK = [
+    'jd-mall-subsidy',
+    'pdd-coupon-center',
+    'meituan-shangou',
+    'meituan-delivery',
+    'eleme-delivery',
+    'didi-ride'
+  ];
+  const HK_FALLBACK = [
+    'ctrip-hk-hotel',
+    'klook-outbound-deals',
+    'tongcheng-outbound-hotel',
+    'airalo-hong-kong-esim',
+    'kkday-outbound-tours',
+    'ctrip-hk-ocean-park'
+  ];
+  const OUTBOUND_FALLBACK = [
+    'tongcheng-outbound-hotel',
+    'klook-outbound-deals',
+    'kkday-outbound-tours',
+    'airalo-global-esim',
+    'fliggy-visa',
+    'qeeq-global-car'
+  ];
+  const NAME_TO_KEY = {
+    '特惠门票': 'scenic_tickets_promotion',
+    '飞猪门票': 'fliggy_tickets',
+    '美团团购': 'meituan_tuangou',
+    '同程内部价': 'tongcheng_internal_hotel',
+    '美团酒店': 'hotel_distribution',
+    '美团外卖': 'meituan_waimai',
+    '飞猪天天特惠': 'fliggy_daily_hotel',
+    '天天特惠': 'fliggy_daily_hotel',
+    '美团闪购': 'meituan_shangou',
+    '滴滴打车': 'didi_taxi',
+    '特惠电影票': 'movie_tickets',
+    '拼多多领券': 'pdd_coupon_center',
+    '拼多多秒杀': 'pdd_flash_sale',
+    '京东外卖': 'jd_waimai',
+    '饿了么': 'eleme_waimai',
+    '京东团购': 'jd_tuangou',
+    '瑞幸咖啡': 'luckin_coffee',
+    '大牌饮品券': 'meituan_drinks_hub',
+    '京东冰饮': 'jd_drinks',
+    '滴滴订房': 'didi_hotel',
+    '奈雪的茶': 'nayuki_tea',
+    '喜茶点餐': 'heytea_order',
+    '花小猪打车': 'huaxiaozhu_taxi',
+    '肯德基点餐': 'kfc_order',
+    '飞猪民宿特惠': 'fliggy_homestay',
+    '民宿特惠': 'fliggy_homestay',
+    '星巴克点餐': 'starbucks_order',
+    '滴滴代驾': 'didi_daijia',
+    '百果园水果': 'pagoda_fruit',
+    '美团屈臣氏': 'meituan_watsons',
+    '汉堡王点餐': 'burgerking_order',
+    '必胜客点餐': 'pizzahut_order'
+  };
+
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
+  function extractKeysFromText(rawText) {
+    const raw = String(rawText || '').replace(/\r\n?/g, '\n');
+    const out = new Set();
+    for (const m of raw.matchAll(/[a-z][a-z0-9_]+/gi)) {
+      out.add(m[0].toLowerCase());
+    }
+    for (const [cnName, key] of Object.entries(NAME_TO_KEY)) {
+      if (raw.includes(cnName)) out.add(key);
+    }
+    return out;
+  }
+
+  function extractActivityKeys(activity) {
+    const chunks = [activity.relatedCoupons];
+    for (const field of ['awardDesc', 'award_desc', 'pathDesc', 'offer', 'participation']) {
+      const val = String(activity[field] || '');
+      for (const m of val.matchAll(/^\s*关联领券[：:]\s*(.+)$/gm)) chunks.push(m[1]);
+      for (const m of val.matchAll(/(?:^|\n)\s*【关联领券跳转】([\s\S]*?)(?=\n\s*【|$)/g)) chunks.push(m[1]);
+    }
+    return extractKeysFromText(chunks.flat().filter(Boolean).join(' '));
+  }
+
+  function scopeMatches(activityScope, offerScope) {
+    if (activityScope === 'hong-kong') return offerScope === 'hong-kong' || offerScope === 'outbound';
+    if (activityScope === 'outbound') return offerScope === 'outbound';
+    return offerScope === 'domestic';
+  }
+
   function matchOffers(activity, today = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Shanghai'
-  }).format(new Date())) {
-    if (!activity || ['ended', 'unavailable', 'upcoming'].includes(activity.status)) return [];
+  }).format(new Date()), options = {}) {
+    if (!activity || ['ended', 'unavailable'].includes(activity.status)) return [];
     const end = String(activity.validTo || activity.endDate || '').slice(0, 10);
     if (/^\d{4}-\d{2}-\d{2}$/.test(end) && end < today) return [];
-    const available = (global.CPS_OFFERS || []).filter(offer => !offer.expires || offer.expires >= today);
-    const title = activity.title || '';
-    const region = `${activity.region || ''} ${title}`.replace(/美国运通/g, '');
-    const scope = activity.audienceScope === 'international' ? 'international'
-      : /香港|港澳/.test(region) ? 'hong-kong' : overseas.test(region) ? 'outbound' : 'domestic';
-    const primary = [title, activity.consumeChannel, activity.channel].filter(Boolean).join(' ').toLowerCase();
-    const body = [activity.desc, activity.pathDesc, activity.tags].filter(Boolean).join(' ').toLowerCase();
-    const keys = new Set([
-      activity.relatedCoupons,
-      ...[activity.awardDesc || activity.award_desc, activity.pathDesc, activity.offer, activity.participation]
-        .flatMap(value => Array.from(String(value || '').matchAll(/^\s*关联领券[：:]\s*(.+)$/gm), match => match[1])),
-    ].join(' ').toLowerCase().match(/[a-z][a-z0-9_]+/g) || []);
 
-    const matches = [];
+    const minCount = options.minCount ?? 4;
+    const maxCount = options.maxCount ?? 6;
+    const available = (global.CPS_OFFERS || []).filter(offer => !offer.expires || offer.expires >= today);
+    if (!available.length) return [];
+
+    const title = String(activity.title || '');
+    const region = `${activity.region || ''} ${title}`.replace(/美国运通/g, '');
+    const scope = /香港|港澳/.test(region)
+      ? 'hong-kong'
+      : (activity.audienceScope === 'international' || overseas.test(region) ? 'outbound' : 'domestic');
+
+    const primary = [title, activity.consumeChannel, activity.channel].filter(Boolean).join(' ').toLowerCase();
+    const tags = Array.isArray(activity.tags) ? activity.tags.join(' ') : String(activity.tags || '');
+    const body = [activity.desc, activity.pathDesc, tags].filter(Boolean).join(' ').toLowerCase();
+    const keys = extractActivityKeys(activity);
+
+    const scored = [];
     for (const offer of available) {
-      if (offer.region_scope !== scope && !(scope === 'hong-kong' && offer.region_scope === 'outbound')) continue;
-      const direct = offer.match_keywords.some(word => primary.includes(word.toLowerCase()));
-      const explicit = offer.keys.some(key => keys.has(key));
-      const contextual = offer.match_keywords.some(word => body.includes(word.toLowerCase()));
-      if (direct || explicit || contextual) matches.push({ offer, direct, explicit });
+      const explicit = (offer.keys || []).some(key => keys.has(key));
+      if (!explicit && !scopeMatches(scope, offer.region_scope)) continue;
+      const direct = (offer.match_keywords || []).some(word => primary.includes(String(word).toLowerCase()));
+      const contextual = (offer.match_keywords || []).some(word => body.includes(String(word).toLowerCase()));
+      if (explicit || direct || contextual) {
+        scored.push({ offer, rank: explicit ? 0 : (direct ? 1 : 2) });
+      }
     }
-    matches.sort((a, b) => Number(b.explicit) - Number(a.explicit) || Number(b.direct) - Number(a.direct));
-    if (matches.length) return matches.slice(0, 2).map(match => match.offer);
-    const category = String(activity.category || activity.categoryName || '').trim();
-    return scope === 'domestic' && generic.test(category)
-      ? available.filter(offer => offer.generic_fallback).slice(0, 1)
-      : [];
+    scored.sort((a, b) => a.rank - b.rank);
+
+    const chosen = [];
+    const seen = new Set();
+    for (const { offer } of scored) {
+      if (!seen.has(offer.offer_id)) {
+        seen.add(offer.offer_id);
+        chosen.push(offer);
+        if (chosen.length >= maxCount) return chosen;
+      }
+    }
+
+    if (chosen.length < minCount) {
+      const byId = new Map(available.map(o => [o.offer_id, o]));
+      const fallbackOrder = scope === 'hong-kong'
+        ? HK_FALLBACK
+        : scope === 'outbound'
+          ? OUTBOUND_FALLBACK
+          : shoppingHint.test(`${primary} ${body}`)
+            ? SHOPPING_FALLBACK
+            : DOMESTIC_FALLBACK;
+      const target = Math.max(minCount, Math.min(5, maxCount));
+      for (const oid of fallbackOrder) {
+        const offer = byId.get(oid);
+        if (offer && !seen.has(oid)) {
+          seen.add(oid);
+          chosen.push(offer);
+          if (chosen.length >= target) break;
+        }
+      }
+    }
+
+    return chosen.slice(0, maxCount);
   }
 
   function isCouponRuleGroup(title, items) {
@@ -52,14 +182,41 @@
       .replace(/^\s*关联领券[：:][^\n]*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
   }
 
+  function renderRuleCouponButtons(rawText, activity) {
+    const keys = extractKeysFromText(rawText);
+    const available = global.CPS_OFFERS || [];
+    let matched = available.filter(offer => (offer.keys || []).some(k => keys.has(k)));
+    if (!matched.length && activity) {
+      matched = matchOffers(activity, undefined, { minCount: 0, maxCount: 4 });
+    }
+    if (!matched.length) return '';
+    const btns = matched.slice(0, 4).map(offer =>
+      `<a class="jtk-coupon-item" href="/go/${escapeHtml(offer.offer_id)}" target="_blank" rel="sponsored nofollow noopener">` +
+      `<span class="jtk-coupon-label">🎫 ${escapeHtml(offer.title)}</span>` +
+      `<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>`
+    ).join('');
+    return `<div class="jtk-coupon-grid is-inline-rule">${btns}</div>`;
+  }
+
   function render(activity) {
     const matches = matchOffers(activity);
     if (!matches.length) return '';
-    const links = matches.map(offer => `<a class="detail-link" href="/go/${escapeHtml(offer.offer_id)}" target="_blank" rel="sponsored nofollow noopener">${escapeHtml(offer.title)}</a>`).join(' ');
-    return `<aside class="jtk-partner-box" aria-label="相关领券"><strong>相关领券</strong> ${links} <a href="/coupons.html">查看领券中心</a><p class="seo-card-meta">部分链接含推广佣金。能否叠加银行优惠，以券规则和收银台为准。</p></aside>`;
+    const cards = matches.map(offer =>
+      `<a class="jtk-coupon-item" href="/go/${escapeHtml(offer.offer_id)}" target="_blank" rel="sponsored nofollow noopener">` +
+      `<span class="jtk-coupon-label">🎫 ${escapeHtml(offer.title)}</span>` +
+      `<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>`
+    ).join('');
+    return (
+      '<aside class="jtk-partner-box" aria-label="相关领券">' +
+      '<div class="jtk-partner-head"><strong>🎁 热门叠加领券入口（先领券再支付享双重优惠）</strong>' +
+      '<a class="jtk-partner-more" href="/coupons.html" target="_blank" rel="noopener noreferrer">全部领券 ↗</a></div>' +
+      `<div class="jtk-coupon-grid">${cards}</div>` +
+      '<p class="jtk-partner-note">先领上方平台红包/优惠券，结账选择本活动对应银行卡或支付方式可享双重省钱（部分含推广合作，以收银台实际抵扣为准）。</p>' +
+      '</aside>'
+    );
   }
 
-  const api = { isCouponRuleGroup, stripCouponBlock, renderRuleCouponButtons: () => '', matchOffers, render };
+  const api = { isCouponRuleGroup, stripCouponBlock, renderRuleCouponButtons, matchOffers, render };
   global.JutuikePartner = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

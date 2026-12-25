@@ -583,7 +583,7 @@ function renderDetail(activity) {
 
         <div class="dx-clean-top-links">
           <a class="dx-clean-top-pill is-tg" href="https://t.me/yangmaozhushou" target="_blank" rel="noopener noreferrer">✈ 加入 Telegram 优惠群</a>
-          <button type="button" class="dx-clean-top-pill is-wx" id="viewGroupQrBtn">💬 微信群二维码</button>
+          <button type="button" class="dx-clean-top-pill is-wx" id="viewGroupQrBtn">💬 加微信进群</button>
         </div>
 
         <h1 class="dx-clean-title">${escapeHtml(activity.title || '活动详情')}</h1>

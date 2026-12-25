@@ -83,6 +83,42 @@
     "airalo-hong-kong-esim": {
       "url": "https://airalo.tpk.mx/VU1GVSh2",
       "expires": null
+    },
+    "meituan-tuangou": {
+      "url": "https://dpurl.cn/4eDhTsuz",
+      "expires": "2027-12-31"
+    },
+    "meituan-shangou": {
+      "url": "https://dpurl.cn/oihbt42z",
+      "expires": "2027-12-31"
+    },
+    "fliggy-scenic-tickets": {
+      "url": "https://a.feizhu.com/3Sg31h",
+      "expires": "2027-12-31"
+    },
+    "jd-mall-subsidy": {
+      "url": "https://u.jd.com/mGKFazo",
+      "expires": "2027-12-31"
+    },
+    "pdd-coupon-center": {
+      "url": "https://p.pinduoduo.com/2KYkDekX?sc=EFAC",
+      "expires": "2027-12-31"
+    },
+    "klook-outbound-deals": {
+      "url": "https://klook.tpk.mx/RncxI8D4",
+      "expires": null
+    },
+    "kkday-outbound-tours": {
+      "url": "https://kkday.tpk.mx/5bnE1ueR",
+      "expires": null
+    },
+    "airalo-global-esim": {
+      "url": "https://airalo.tpk.mx/eQJOJoKm",
+      "expires": null
+    },
+    "qeeq-global-car": {
+      "url": "https://qeeq.tpk.mx/UjmSxALR",
+      "expires": null
     }
   }
 }

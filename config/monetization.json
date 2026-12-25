@@ -1,38 +1,15 @@
 {
+  "wechat": {
+    "wechatId": "johnny-yema",
+    "qrcodeUrl": "/assets/wechat-contact-qr.jpg",
+    "headline": "免费加入微信社群",
+    "subtext": "免费加入微信群，及时薅羊毛，每个月最低500元。"
+  },
   "miniprogram": {
     "name": "羊毛助手Pro",
     "qrcodeUrl": "/assets/miniprogram-qr.jpg",
-    "headline": "网页活动易过期，进「羊毛助手Pro」小程序实时查",
-    "subtext": "每日同步银行微信立减金、还款金与隐藏羊毛，一键直达领取入口"
+    "headline": "微信扫码进「羊毛助手Pro」小程序，方便跳转、及时领取",
+    "subtext": "手机微信内一键跳转银行立减金与活动入口，随时查名额，方便及时领取不漏毛。"
   },
-  "evergreenCpsList": [
-    {
-      "title": "外卖天天领大额券",
-      "subtitle": "美团/饿了么每日可领，叠加立减金更省",
-      "badge": "高频必领",
-      "url": "",
-      "category": "waimai"
-    },
-    {
-      "title": "打车出行立减券",
-      "subtitle": "滴滴/高德/花小猪通勤打车红包",
-      "badge": "出行",
-      "url": "",
-      "category": "dache"
-    },
-    {
-      "title": "酒店机票特惠补贴",
-      "subtitle": "携程/Trip 订房订票领满减券",
-      "badge": "酒旅",
-      "url": "",
-      "category": "travel"
-    },
-    {
-      "title": "热门银行信用卡办卡礼",
-      "subtitle": "新户核卡领微信立减金/实物好礼",
-      "badge": "高额返现",
-      "url": "",
-      "category": "creditcard"
-    }
-  ]
+  "evergreenCpsList": []
 }
