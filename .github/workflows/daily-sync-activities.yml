@@ -37,8 +37,10 @@ jobs:
           python3 tools/generate-activity-pages.py ".tmp-sync/bank-web-list.json" --rules-feed ".tmp-sync/bank-activity-rules.json" --as-of "$(TZ=Asia/Shanghai date +%F)"
           rm -rf .tmp-sync
 
-      - name: Verify SEO and GEO output
-        run: python3 scripts/verify_seo_geo.py --all
+      - name: Verify SEO, GEO, and automatic CPS affiliate links
+        run: |
+          node tools/test-cps-coupon-buttons.mjs
+          python3 scripts/verify_seo_geo.py --all
 
       - name: Commit, push, and submit IndexNow URLs when changed
         run: |

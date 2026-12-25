@@ -10,34 +10,98 @@
     'eleme-delivery',
     'jd-delivery',
     'didi-ride',
-    'meituan-tuangou',
     'jd-mall-subsidy',
     'pdd-coupon-center',
+    'meituan-tuangou',
     'fliggy-hotel'
+  ];
+  const FOOD_FALLBACK = [
+    'meituan-delivery',
+    'eleme-delivery',
+    'jd-delivery',
+    'meituan-tuangou',
+    'meituan-drinks-cafe',
+    'taobao-shangou'
   ];
   const SHOPPING_FALLBACK = [
     'jd-mall-subsidy',
     'pdd-coupon-center',
+    'jd-miaosha',
     'meituan-shangou',
-    'meituan-delivery',
-    'eleme-delivery',
+    'taobao-shangou',
+    'meituan-delivery'
+  ];
+  const RIDES_FALLBACK = [
+    'didi-ride',
+    't3-ride',
+    'huaxiaozhu-ride',
+    'tongcheng-taxi-hitch',
+    'ctrip-train',
+    'didi-station-bus'
+  ];
+  const TRAVEL_HOTEL_FALLBACK = [
+    'fliggy-scenic-tickets',
+    'fliggy-hotel',
+    'tongcheng-hotel',
+    'meituan-hotel',
+    'fliggy-luxury-hotel',
+    'ctrip-car-rental'
+  ];
+  const FLIGHTS_FALLBACK = [
+    'meituan-flight',
+    'didi-flight',
+    'ctrip-train',
+    'fliggy-hotel',
     'didi-ride'
   ];
   const HK_FALLBACK = [
     'ctrip-hk-hotel',
-    'klook-outbound-deals',
-    'tongcheng-outbound-hotel',
+    'klook-hk-airport-express',
+    'klook-hk-octopus',
+    'ctrip-hk-disneyland',
     'airalo-hong-kong-esim',
-    'kkday-outbound-tours',
-    'ctrip-hk-ocean-park'
+    'klook-outbound-deals'
+  ];
+  const MACAU_FALLBACK = [
+    'ctrip-macau-hotel',
+    'klook-macau-tickets',
+    'tongcheng-outbound-hotel',
+    'klook-outbound-deals',
+    'airalo-global-esim',
+    'ctrip-forex-exchange'
+  ];
+  const JAPAN_FALLBACK = [
+    'ctrip-global-hotel',
+    'klook-japan-jr-pass',
+    'tongcheng-outbound-hotel',
+    'airalo-global-esim',
+    'yesim-global-esim',
+    'kiwi-intl-flights'
   ];
   const OUTBOUND_FALLBACK = [
+    'ctrip-global-hotel',
     'tongcheng-outbound-hotel',
     'klook-outbound-deals',
-    'kkday-outbound-tours',
+    'kiwi-intl-flights',
     'airalo-global-esim',
-    'fliggy-visa',
     'qeeq-global-car'
+  ];
+  const SCENE_HINTS = [
+    [/迪士尼/, ['ctrip-hk-disneyland']],
+    [/海洋公园/, ['ctrip-hk-ocean-park']],
+    [/八达通|octopus/i, ['klook-hk-octopus']],
+    [/港铁|机场快线|香港地铁|mtr/i, ['klook-hk-airport-express', 'klook-hk-octopus']],
+    [/澳门|威尼斯人|伦敦人|巴黎人|金沙|银河|新濠|永利|美高梅/, ['ctrip-macau-hotel', 'klook-macau-tickets']],
+    [/日本|东京|大阪|京都|北海道|冲绳/, ['klook-japan-jr-pass', 'ctrip-global-hotel']],
+    [/上海.*(?:酒店|住宿|文旅|迪士尼)|迪士尼.*上海/, ['ctrip-shanghai-hotel', 'fliggy-scenic-tickets']],
+    [/广州.*(?:酒店|住宿|文旅|长隆)|长隆/, ['ctrip-guangzhou-hotel', 'fliggy-scenic-tickets']],
+    [/电影|影城|猫眼|淘票票|观影/, ['movie-tickets']],
+    [/买药|药店|药房|医保/, ['meituan-pharmacy']],
+    [/屈臣氏/, ['watsons-shangou']],
+    [/快递|寄件|顺丰|菜鸟/, ['parcel-shipping']],
+    [/视频会员|腾讯视频|爱奇艺|优酷|B站|音乐会员|话费/, ['member-cards']],
+    [/瑞幸|星巴克|喜茶|奈雪|霸王茶姬|茶百道|古茗|咖啡|奶茶|茶饮/, ['meituan-drinks-cafe', 'jd-drinks-cafe']],
+    [/外币|换汇|结售汇|现钞/, ['ctrip-forex-exchange']]
   ];
   const NAME_TO_KEY = {
     '特惠门票': 'scenic_tickets_promotion',
@@ -124,22 +188,41 @@
       ? 'hong-kong'
       : (activity.audienceScope === 'international' || overseas.test(region) ? 'outbound' : 'domestic');
 
-    const primary = [title, activity.consumeChannel, activity.channel].filter(Boolean).join(' ').toLowerCase();
+    const primary = [title, activity.consumeChannel, activity.channel, activity.bankName].filter(Boolean).join(' ').toLowerCase();
     const tags = Array.isArray(activity.tags) ? activity.tags.join(' ') : String(activity.tags || '');
     const body = [activity.desc, activity.pathDesc, tags].filter(Boolean).join(' ').toLowerCase();
+    const combinedText = `${region} ${primary} ${body}`;
     const keys = extractActivityKeys(activity);
+
+    const byId = new Map(available.map(o => [o.offer_id, o]));
+    const hintedIds = [];
+    for (const [pattern, oids] of SCENE_HINTS) {
+      if (pattern.test(combinedText)) {
+        for (const oid of oids) {
+          const cand = byId.get(oid);
+          if (cand && scopeMatches(scope, cand.region_scope) && !hintedIds.includes(oid)) {
+            hintedIds.push(oid);
+          }
+        }
+      }
+    }
 
     const scored = [];
     for (const offer of available) {
       const explicit = (offer.keys || []).some(key => keys.has(key));
+      const hinted = hintedIds.includes(offer.offer_id);
       if (!explicit && !scopeMatches(scope, offer.region_scope)) continue;
       const direct = (offer.match_keywords || []).some(word => primary.includes(String(word).toLowerCase()));
       const contextual = (offer.match_keywords || []).some(word => body.includes(String(word).toLowerCase()));
-      if (explicit || direct || contextual) {
-        scored.push({ offer, rank: explicit ? 0 : (direct ? 1 : 2) });
+      if (explicit || hinted || direct || contextual) {
+        scored.push({
+          offer,
+          rank: explicit ? 0 : ((hinted || direct) ? 1 : 2),
+          hintOrder: hinted ? hintedIds.indexOf(offer.offer_id) : 99
+        });
       }
     }
-    scored.sort((a, b) => a.rank - b.rank);
+    scored.sort((a, b) => (a.rank - b.rank) || (a.hintOrder - b.hintOrder));
 
     const chosen = [];
     const seen = new Set();
@@ -152,14 +235,24 @@
     }
 
     if (chosen.length < minCount) {
-      const byId = new Map(available.map(o => [o.offer_id, o]));
-      const fallbackOrder = scope === 'hong-kong'
-        ? HK_FALLBACK
-        : scope === 'outbound'
-          ? OUTBOUND_FALLBACK
-          : shoppingHint.test(`${primary} ${body}`)
-            ? SHOPPING_FALLBACK
-            : DOMESTIC_FALLBACK;
+      let fallbackOrder = DOMESTIC_FALLBACK;
+      if (scope === 'hong-kong') {
+        fallbackOrder = HK_FALLBACK;
+      } else if (scope === 'outbound') {
+        if (/澳门|澳門|金沙|威尼斯人|银河|新濠/.test(region)) fallbackOrder = MACAU_FALLBACK;
+        else if (/日本|东京|大阪|京都|北海道|冲绳/.test(region)) fallbackOrder = JAPAN_FALLBACK;
+        else fallbackOrder = OUTBOUND_FALLBACK;
+      } else if (/地铁|公交|乘车|打车|网约车|出行|滴滴|高德|t3|花小猪|单车|高铁|火车|12306/i.test(combinedText)) {
+        fallbackOrder = RIDES_FALLBACK;
+      } else if (/机票|航空|航班|南航|东航|国航|海航|飞常准|机场/.test(combinedText)) {
+        fallbackOrder = FLIGHTS_FALLBACK;
+      } else if (/酒店|住宿|民宿|文旅|景区|门票|乐园|旅游|度假|温泉|滑雪/.test(combinedText)) {
+        fallbackOrder = TRAVEL_HOTEL_FALLBACK;
+      } else if (shoppingHint.test(combinedText) || /数码|家电|百货/.test(combinedText)) {
+        fallbackOrder = SHOPPING_FALLBACK;
+      } else if (/餐饮|外卖|美食|堂食|火锅|烧烤|茶饮|咖啡|奶茶|肯德基|麦当劳|必胜客|团购/.test(combinedText)) {
+        fallbackOrder = FOOD_FALLBACK;
+      }
       const target = Math.max(minCount, Math.min(5, maxCount));
       for (const oid of fallbackOrder) {
         const offer = byId.get(oid);
@@ -167,6 +260,16 @@
           seen.add(oid);
           chosen.push(offer);
           if (chosen.length >= target) break;
+        }
+      }
+      if (chosen.length < minCount) {
+        for (const oid of DOMESTIC_FALLBACK) {
+          const offer = byId.get(oid);
+          if (offer && !seen.has(oid) && scopeMatches(scope, offer.region_scope)) {
+            seen.add(oid);
+            chosen.push(offer);
+            if (chosen.length >= minCount) break;
+          }
         }
       }
     }

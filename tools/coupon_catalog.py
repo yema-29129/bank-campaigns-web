@@ -38,34 +38,99 @@ DOMESTIC_FALLBACK_ORDER = (
     "eleme-delivery",
     "jd-delivery",
     "didi-ride",
-    "meituan-tuangou",
     "jd-mall-subsidy",
     "pdd-coupon-center",
+    "meituan-tuangou",
     "fliggy-hotel",
+)
+FOOD_FALLBACK_ORDER = (
+    "meituan-delivery",
+    "eleme-delivery",
+    "jd-delivery",
+    "meituan-tuangou",
+    "meituan-drinks-cafe",
+    "taobao-shangou",
 )
 SHOPPING_FALLBACK_ORDER = (
     "jd-mall-subsidy",
     "pdd-coupon-center",
+    "jd-miaosha",
     "meituan-shangou",
+    "taobao-shangou",
     "meituan-delivery",
-    "eleme-delivery",
+)
+RIDES_FALLBACK_ORDER = (
+    "didi-ride",
+    "t3-ride",
+    "huaxiaozhu-ride",
+    "tongcheng-taxi-hitch",
+    "ctrip-train",
+    "didi-station-bus",
+)
+TRAVEL_HOTEL_FALLBACK_ORDER = (
+    "fliggy-scenic-tickets",
+    "fliggy-hotel",
+    "tongcheng-hotel",
+    "meituan-hotel",
+    "fliggy-luxury-hotel",
+    "ctrip-car-rental",
+)
+FLIGHTS_FALLBACK_ORDER = (
+    "meituan-flight",
+    "didi-flight",
+    "ctrip-train",
+    "fliggy-hotel",
     "didi-ride",
 )
 HK_FALLBACK_ORDER = (
     "ctrip-hk-hotel",
     "klook-hk-airport-express",
-    "klook-outbound-deals",
-    "tongcheng-outbound-hotel",
+    "klook-hk-octopus",
+    "ctrip-hk-disneyland",
     "airalo-hong-kong-esim",
-    "ctrip-hk-ocean-park",
+    "klook-outbound-deals",
 )
-OUTBOUND_FALLBACK_ORDER = (
+MACAU_FALLBACK_ORDER = (
     "ctrip-macau-hotel",
+    "klook-macau-tickets",
     "tongcheng-outbound-hotel",
-    "ctrip-global-hotel",
     "klook-outbound-deals",
     "airalo-global-esim",
+    "ctrip-forex-exchange",
+)
+JAPAN_FALLBACK_ORDER = (
+    "ctrip-global-hotel",
+    "klook-japan-jr-pass",
+    "tongcheng-outbound-hotel",
+    "airalo-global-esim",
+    "yesim-global-esim",
+    "kiwi-intl-flights",
+)
+OUTBOUND_FALLBACK_ORDER = (
+    "ctrip-global-hotel",
+    "tongcheng-outbound-hotel",
+    "klook-outbound-deals",
+    "kiwi-intl-flights",
+    "airalo-global-esim",
     "qeeq-global-car",
+)
+
+SCENE_HINTS = (
+    (re.compile(r"迪士尼"), ("ctrip-hk-disneyland",)),
+    (re.compile(r"海洋公园"), ("ctrip-hk-ocean-park",)),
+    (re.compile(r"八达通|octopus", re.I), ("klook-hk-octopus",)),
+    (re.compile(r"港铁|机场快线|香港地铁|mtr", re.I), ("klook-hk-airport-express", "klook-hk-octopus")),
+    (re.compile(r"澳门|威尼斯人|伦敦人|巴黎人|金沙|银河|新濠|永利|美高梅"), ("ctrip-macau-hotel", "klook-macau-tickets")),
+    (re.compile(r"日本|东京|大阪|京都|北海道|冲绳"), ("klook-japan-jr-pass", "ctrip-global-hotel")),
+    (re.compile(r"上海.*(?:酒店|住宿|文旅|迪士尼)|迪士尼.*上海"), ("ctrip-shanghai-hotel", "fliggy-scenic-tickets")),
+    (re.compile(r"广州.*(?:酒店|住宿|文旅|长隆)|长隆"), ("ctrip-guangzhou-hotel", "fliggy-scenic-tickets")),
+    (re.compile(r"电影|影城|猫眼|淘票票|观影"), ("movie-tickets",)),
+    (re.compile(r"买药|药店|药房|医保"), ("meituan-pharmacy",)),
+    (re.compile(r"屈臣氏"), ("watsons-shangou",)),
+    (re.compile(r"快递|寄件|顺丰|菜鸟"), ("parcel-shipping",)),
+    (re.compile(r"视频会员|腾讯视频|爱奇艺|优酷|B站|音乐会员|话费"), ("member-cards",)),
+    (re.compile(r"瑞幸|星巴克|喜茶|奈雪|霸王茶姬|茶百道|古茗|咖啡|奶茶|茶饮"), ("meituan-drinks-cafe", "jd-drinks-cafe")),
+    (re.compile(r"外币|换汇|结售汇|现钞"), ("ctrip-forex-exchange",)),
 )
 
 TICKET_SVG = (
@@ -177,28 +242,41 @@ def match_offers(entry, offers, min_count=4, max_count=6):
         return []
     title = str(entry.get("title") or entry.get("seo", {}).get("search_title") or "")
     region = str(entry.get("region") or "")
+    region_title = f"{region} {title}".replace("美国运通", "")
     scope = activity_scope(title, region, entry)
     keys = set(coupon_keys(entry, offers))
-    primary = " ".join(map(str, (title, entry.get("consumeChannel") or "", entry.get("channel") or ""))).lower()
+    primary = " ".join(map(str, (title, entry.get("consumeChannel") or "", entry.get("channel") or "", entry.get("bankName") or ""))).lower()
     tag_values = entry.get("tags") or entry.get("rawTags") or []
     tags = " ".join(map(str, tag_values)) if isinstance(tag_values, list) else str(tag_values)
     body = f'{entry.get("desc") or ""} {entry.get("pathDesc") or ""} {tags}'.lower()
+    combined_text = f"{region_title} {primary} {body}"
+
+    by_id = {offer["offer_id"]: offer for offer in offers}
+    hinted_ids = []
+    for pattern, oids in SCENE_HINTS:
+        if pattern.search(combined_text):
+            for oid in oids:
+                if oid in by_id and scope_matches(scope, by_id[oid]["region_scope"]) and oid not in hinted_ids:
+                    hinted_ids.append(oid)
 
     scored = []
     for offer in offers:
+        oid = offer["offer_id"]
         explicit = bool(keys.intersection(offer.get("keys", [])))
+        hinted = oid in hinted_ids
         if not explicit and not scope_matches(scope, offer["region_scope"]):
             continue
         terms = [word.lower() for word in offer["match_keywords"]]
         direct = any(word in primary for word in terms)
         contextual = any(word in body for word in terms)
-        if explicit or direct or contextual:
-            scored.append((0 if explicit else (1 if direct else 2), offer))
+        if explicit or hinted or direct or contextual:
+            rank = 0 if explicit else (1 if (hinted or direct) else 2)
+            scored.append((rank, hinted_ids.index(oid) if hinted else 99, offer))
 
-    scored.sort(key=lambda item: item[0])
+    scored.sort(key=lambda item: (item[0], item[1]))
     chosen = []
     seen = set()
-    for _, offer in scored:
+    for _, _, offer in scored:
         oid = offer["offer_id"]
         if oid not in seen:
             seen.add(oid)
@@ -207,13 +285,25 @@ def match_offers(entry, offers, min_count=4, max_count=6):
                 return chosen
 
     if len(chosen) < min_count:
-        by_id = {offer["offer_id"]: offer for offer in offers}
         if scope == "hong-kong":
             fallback_ids = HK_FALLBACK_ORDER
         elif scope == "outbound":
-            fallback_ids = OUTBOUND_FALLBACK_ORDER
-        elif re.search(r"京东|拼多多|淘宝|天猫|网购|电商|购物|猫超|商超|超市", primary + " " + body):
+            if re.search(r"澳门|澳門|金沙|威尼斯人|银河|新濠", region_title):
+                fallback_ids = MACAU_FALLBACK_ORDER
+            elif re.search(r"日本|东京|大阪|京都|北海道|冲绳", region_title):
+                fallback_ids = JAPAN_FALLBACK_ORDER
+            else:
+                fallback_ids = OUTBOUND_FALLBACK_ORDER
+        elif re.search(r"地铁|公交|乘车|打车|网约车|出行|滴滴|高德|T3|花小猪|单车|高铁|火车|12306", combined_text, re.I):
+            fallback_ids = RIDES_FALLBACK_ORDER
+        elif re.search(r"机票|航空|航班|南航|东航|国航|海航|飞常准|机场", combined_text):
+            fallback_ids = FLIGHTS_FALLBACK_ORDER
+        elif re.search(r"酒店|住宿|民宿|文旅|景区|门票|乐园|旅游|度假|温泉|滑雪", combined_text):
+            fallback_ids = TRAVEL_HOTEL_FALLBACK_ORDER
+        elif re.search(r"京东|拼多多|淘宝|天猫|网购|电商|购物|猫超|商超|超市|数码|家电|百货", combined_text):
             fallback_ids = SHOPPING_FALLBACK_ORDER
+        elif re.search(r"餐饮|外卖|美食|堂食|火锅|烧烤|茶饮|咖啡|奶茶|肯德基|麦当劳|必胜客|团购", combined_text):
+            fallback_ids = FOOD_FALLBACK_ORDER
         else:
             fallback_ids = DOMESTIC_FALLBACK_ORDER
         target = max(min_count, min(5, max_count))
@@ -224,6 +314,14 @@ def match_offers(entry, offers, min_count=4, max_count=6):
                 chosen.append(offer)
                 if len(chosen) >= target:
                     break
+        if len(chosen) < min_count:
+            for oid in DOMESTIC_FALLBACK_ORDER:
+                offer = by_id.get(oid)
+                if offer and oid not in seen and scope_matches(scope, offer["region_scope"]):
+                    seen.add(oid)
+                    chosen.append(offer)
+                    if len(chosen) >= min_count:
+                        break
 
     return chosen[:max_count]
 
@@ -373,9 +471,9 @@ def coupon_center(offers, as_of_str="2026-12-25"):
   <meta name="twitter:description" content="{escape(description)}">
   <link rel="icon" href="/assets/logo-lijianjin.png" type="image/png">
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261118-price1">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261118-mobileopt2">
-  <link rel="stylesheet" href="/assets/coupon-center.css?v=20261225-ux2">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261225-ui3">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261225-ui3">
+  <link rel="stylesheet" href="/assets/coupon-center.css?v=20261225-ui3">
   <script type="application/ld+json">{schema_json}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
 {MENU_ASSETS}

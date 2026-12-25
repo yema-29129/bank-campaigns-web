@@ -1497,6 +1497,25 @@ function renderCards() {
   }
 }
 
+const DEAL_PILL_PATTERNS = [
+  /满\d+(?:\.\d+)?[万千百]?元?(?:立?减|返|赠)(?:至高|最高)?\d+(?:\.\d+)?元?起?/,
+  /(?:至高|最高|随机)?(?:立减|减|返|抽最高|抽|领|抢)\d+(?:\.\d+)?(?:元|%|折)起?/,
+  /\d+(?:\.\d+)?%\s*(?:补贴|返现|回赠|立减)/,
+  /0元抢|\d+(?:\.\d+)?折起?|免单|1分(?:钱|购|抽|乘车)/
+];
+
+function extractDealHighlight(item) {
+  const raw = String(item?.title || '');
+  const afterDot = raw.includes('·') ? raw.split('·').slice(1).join('·') : raw;
+  for (const pat of DEAL_PILL_PATTERNS) {
+    const m = afterDot.match(pat) || raw.match(pat);
+    if (m && m[0].trim().length <= 14) return m[0].trim();
+  }
+  const disc = buildDiscountText(item);
+  if (disc && disc !== '--' && disc.length <= 12) return disc;
+  return '';
+}
+
 function buildRow(item, index) {
   const row = document.createElement('a');
   let statusCls = '';
@@ -1534,25 +1553,41 @@ function buildRow(item, index) {
   const from = formatRowDate(item.validFrom);
   const to = formatRowDate(item.validTo);
   const dateRange = (from || to) ? `${from || '--'} 至 ${to || '--'}` : '长期有效';
-  const metaParts = [item.bankName || '银行活动', dateRange, item.channel || item.consumeChannel, item.region]
-    .filter(Boolean)
-    .filter((v, i, arr) => arr.indexOf(v) === i);
+  const bankLabel = item.bankName || '银行活动';
+  const chanLabel = item.channel || item.consumeChannel || '';
+  const regionLabel = item.region || '';
+  const metaSpans = [`<span class="radar-meta-bank">${escapeHtml(bankLabel)}</span>`];
+  const seenMeta = new Set([bankLabel]);
+  if (chanLabel && !seenMeta.has(chanLabel)) {
+    seenMeta.add(chanLabel);
+    metaSpans.push(`<span class="radar-meta-chan">${escapeHtml(chanLabel)}</span>`);
+  }
+  if (regionLabel && !seenMeta.has(regionLabel)) {
+    seenMeta.add(regionLabel);
+    metaSpans.push(`<span class="radar-meta-region">${escapeHtml(regionLabel)}</span>`);
+  }
+  if (dateRange && !seenMeta.has(dateRange)) {
+    metaSpans.push(`<span class="radar-meta-date">${escapeHtml(dateRange)}</span>`);
+  }
 
   const relTime = formatRelativeTime(item);
+  const dealHighlight = !item.isExpired ? extractDealHighlight(item) : '';
+  const rankTier = index <= 3 ? ` is-top${index}` : '';
 
   row.innerHTML = `
     <span class="radar-rank">
       <i class="radar-status-dot${statusCls ? ` ${statusCls}` : ''}" aria-hidden="true"></i>
-      <span class="radar-num">${index}</span>
+      <span class="radar-num${rankTier}">${index}</span>
     </span>
     <div class="radar-row-body">
       <div class="radar-row-line1">
         <span class="radar-row-title">${escapeHtml(item.title || '未命名活动')}</span>
         ${tags.join('')}
       </div>
-      <div class="radar-row-meta">${escapeHtml(metaParts.join(' · '))}</div>
+      <div class="radar-row-meta">${metaSpans.join(' <span class="radar-meta-dot" aria-hidden="true">·</span> ')}</div>
     </div>
     <div class="radar-row-side">
+      ${dealHighlight ? `<span class="radar-deal-pill">${escapeHtml(dealHighlight)}</span>` : ''}
       ${relTime ? `<span class="radar-row-time">${escapeHtml(relTime)}</span>` : ''}
       <span class="radar-row-jump" aria-hidden="true">↗</span>
     </div>

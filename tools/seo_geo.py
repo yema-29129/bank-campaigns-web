@@ -111,32 +111,58 @@ def prerender_home(path, entries):
         year, month, day = match.groups()
         return f"{month}-{day}" if year == current_year else f"{year}-{month}-{day}"
 
+    deal_patterns = (
+        re.compile(r"满\d+(?:\.\d+)?[万千百]?元?(?:立?减|返|赠)(?:至高|最高)?\d+(?:\.\d+)?元?起?"),
+        re.compile(r"(?:至高|最高|随机)?(?:立减|减|返|抽最高|抽|领|抢)\d+(?:\.\d+)?(?:元|%|折)起?"),
+        re.compile(r"\d+(?:\.\d+)?%\s*(?:补贴|返现|回赠|立减)"),
+        re.compile(r"0元抢|\d+(?:\.\d+)?折起?|免单|1分(?:钱|购|抽|乘车)"),
+    )
+
+    def extract_deal_pill(title_text):
+        raw = str(title_text or "")
+        after_dot = raw.split("·", 1)[1] if "·" in raw else raw
+        for pat in deal_patterns:
+            m = pat.search(after_dot) or pat.search(raw)
+            if m:
+                val = m.group(0).strip()
+                if len(val) <= 14:
+                    return val
+        return ""
+
     def render_row(entry, index):
         from_text = format_row_date(entry.get("validFrom"))
         to_text = format_row_date(entry.get("validTo"))
         date_range = f"{from_text or '--'} 至 {to_text or '--'}" if from_text or to_text else "长期有效"
-        raw_meta = [
-            entry.get("bankName") or "银行活动",
-            date_range,
-            entry.get("channel") or entry.get("consumeChannel"),
-            entry.get("region"),
-        ]
-        meta_parts = []
-        for value in raw_meta:
-            if value and value not in meta_parts:
-                meta_parts.append(value)
+        bank_label = entry.get("bankName") or "银行活动"
+        chan_label = entry.get("channel") or entry.get("consumeChannel") or ""
+        region_label = entry.get("region") or ""
+        meta_spans = [f'<span class="radar-meta-bank">{escape(bank_label)}</span>']
+        seen_meta = {bank_label}
+        if chan_label and chan_label not in seen_meta:
+            seen_meta.add(chan_label)
+            meta_spans.append(f'<span class="radar-meta-chan">{escape(chan_label)}</span>')
+        if region_label and region_label not in seen_meta:
+            seen_meta.add(region_label)
+            meta_spans.append(f'<span class="radar-meta-region">{escape(region_label)}</span>')
+        if date_range and date_range not in seen_meta:
+            meta_spans.append(f'<span class="radar-meta-date">{escape(date_range)}</span>')
+        meta_html = ' <span class="radar-meta-dot" aria-hidden="true">·</span> '.join(meta_spans)
+
         credit_text = (entry.get("cardType") or "") + (entry.get("title") or "")
         is_credit = bool(entry.get("isCredit")) or ("信用卡" in credit_text)
         credit_tag = '<span class="radar-tag is-credit">信用卡</span>' if is_credit else ""
+        deal_pill = extract_deal_pill(entry.get("title"))
+        deal_html = f'<span class="radar-deal-pill">{escape(deal_pill)}</span>' if deal_pill else ""
+        rank_tier = f" is-top{index}" if index <= 3 else ""
         return (
             f'<a class="radar-row" href="/activities/{entry["id"]}.html" data-id="{entry["id"]}">\n'
-            '  <span class="radar-rank"><i class="radar-status-dot" aria-hidden="true"></i>'
-            f'<span class="radar-num">{index}</span></span>\n'
+            f'  <span class="radar-rank"><i class="radar-status-dot" aria-hidden="true"></i>'
+            f'<span class="radar-num{rank_tier}">{index}</span></span>\n'
             '  <div class="radar-row-body">\n'
             f'    <div class="radar-row-line1"><span class="radar-row-title">{escape(entry["title"])}</span>{credit_tag}</div>\n'
-            f'    <div class="radar-row-meta">{escape(" · ".join(meta_parts))}</div>\n'
+            f'    <div class="radar-row-meta">{meta_html}</div>\n'
             '  </div>\n'
-            '  <div class="radar-row-side"><span class="radar-row-jump" aria-hidden="true">↗</span></div>\n'
+            f'  <div class="radar-row-side">{deal_html}<span class="radar-row-jump" aria-hidden="true">↗</span></div>\n'
             '</a>'
         )
 

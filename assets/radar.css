@@ -5,7 +5,10 @@
 
 body.radar-page {
   margin: 0;
-  background: #f6f8fb;
+  background:
+    radial-gradient(960px 380px at 18% 0%, rgba(37, 99, 235, 0.06), transparent 65%),
+    radial-gradient(840px 340px at 88% 0%, rgba(249, 115, 22, 0.05), transparent 62%),
+    #f1f5fb;
   color: #0f1b2d;
   font-size: 14px;
   overflow-x: clip;
@@ -34,14 +37,16 @@ body.radar-page {
 
 /* ---------- 整体两栏工作台 ---------- */
 .radar-shell {
-  width: min(1380px, 100%);
-  margin: 0 auto;
+  width: min(1380px, calc(100% - 24px));
+  margin: 12px auto 24px;
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
-  min-height: calc(100vh - 65px);
-  background: #ffffff;
-  border-left: 1px solid #ebeff5;
-  border-right: 1px solid #ebeff5;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: calc(100vh - 88px);
+  background: #f6f9fe;
+  border: 1px solid #e2e8f2;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.05);
+  overflow: clip;
 }
 
 /* ---------- 左侧栏：搜索 -> 快捷视图 -> 筛选区 -> 社群入口 ---------- */
@@ -58,9 +63,9 @@ body.radar-page {
   height: calc(100vh - 65px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 14px 12px 16px;
-  background: #fbfcfe;
-  border-right: 1px solid #ebeff5;
+  padding: 16px 13px 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  border-right: 1px solid #e5ecf6;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -542,7 +547,179 @@ body.radar-page {
   flex-direction: column;
   min-width: 0;
   container: activity-list / inline-size;
+  background: #f5f8fd;
+}
+
+/* ---------- 首页顶部现代金融科技感 Bento 导览条 ---------- */
+.radar-bento-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr);
+  gap: 12px;
+  padding: 16px 18px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8fd 100%);
+}
+
+.radar-bento-lead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  color: #ffffff;
+  background:
+    radial-gradient(65% 110% at 100% 0%, rgba(251, 146, 60, 0.36) 0%, transparent 62%),
+    radial-gradient(55% 90% at 0% 100%, rgba(96, 165, 250, 0.32) 0%, transparent 60%),
+    linear-gradient(135deg, #0f2557 0%, #1d4ed8 58%, #2563eb 100%);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.18);
+  overflow: hidden;
+}
+
+.radar-bento-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e0f2fe;
+}
+
+.radar-live-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+
+.radar-bento-headline {
+  font-size: clamp(15.5px, 1.45vw, 18px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.radar-bento-sub {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.radar-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.radar-bento-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  border: 1px solid #e2e9f4;
   background: #ffffff;
+  color: #0f1b2d;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.radar-bento-card:hover {
+  transform: translateY(-1.5px);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.09);
+}
+
+.radar-bento-card.is-hot {
+  background: linear-gradient(135deg, #fff8f1 0%, #ffffff 100%);
+  border-color: #fed7aa;
+}
+
+.radar-bento-card.is-hot:hover {
+  border-color: #fb923c;
+  box-shadow: 0 8px 18px rgba(234, 88, 12, 0.12);
+}
+
+.radar-bento-card.is-wx {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+  border-color: #bbf7d0;
+}
+
+.radar-bento-card.is-wx:hover {
+  border-color: #34d399;
+  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.11);
+}
+
+.radar-bento-ico {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #eff6ff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.radar-bento-card.is-hot .radar-bento-ico {
+  background: #ffedd5;
+}
+
+.radar-bento-card.is-wx .radar-bento-ico {
+  background: #dcfce7;
+}
+
+.radar-bento-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.radar-bento-text strong {
+  font-size: 13.2px;
+  font-weight: 800;
+  color: #0f1b2d;
+  line-height: 1.28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radar-bento-card.is-hot .radar-bento-text strong {
+  color: #9a3412;
+}
+
+.radar-bento-card.is-wx .radar-bento-text strong {
+  color: #065f46;
+}
+
+.radar-bento-text small {
+  margin-top: 2px;
+  font-size: 11.3px;
+  color: #64748b;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@container activity-list (max-width: 920px) {
+  .radar-bento-hero {
+    grid-template-columns: 1fr;
+  }
 }
 
 .radar-mobile-bar {
@@ -600,8 +777,9 @@ body.radar-page {
 }
 
 .radar-cat-tab.is-active {
-  background: #0f1b2d;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
 }
 
 @media (min-width: 861px) {
@@ -850,19 +1028,24 @@ body.radar-page {
 .radar-list {
   display: flex;
   flex-direction: column;
+  gap: 9px;
+  padding: 12px 18px 20px;
 }
 
 .radar-row {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 13px 22px;
-  border-bottom: 1px solid #f1f4f9;
-  border-left: 3px solid transparent;
+  gap: 13px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e3ebf5;
+  border-left: 3px solid #dbe6f5;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.025);
   text-decoration: none;
   color: inherit;
-  transition: background 0.12s ease, border-color 0.12s ease;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
 .radar-row > .radar-row-body:first-child {
@@ -870,30 +1053,51 @@ body.radar-page {
 }
 
 .radar-row:hover {
-  background: #f8faff;
+  background: #ffffff;
+  border-color: #93c5fd;
+  border-left-color: #2563eb;
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.08);
 }
 
 .radar-row:hover .radar-row-title {
-  color: #1f5eff;
+  color: #1d4ed8;
 }
 
 .radar-row.is-selected {
-  background: #eff6ff;
-  border-left-color: #1f5eff;
+  background: #f0f6ff;
+  border-color: #60a5fa;
+  border-left-color: #1d4ed8;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.10);
 }
 
 .radar-row.is-selected .radar-row-title {
   color: #1d4ed8;
 }
 
+.radar-row.is-today {
+  border-left-color: #2563eb;
+}
+
+.radar-row.is-soon {
+  border-left-color: #f97316;
+}
+
 .radar-row.is-expired {
   opacity: 0.62;
+  background: #fafbfd;
 }
 
 .radar-rank {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: #f4f7fb;
+  border: 1px solid #e6ecf5;
   font-variant-numeric: tabular-nums;
   min-width: 0;
 }
@@ -910,11 +1114,17 @@ body.radar-page {
 .radar-status-dot.is-expired { background: #cbd5e1; }
 
 .radar-num {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #059669;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #334155;
   line-height: 1;
 }
+.radar-num.is-top1 { color: #b45309; }
+.radar-num.is-top2 { color: #1d4ed8; }
+.radar-num.is-top3 { color: #c2410c; }
+.radar-row:has(.radar-num.is-top1) .radar-rank { background: #fef3c7; border-color: #fde68a; }
+.radar-row:has(.radar-num.is-top2) .radar-rank { background: #eff6ff; border-color: #bfdbfe; }
+.radar-row:has(.radar-num.is-top3) .radar-rank { background: #ffedd5; border-color: #fed7aa; }
 .radar-row.is-soon .radar-num { color: #ea580c; }
 .radar-row.is-expired .radar-num { color: #94a3b8; }
 
@@ -926,14 +1136,15 @@ body.radar-page {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
-  line-height: 1.45;
+  gap: 7px;
+  line-height: 1.42;
 }
 
 .radar-row-title {
-  font-size: 14.5px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 750;
   color: #0f1b2d;
+  letter-spacing: -0.005em;
   transition: color 0.12s ease;
   word-break: break-word;
 }
@@ -955,33 +1166,96 @@ body.radar-page {
 .radar-tag.is-expired { background: #f1f5f9; color: #64748b; }
 
 .radar-row-meta {
-  margin-top: 3px;
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
   font-size: 12px;
   color: #64748b;
-  line-height: 1.4;
-  white-space: nowrap;
+  line-height: 1.35;
+}
+
+.radar-meta-dot {
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.radar-meta-bank {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 7px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 11.5px;
+  font-weight: 700;
+  max-width: 210px;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar-meta-chan {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 7px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.radar-meta-region {
+  color: #475569;
+  font-weight: 600;
+}
+
+.radar-meta-date {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
 }
 
 .radar-row-side {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   font-size: 12px;
   color: #94a3b8;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
+.radar-deal-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
+  border: 1px solid #fecdd3;
+  color: #e11d48;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
 .radar-row-jump {
-  font-size: 13px;
-  color: #94a3b8;
-  transition: color 0.12s, transform 0.12s;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 12.5px;
+  color: #64748b;
+  transition: background 0.14s, color 0.14s, transform 0.14s;
 }
 
 .radar-row:hover .radar-row-jump {
-  color: #1f5eff;
+  background: #1d4ed8;
+  color: #ffffff;
   transform: translate(1px, -1px);
 }
 
@@ -1551,10 +1825,40 @@ body.radar-page {
   }
 
   .radar-shell {
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
     grid-template-columns: 1fr;
-    border-left: 0;
-    border-right: 0;
     min-height: 0;
+  }
+
+  .radar-bento-hero {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 10px 12px 6px;
+  }
+
+  .radar-bento-lead {
+    padding: 13px 15px;
+    border-radius: 14px;
+  }
+
+  .radar-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .radar-bento-card {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .radar-bento-ico {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
   }
 
   .radar-sidebar-backdrop {
@@ -1921,24 +2225,43 @@ body.radar-page {
     color: #64748b;
   }
 
-  .radar-row {
-    grid-template-columns: 42px minmax(0, 1fr) 16px;
+  .radar-list {
+    padding: 8px 12px 16px;
     gap: 8px;
-    padding: 12px 14px;
+  }
+
+  .radar-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 12px 12px;
     align-items: flex-start;
+    border-radius: 13px;
   }
 
   .radar-rank {
-    padding-top: 3px;
-    gap: 6px;
+    height: 26px;
+    padding: 0 6px;
+    gap: 4px;
   }
 
   .radar-num {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .radar-row-side {
-    padding-top: 3px;
+    padding-top: 2px;
+    gap: 5px;
+  }
+
+  .radar-deal-pill {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .radar-row-jump {
+    width: 24px;
+    height: 24px;
+    font-size: 11.5px;
   }
 
   .radar-feed-wrap > .state-card,

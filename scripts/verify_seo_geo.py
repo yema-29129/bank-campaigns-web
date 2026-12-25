@@ -261,6 +261,33 @@ def verify(args):
 
     check("关联站群外链", external_links((("calcwisehub.com", args.calcwisehub), ("fitcalcify.com", args.fitcalcify)))
           + root_site_links(args.root_site))
+
+    cps_routes = json.loads((ROOT / "assets/cps-routes.json").read_text(encoding="utf-8")).get("routes", {})
+    cps_issues = []
+    for act_id in sorted(current_ids):
+        act_path = activities / f"{act_id}.html"
+        act_text = details.get(act_path, "")
+        if not act_text or "noindex" in pages[act_path].robots:
+            continue
+        if 'class="ym-coupon-center-btn"' not in act_text or 'href="/coupons.html"' not in act_text:
+            cps_issues.append(f"{act_path.name}: 缺少领券中心入口按钮")
+            continue
+        box_match = re.search(r'<aside class="jtk-partner-box"[^>]*data-nosnippet[^>]*>(.*?)</aside>', act_text, re.S)
+        if not box_match:
+            cps_issues.append(f"{act_path.name}: 缺少 data-nosnippet 叠加领券卡片")
+            continue
+        anchors = re.findall(r'<a\b[^>]*href="/go/([a-z0-9-]+)"[^>]*>', box_match[1])
+        if not (4 <= len(anchors) <= 6):
+            cps_issues.append(f"{act_path.name}: 返佣领券数量异常 ({len(anchors)})")
+            continue
+        bad_slugs = [slug for slug in anchors if slug not in cps_routes]
+        if bad_slugs:
+            cps_issues.append(f"{act_path.name}: 含无效返佣路由 {bad_slugs}")
+        for raw_a in re.findall(r'<a\b[^>]*href="/go/[^"]+"[^>]*>', box_match[1]):
+            if 'rel="sponsored nofollow noopener"' not in raw_a:
+                cps_issues.append(f"{act_path.name}: 返佣链接缺少 rel='sponsored nofollow noopener'")
+                break
+    check("全量有效活动100%自动挂载返佣领券", cps_issues)
     print(f"验收 {sum(checks)}/{len(checks)} 组通过")
     return all(checks)
 

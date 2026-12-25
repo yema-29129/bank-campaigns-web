@@ -1,4 +1,4 @@
-@import url("/assets/theme.css?v=20261118-editorial1");
+@import url("/assets/theme.css?v=20261225-ui3");
 
 .activity-copy + .activity-copy {
   margin-top: 0.75em;
@@ -377,13 +377,36 @@
 
 .seo-facts {
   width: 100%;
-  border-collapse: collapse;
-  margin-block: 0.75rem 1.25rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block: 0.75rem 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
 }
 .seo-facts th,
 .seo-facts td {
-  border: 1px solid #cbd5e1;
-  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-bottom: 1px solid #eef2f7;
+  padding: 0.65rem 0.9rem;
   text-align: start;
   overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.seo-facts tr:last-child th,
+.seo-facts tr:last-child td {
+  border-bottom: 0;
+}
+.seo-facts th {
+  width: 136px;
+  background: #f8fafd;
+  color: #475569;
+  font-weight: 700;
+  border-right: 1px solid #eef2f7;
+}
+.seo-facts td {
+  color: #0f172a;
+  font-weight: 600;
 }

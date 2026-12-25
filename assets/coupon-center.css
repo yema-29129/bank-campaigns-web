@@ -2,7 +2,10 @@
    优惠领券中心 (/coupons.html) · 现代金融工具卡片视觉 & Google 收录友好排版
    ========================================================= */
 .coupon-page {
-  background: #f5f7fb;
+  background:
+    radial-gradient(960px 420px at 15% 0%, rgba(37, 99, 235, 0.07), transparent 65%),
+    radial-gradient(880px 360px at 85% 0%, rgba(249, 115, 22, 0.06), transparent 62%),
+    #f2f6fc;
   color: #0f1b2d;
 }
 
@@ -32,11 +35,16 @@
 
 .coupon-page .coupon-hero {
   position: relative;
-  padding: clamp(22px, 3.2vw, 32px);
-  border: 1px solid #dbe5f3;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #ffffff 0%, #f3f7ff 100%);
-  box-shadow: 0 10px 30px rgba(15, 27, 45, 0.05);
+  padding: clamp(24px, 3.4vw, 36px);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 22px;
+  color: #ffffff;
+  background:
+    radial-gradient(62% 120% at 100% 0%, rgba(251, 146, 60, 0.42) 0%, transparent 62%),
+    radial-gradient(55% 90% at 0% 100%, rgba(96, 165, 250, 0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #0f214f 0%, #1d4ed8 60%, #2563eb 100%);
+  box-shadow: 0 18px 42px rgba(29, 78, 216, 0.22);
+  overflow: hidden;
 }
 
 .coupon-hero-top {
@@ -48,77 +56,78 @@
 }
 
 .coupon-hero-copy {
-  max-width: 740px;
+  max-width: 760px;
 }
 
 .coupon-hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: #e8f0ff;
-  color: #1d5cff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fde68a;
   font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 10px;
+  font-weight: 750;
+  margin-bottom: 11px;
 }
 
 .coupon-hero h1 {
   margin: 0;
-  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
-  font-weight: 800;
-  line-height: 1.25;
-  color: #0f1b2d;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.55rem, 2.9vw, 2.08rem);
+  font-weight: 850;
+  line-height: 1.24;
+  color: #ffffff;
+  letter-spacing: -0.015em;
 }
 
 .coupon-hero-desc {
   margin: 10px 0 0;
   font-size: 14.5px;
-  line-height: 1.68;
-  color: #475569;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .coupon-trust-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 15px;
 }
 
 .coupon-trust-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 11px;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 12.5px;
-  font-weight: 600;
-  color: #334155;
+  font-weight: 650;
+  color: #ffffff;
 }
 
 .coupon-trust-pill i {
-  color: #07a855;
+  color: #6ee7b7;
   font-style: normal;
   font-weight: 800;
 }
 
 .coupon-hero .coupon-disclosure {
-  margin: 12px 0 0;
-  padding-top: 11px;
-  border-top: 1px dashed #dbe4f0;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.24);
   font-size: 12.2px;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.78);
   line-height: 1.55;
 }
 
 .coupon-disclosure a {
-  color: #1d5cff;
-  text-decoration: none;
-  font-weight: 600;
+  color: #fde68a;
+  text-decoration: underline;
+  font-weight: 700;
 }
 
 .coupon-disclosure a:hover {
@@ -285,13 +294,14 @@
 }
 
 .coupon-benefit-box {
-  padding: 8px 11px;
+  padding: 9px 12px;
   border-radius: 10px;
-  background: #f0f6ff;
-  border: 1px solid #dbeafe;
-  color: #1e40af;
+  background: linear-gradient(90deg, #fff7ed 0%, #fffbeb 100%);
+  border: 1px solid #fed7aa;
+  border-left: 3.5px solid #f97316;
+  color: #9a3412;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 750;
   line-height: 1.45;
 }
 
@@ -348,21 +358,22 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 35px;
-  padding: 0 15px;
-  border-radius: 9px;
-  background: #1d5cff;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   color: #ffffff !important;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 750;
   text-decoration: none !important;
-  box-shadow: 0 4px 12px rgba(29, 92, 255, 0.18);
-  transition: background 0.14s ease, transform 0.14s ease;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+  transition: background 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
 }
 
 .coupon-card .coupon-cta:hover {
-  background: #1546d0;
+  background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
   transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28);
 }
 
 /* Google 收录增益：原创叠加方法论与常见问答区块 */

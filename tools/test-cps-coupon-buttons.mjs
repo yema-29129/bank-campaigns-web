@@ -11,19 +11,34 @@ const partner = browser.window.JutuikePartner;
 const today = '2026-12-25';
 const ids = entry => Array.from(partner.matchOffers(entry, today), offer => offer.offer_id);
 
+const routes = JSON.parse(await text('../assets/cps-routes.json')).routes;
+const assertValidOffers = (entry, mustInclude) => {
+  const list = ids(entry);
+  assert.ok(list.length >= 4 && list.length <= 6, `Expected 4..6 offers for ${entry.title}, got ${list.length}`);
+  for (const oid of list) {
+    assert.ok(routes[oid] && routes[oid].url.startsWith('https://'), `Missing route for ${oid}`);
+  }
+  if (mustInclude) {
+    assert.ok(list.includes(mustInclude), `Expected ${mustInclude} in ${list.join(',')} for ${entry.title}`);
+  }
+};
+
 assert.equal(ids({ title: '滴滴打车支付优惠', region: '全国' })[0], 'didi-ride');
-assert.ok(ids({ title: '滴滴打车支付优惠', region: '全国' }).length >= 3 && ids({ title: '滴滴打车支付优惠', region: '全国' }).length <= 6);
-assert.ok(ids({ title: '香港滴滴打车与香港海洋公园门票', region: '香港' }).includes('ctrip-hk-ocean-park'));
-assert.ok(ids({ title: '香港滴滴打车与香港海洋公园门票', region: '香港' }).length >= 3 && ids({ title: '香港滴滴打车与香港海洋公园门票', region: '香港' }).length <= 6);
-assert.ok(ids({ title: '澳门金沙·满3000减至高680元', region: '中国澳门', channel: '支付宝' }).length >= 3 && ids({ title: '澳门金沙·满3000减至高680元', region: '中国澳门', channel: '支付宝' }).length <= 6);
+assertValidOffers({ title: '滴滴打车支付优惠', region: '全国' }, 'didi-ride');
+assertValidOffers({ title: '香港滴滴打车与香港海洋公园门票', region: '香港' }, 'ctrip-hk-ocean-park');
+assertValidOffers({ title: '澳门金沙·满3000减至高680元', region: '中国澳门', channel: '支付宝' }, 'ctrip-macau-hotel');
+assertValidOffers({ title: '银联卡·日本扫码最高减10%', region: '日本', channel: '云闪付' }, 'klook-japan-jr-pass');
+assertValidOffers({ title: '柳州银行社保卡·桂林公交减1.99元', region: '广西桂林', channel: '云闪付' }, 'didi-ride');
+assertValidOffers({ title: '冬游四川·11万张门票0元抢', region: '四川省', channel: '美团,飞猪' }, 'fliggy-scenic-tickets');
+assertValidOffers({ title: '泉州数码·满6000享10%补贴', region: '福建省泉州市', channel: '云闪付' }, 'jd-mall-subsidy');
+assertValidOffers({ title: '工行信用卡·星巴克瑞幸满30减10', region: '全国', channel: '微信支付' }, 'meituan-drinks-cafe');
 assert.ok(ids({ title: '某行活动', relatedCoupons: ['meituan_waimai'] })[0] === 'meituan-delivery');
 assert.deepEqual(ids({ title: '滴滴打车、京东外卖、饿了么', status: 'ended' }), []);
-assert.ok(ids({ title: '滴滴打车、京东外卖、饿了么' }).length >= 3 && ids({ title: '滴滴打车、京东外卖、饿了么' }).length <= 6);
-assert.ok(ids({ title: '顺手领立减金', category: '通用立减金' }).length >= 3 && ids({ title: '顺手领立减金', category: '通用立减金' }).length <= 6);
+assertValidOffers({ title: '滴滴打车、京东外卖、饿了么' }, 'didi-ride');
+assertValidOffers({ title: '顺手领立减金', category: '通用立减金' }, 'meituan-delivery');
 assert.match(partner.renderRuleCouponButtons('关联领券：美团(meituan_waimai)', {}), /\/go\/meituan-delivery/);
 
 const center = await text('../coupons.html');
-const routes = JSON.parse(await text('../assets/cps-routes.json')).routes;
 const robotGroups = (await text('../robots.txt')).split(/\n\n+/).filter(group => group.startsWith('User-agent:'));
 assert.ok(robotGroups.length > 0 && robotGroups.every(group => group.includes('Disallow: /go/')));
 assert.match(center, /rel="canonical" href="https:\/\/bank\.vooqqqm\.com\/coupons\.html"/);
