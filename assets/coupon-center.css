@@ -1,51 +1,493 @@
-.coupon-page .coupon-shell { margin: 24px auto 48px; }
-.coupon-page .coupon-hero {
-  padding: clamp(20px, 4vw, 38px);
-  border: 1px solid var(--t-line);
-  border-radius: var(--t-radius);
-  background: var(--panel);
-  box-shadow: var(--t-shadow);
+/* =========================================================
+   优惠领券中心 (/coupons.html) · 现代金融工具卡片视觉 & Google 收录友好排版
+   ========================================================= */
+.coupon-page {
+  background: #f5f7fb;
+  color: #0f1b2d;
 }
-.coupon-hero h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.15; }
-.coupon-hero p, .coupon-section > p, .coupon-card dd { color: var(--t-ink-2); line-height: 1.6; }
-.coupon-hero p { margin: 10px 0 0; }
-.coupon-hero .coupon-disclosure { font-size: .84rem; }
-.coupon-disclosure a { color: var(--t-brand); text-decoration: underline; }
-.coupon-categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
-.coupon-categories a {
+
+.coupon-page .coupon-shell {
+  width: min(1160px, calc(100% - 32px));
+  margin: 22px auto 56px;
+}
+
+.coupon-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.coupon-breadcrumb a {
+  color: #475569;
+  text-decoration: none;
+}
+
+.coupon-breadcrumb a:hover {
+  color: #1d5cff;
+  text-decoration: underline;
+}
+
+.coupon-page .coupon-hero {
+  position: relative;
+  padding: clamp(22px, 3.2vw, 32px);
+  border: 1px solid #dbe5f3;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f3f7ff 100%);
+  box-shadow: 0 10px 30px rgba(15, 27, 45, 0.05);
+}
+
+.coupon-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.coupon-hero-copy {
+  max-width: 740px;
+}
+
+.coupon-hero-kicker {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  border: 1px solid var(--t-line);
+  gap: 6px;
+  padding: 4px 11px;
   border-radius: 999px;
-  padding: 6px 13px;
-  color: var(--t-brand);
-  background: var(--t-brand-soft);
-  font-weight: 650;
+  background: #e8f0ff;
+  color: #1d5cff;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
-.coupon-section { scroll-margin-top: 92px; padding: 22px 0; }
-.coupon-section h2 { font-size: 1.55rem; margin: 0 0 6px; }
-.coupon-section > p { margin: 0 0 14px; }
-.coupon-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+
+.coupon-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0f1b2d;
+  letter-spacing: -0.01em;
+}
+
+.coupon-hero-desc {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #475569;
+}
+
+.coupon-trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.coupon-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.coupon-trust-pill i {
+  color: #07a855;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.coupon-hero .coupon-disclosure {
+  margin: 12px 0 0;
+  padding-top: 11px;
+  border-top: 1px dashed #dbe4f0;
+  font-size: 12.2px;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+.coupon-disclosure a {
+  color: #1d5cff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.coupon-disclosure a:hover {
+  text-decoration: underline;
+}
+
+/* 吸顶分类快速切换栏 */
+.coupon-categories {
+  position: sticky;
+  top: 66px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  margin: 16px 0 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 27, 45, 0.04);
+  scrollbar-width: none;
+}
+
+.coupon-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.coupon-categories a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.coupon-categories a:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d5cff;
+}
+
+.coupon-cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.coupon-categories a:hover .coupon-cat-count {
+  background: #dbeafe;
+  color: #1d5cff;
+}
+
+/* 分类区块 */
+.coupon-section {
+  scroll-margin-top: 128px;
+  padding: 20px 0 10px;
+}
+
+.coupon-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.coupon-section h2 {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #0f1b2d;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coupon-section h2::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 999px;
+  background: #1d5cff;
+}
+
+.coupon-section-desc {
+  margin: 0;
+  font-size: 13.2px;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+/* 卡片网格 */
+.coupon-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .coupon-card {
-  min-height: 260px;
-  border: 1px solid var(--t-line);
-  border-radius: var(--t-radius);
-  background: var(--panel);
-  box-shadow: var(--t-shadow);
-  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  background: #ffffff;
+  padding: 17px 18px 16px;
   display: flex;
   flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 2px 10px rgba(15, 27, 45, 0.03);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
-.coupon-card h3 { margin: 0 0 12px; font-size: 1.12rem; }
-.coupon-card dl { margin: 0 0 14px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 11px; font-size: .88rem; }
-.coupon-card dt { color: var(--t-ink); font-weight: 650; line-height: 1.6; }
-.coupon-card dd { margin: 0; overflow-wrap: anywhere; }
-.coupon-card .coupon-cta { margin-top: auto; align-self: flex-start; }
-.coupon-page a:focus-visible { outline: 2px solid var(--t-brand); outline-offset: 3px; }
-.coupon-page .coupon-footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
-@media (max-width: 600px) {
-  .coupon-page .coupon-shell { margin-top: 14px; }
-  .coupon-section { scroll-margin-top: 116px; }
-  .coupon-card { min-height: 0; }
+
+.coupon-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 26px rgba(29, 92, 255, 0.08);
+}
+
+.coupon-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.coupon-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f1b2d;
+  line-height: 1.35;
+}
+
+.coupon-status-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #d1fae5;
+  color: #047857;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.coupon-benefit-box {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #f0f6ff;
+  border: 1px solid #dbeafe;
+  color: #1e40af;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.coupon-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.coupon-points li {
+  position: relative;
+  padding-left: 13px;
+}
+
+.coupon-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.coupon-points strong {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.coupon-card-foot {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.coupon-checked-date {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.coupon-card .coupon-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 35px;
+  padding: 0 15px;
+  border-radius: 9px;
+  background: #1d5cff;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(29, 92, 255, 0.18);
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+
+.coupon-card .coupon-cta:hover {
+  background: #1546d0;
+  transform: translateY(-1px);
+}
+
+/* Google 收录增益：原创叠加方法论与常见问答区块 */
+.coupon-editorial-box {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.coupon-editorial-box h2 {
+  margin: 0 0 14px;
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: #0f1b2d;
+}
+
+.coupon-method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.coupon-method-item {
+  padding: 14px 15px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+}
+
+.coupon-method-item h3 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f1b2d;
+}
+
+.coupon-method-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: #475569;
+}
+
+.coupon-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.coupon-faq-item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #eef2f7;
+}
+
+.coupon-faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 14.2px;
+  font-weight: 700;
+  color: #0f1b2d;
+}
+
+.coupon-faq-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: #475569;
+}
+
+.coupon-related-hub {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coupon-related-hub a {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.coupon-related-hub a:hover {
+  background: #e0ecff;
+  color: #1d5cff;
+}
+
+.coupon-page a:focus-visible {
+  outline: 2px solid #1d5cff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .coupon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coupon-method-grid,
+  .coupon-faq-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .coupon-page .coupon-shell {
+    width: calc(100% - 24px);
+    margin-top: 14px;
+  }
+  .coupon-grid {
+    grid-template-columns: 1fr;
+  }
+  .coupon-categories {
+    top: 58px;
+    padding: 8px 10px;
+  }
+  .coupon-editorial-box {
+    padding: 16px;
+  }
 }

@@ -1,5 +1,5 @@
 /* =========================================================
-   详情页顶底双二维码引流卡 + 参与路径上方领券中心按钮 + 3-6个叠加领券网格
+   详情页顶底双二维码引流卡 + 参与路径上方领券中心按钮 + 参与路径下方叠加领券网格
    ========================================================= */
 .ym-wx-top,
 .ym-mp-bottom,
@@ -169,7 +169,7 @@
   object-position: center;
 }
 
-/* 参与路径上方：显眼领券中心大按钮（保持窗口圆角卡片风格） */
+/* 参与路径上方：清爽现代蓝白卡片式领券中心入口按钮 */
 .ym-coupon-center-wrap {
   margin: 14px 0 6px;
 }
@@ -178,68 +178,95 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  min-height: 48px;
-  padding: 11px 16px;
+  min-height: 52px;
+  padding: 10px 14px;
   box-sizing: border-box;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #ea580c 0%, #f97316 58%, #fb923c 100%);
-  border: 1px solid rgba(234, 88, 12, 0.28);
-  color: #ffffff !important;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0f6ff 0%, #f8fbff 100%);
+  border: 1.5px solid #bfdbfe;
+  color: #0f1b2d !important;
   text-decoration: none !important;
-  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.20);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  box-shadow: 0 3px 10px rgba(29, 92, 255, 0.07);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
 .ym-coupon-center-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
-  filter: brightness(1.02);
+  border-color: #60a5fa;
+  box-shadow: 0 8px 18px rgba(29, 92, 255, 0.13);
 }
 
 .ym-coupon-center-left {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ym-coupon-center-ico {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #1d5cff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(29, 92, 255, 0.22);
+}
+
+.ym-coupon-center-ico svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.ym-coupon-center-copy {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
 .ym-coupon-center-title {
-  font-size: 14.5px;
+  font-size: 14.2px;
   font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.01em;
+  color: #0f1b2d;
+  line-height: 1.3;
 }
 
 .ym-coupon-center-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 600;
+  margin-top: 2px;
+  color: #475569;
+  font-size: 11.8px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ym-coupon-center-go {
   flex: none;
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  justify-content: center;
+  height: 32px;
+  padding: 0 13px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #c2410c;
+  background: #1d5cff;
+  color: #ffffff;
   font-size: 12.5px;
-  font-weight: 800;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 3px 9px rgba(29, 92, 255, 0.22);
 }
 
-/* 活动下方 3-6 个可领券网格卡片 */
+/* 参与路径下方：3-6 个可领券网格卡片（精致矢量图标，告别模糊黄票emoji） */
 .jtk-partner-box {
-  margin: 16px 0 14px;
+  margin: 14px 0 6px;
   padding: 13px 14px;
   border-radius: 12px;
   background: #fffaf5;
@@ -256,10 +283,22 @@
 }
 
 .jtk-partner-head strong {
-  font-size: 13.8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.6px;
   font-weight: 800;
   color: #9a3412;
   line-height: 1.35;
+}
+
+.jtk-partner-head strong::before {
+  content: "";
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+  background: #ea580c;
+  flex: none;
 }
 
 .jtk-partner-more {
@@ -307,14 +346,27 @@
 }
 
 .jtk-coupon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12.8px;
   font-weight: 700;
   color: #7c2d12;
   line-height: 1.3;
   min-width: 0;
+}
+
+.jtk-coupon-label > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.jtk-coupon-ico {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: #ea580c;
 }
 
 .jtk-coupon-go {
@@ -491,9 +543,6 @@
     grid-template-columns: 1fr;
   }
   .ym-coupon-center-btn {
-    padding: 10px 13px;
-  }
-  .ym-coupon-center-tag {
-    display: none;
+    padding: 9px 12px;
   }
 }

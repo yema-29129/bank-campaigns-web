@@ -6,8 +6,8 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-MENU_ASSETS = """  <link rel="stylesheet" href="/assets/site-topic-menu.css?v=1">
-  <script defer src="/assets/site-topic-menu.js?v=1"></script>"""
+MENU_ASSETS = """  <link rel="stylesheet" href="/assets/site-topic-menu.css?v=2">
+  <script defer src="/assets/site-topic-menu.js?v=2"></script>"""
 NAV = re.compile(r'<nav class="site-nav"[^>]*>.*?</nav>', re.S)
 MOBILE_NAV = re.compile(r'<nav class="radar-mobile-site-nav"[^>]*>.*?</nav>', re.S)
 EXISTING_MENU = re.compile(
@@ -66,6 +66,8 @@ def main():
     failed = []
     for name in filter(None, pages):
         path = ROOT / name
+        if not path.exists():
+            continue
         html = path.read_text(encoding="utf-8")
         nav = NAV.search(html)
         if not nav:

@@ -1005,7 +1005,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
   <link rel="stylesheet" href="{styles}">
   <link rel="stylesheet" href="/activities/styles.css?v=20261119-topiccards1">
-  <link rel="stylesheet" href="/assets/monetization.css?v=20261225-ux1">
+  <link rel="stylesheet" href="/assets/monetization.css?v=20261225-ux2">
   <script type="application/ld+json">{schema_text}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
@@ -1032,10 +1032,10 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
         <a class="site-nav-link" href="/activities/topics/credit-card.html">信用卡活动</a>
 {topic_menu()}
         <div class="site-nav-qr">
-          <button type="button" class="site-nav-link site-nav-qr-btn" aria-haspopup="true" aria-expanded="false">微信小程序</button>
-          <div class="site-nav-qr-pop" role="region" aria-label="微信小程序二维码">
-            <img src="/assets/miniprogram-qr.jpg" alt="微信小程序二维码" width="200" height="211">
-            <span>微信扫一扫 · 打开小程序</span>
+          <button type="button" class="site-nav-link site-nav-qr-btn" aria-haspopup="true" aria-expanded="false">加微信群 / 小程序</button>
+          <div class="site-nav-qr-pop" role="region" aria-label="微信社群与小程序二维码">
+            <img src="/assets/wechat-contact-qr.jpg" alt="个人微信二维码" width="200" height="286">
+            <span>微信号 johnny-yema · 扫码免费进群</span>
           </div>
         </div>
         <a class="site-nav-link" href="/contact.html">联系方式</a>
@@ -1459,23 +1459,26 @@ def detail(entry, groups, page_published=None):
               <div class="ym-coupon-center-wrap">
                 <a class="ym-coupon-center-btn" data-monetization-center href="/coupons.html" target="_blank" rel="noopener noreferrer">
                   <span class="ym-coupon-center-left">
-                    <span class="ym-coupon-center-title">🎫 优惠领券中心</span>
-                    <span class="ym-coupon-center-tag">外卖 · 打车 · 酒店机票 · 出境叠加神券</span>
+                    <span class="ym-coupon-center-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5A1.5 1.5 0 0 1 4 5h12a1.5 1.5 0 0 1 1.5 1.5v1.6a1.9 1.9 0 0 0 0 3.8v1.6A1.5 1.5 0 0 1 16 15H4a1.5 1.5 0 0 1-1.5-1.5v-1.6a1.9 1.9 0 0 0 0-3.8V6.5Z"/><path d="M8 5.5v9" stroke-dasharray="2 2"/></svg></span>
+                    <span class="ym-coupon-center-copy">
+                      <span class="ym-coupon-center-title">优惠领券中心</span>
+                      <span class="ym-coupon-center-tag">外卖 · 打车 · 酒店机票 · 出境叠加券</span>
+                    </span>
                   </span>
-                  <span class="ym-coupon-center-go">立即领券 ↗</span>
+                  <span class="ym-coupon-center-go">新窗口领券 ↗</span>
                 </a>
               </div>
               <section class="detail-section" id="participation"{action_attribute}{f' data-related-coupons="{escape(",".join(entry["relatedCoupons"]))}"' if entry.get("relatedCoupons") else ""}>
                 <div class="detail-section-head"><h2>怎么领取？参与入口与步骤</h2></div>
 {prose(entry["pathDesc"])}
               </section>
+{related_coupons_html}
               <section class="detail-section" id="faq">
                 <div class="detail-section-head"><h2>常见问题解答（FAQ）</h2></div>
                 <div class="seo-faq-list">
 {faq_dom}
                 </div>
               </section>
-{related_coupons_html}
 {related_html}
             </div>
             <aside class="detail-side">
@@ -1531,6 +1534,14 @@ def preserve_detail(html, status):
     # Archived pages can be carried forward without regenerating their original rules.
     html = re.sub(r'<section\b[^>]*id="partner-booking-tools"[^>]*>.*?</section>', '', html, flags=re.S)
     html = re.sub(r'<div class="jtk-partner-box"[^>]*><div>.*?</div>\s*<p.*?</p></div>', '', html, flags=re.S)
+    html = re.sub(r'<aside class="jtk-partner-box"[^>]*>.*?</aside>', '', html, flags=re.S)
+    html = html.replace('/assets/site-topic-menu.css?v=1', '/assets/site-topic-menu.css?v=2')
+    html = html.replace('/assets/site-topic-menu.js?v=1', '/assets/site-topic-menu.js?v=2')
+    html = re.sub(
+        r'(<button\b[^>]*class="[^"]*site-nav-qr-btn[^"]*"[^>]*>)微信小程序(</button>)',
+        r'\1加微信群 / 小程序\2',
+        html,
+    )
     html = re.sub(r'\s*<li[^>]*>\s*<a(?=[^>]*rel="[^"]*sponsored)[^>]*>.*?</a>\s*</li>', '', html, flags=re.S)
     html = re.sub(r'\s*<li[^>]*>联盟推广提示：[^<]*</li>', '', html)
     if not ENABLE_SUBSITE_ADSENSE:

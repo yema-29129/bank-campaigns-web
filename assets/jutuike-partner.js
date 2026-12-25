@@ -3,6 +3,8 @@
 
   const overseas = /香港|港澳|澳[门門]|台[湾灣]|境外|海外|出[境国]|国际航班|国际酒店|日本|韩国|泰国|新加坡|马来西亚|欧洲|美国|英国|澳洲|澳大利亚|新西兰|加拿大|阿联酋|迪拜|Trip\.com|Agoda|Klook|KKday/i;
   const shoppingHint = /京东|拼多多|淘宝|天猫|网购|电商|购物|猫超|商超|超市/i;
+  const TICKET_SVG = '<svg class="jtk-coupon-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h11A1.5 1.5 0 0 1 17 6.5v1.6a1.9 1.9 0 0 0 0 3.8v1.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-1.6a1.9 1.9 0 0 0 0-3.8V6.5Z"/><path d="M8.5 5.5v9" stroke-dasharray="2 2"/></svg>';
+
   const DOMESTIC_FALLBACK = [
     'meituan-delivery',
     'eleme-delivery',
@@ -192,7 +194,7 @@
     if (!matched.length) return '';
     const btns = matched.slice(0, 4).map(offer =>
       `<a class="jtk-coupon-item" href="/go/${escapeHtml(offer.offer_id)}" target="_blank" rel="sponsored nofollow noopener">` +
-      `<span class="jtk-coupon-label">🎫 ${escapeHtml(offer.title)}</span>` +
+      `<span class="jtk-coupon-label">${TICKET_SVG}<span>${escapeHtml(offer.title)}</span></span>` +
       `<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>`
     ).join('');
     return `<div class="jtk-coupon-grid is-inline-rule">${btns}</div>`;
@@ -203,15 +205,15 @@
     if (!matches.length) return '';
     const cards = matches.map(offer =>
       `<a class="jtk-coupon-item" href="/go/${escapeHtml(offer.offer_id)}" target="_blank" rel="sponsored nofollow noopener">` +
-      `<span class="jtk-coupon-label">🎫 ${escapeHtml(offer.title)}</span>` +
+      `<span class="jtk-coupon-label">${TICKET_SVG}<span>${escapeHtml(offer.title)}</span></span>` +
       `<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>`
     ).join('');
     return (
-      '<aside class="jtk-partner-box" aria-label="相关领券">' +
-      '<div class="jtk-partner-head"><strong>🎁 热门叠加领券入口（先领券再支付享双重优惠）</strong>' +
+      '<aside class="jtk-partner-box" data-nosnippet aria-label="相关领券">' +
+      '<div class="jtk-partner-head"><strong>热门叠加领券入口（先领券再支付享双重优惠）</strong>' +
       '<a class="jtk-partner-more" href="/coupons.html" target="_blank" rel="noopener noreferrer">全部领券 ↗</a></div>' +
       `<div class="jtk-coupon-grid">${cards}</div>` +
-      '<p class="jtk-partner-note">先领上方平台红包/优惠券，结账选择本活动对应银行卡或支付方式可享双重省钱（部分含推广合作，以收银台实际抵扣为准）。</p>' +
+      '<p class="jtk-partner-note">先领上方平台优惠券，结账选择本活动对应银行卡或支付方式可享双重省钱（部分含推广合作，以收银台实际抵扣为准）。</p>' +
       '</aside>'
     );
   }

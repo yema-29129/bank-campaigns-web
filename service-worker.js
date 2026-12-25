@@ -1,16 +1,19 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v60';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v60';
+const STATIC_CACHE = 'yangmao-assistant-static-v61';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v61';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/assets/styles.css',
   '/assets/theme.css?v=20261118-contactfix1',
   '/assets/radar.css?v=20261211-nobf1',
-  '/assets/monetization.css?v=20261225-ux1',
-  '/assets/cps-catalog.js?v=20261225-ux1',
-  '/assets/jutuike-partner.js?v=20261225-ux1',
-  '/assets/app.js?v=20261225-ux1',
-  '/assets/monetization.js?v=20261225-ux1',
+  '/assets/monetization.css?v=20261225-ux2',
+  '/assets/cps-catalog.js?v=20261225-ux2',
+  '/assets/jutuike-partner.js?v=20261225-ux2',
+  '/assets/app.js?v=20261225-ux2',
+  '/assets/monetization.js?v=20261225-ux2',
+  '/assets/site-topic-menu.css?v=2',
+  '/assets/site-topic-menu.js?v=2',
+  '/assets/coupon-center.css?v=20261225-ux2',
   '/assets/logo-lijianjin.png',
   '/assets/wechat-contact-qr.jpg',
   '/assets/miniprogram-qr.jpg'

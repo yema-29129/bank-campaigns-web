@@ -74,3 +74,315 @@
     inset-inline-end: 0;
   }
 }
+
+/* =========================================================
+   顶部菜单栏：不增加菜单项，原「微信小程序」升级为「加微信群 / 小程序」双码引流浮层
+   ========================================================= */
+.site-nav .site-nav-qr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border: 1px solid #a7f3d0 !important;
+  border-radius: 999px !important;
+  padding: 0 12px !important;
+  height: 33px !important;
+  font-weight: 700 !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.site-nav .site-nav-qr:hover .site-nav-qr-btn,
+.site-nav .site-nav-qr.is-open .site-nav-qr-btn {
+  background: #d1fae5 !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+}
+
+.ym-nav-wx-dot {
+  width: 15px;
+  height: 15px;
+  color: #07c160;
+  flex: none;
+  display: block;
+}
+
+@media (min-width: 861px) {
+  .site-nav-qr-pop.is-dual-hub {
+    width: 446px !important;
+    left: auto !important;
+    right: -40px !important;
+    transform: translateY(6px) !important;
+    padding: 15px !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    border: 1px solid #dbe5f2 !important;
+    box-shadow: 0 22px 52px rgba(15, 27, 45, 0.20) !important;
+    text-align: left !important;
+  }
+
+  .site-nav-qr-pop.is-dual-hub::after {
+    left: auto !important;
+    right: 78px !important;
+    transform: rotate(45deg) !important;
+  }
+
+  .site-nav-qr:hover .site-nav-qr-pop.is-dual-hub,
+  .site-nav-qr:focus-within .site-nav-qr-pop.is-dual-hub,
+  .site-nav-qr.is-open .site-nav-qr-pop.is-dual-hub {
+    transform: translateY(0) !important;
+  }
+}
+
+.ym-nav-dual-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 12px;
+}
+
+.ym-nav-hub-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 11px;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1px solid #e6edf6;
+}
+
+.ym-nav-hub-col.is-wx-primary {
+  background: linear-gradient(180deg, #f2fbf6 0%, #f7faff 100%);
+  border-color: #bfead1;
+}
+
+.ym-nav-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.ym-nav-hub-col.is-wx-primary .ym-nav-hub-badge {
+  background: #dcfce7;
+  color: #047857;
+}
+
+.ym-nav-hub-col.is-mp-col .ym-nav-hub-badge {
+  background: #e0ecff;
+  color: #1d5cff;
+}
+
+.ym-nav-hub-title {
+  margin: 0 0 7px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: #0f1b2d !important;
+  line-height: 1.3 !important;
+}
+
+.ym-nav-hub-qr {
+  width: 158px;
+  height: 158px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ym-nav-hub-qr.is-wx-crop img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 47% !important;
+  border-radius: 8px !important;
+}
+
+.ym-nav-hub-qr.is-mp-fit img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+}
+
+.ym-nav-hub-wxid {
+  margin-top: 8px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.ym-nav-hub-wxid code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f1b2d;
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.ym-nav-copy-btn {
+  border: 0;
+  border-radius: 999px;
+  height: 26px;
+  padding: 0 10px;
+  background: #1d5cff;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ym-nav-copy-btn:hover {
+  background: #1546d0;
+}
+
+.ym-nav-copy-btn.is-copied {
+  background: #07a855;
+}
+
+.ym-nav-hub-sub {
+  margin: 7px 0 0 !important;
+  font-size: 11.6px !important;
+  font-weight: 500 !important;
+  color: #5b6b82 !important;
+  line-height: 1.45 !important;
+}
+
+/* 手机端点击菜单栏「加微信群 / 小程序」0毫秒双标签切换弹窗 */
+.ym-nav-mobile-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ym-nav-mobile-modal.hidden {
+  display: none !important;
+}
+
+.ym-nav-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.ym-nav-mobile-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(344px, calc(100vw - 28px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 15px 15px 14px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.28);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.ym-nav-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #f1f5f9;
+  margin-bottom: 12px;
+}
+
+.ym-nav-tab {
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  font-size: 12.8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ym-nav-tab.is-active {
+  background: #ffffff;
+  color: #0f1b2d;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.ym-nav-pane.hidden {
+  display: none !important;
+}
+
+.ym-nav-pane-qr {
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #eef2f7;
+  background: #ffffff;
+}
+
+.ym-nav-pane-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 52vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.ym-nav-pane-title {
+  margin: 10px 0 3px !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  color: #0f1b2d !important;
+}
+
+.ym-nav-pane-desc {
+  margin: 0 0 11px !important;
+  font-size: 12.5px !important;
+  color: #5b6b82 !important;
+  line-height: 1.48 !important;
+}
+
+.ym-nav-pane-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ym-nav-pane-btn {
+  flex: 1;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ym-nav-pane-btn.is-primary {
+  background: #1d5cff;
+  border-color: #1d5cff;
+  color: #ffffff;
+}
+
+.ym-nav-pane-btn.is-primary.is-copied {
+  background: #07a855;
+  border-color: #07a855;
+}

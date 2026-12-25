@@ -1841,13 +1841,14 @@ function renderCleanDetailBody(data, rulesNotice = '') {
         </section>
       ` : ''}
 
+      ${window.JutuikePartner ? window.JutuikePartner.render(data) : ''}
+
       <section class="clean-section">
         <h3>活动规则</h3>
         ${rulesNotice}
         ${data.awardDesc ? renderCleanRules(data.awardDesc, data) : ''}
       </section>
 
-      ${window.JutuikePartner ? window.JutuikePartner.render(data) : ''}
       <footer class="clean-foot">
         <p>活动名额与细则可能变动，实际请以银行官方页面为准。</p>
       </footer>

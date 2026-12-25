@@ -25,7 +25,7 @@
     if (document.querySelector('link[href^="/assets/monetization.css"]')) return;
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = '/assets/monetization.css?v=20261225-ux1';
+    styles.href = '/assets/monetization.css?v=20261225-ux2';
     document.head.append(styles);
   }
 
@@ -203,10 +203,18 @@
     wrap.innerHTML = `
       <a class="ym-coupon-center-btn" data-monetization-center href="/coupons.html" target="_blank" rel="noopener noreferrer">
         <span class="ym-coupon-center-left">
-          <span class="ym-coupon-center-title">🎫 优惠领券中心</span>
-          <span class="ym-coupon-center-tag">外卖 · 打车 · 酒店机票 · 出境叠加神券</span>
+          <span class="ym-coupon-center-ico" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 6.5A1.5 1.5 0 0 1 4 5h12a1.5 1.5 0 0 1 1.5 1.5v1.6a1.9 1.9 0 0 0 0 3.8v1.6A1.5 1.5 0 0 1 16 15H4a1.5 1.5 0 0 1-1.5-1.5v-1.6a1.9 1.9 0 0 0 0-3.8V6.5Z"/>
+              <path d="M8 5.5v9" stroke-dasharray="2 2"/>
+            </svg>
+          </span>
+          <span class="ym-coupon-center-copy">
+            <span class="ym-coupon-center-title">优惠领券中心</span>
+            <span class="ym-coupon-center-tag">外卖 · 打车 · 酒店机票 · 出境叠加券</span>
+          </span>
         </span>
-        <span class="ym-coupon-center-go">立即领券 ↗</span>
+        <span class="ym-coupon-center-go">新窗口领券 ↗</span>
       </a>
     `;
     return wrap;
@@ -240,13 +248,34 @@
         return h.closest('section') || h.parentElement;
       }
     }
-    const rulesHeadings = root.querySelectorAll('.clean-section h3, .dx-clean-section h2');
-    for (const h of rulesHeadings) {
+    return null;
+  }
+
+  function findRulesSection(root) {
+    const byId = root.querySelector('#offer-details');
+    if (byId) return byId;
+    const headings = root.querySelectorAll('.clean-section h3, .dx-clean-section h2');
+    for (const h of headings) {
       if (/活动规则/.test(h.textContent || '')) {
         return h.closest('section') || h.parentElement;
       }
     }
     return null;
+  }
+
+  function positionCouponBoxBelowParticipation(root, box) {
+    if (!box) return;
+    const participationSection = findParticipationSection(root);
+    if (participationSection) {
+      if (participationSection.nextElementSibling !== box) {
+        participationSection.after(box);
+      }
+      return;
+    }
+    const rulesSection = findRulesSection(root);
+    if (rulesSection) {
+      rulesSection.before(box);
+    }
   }
 
   function ensureCouponBoxOnStaticPage(root, isExpiredItem) {
@@ -256,7 +285,11 @@
     }
     const existingBox = root.querySelector('.jtk-partner-box');
     const existingLinks = existingBox ? existingBox.querySelectorAll('a[href^="/go/"]').length : 0;
-    if (existingLinks >= 3 || !window.JutuikePartner || !Array.isArray(window.CPS_OFFERS) || !window.CPS_OFFERS.length) {
+    if (existingLinks >= 3) {
+      positionCouponBoxBelowParticipation(root, existingBox);
+      return;
+    }
+    if (!window.JutuikePartner || !Array.isArray(window.CPS_OFFERS) || !window.CPS_OFFERS.length) {
       return;
     }
     const titleText = root.querySelector('.clean-title, .dx-clean-title, .detail-hero h1')?.textContent?.trim() || '';
@@ -285,10 +318,9 @@
     if (existingBox) {
       existingBox.replaceWith(newBox);
     } else {
-      const anchor = root.querySelector('#related-activities, .clean-foot, .dx-clean-foot');
-      if (anchor) anchor.before(newBox);
-      else (root.querySelector('.detail-main') || root).appendChild(newBox);
+      (root.querySelector('.detail-main') || root).appendChild(newBox);
     }
+    positionCouponBoxBelowParticipation(root, newBox);
   }
 
   function enhance(root) {
@@ -297,13 +329,11 @@
     if (!title) return;
     enhanced.add(root);
 
-    // Update top WeChat pill text so users know it opens instant QR
     root.querySelectorAll('[data-open-group-qr], #viewGroupQrBtn').forEach((btn) => {
       btn.textContent = '💬 加微信进群';
       btn.setAttribute('data-ym-open-wx', '1');
     });
 
-    // Check expiration
     const end = expiresOn(root);
     const now = new Date();
     const todayKey = dateKey(`${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`);
@@ -320,10 +350,10 @@
       title.after(buildTopWechatCard());
     }
 
-    // 2. Remove any old tiny bottom 领券中心 link and place prominent 领券中心 button ABOVE 参与路径
+    // 2. Above 参与路径: Clean modern 优惠领券中心 card-button (_blank)
     root.querySelectorAll('a.ym-center-link, [data-monetization-center]:not(.ym-coupon-center-btn)').forEach((el) => el.remove());
     if (!root.querySelector('.ym-coupon-center-btn')) {
-      const participationSection = findParticipationSection(root);
+      const participationSection = findParticipationSection(root) || findRulesSection(root);
       const ctaWrap = buildCouponCenterButton();
       if (participationSection) {
         participationSection.before(ctaWrap);
@@ -334,7 +364,7 @@
       }
     }
 
-    // 3. Ensure 3-6 coupon links box is rendered below rules
+    // 3. Immediately BELOW 参与路径: 3-6 coupon links box (.jtk-partner-box)
     ensureCouponBoxOnStaticPage(root, isExpiredItem);
 
     // 4. Bottom: Mini Program QR card (convenient jump & timely claim)
@@ -353,10 +383,10 @@
     if (!/^\/activities\/[0-9]+\.html$/.test(location.pathname)) return;
     if (window.JutuikePartner && Array.isArray(window.CPS_OFFERS)) return;
     const s1 = document.createElement('script');
-    s1.src = '/assets/cps-catalog.js?v=20261225-ux1';
+    s1.src = '/assets/cps-catalog.js?v=20261225-ux2';
     s1.onload = () => {
       const s2 = document.createElement('script');
-      s2.src = '/assets/jutuike-partner.js?v=20261225-ux1';
+      s2.src = '/assets/jutuike-partner.js?v=20261225-ux2';
       s2.onload = () => {
         document.querySelectorAll(rootSelector).forEach((root) => {
           const end = expiresOn(root);
@@ -400,7 +430,6 @@
     else document.addEventListener('DOMContentLoaded', startObserver, { once: true });
   }
 
-  // Capture-phase click handler so QR modals open in 0ms before any slow GitHub raw lightbox handler!
   document.addEventListener('click', (event) => {
     const copyBtn = event.target.closest('[data-ym-copy-wx]');
     if (copyBtn) {
