@@ -87,6 +87,7 @@
     if (!qrDialog) {
       qrDialog = element('dialog', '', 'ym-qr-dialog');
       qrDialog.setAttribute('aria-label', config.name + '小程序二维码');
+      qrDialog.addEventListener("click", event => event.stopPropagation());
       const top = element('div', '', 'ym-qr-dialog-head');
       const close = element('button', '关闭', 'ghost-btn');
       close.type = 'button';
@@ -205,8 +206,11 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && qrDialog?.open) qrDialog.close();
-  });
+    if (event.key !== 'Escape' || !qrDialog?.open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    qrDialog.close();
+  }, true);
   document.addEventListener('click', event => {
     const action = event.target.closest('[data-mp-position], [data-cps-category], [data-expired-redirect]');
     if (action) track(event, action);
