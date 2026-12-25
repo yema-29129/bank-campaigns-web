@@ -30,7 +30,7 @@ assert.match(center, /rel="canonical" href="https:\/\/bank\.vooqqqm\.com\/coupon
 const featured = [...center.matchAll(/<section class="coupon-section" id="([^"]+)">(.*?)<\/section>/gs)]
   .map(([, category, html]) => [category, (html.match(/class="coupon-card"/g) || []).length]);
 assert.deepEqual(featured.map(([category]) => category), ['food', 'rides', 'hotels', 'flights', 'outbound', 'life']);
-assert.ok(featured.every(([, count]) => count >= 3 && count <= 18));
+assert.ok(featured.every(([, count]) => count >= 3 && count <= 30));
 for (const [anchor, href] of center.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
   assert.ok(href.startsWith('/') || href.startsWith('#'), href);
   if (href.startsWith('/go/')) {

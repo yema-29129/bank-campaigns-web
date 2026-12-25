@@ -1134,5 +1134,143 @@ window.CPS_OFFERS = [
     ],
     "expires": "2027-12-31",
     "generic_fallback": false
+  },
+  {
+    "offer_id": "kiwi-intl-flights",
+    "title": "Kiwi.com 国际特价机票比价",
+    "match_keywords": [
+      "国际机票",
+      "出境机票",
+      "特价机票",
+      "跨国航班",
+      "中转机票",
+      "欧洲机票",
+      "东南亚机票"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-hk-octopus",
+    "title": "Klook 香港旅客八达通卡优惠",
+    "match_keywords": [
+      "旅客八达通",
+      "香港八达通",
+      "八达通卡",
+      "港铁交通卡",
+      "香港机场领卡",
+      "香港公交巴士"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-macau-tickets",
+    "title": "Klook 澳门景点门票与美食套票",
+    "match_keywords": [
+      "澳门门票",
+      "澳门新濠影汇",
+      "澳门旅游塔",
+      "澳门自助餐",
+      "澳门摩天轮",
+      "澳门水舞间",
+      "澳门teamLab"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "yesim-global-esim",
+    "title": "Yesim 港澳及全球出境 eSIM",
+    "match_keywords": [
+      "Yesim",
+      "全球eSIM",
+      "无限流量eSIM",
+      "日本上网",
+      "欧洲上网",
+      "韩国上网",
+      "出境流量"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tiqets-museum-passes",
+    "title": "Tiqets 海外博物馆与景点免排队票",
+    "match_keywords": [
+      "Tiqets",
+      "博物馆门票",
+      "卢浮宫",
+      "圣家堂",
+      "梵蒂冈",
+      "迪拜哈利法塔",
+      "欧洲景点",
+      "新加坡景点"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "gocity-sightseeing-pass",
+    "title": "Go City 海外多景点城市通票",
+    "match_keywords": [
+      "Go City",
+      "城市通票",
+      "新加坡通票",
+      "伦敦通票",
+      "纽约通票",
+      "巴黎通票",
+      "曼谷通票",
+      "悉尼通票"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "localrent-car-rental",
+    "title": "Localrent 低押金海外度假租车",
+    "match_keywords": [
+      "Localrent",
+      "免押金租车",
+      "低押金租车",
+      "泰国租车",
+      "普吉岛租车",
+      "巴厘岛租车",
+      "格鲁吉亚租车",
+      "土耳其租车"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "getrentacar-global",
+    "title": "GetRentacar 全球租车比价议价",
+    "match_keywords": [
+      "GetRentacar",
+      "全球租车",
+      "长租自驾",
+      "阿联酋租车",
+      "迪拜租车",
+      "马来西亚租车",
+      "日本租车"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
   }
 ];

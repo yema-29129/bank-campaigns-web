@@ -258,7 +258,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
 
     nav, sections = [], []
     for key, (heading, intro) in CATEGORIES.items():
-        selected = [offer for offer in offers if offer["category"] == key and offer.get("featured")][:18]
+        selected = [offer for offer in offers if offer["category"] == key and offer.get("featured")][:30]
         nav.append(
             f'<a href="#{key}"><span>{heading}</span>'
             f'<span class="coupon-cat-count">{len(selected)}</span></a>'

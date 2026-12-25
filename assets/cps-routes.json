@@ -223,6 +223,38 @@
     "meituan-leisure-beauty": {
       "url": "https://dpurl.cn/HCJOgz7z",
       "expires": "2027-12-31"
+    },
+    "kiwi-intl-flights": {
+      "url": "https://kiwi.tpk.mx/f6nfwZmY",
+      "expires": null
+    },
+    "klook-hk-octopus": {
+      "url": "https://klook.tpk.mx/F8SIyVNE",
+      "expires": null
+    },
+    "klook-macau-tickets": {
+      "url": "https://klook.tpk.mx/arPnSftz",
+      "expires": null
+    },
+    "yesim-global-esim": {
+      "url": "https://yesim.tpk.mx/dFHHyMgO",
+      "expires": null
+    },
+    "tiqets-museum-passes": {
+      "url": "https://tiqets.tpk.mx/KTnNh8za",
+      "expires": null
+    },
+    "gocity-sightseeing-pass": {
+      "url": "https://gocity.tpk.mx/cF2d4pCF",
+      "expires": null
+    },
+    "localrent-car-rental": {
+      "url": "https://localrent.tpk.mx/lhhwnyDw",
+      "expires": null
+    },
+    "getrentacar-global": {
+      "url": "https://getrentacar.tpk.mx/cKpfQG6p",
+      "expires": null
     }
   }
 }
