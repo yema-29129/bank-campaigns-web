@@ -323,6 +323,54 @@
     "tongcheng-global-hotel-early": {
       "url": "https://kurl04.cn/thyPJz",
       "expires": "2027-12-31"
+    },
+    "aliyun-cloud-deals": {
+      "url": "https://www.aliyun.com/minisite/goods?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "expires": null
+    },
+    "aliyun-openclaw-agent": {
+      "url": "https://www.aliyun.com/activity/ecs/clawdbot?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "expires": null
+    },
+    "aliyun-bailian-aigc": {
+      "url": "https://dashi.aliyun.com/activity/aigc?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "expires": null
+    },
+    "aliyun-ai-website": {
+      "url": "https://wanwang.aliyun.com/website/index?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "expires": null
+    },
+    "tencent-lighthouse-cn": {
+      "url": "https://cloud.tencent.com/act/cps/redirect?redirect=5333&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+      "expires": null
+    },
+    "tencent-cloud-deals": {
+      "url": "https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+      "expires": null
+    },
+    "tencent-cloudbase-ai": {
+      "url": "https://cloud.tencent.com/act/cps/redirect?redirect=6966&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+      "expires": null
+    },
+    "tencent-intl-lighthouse": {
+      "url": "https://www.tencentcloud.com/act/pro/lighthouse?from=30720&intl_cps_key=6c23b0099b6fadb2656ca078d0259e40",
+      "expires": null
+    },
+    "tencent-intl-promo": {
+      "url": "https://www.tencentcloud.com/act/pro/promo?intl_cps_key=6c23b0099b6fadb2656ca078d0259e40",
+      "expires": null
+    },
+    "worldfirst-developer-account": {
+      "url": "https://s.worldfirst.com.cn/3M7iMD?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+      "expires": "2027-06-30"
+    },
+    "worldfirst-ecommerce-account": {
+      "url": "https://s.worldfirst.com.cn/3vfLQZ3V?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+      "expires": "2027-03-31"
+    },
+    "worldfirst-hk-overseas-account": {
+      "url": "https://s.worldfirst.com.cn/PGbfd?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+      "expires": "2027-03-31"
     }
   }
 }

@@ -107,7 +107,9 @@
     [/快递|寄件|顺丰|菜鸟/, ['parcel-shipping']],
     [/视频会员|腾讯视频|爱奇艺|优酷|B站|音乐会员|话费/, ['member-cards']],
     [/瑞幸|星巴克|喜茶|奈雪|霸王茶姬|茶百道|古茗|咖啡|奶茶|茶饮/, ['meituan-drinks-cafe', 'jd-drinks-cafe']],
-    [/外币|换汇|结售汇|现钞/, ['ctrip-forex-exchange']]
+    [/云服务器|轻量服务器|阿里云|腾讯云|建站|域名|大模型|百炼|千问|OpenClaw|算力/i, ['aliyun-cloud-deals', 'tencent-lighthouse-cn', 'aliyun-openclaw-agent']],
+    [/跨境收款|万里汇|WorldFirst|出海收款|外贸收款|亚马逊收款|联盟收款/i, ['worldfirst-developer-account', 'worldfirst-ecommerce-account']],
+    [/外币|换汇|结售汇|现钞|电汇|跨境汇款/, ['ctrip-forex-exchange', 'worldfirst-developer-account']]
   ];
   const NAME_TO_KEY = {
     '特惠门票': 'scenic_tickets_promotion',

@@ -3021,12 +3021,447 @@
       "active_provider": "jutuike",
       "active_url": "https://kurl04.cn/thyPJz",
       "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "aliyun-cloud-deals",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "阿里云小站云服务器新客特惠（38/68/99元起）",
+      "match_keywords": [
+        "阿里云",
+        "云服务器",
+        "轻量服务器",
+        "ECS",
+        "服务器续费",
+        "学生服务器",
+        "建站主机"
+      ],
+      "keys": [
+        "aliyun_cloud"
+      ],
+      "featured": true,
+      "audience": "在电脑端选购云服务器做网站开发、小程序后端、毕设部署或企业上云的个人与企业用户",
+      "discount": "云大使专属云小站新客轻量与 ECS 年付爆款低价，支持新老用户组合折扣",
+      "coupon_rule_summary": "在电脑浏览器点击登录后即建立 90 天优惠关联，核对实例地域、带宽峰值与续费同价规则。",
+      "stacking": "支持支付宝或企业网银付款，可搭配支付宝绑定信用卡或网商福利金抵扣。",
+      "action": "上云特惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "aliyun_rate_and_url": {
+        "rate": "云大使 10%—35% 返佣",
+        "url": "https://www.aliyun.com/minisite/goods?userCode=em2n0pgh&utm_source=yangmaozhushou",
+        "channel": "yangmaozhushou_aliyun",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "aliyun",
+      "active_url": "https://www.aliyun.com/minisite/goods?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "commission_review": "阿里云云大使 userCode=em2n0pgh 永久长链已核验"
+    },
+    {
+      "offer_id": "aliyun-openclaw-agent",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "阿里云轻量服务器一键部署 OpenClaw AI 智能体（68元/年起）",
+      "match_keywords": [
+        "OpenClaw",
+        "AI智能体",
+        "AI Agent",
+        "云端部署AI",
+        "Hermes",
+        "轻量应用服务器"
+      ],
+      "keys": [
+        "aliyun_openclaw"
+      ],
+      "featured": true,
+      "audience": "想 7×24 小时在云端托管运行 OpenClaw / Hermes 等 AI 自动化助手的创作者与开发者",
+      "discount": "体验价低至 9.9 元、年付低至 68 元/年，预置镜像半小时完成部署并支持海外地域",
+      "coupon_rule_summary": "无需本地电脑常开，选择预装应用镜像一键启动，下单前确认海外或境内节点延迟。",
+      "stacking": "电脑端支付宝扫码秒付，可叠加支付宝银行卡立减活动。",
+      "action": "部署AI主机",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "aliyun_rate_and_url": {
+        "rate": "云大使最高 35% 返佣",
+        "url": "https://www.aliyun.com/activity/ecs/clawdbot?userCode=em2n0pgh&utm_source=yangmaozhushou",
+        "channel": "yangmaozhushou_aliyun",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "aliyun",
+      "active_url": "https://www.aliyun.com/activity/ecs/clawdbot?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "commission_review": "阿里云云大使 userCode=em2n0pgh 永久长链已核验"
+    },
+    {
+      "offer_id": "aliyun-bailian-aigc",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "阿里云百炼大模型与通义千问 TokenPlan 算力包特惠",
+      "match_keywords": [
+        "百炼大模型",
+        "通义千问",
+        "TokenPlan",
+        "AI算力包",
+        "API充值",
+        "Qoder",
+        "AI编程"
+      ],
+      "keys": [
+        "aliyun_aigc"
+      ],
+      "featured": true,
+      "audience": "在电脑端使用 AI 辅助编程、调用国内直连大模型 API 或搭建知识库的开发者与团队",
+      "discount": "汇聚通义千问、百炼 TokenPlan 与 AIGC 热门场景资源包专属特惠",
+      "coupon_rule_summary": "国内直连免折腾外币卡，购买预付费资源包前核对模型调用单价与有效期。",
+      "stacking": "支持开具正规增值税发票，电脑端支付宝绑定高积分信用卡付款即可。",
+      "action": "领AI算力优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "aliyun_rate_and_url": {
+        "rate": "云大使 10%—35% 返佣",
+        "url": "https://dashi.aliyun.com/activity/aigc?userCode=em2n0pgh&utm_source=yangmaozhushou",
+        "channel": "yangmaozhushou_aliyun",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "aliyun",
+      "active_url": "https://dashi.aliyun.com/activity/aigc?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "commission_review": "阿里云云大使 userCode=em2n0pgh 永久长链已核验"
+    },
+    {
+      "offer_id": "aliyun-ai-website",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "阿里云万小智 AI 建站套餐（首年送 .cn 域名）",
+      "match_keywords": [
+        "AI建站",
+        "企业官网",
+        "外贸独立站",
+        "域名注册",
+        "万网建站"
+      ],
+      "keys": [
+        "aliyun_website"
+      ],
+      "featured": true,
+      "audience": "不懂代码但需要快速搭建品牌官网、跨境展示站或小程序页的初创企业与个人站长",
+      "discount": "全栈建站套餐低至 360 元/年起，首年赠 .cn 域名与 AI 生成灵感值",
+      "coupon_rule_summary": "境内节点上线需按规定完成 ICP 备案，核对模板续费价格与多语言支持情况。",
+      "stacking": "电脑端选配模板与域名一步到位，支持支付宝扫码支付。",
+      "action": "AI建站特惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "aliyun_rate_and_url": {
+        "rate": "云大使 30% 返佣",
+        "url": "https://wanwang.aliyun.com/website/index?userCode=em2n0pgh&utm_source=yangmaozhushou",
+        "channel": "yangmaozhushou_aliyun",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "aliyun",
+      "active_url": "https://wanwang.aliyun.com/website/index?userCode=em2n0pgh&utm_source=yangmaozhushou",
+      "commission_review": "阿里云云大使 userCode=em2n0pgh 永久长链已核验"
+    },
+    {
+      "offer_id": "tencent-lighthouse-cn",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "腾讯云轻量应用服务器新客特惠（32元/月起）",
+      "match_keywords": [
+        "腾讯云",
+        "轻量应用服务器",
+        "腾讯云服务器",
+        "小程序服务器",
+        "高带宽主机"
+      ],
+      "keys": [
+        "tencent_lighthouse"
+      ],
+      "featured": true,
+      "audience": "开发微信小程序、个人博客、自建工具站或测试环境的国内开发者与学生",
+      "discount": "高性价比大带宽流量包套餐，新客与沉睡老用户首购享专属骨折价",
+      "coupon_rule_summary": "微信扫码即可在电脑网页端登录选购，重点核对月流量包额度与系统盘容量。",
+      "stacking": "微信支付收银台可直接勾选银行微信立减金或绑定信用卡积分支付。",
+      "action": "腾讯云特惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "tencent_rate_and_url": {
+        "rate": "腾讯云推广大使 20%—35% 返佣",
+        "url": "https://cloud.tencent.com/act/cps/redirect?redirect=5333&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+        "channel": "yangmaozhushou_tencent",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "tencent",
+      "active_url": "https://cloud.tencent.com/act/cps/redirect?redirect=5333&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+      "commission_review": "腾讯云推广大使 cps_key 专属链接已核验"
+    },
+    {
+      "offer_id": "tencent-cloud-deals",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "腾讯云全品上云大促主会场（CVM/数据库/COS/CDN）",
+      "match_keywords": [
+        "腾讯云大促",
+        "CVM服务器",
+        "对象存储COS",
+        "云数据库",
+        "CDN流量包",
+        "SSL证书"
+      ],
+      "keys": [
+        "tencent_all_deals"
+      ],
+      "featured": true,
+      "audience": "需要采购云服务器、MySQL 数据库、COS 存储、CDN 流量包或企业短信的电脑端用户",
+      "discount": "推广大使特惠合集页，新客首单与多产品组合购享长期折扣",
+      "coupon_rule_summary": "企业与个人实名分设专属券池，买三年期长周期配置通常单年均摊成本最低。",
+      "stacking": "支持微信支付叠加银行卡优惠，企业采购可在线申请全额电子专票。",
+      "action": "主会场领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "tencent_rate_and_url": {
+        "rate": "腾讯云推广大使 20%—35% 返佣",
+        "url": "https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+        "channel": "yangmaozhushou_tencent",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "tencent",
+      "active_url": "https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+      "commission_review": "腾讯云推广大使 cps_key 专属链接已核验"
+    },
+    {
+      "offer_id": "tencent-cloudbase-ai",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "腾讯云开发 CloudBase AI 编程专属套餐（99元/半年）",
+      "match_keywords": [
+        "CloudBase",
+        "云开发",
+        "小程序云开发",
+        "AI写代码",
+        "免运维部署"
+      ],
+      "keys": [
+        "tencent_cloudbase"
+      ],
+      "featured": true,
+      "audience": "用 AI 编程工具快速开发微信小程序与全栈 Web 应用、不想自己维护服务器的独立开发者",
+      "discount": "CPS 渠道专属个人版套餐低至 99 元/6 个月，一站式含云函数、数据库与静态托管",
+      "coupon_rule_summary": "在电脑控制台一键绑定微信小程序 AppID，留意免费配额之外的按量调用上限设置。",
+      "stacking": "微信扫码付款可顺手核销银行微信立减金。",
+      "action": "99元半年卡",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "tencent_rate_and_url": {
+        "rate": "腾讯云推广大使 20%—35% 返佣",
+        "url": "https://cloud.tencent.com/act/cps/redirect?redirect=6966&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+        "channel": "yangmaozhushou_tencent",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "tencent",
+      "active_url": "https://cloud.tencent.com/act/cps/redirect?redirect=6966&cps_key=6c23b0099b6fadb2656ca078d0259e40&from=console",
+      "commission_review": "腾讯云推广大使 cps_key 专属链接已核验"
+    },
+    {
+      "offer_id": "tencent-intl-lighthouse",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "腾讯云国际站香港/新加坡/东京免备案服务器（$1.68/月起）",
+      "match_keywords": [
+        "香港云服务器",
+        "免备案服务器",
+        "腾讯云国际站",
+        "新加坡服务器",
+        "东京服务器",
+        "跨境独立站主机"
+      ],
+      "keys": [
+        "tencent_intl_lighthouse"
+      ],
+      "featured": true,
+      "audience": "香港本地开发者、跨境独立站卖家及需要免 ICP 备案海外节点部署 OpenClaw / 网站的 PC 用户",
+      "discount": "国际站轻量服务器新客低至 2 折（$1.68/月起），200Mbps 高速带宽不限流量",
+      "coupon_rule_summary": "采用海外邮箱与国际信用卡/PayPal 注册结算，无需国内网站备案即可即开即用。",
+      "stacking": "美元计价最适合刷香港多币种扣账卡、0% 外币费卡或内地免转汇费全币种万事达/Visa 卡。",
+      "action": "免备案主机",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "tencent_rate_and_url": {
+        "rate": "腾讯云国际站固定 30% 美元返佣",
+        "url": "https://www.tencentcloud.com/act/pro/lighthouse?from=30720&intl_cps_key=6c23b0099b6fadb2656ca078d0259e40",
+        "channel": "yangmaozhushou_tencent",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "tencent",
+      "active_url": "https://www.tencentcloud.com/act/pro/lighthouse?from=30720&intl_cps_key=6c23b0099b6fadb2656ca078d0259e40",
+      "commission_review": "腾讯云国际站 intl_cps_key 专属链接已核验"
+    },
+    {
+      "offer_id": "tencent-intl-promo",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "腾讯云国际站全球 22 地域云主机与 EdgeOne 加速大促",
+      "match_keywords": [
+        "EdgeOne",
+        "全球CDN",
+        "海外云服务器",
+        "欧美服务器",
+        "DDoS防护",
+        "出海基础设施"
+      ],
+      "keys": [
+        "tencent_intl_promo"
+      ],
+      "featured": true,
+      "audience": "运营多语种出海网站、SaaS 工具或移动应用需要全球边缘加速与海外算力的团队",
+      "discount": "覆盖香港、东京、首尔、新加坡、硅谷、法兰克福节点新客首单与 EdgeOne 防护特惠",
+      "coupon_rule_summary": "在电脑端对比所需目标客户所在大洲节点延迟，按需搭配 COS 50GB 半年免费存储额度。",
+      "stacking": "刷 HSBC Red / Chill Card 或内地全币种外币卡可同步赚取线上外币签账回赠。",
+      "action": "国际站大促",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "tencent_rate_and_url": {
+        "rate": "腾讯云国际站固定 30% 美元返佣",
+        "url": "https://www.tencentcloud.com/act/pro/promo?intl_cps_key=6c23b0099b6fadb2656ca078d0259e40",
+        "channel": "yangmaozhushou_tencent",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "tencent",
+      "active_url": "https://www.tencentcloud.com/act/pro/promo?intl_cps_key=6c23b0099b6fadb2656ca078d0259e40",
+      "commission_review": "腾讯云国际站 intl_cps_key 专属链接已核验"
+    },
+    {
+      "offer_id": "worldfirst-developer-account",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "万里汇（WorldFirst）开发者与海外联盟多币种收款免费开户",
+      "match_keywords": [
+        "万里汇",
+        "WorldFirst",
+        "海外收款",
+        "美金收款",
+        "联盟佣金收款",
+        "Google Play收款",
+        "AdSense收款",
+        "港币收款"
+      ],
+      "keys": [
+        "worldfirst_dev"
+      ],
+      "featured": true,
+      "audience": "有海外广告联盟佣金、App Store / Google Play / Steam 分成或 AI 数娱出海收入的内地及香港个人与团队",
+      "discount": "蚂蚁集团旗下，0 开户费与 0 账户管理费开通美元/港币/欧元/英镑本地收款账号，直提支付宝",
+      "coupon_rule_summary": "内地用户凭个人身份证+支付宝刷脸即可线上秒开「数娱出海开发者账号」，免跑境外银行开户。",
+      "stacking": "比传统跨境 SWIFT 电汇省去高额中转行扣费，结汇提现可直达本人同名支付宝或国内银行卡。",
+      "action": "免费开户",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "worldfirst_rate_and_url": {
+        "rate": "每成功推荐达标 1 户奖励 ¥1,000",
+        "url": "https://s.worldfirst.com.cn/3M7iMD?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+        "channel": "yangmaozhushou_wf",
+        "start": "2026-12-25",
+        "expires": "2027-06-30"
+      },
+      "active_provider": "worldfirst",
+      "active_url": "https://s.worldfirst.com.cn/3M7iMD?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+      "commission_review": "万里汇开发者推荐有礼官方专属链接已核验"
+    },
+    {
+      "offer_id": "worldfirst-ecommerce-account",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "万里汇（WorldFirst）跨境电商多平台收款账号免费注册",
+      "match_keywords": [
+        "跨境电商收款",
+        "亚马逊收款",
+        "TikTok收款",
+        "独立站收款",
+        "Shopify收款",
+        "1688跨境宝"
+      ],
+      "keys": [
+        "worldfirst_ecom"
+      ],
+      "featured": true,
+      "audience": "经营 Amazon、TikTok Shop、速卖通、Shopee、Temu 或 Shopify 独立站的内地及香港跨境卖家",
+      "discount": "直连全球 130+ 电商平台，支持 20+ 主流币种原币入账、极速结汇提现及 1688 采购直付",
+      "coupon_rule_summary": "支持个人身份证或企业/个体户营业执照在线认证，请按店铺实际绑定主体要求选择个人或企业号。",
+      "stacking": "可配套申请万里付虚拟卡（World Card）直接支付海外平台店租、物流与广告费并享消费返现。",
+      "action": "电商开户",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "worldfirst_rate_and_url": {
+        "rate": "按万里汇跨境电商推荐有礼活动结算现金奖励",
+        "url": "https://s.worldfirst.com.cn/3vfLQZ3V?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+        "channel": "yangmaozhushou_wf",
+        "start": "2026-12-25",
+        "expires": "2027-03-31"
+      },
+      "active_provider": "worldfirst",
+      "active_url": "https://s.worldfirst.com.cn/3vfLQZ3V?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+      "commission_review": "万里汇跨境电商推荐有礼官方专属链接已核验"
+    },
+    {
+      "offer_id": "worldfirst-hk-overseas-account",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "万里汇（WorldFirst）香港及海外主体全球多币种账户开户",
+      "match_keywords": [
+        "香港公司开户",
+        "离岸账户收款",
+        "海外公司收款",
+        "万里付卡",
+        "多币种企业账户"
+      ],
+      "keys": [
+        "worldfirst_overseas"
+      ],
+      "featured": true,
+      "audience": "已注册香港公司、新加坡/英国/美国公司或长居海外需要低成本多币种收付的企业与创业者",
+      "discount": "纯线上提交公司注册文件审核，一站式开通多国本地清算收款账户与万里付企业卡",
+      "coupon_rule_summary": "无需董事飞赴当地银行面签，提前备妥商业登记证（BR）、注册证书（CI）及董事股东证件电子版。",
+      "stacking": "香港与海外主体资金可原币种灵活调拨付供应商，大幅降低传统电汇汇损。",
+      "action": "香港/海外开户",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "worldfirst_rate_and_url": {
+        "rate": "按万里汇海外好友推荐计划结算千元级奖励",
+        "url": "https://s.worldfirst.com.cn/PGbfd?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+        "channel": "yangmaozhushou_wf",
+        "start": "2026-12-25",
+        "expires": "2027-03-31"
+      },
+      "active_provider": "worldfirst",
+      "active_url": "https://s.worldfirst.com.cn/PGbfd?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
+      "commission_review": "万里汇海外好友推荐计划官方专属链接已核验"
     }
   ],
   "provider_channels": {
     "jutuike": "yangmaozhushou_jtk",
     "yunzhan": "yangmaozhushouyz",
     "ctrip": "yangmaozhushou_ctrip",
-    "travelpayouts": "yangmaozhushou_tp"
+    "travelpayouts": "yangmaozhushou_tp",
+    "aliyun": "yangmaozhushou_aliyun",
+    "tencent": "yangmaozhushou_tencent",
+    "worldfirst": "yangmaozhushou_wf"
   }
 }

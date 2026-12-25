@@ -1584,5 +1584,221 @@ window.CPS_OFFERS = [
     ],
     "expires": "2027-12-31",
     "generic_fallback": false
+  },
+  {
+    "offer_id": "aliyun-cloud-deals",
+    "title": "阿里云小站云服务器新客特惠（38/68/99元起）",
+    "match_keywords": [
+      "阿里云",
+      "云服务器",
+      "轻量服务器",
+      "ECS",
+      "服务器续费",
+      "学生服务器",
+      "建站主机"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "aliyun_cloud"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "aliyun-openclaw-agent",
+    "title": "阿里云轻量服务器一键部署 OpenClaw AI 智能体（68元/年起）",
+    "match_keywords": [
+      "OpenClaw",
+      "AI智能体",
+      "AI Agent",
+      "云端部署AI",
+      "Hermes",
+      "轻量应用服务器"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "aliyun_openclaw"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "aliyun-bailian-aigc",
+    "title": "阿里云百炼大模型与通义千问 TokenPlan 算力包特惠",
+    "match_keywords": [
+      "百炼大模型",
+      "通义千问",
+      "TokenPlan",
+      "AI算力包",
+      "API充值",
+      "Qoder",
+      "AI编程"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "aliyun_aigc"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "aliyun-ai-website",
+    "title": "阿里云万小智 AI 建站套餐（首年送 .cn 域名）",
+    "match_keywords": [
+      "AI建站",
+      "企业官网",
+      "外贸独立站",
+      "域名注册",
+      "万网建站"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "aliyun_website"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tencent-lighthouse-cn",
+    "title": "腾讯云轻量应用服务器新客特惠（32元/月起）",
+    "match_keywords": [
+      "腾讯云",
+      "轻量应用服务器",
+      "腾讯云服务器",
+      "小程序服务器",
+      "高带宽主机"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "tencent_lighthouse"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tencent-cloud-deals",
+    "title": "腾讯云全品上云大促主会场（CVM/数据库/COS/CDN）",
+    "match_keywords": [
+      "腾讯云大促",
+      "CVM服务器",
+      "对象存储COS",
+      "云数据库",
+      "CDN流量包",
+      "SSL证书"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "tencent_all_deals"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tencent-cloudbase-ai",
+    "title": "腾讯云开发 CloudBase AI 编程专属套餐（99元/半年）",
+    "match_keywords": [
+      "CloudBase",
+      "云开发",
+      "小程序云开发",
+      "AI写代码",
+      "免运维部署"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "tencent_cloudbase"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tencent-intl-lighthouse",
+    "title": "腾讯云国际站香港/新加坡/东京免备案服务器（$1.68/月起）",
+    "match_keywords": [
+      "香港云服务器",
+      "免备案服务器",
+      "腾讯云国际站",
+      "新加坡服务器",
+      "东京服务器",
+      "跨境独立站主机"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [
+      "tencent_intl_lighthouse"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tencent-intl-promo",
+    "title": "腾讯云国际站全球 22 地域云主机与 EdgeOne 加速大促",
+    "match_keywords": [
+      "EdgeOne",
+      "全球CDN",
+      "海外云服务器",
+      "欧美服务器",
+      "DDoS防护",
+      "出海基础设施"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "tencent_intl_promo"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "worldfirst-developer-account",
+    "title": "万里汇（WorldFirst）开发者与海外联盟多币种收款免费开户",
+    "match_keywords": [
+      "万里汇",
+      "WorldFirst",
+      "海外收款",
+      "美金收款",
+      "联盟佣金收款",
+      "Google Play收款",
+      "AdSense收款",
+      "港币收款"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [
+      "worldfirst_dev"
+    ],
+    "expires": "2027-06-30",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "worldfirst-ecommerce-account",
+    "title": "万里汇（WorldFirst）跨境电商多平台收款账号免费注册",
+    "match_keywords": [
+      "跨境电商收款",
+      "亚马逊收款",
+      "TikTok收款",
+      "独立站收款",
+      "Shopify收款",
+      "1688跨境宝"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "worldfirst_ecom"
+    ],
+    "expires": "2027-03-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "worldfirst-hk-overseas-account",
+    "title": "万里汇（WorldFirst）香港及海外主体全球多币种账户开户",
+    "match_keywords": [
+      "香港公司开户",
+      "离岸账户收款",
+      "海外公司收款",
+      "万里付卡",
+      "多币种企业账户"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [
+      "worldfirst_overseas"
+    ],
+    "expires": "2027-03-31",
+    "generic_fallback": false
   }
 ];

@@ -15,6 +15,9 @@ PROVIDER_CHANNELS = {
     "yunzhan": "yangmaozhushouyz",
     "ctrip": "yangmaozhushou_ctrip",
     "travelpayouts": "yangmaozhushou_tp",
+    "aliyun": "yangmaozhushou_aliyun",
+    "tencent": "yangmaozhushou_tencent",
+    "worldfirst": "yangmaozhushou_wf",
 }
 REL = 'rel="sponsored nofollow noopener"'
 CENTER = "/coupons.html"
@@ -136,7 +139,9 @@ SCENE_HINTS = (
     (re.compile(r"快递|寄件|顺丰|菜鸟"), ("parcel-shipping",)),
     (re.compile(r"视频会员|腾讯视频|爱奇艺|优酷|B站|音乐会员|话费"), ("member-cards",)),
     (re.compile(r"瑞幸|星巴克|喜茶|奈雪|霸王茶姬|茶百道|古茗|咖啡|奶茶|茶饮"), ("meituan-drinks-cafe", "jd-drinks-cafe")),
-    (re.compile(r"外币|换汇|结售汇|现钞"), ("ctrip-forex-exchange",)),
+    (re.compile(r"云服务器|轻量服务器|阿里云|腾讯云|建站|域名|大模型|百炼|千问|OpenClaw|算力", re.I), ("aliyun-cloud-deals", "tencent-lighthouse-cn", "aliyun-openclaw-agent")),
+    (re.compile(r"跨境收款|万里汇|WorldFirst|出海收款|外贸收款|亚马逊收款|联盟收款", re.I), ("worldfirst-developer-account", "worldfirst-ecommerce-account")),
+    (re.compile(r"外币|换汇|结售汇|现钞|电汇|跨境汇款"), ("ctrip-forex-exchange", "worldfirst-developer-account")),
 )
 
 TICKET_SVG = (
@@ -362,7 +367,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
 
     nav, sections = [], []
     for key, (heading, intro) in CATEGORIES.items():
-        selected = [offer for offer in offers if offer["category"] == key and offer.get("featured")][:30]
+        selected = [offer for offer in offers if offer["category"] == key and offer.get("featured")][:45]
         nav.append(
             f'<a href="#{key}"><span>{heading}</span>'
             f'<span class="coupon-cat-count">{len(selected)}</span></a>'
