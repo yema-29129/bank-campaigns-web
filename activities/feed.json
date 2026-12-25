@@ -407,6 +407,7 @@
       "url": "https://bank.vooqqqm.com/activities/4251.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -774,7 +775,10 @@
       "offer": "【活动时间】2026年12月25日至2027年1月21日，分4轮滚动投放：第一轮12月25日10:00至12月31日23:59:59；第二轮2027年1月1日10:00至1月7日23:59:59；第三轮2027年1月8日10:00至1月14日23:59:59；第四轮2027年1月15日10:00至1月21日23:59:59；先到先得，领完即止。\n\n【活动对象】手机定位在南京的用户（发放范围为栖霞区餐饮商户，美团用户可领）。\n\n【发放平台】美团App，搜索“栖霞消费券”进入领券页面。\n\n【优惠内容】「“栖”待“食”刻·餐饮消费券」满100元立减20元，一次性投放100万元；每人每轮限领1张。\n\n【使用规则】仅限栖霞区内参与活动的餐饮商户到店消费，结账时线上核销，领券后需在美团App下单使用；非栖霞区商户或未参与活动的餐饮商户不可使用。若活动页展示与说明存在差异，以活动页面实时信息为准（美团客服400-617-0100）。\n\n【官方来源与核验日期】龙虎网（南京报业传媒集团）2026-12-24 16:16《202“栖”·“霞”享新岁｜“栖”待“食”刻！百万餐饮消费券来啦！》及所附美团官方活动规则海报（含领取条件、发放渠道、优惠力度、使用规则、四轮发放时间与使用期限）；未检索到栖霞区政府官网独立公告页，按“有条件通过”录入。核验日期：2026-12-25。",
       "participation": "打开美团App（手机定位在南京）→ 搜索“栖霞消费券”进入活动专区 → 按轮次领取满100减20元餐饮消费券（每人每轮限领1张，数量有限先到先得）→ 到栖霞区内参与活动的餐饮商户到店消费，结账时通过美团App线上核销",
       "url": "https://bank.vooqqqm.com/activities/4240.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4239",
@@ -924,6 +928,8 @@
       "url": "https://bank.vooqqqm.com/activities/4236.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -3493,6 +3499,7 @@
       "url": "https://bank.vooqqqm.com/activities/4163.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -4988,6 +4995,9 @@
       "url": "https://bank.vooqqqm.com/activities/4121.html",
       "sources": [
         "https://www.louvre.cn/news/group/2416.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -5025,7 +5035,8 @@
       "url": "https://bank.vooqqqm.com/activities/4120.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5063,7 +5074,8 @@
       "url": "https://bank.vooqqqm.com/activities/4119.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5102,7 +5114,8 @@
       "url": "https://bank.vooqqqm.com/activities/4118.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5140,7 +5153,8 @@
       "url": "https://bank.vooqqqm.com/activities/4117.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5179,7 +5193,8 @@
       "url": "https://bank.vooqqqm.com/activities/4116.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5220,7 +5235,8 @@
         "https://hoshinoresorts.com/zh_cn/hotels/risonareyatsugatake/activities/15024/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5257,6 +5273,7 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -5294,7 +5311,8 @@
       "url": "https://bank.vooqqqm.com/activities/4112.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -5328,7 +5346,11 @@
       "offer": "0元免费体验滑雪圈、雪地坦克、无动力乐园等冰雪项目；凭入场胸贴在圆明园涵月楼、无逸咖啡消费享85折",
       "participation": "2026年12月21日9:00至12月25日17:00通过官方报名小程序填写信息抢占120个名额（每微信号限报1次，先到先得），2027年1月1日9:00至11:30凭报名凭证至圆明园公园雪场现场签到领取入场胸贴即可免费玩雪并享指定商户85折。",
       "url": "https://bank.vooqqqm.com/activities/4110.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "4109",
@@ -5364,6 +5386,7 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -5401,7 +5424,10 @@
       "offer": "重庆两江新区寸滩国际新城第二轮消费券面向定位在重庆地区的云闪付App实名用户发放，设通用券满50元减10元、满100元减30元、满200元减60元及专属券满500元减150元、满1000元减300元（奥莱、京东、宜家等适用）；每日10:00至22:00开抢，每人每日5选1限领1张，领后当日有效，活动期内单用户5档券各限核销1张。",
       "participation": "每日10:00至22:00打开云闪付App并开启重庆定位，进入“首页-政府消费券-寸滩国际新城”页面5选1领取消费券，当日在“我的-优惠券”查看并前往参与商户核销使用。",
       "url": "https://bank.vooqqqm.com/activities/4108.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4107",
@@ -5438,6 +5464,7 @@
       "url": "https://bank.vooqqqm.com/activities/4107.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_homestay",
         "hotel_distribution"
       ]
     },
@@ -5477,7 +5504,8 @@
       "url": "https://bank.vooqqqm.com/activities/4106.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -5514,7 +5542,8 @@
         "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/scyxdjc/gzdt_432/202610/t20261012_7223857.htm"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5555,7 +5584,8 @@
         "https://wgxj.linyi.gov.cn/info/1517/80157.htm"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -5622,6 +5652,7 @@
       "url": "https://bank.vooqqqm.com/activities/4102.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -5657,6 +5688,7 @@
       "url": "https://bank.vooqqqm.com/activities/4101.html",
       "sources": [],
       "relatedCoupons": [
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -5733,7 +5765,8 @@
         "https://www.gswbj.gov.cn/a/2026/12/18/30601.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -5768,6 +5801,7 @@
       "url": "https://bank.vooqqqm.com/activities/4098.html",
       "sources": [],
       "relatedCoupons": [
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -5807,6 +5841,7 @@
       "url": "https://bank.vooqqqm.com/activities/4097.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -5842,6 +5877,7 @@
       "url": "https://bank.vooqqqm.com/activities/4096.html",
       "sources": [],
       "relatedCoupons": [
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -6104,6 +6140,9 @@
       "url": "https://bank.vooqqqm.com/activities/4088.html",
       "sources": [
         "https://creditcard.cmbc.com.cn/tyglweb/statics/tyglweb/home/cn/active/web/wonderful/active/jhmsrPC/index.html"
+      ],
+      "relatedCoupons": [
+        "meituan_watsons"
       ]
     },
     {
@@ -6139,6 +6178,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -6174,6 +6214,7 @@
       "url": "https://bank.vooqqqm.com/activities/4086.html",
       "sources": [],
       "relatedCoupons": [
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -6214,6 +6255,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -6370,7 +6412,8 @@
         "https://www.leegardens.com.hk/car-park-promotion.aspx?lang=zh-CN"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6409,6 +6452,7 @@
       "url": "https://bank.vooqqqm.com/activities/4080.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -6623,7 +6667,10 @@
       "offer": "中国银行海南省分行海口友谊阳光城满减活动，信用卡在旺豪超市单笔满100元减20元、商场参与商户满200元减30元；自贸港卡满900元减88元、满2000元减168元，名额有限用完即止",
       "participation": "前往海口友谊阳光城旺豪超市或商场参与活动门店，结账时告知收银员参与中国银行信用卡满减活动并使用对应中行信用卡支付，满额即享立减优惠",
       "url": "https://bank.vooqqqm.com/activities/4074.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4072",
@@ -6661,6 +6708,7 @@
       "url": "https://bank.vooqqqm.com/activities/4072.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -6698,7 +6746,8 @@
       "url": "https://bank.vooqqqm.com/activities/4071.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6733,7 +6782,8 @@
       "url": "https://bank.vooqqqm.com/activities/4069.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6769,6 +6819,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -6804,7 +6855,8 @@
       "url": "https://bank.vooqqqm.com/activities/4066.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6842,7 +6894,8 @@
       "url": "https://bank.vooqqqm.com/activities/4065.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6877,7 +6930,8 @@
       "url": "https://bank.vooqqqm.com/activities/4064.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6912,7 +6966,8 @@
       "url": "https://bank.vooqqqm.com/activities/4063.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6951,7 +7006,8 @@
       "url": "https://bank.vooqqqm.com/activities/4062.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -6986,7 +7042,8 @@
       "url": "https://bank.vooqqqm.com/activities/4060.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7025,7 +7082,8 @@
       "url": "https://bank.vooqqqm.com/activities/4059.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -7060,7 +7118,8 @@
       "url": "https://bank.vooqqqm.com/activities/4058.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7093,7 +7152,8 @@
       "url": "https://bank.vooqqqm.com/activities/4057.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -7244,7 +7304,10 @@
       "offer": "上海市虹口区商务委员会“白相来虹口”抖音生活服务到店消费券：共覆盖69家参与商户（餐饮46家、零售12家、家居11家），领券后在参与商家页面购买抖音团购券结算可自动叠加实现折上折——餐饮享9折（单笔最高减100元）、零售享9折（单笔最高减1500元）、家居享85折（单笔最高减2000元），名额有限，先到先得。",
       "participation": "打开抖音APP搜索“白相来虹口”或“虹口消费券”进入活动主会场领取对应品类消费券，随后在参与商家页面购买团购券结算时系统自动叠加抵扣。",
       "url": "https://bank.vooqqqm.com/activities/4053.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4051",
@@ -7282,7 +7345,8 @@
       "url": "https://bank.vooqqqm.com/activities/4051.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -7315,7 +7379,10 @@
       "offer": "300平方米公益冰场0元免费入场体验（每日10:00至20:00共5场，每场1小时，单场限50人，需提前预约）",
       "participation": "即日起至2027年2月21日，通过“文旅通州”公众号文章扫码预约对应时段（10:00/13:00/15:00/17:00/19:00），按预约时段前往北京市通州区运河东大街51号首开通州万象汇冰场免费体验。",
       "url": "https://bank.vooqqqm.com/activities/4050.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "4048",
@@ -7351,7 +7418,8 @@
       "url": "https://bank.vooqqqm.com/activities/4048.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7391,6 +7459,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
         "meituan_waimai",
         "tongcheng_internal_hotel"
       ]
@@ -7429,7 +7498,10 @@
       "offer": "2026年12月21日至2027年2月14日，辽源市总工会联合天陆山滑雪场开展4场“1元滑雪培训班”（第一场2026年12月21日至2027年1月3日、第二场1月4日至17日、第三场1月18日至31日、第四场2月1日至14日）。全市持有辽源市总工会会员服务卡的工会会员于12月21日10:00起可抢第一场名额，每人第一场限抢2次；核销截至2027年1月3日21:00。凭云闪付APP选择工会会员卡支付1元培训费，即享单次3小时滑雪基础培训或自由实践，包含雪场入场门票1张、雪板、雪杖、头盔、雪鞋及公共责任险；入园须携带本人身份证原件并佩戴头盔，超时及额外消费自理，严禁倒卖名额。",
       "participation": "1. 持有辽源市总工会会员服务卡的工会会员，于2026年12月21日10:00起进入“辽源市总工会”微信公众号，找到滑雪培训活动通知页面并扫码抢购“1元滑雪培训课”；2. 抢课成功后，于2027年1月3日21:00前携带本人身份证原件前往天陆山滑雪场售票处；3. 打开云闪付APP选择辽源市总工会会员服务卡支付1元完成核销，领取雪具入场参加3小时基础培训或自由练习。",
       "url": "https://bank.vooqqqm.com/activities/4046.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "4045",
@@ -7505,7 +7577,9 @@
       "url": "https://bank.vooqqqm.com/activities/4044.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7546,7 +7620,9 @@
         "https://www.tonghua.gov.cn/zwgk/thlb/thdt/202611/t20261130_790299.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7585,7 +7661,9 @@
       "url": "https://bank.vooqqqm.com/activities/4042.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7625,7 +7703,8 @@
         "https://www.wlmq.gov.cn/wlmqs/c119052/202611/68fc1ebc36bb4aa7b82c97e050615707.shtml"
       ],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -7662,7 +7741,8 @@
         "https://www.wlmq.gov.cn/wlmqs/c119052/202611/68fc1ebc36bb4aa7b82c97e050615707.shtml"
       ],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -7699,6 +7779,7 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -7737,7 +7818,8 @@
       "url": "https://bank.vooqqqm.com/activities/4038.html",
       "sources": [],
       "relatedCoupons": [
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7771,7 +7853,8 @@
       "url": "https://bank.vooqqqm.com/activities/4037.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7805,7 +7888,8 @@
       "url": "https://bank.vooqqqm.com/activities/4036.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -7845,6 +7929,8 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -7885,6 +7971,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -7959,7 +8046,8 @@
       "url": "https://bank.vooqqqm.com/activities/4032.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -7996,7 +8084,10 @@
       "offer": "资中县“蜀里安逸·乐购资州”消费券，每周五10:00开领（首轮12月18日发放15万元），设满50减15、满100减30、满200减60三档7折券，每发券日3档各限领1张，获券后6个自然日内到店用云闪付付款码自动抵扣，单笔限用1张",
       "participation": "在云闪付App完成实名注册并绑定62开头银联卡且定位内江，进入首页—本地精彩—内江市消费券—资中县消费活动页面领券，到参与商户出示云闪付付款码核销",
       "url": "https://bank.vooqqqm.com/activities/4031.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4030",
@@ -8069,7 +8160,8 @@
       "url": "https://bank.vooqqqm.com/activities/4029.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -8106,7 +8198,8 @@
       "url": "https://bank.vooqqqm.com/activities/4027.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -8177,7 +8270,10 @@
       "offer": "单笔购物满68元抽奖1次、满136元抽2次、满204元抽3次（以此类推，团购不参与），中奖率100%。特等奖1名全年生鲜5元电子现金券365张（每天限用1张）；一等奖7名半边猪约120斤或600元肉类电子现金券；二等奖30名全年土鸡蛋360枚；三等奖50名120元全场通用电子现金券；四等奖200名9.9元食品礼一份；奖券有效期均为1年。信息来源：海南东方市商务局（搜狐网转载）。",
       "participation": "活动期间前往海南省东方市海润超市龙珠店正常购物消费（团购除外），单笔满68元起凭消费凭证按满额阶梯参与门店七周年庆现场抽奖，中奖电子券及礼品按门店规则核销领取。",
       "url": "https://bank.vooqqqm.com/activities/4025.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4024",
@@ -8215,7 +8311,8 @@
       "url": "https://bank.vooqqqm.com/activities/4024.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -8254,7 +8351,9 @@
       "url": "https://bank.vooqqqm.com/activities/4021.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -8294,6 +8393,7 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -8331,7 +8431,10 @@
       "offer": "年终大促（2026年12月25日至2027年1月3日）：餐饮1元招牌菜、满百送百，服装新款5折起，零售买一送一，黄金克减80元，数码新机立减千元；元旦档（2027年1月1日至3日）：600积分兑满200减30元、400积分兑满100减20元、200积分兑满20减5元，可叠加商户优惠；12月31日19:00-21:00每小时抽餐饮免单。信息来源：清远商务（搜狐网转载）。",
       "participation": "活动期间前往广东清远中环广场参与餐饮及百货年终大促，元旦期间通过商场官方会员渠道使用积分兑换满减券并叠加商户优惠核销。",
       "url": "https://bank.vooqqqm.com/activities/4019.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4018",
@@ -8369,6 +8472,7 @@
       "url": "https://bank.vooqqqm.com/activities/4018.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -8406,7 +8510,11 @@
       "offer": "百联通与上海迪士尼度假区联合推出十年庆生礼：双人门票立减140元；会员消费满50元可抽迪士尼门票，并同步每满50元发100金豆（上限20万金豆）；上传指定文商旅体展场馆票根得200金豆、任意观演/赛事/机票票根得100金豆，可兑23520份好礼；2026年12月14日至2027年1月3日银卡/金卡/钻卡会员每周一至周四在i百联App预约可锁当周周五至周日10倍积分（三波次共1.2万名额）。信息来源：上观新闻（网易转载）。",
       "participation": "打开i百联App或百联通相关官方小程序登录会员账户，进入十周年“点拾成金”跨年季页面领取上海迪士尼双人票立减140元礼遇、每周一至周四预约周末10倍积分，或上传有效文商旅票根及在百联线上线下门店消费赚金豆兑好礼。",
       "url": "https://bank.vooqqqm.com/activities/4017.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "4014",
@@ -8478,7 +8586,10 @@
       "offer": "深圳大剧院第三届全国优秀音乐剧展演跨年元旦特惠（2026年12月30日至2027年1月3日）：涵盖音乐剧《白居易》（12月30-31日20:00）及原创音乐剧《喜欢你》（1月2日20:00、1月3日15:00），展演惠民票80元起，180元及以上票档享早鸟6折优惠；可通过深圳大剧院小程序商城、大麦APP或猫眼APP购票，可结合2027广东文旅消费券叠加使用，具体余票与退改规则以售票平台实时展示为准",
       "participation": "打开微信搜索“深圳大剧院”小程序商城，或在大麦APP、猫眼APP搜索“深圳大剧院”音乐剧《白居易》/《喜欢你》，选择80元惠民票或180元及以上早鸟6折票档下单",
       "url": "https://bank.vooqqqm.com/activities/4013.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "4012",
@@ -8545,7 +8656,11 @@
       "offer": "2026海口友谊阳光城双旦活动满赠福利，2026-12-19至2027-01-03在商场主题餐饮消费满128元，可至2F总服务台领取可可饮品或买一送一券（参与品牌含真茶屋TEAHAUS、闲吉、CoCo都可），数量有限先到先得",
       "participation": "在海口友谊阳光城主题餐饮商户消费满128元后，凭消费凭证前往商场2F总服务台领取真茶屋、闲吉或CoCo都可饮品及买一送一券并按券面指引核销",
       "url": "https://bank.vooqqqm.com/activities/4009.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_drinks_hub",
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "4008",
@@ -8584,6 +8699,8 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -8623,6 +8740,10 @@
       "url": "https://bank.vooqqqm.com/activities/4007.html",
       "sources": [
         "https://www.xuhui.gov.cn/gzfw-shdt/20261218/578246.html"
+      ],
+      "relatedCoupons": [
+        "jd_tuangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -8659,7 +8780,8 @@
       "url": "https://bank.vooqqqm.com/activities/4006.html",
       "sources": [],
       "relatedCoupons": [
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -8739,7 +8861,8 @@
         "https://gxq.ordos.gov.cn/fwgx/bmxx/202612/t20261205_2122582.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -8776,6 +8899,9 @@
       "url": "https://bank.vooqqqm.com/activities/4002.html",
       "sources": [
         "https://gxq.ordos.gov.cn/fwgx/bmxx/202612/t20261205_2122582.html"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou"
       ]
     },
     {
@@ -9174,7 +9300,10 @@
       "offer": "设满300减100元、满600减200元、满1200减400元三档通用消费券（总规模120万元）。线上抢券每实名ID限抢1张；线下扫码每日限领1张、累计最多3张；凭抵达巴中火车票/登机牌/高速/景区/赛事票根每证每票限兑1张；领后7个自然日内有效，限恩阳区巴适云荟入驻活动商户核销。",
       "participation": "1. 线上抢券：2026年12月19日至12月31日每日10:00打开“巴适云荟”微信小程序实名抢券；2. 线下领券：定位巴中市并在川超赛事现场、恩阳古镇、重点商圈及合作商户扫码实名领取；3. 票根兑券：12月31日17:30前在巴适云荟小程序上传12月抵巴有效交通、景区或赛事票据及身份证核验领券；4. 到恩阳区入驻活动商户核销。",
       "url": "https://bank.vooqqqm.com/activities/3991.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3990",
@@ -9248,7 +9377,8 @@
       "url": "https://bank.vooqqqm.com/activities/3989.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -9286,7 +9416,8 @@
       "url": "https://bank.vooqqqm.com/activities/3988.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -9323,7 +9454,8 @@
       "url": "https://bank.vooqqqm.com/activities/3987.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -9401,7 +9533,9 @@
       "url": "https://bank.vooqqqm.com/activities/3985.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -9476,7 +9610,8 @@
       "url": "https://bank.vooqqqm.com/activities/3983.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -9513,7 +9648,10 @@
       "offer": "商超消费券分满50减10、满100减20、满200减50、满300减80四档，每人每日限享1次，资金有限用完即止；同活动另含电动两轮车满2000减100至满4000减300",
       "participation": "确保手机定位在彭州市内，前往奥特乐、老邻居、邻里优选等参与活动商超门店消费，结算时直接使用支付宝“碰一下”付款即可按门槛自动满减。",
       "url": "https://bank.vooqqqm.com/activities/3982.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_shangou"
+      ]
     },
     {
       "id": "3981",
@@ -9551,7 +9689,8 @@
       "url": "https://bank.vooqqqm.com/activities/3981.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -9627,7 +9766,10 @@
       "offer": "金秋乐购东莞望牛墩专场促消费活动，无需提前领券，在参与活动商户消费支付自动立减：使用微信支付单笔满200元立减40元；使用云闪付支付单笔满100元立减20元、满200元立减40元。单用户单渠道每日限享1次，名额有限先到先得。",
       "participation": "前往东莞市望牛墩镇参与“金秋乐购东莞”专场活动的商超门店消费，结账时直接选择微信支付或云闪付付款，满足对应满减门槛即可自动立减。",
       "url": "https://bank.vooqqqm.com/activities/3979.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3978",
@@ -9665,7 +9807,8 @@
       "url": "https://bank.vooqqqm.com/activities/3978.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -9704,6 +9847,7 @@
       "url": "https://bank.vooqqqm.com/activities/3977.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -9743,7 +9887,8 @@
       "url": "https://bank.vooqqqm.com/activities/3976.html",
       "sources": [],
       "relatedCoupons": [
-        "eleme_waimai"
+        "eleme_waimai",
+        "meituan_tuangou"
       ]
     },
     {
@@ -9782,6 +9927,7 @@
       "url": "https://bank.vooqqqm.com/activities/3975.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -9817,7 +9963,8 @@
       "url": "https://bank.vooqqqm.com/activities/3974.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -9854,7 +10001,8 @@
       "url": "https://bank.vooqqqm.com/activities/3973.html",
       "sources": [],
       "relatedCoupons": [
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -9891,7 +10039,8 @@
       "url": "https://bank.vooqqqm.com/activities/3972.html",
       "sources": [],
       "relatedCoupons": [
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -9923,7 +10072,10 @@
       "offer": "深圳欢乐谷2027跨年元旦闪耀欢禧节特惠门票（使用时间2026年12月12日至12月31日）：全日双人早鸟票399元，一票畅玩日场与回归夜场，涵盖全园飘雪、雪顶小镇、星愿礼物工厂、幻城及冬日大巡游、电音派对等限定演艺；具体库存、退改及演出时间以华侨城官方商城“花橙旅游”小程序及“i欢乐谷”小程序实时公示为准",
       "participation": "在微信搜索“花橙旅游”小程序进入华侨城官方商城，选择“深圳欢乐谷”闪耀欢禧节全日双人早鸟票（399元）下单预订，并可在“i欢乐谷”小程序实时查询演出时间",
       "url": "https://bank.vooqqqm.com/activities/3971.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3970",
@@ -9995,7 +10147,10 @@
       "offer": "2026年“乐享湖北欢购荆州”暨“荆荆有味周周领券”美食消费券，每周五、周六、周日早8:00在抖音App发放满50减10、满100减20、满200减40、满400减80、满600减120五档8折券，每人每天限领1张，可与抖音及商户优惠叠加，当日23:59前有效",
       "participation": "定位荆州市域后于每周五至周日早8:00打开抖音App搜索“荆州美食消费券”进入专属页面实名领券，当日23:59前到参与堂食的线下餐饮门店核销抵扣",
       "url": "https://bank.vooqqqm.com/activities/3969.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3968",
@@ -10028,7 +10183,8 @@
       "url": "https://bank.vooqqqm.com/activities/3968.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -10067,7 +10223,8 @@
       "url": "https://bank.vooqqqm.com/activities/3967.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -10106,7 +10263,8 @@
       "url": "https://bank.vooqqqm.com/activities/3966.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -10145,7 +10303,8 @@
       "url": "https://bank.vooqqqm.com/activities/3965.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -10184,6 +10343,7 @@
       "url": "https://bank.vooqqqm.com/activities/3964.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -10730,7 +10890,11 @@
       "offer": "满100减15、满200减30、满300减50、满500减80（每日10:00投放）",
       "participation": "2026年12月20日至30日每日10:00至23:59，定位怒江州打开云闪付APP首页点击彩云美物消费券阔时节定向券线上抢券，或到参与商户门店扫码领券核销。",
       "url": "https://bank.vooqqqm.com/activities/3949.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3947",
@@ -10770,7 +10934,8 @@
         "https://creditcard.cmbc.com.cn/tyglweb/home/cn/web/customer/import/20261215/20682.shtml"
       ],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -10809,6 +10974,7 @@
       "url": "https://bank.vooqqqm.com/activities/3946.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -10885,6 +11051,7 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -10924,7 +11091,8 @@
       "url": "https://bank.vooqqqm.com/activities/3943.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -10963,7 +11131,8 @@
       "url": "https://bank.vooqqqm.com/activities/3942.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -11003,6 +11172,7 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -11078,7 +11248,10 @@
       "offer": "海口友谊阳光城双旦及年末银行支付优惠，招商银行借记卡及信用卡持卡人在商场参与活动商户消费单笔满500元立减50元，具体参与门店以现场公示为准，名额有限用完即止",
       "participation": "前往海口市龙华区友谊阳光城参与活动商户门店，结账时告知收银员参与招商银行满减活动并使用招商银行借记卡或信用卡支付，单笔满500元即可享立减50元优惠",
       "url": "https://bank.vooqqqm.com/activities/3939.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3938",
@@ -11114,7 +11287,11 @@
       "offer": "株洲市人社局联合芦淞区政府及建行株洲市分行推出社保卡惠民消费立减，微信绑建行社保卡在中国城参与商户扫码满300元立减40元，共5000个名额先到先得，每人限享1次；现场新办三代建行社保卡还可叠加20至40元微信立减金",
       "participation": "将中国建设银行社保卡金融账户绑定微信支付，前往株洲芦淞区中国城服装市场认准门口张贴活动地贴的商户，结账微信扫码选择建行社保卡付款即可自动满减",
       "url": "https://bank.vooqqqm.com/activities/3938.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou",
+        "pdd_coupon_center"
+      ]
     },
     {
       "id": "3937",
@@ -11152,7 +11329,9 @@
       "url": "https://bank.vooqqqm.com/activities/3937.html",
       "sources": [],
       "relatedCoupons": [
-        "meituan_waimai"
+        "meituan_tuangou",
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -11191,6 +11370,7 @@
       "url": "https://bank.vooqqqm.com/activities/3936.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -11411,6 +11591,8 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -11450,6 +11632,7 @@
       "url": "https://bank.vooqqqm.com/activities/3929.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -11485,7 +11668,10 @@
       "offer": "2026年12月13日至12月28日新年好运签：单笔消费满66元可抽霸王餐、小家电等好礼，100%中奖；2026年12月26日至12月31日满额抽奖：单笔满88元领抽奖券，12月31日19:00、20:00、21:00中庭整点开奖，大奖为台铃电动车。信息来源：清远商务（搜狐网转载）。",
       "participation": "活动期间前往广东清远保利广场消费，单笔满66元凭消费凭证至商场服务台或通过官方会员小程序参与新年好运签抽奖，12月26日至31日满88元另可领跨年夜整点抽奖券。",
       "url": "https://bank.vooqqqm.com/activities/3928.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3927",
@@ -11521,7 +11707,10 @@
       "offer": "曲靖市商务局第二期“冬季好物”曲靖美物消费券面向手机定位在曲靖市域内的居民及游客发放，每日10:00投放，设满100元减15元、满200元减30元、满300元减50元、满500元减80元四档，适用全市百货商超、便利店、药店、加油站及书店等线下商户；单用户发券日每平台四选一限领1张，当日23:59:59前有效，每月单平台累计限核销5张彩云美物系列券，全额退款券原路退回。",
       "participation": "每日10:00开启手机曲靖定位，登录云闪付App或支付宝App搜索曲靖美物消费券活动专区线上领券（云闪付另支持参与商户门店扫码领券），领券当日到参与线下实体零售门店付款核销。",
       "url": "https://bank.vooqqqm.com/activities/3927.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3926",
@@ -11556,7 +11745,8 @@
       "url": "https://bank.vooqqqm.com/activities/3926.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -11595,7 +11785,8 @@
       "url": "https://bank.vooqqqm.com/activities/3925.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -11631,7 +11822,8 @@
       "url": "https://bank.vooqqqm.com/activities/3924.html",
       "sources": [],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_tuangou"
       ]
     },
     {
@@ -11668,7 +11860,10 @@
       "offer": "中国建设银行海南省分行海口友谊阳光城周末满减活动，即日起至2026-12-27每周六日10:00起，持建行信用卡在参与商户消费享满666元减56元或满3000元减186元，名额有限用完即止",
       "participation": "每周六、周日10:00起前往海口友谊阳光城参与活动商户门店，结账时告知收银员参与建设银行信用卡满减活动并刷卡或扫码支付，达标即可立减",
       "url": "https://bank.vooqqqm.com/activities/3923.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3922",
@@ -11703,7 +11898,10 @@
       "offer": "指定品牌满600元赠1500珑珠券（抵150元）、满1500元赠5000珑珠券（抵500元），数码满5000元赠3000珑珠券（抵300元），指定餐饮69元团1000珑珠券（抵100元）",
       "participation": "2026年12月25日至12月27日欢乐季大促期间，前往龙湖苏州相城天街参与活动，消费指定品牌满600元赠1500珑珠券、满1500元赠5000珑珠券，指定餐饮享69元团1000珑珠券（可抵100元），服饰低至3折起。",
       "url": "https://bank.vooqqqm.com/activities/3922.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3921",
@@ -11769,7 +11967,8 @@
       "url": "https://bank.vooqqqm.com/activities/3920.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou"
       ]
     },
     {
@@ -11806,7 +12005,10 @@
       "offer": "双十二返场促销持续至2026年12月27日：12元团50元零售服饰券（满100元可用，净省38元）、12元团100元数码家电券（每满1000元可用，净省88元）；黄金珠宝当日实付满3000元赠小家电；正餐套餐18.8元起、茶饮2.9元起、轻食6.9元起。另2027年1月1日至3日元旦期间单笔实付满68元可领开年好运礼。信息来源：清远商务（搜狐网转载）。",
       "participation": "活动期间前往清远壹悦城线下门店及商场官方活动渠道购买12元团50元零售服饰券或12元团100元数码家电券，到店参与商户消费达满减门槛核销使用。",
       "url": "https://bank.vooqqqm.com/activities/3919.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3918",
@@ -11877,7 +12079,9 @@
       "url": "https://bank.vooqqqm.com/activities/3916.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "fliggy_homestay",
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -11916,7 +12120,8 @@
       "url": "https://bank.vooqqqm.com/activities/3915.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -11955,6 +12160,8 @@
       "url": "https://bank.vooqqqm.com/activities/3914.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -12867,6 +13074,9 @@
       "url": "https://bank.vooqqqm.com/activities/3880.html",
       "sources": [
         "https://www.gwbank.com.cn/data/tosend/resource/upload/%E9%95%BF%E5%9F%8E%E5%8D%8E%E8%A5%BF%E9%93%B6%E8%A1%8C%E5%85%B3%E4%BA%8E%E5%BC%80%E5%B1%95%E4%B8%AA%E4%BA%BA%E5%AE%A2%E6%88%B7%E6%9D%83%E7%9B%8A%E6%B4%BB%E5%8A%A8%E7%9A%84%E5%85%AC%E5%91%8A.pdf"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -13091,6 +13301,7 @@
         "https://www.gwbank.com.cn/data/tosend/resource/upload/%E9%95%BF%E5%9F%8E%E5%8D%8E%E8%A5%BF%E9%93%B6%E8%A1%8C%E5%85%B3%E4%BA%8E%E5%BC%80%E5%B1%95%E4%B8%AA%E4%BA%BA%E5%AE%A2%E6%88%B7%E6%9D%83%E7%9B%8A%E6%B4%BB%E5%8A%A8%E7%9A%84%E5%85%AC%E5%91%8A.pdf"
       ],
       "relatedCoupons": [
+        "fliggy_homestay",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -13313,6 +13524,9 @@
       "url": "https://bank.vooqqqm.com/activities/3868.html",
       "sources": [
         "https://www.gwbank.com.cn/data/tosend/resource/upload/%E9%95%BF%E5%9F%8E%E5%8D%8E%E8%A5%BF%E9%93%B6%E8%A1%8C%E5%85%B3%E4%BA%8E%E5%BC%80%E5%B1%95%E4%B8%AA%E4%BA%BA%E5%AE%A2%E6%88%B7%E6%9D%83%E7%9B%8A%E6%B4%BB%E5%8A%A8%E7%9A%84%E5%85%AC%E5%91%8A.pdf"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -13638,6 +13852,9 @@
       "url": "https://bank.vooqqqm.com/activities/3859.html",
       "sources": [
         "https://www.gwbank.com.cn/data/tosend/resource/upload/%E9%95%BF%E5%9F%8E%E5%8D%8E%E8%A5%BF%E9%93%B6%E8%A1%8C%E5%85%B3%E4%BA%8E%E5%BC%80%E5%B1%95%E4%B8%AA%E4%BA%BA%E5%AE%A2%E6%88%B7%E6%9D%83%E7%9B%8A%E6%B4%BB%E5%8A%A8%E7%9A%84%E5%85%AC%E5%91%8A.pdf"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -14154,6 +14371,10 @@
       "url": "https://bank.vooqqqm.com/activities/3845.html",
       "sources": [
         "https://tyj.shanxi.gov.cn/syxw/jrtt/sjtt/202612/t20261221_10312059.shtml"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -14520,6 +14741,8 @@
       "url": "https://bank.vooqqqm.com/activities/3833.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -15293,7 +15516,10 @@
       "offer": "【活动时间】2026年5月1日至12月31日，每天上午10:00派券，补贴资金总额控制、先到先得，用完即止。【活动对象】手机定位在肇庆市的消费者。【优惠内容】云闪付端八档餐饮消费券：满100元减20元、满200元减40元、满500元减100元、满1000元减200元、满1500元减300元、满2000元减400元、满2500元减500元、满3000元减600元；其中满100减20、满200减40、满500减100、满1000减200档微信端（「银商好消费」小程序）同步可抢。【使用规则】消费券仅限到店在参与活动的肇庆餐饮商户线下核销，结账时告知收银员使用「食在肇庆」消费券并出示云闪付或微信付款码；单次消费限用1张，可与商家优惠叠加，按扣除商家优惠后的实际消费额对应满减档次；券有效期以券面为准，过期作废。【费用、退款与排除项】免费领取；严禁转售，不得用于预付定金、购买储值卡、团购券、线上场景核销。【官方来源与核验日期】肇庆市商务局、中国人民银行肇庆市分行主办，银联商务广东分公司官方微信公众号「银商广东」《欢迎申领2026年「食在肇庆」餐饮消费券》活动推文（肇庆高新发布、广宁发布等政务新媒体同步发布）。核验日期：2026-12-20。",
       "participation": "打开云闪付APP定位肇庆，进入「食在广东」或「广东消费券」活动页选择「食在肇庆」，每天上午10:00点击各档次餐饮消费券「抢券」领取；或微信扫码进入「银商好消费」小程序选择肇庆城市点击抢券；到参与活动餐饮商户消费结账时出示云闪付APP或微信付款码核销抵扣，可在活动页面查看活动商户名录",
       "url": "https://bank.vooqqqm.com/activities/3811.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3809",
@@ -15769,7 +15995,9 @@
       "url": "https://bank.vooqqqm.com/activities/3797.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -18202,6 +18430,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -18317,6 +18546,9 @@
       "url": "https://bank.vooqqqm.com/activities/3727.html",
       "sources": [
         "https://creditcard.cmbc.com.cn/tyglweb/home/cn/web/customer/import/20261215/20688.shtml"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center"
       ]
     },
     {
@@ -18875,6 +19107,7 @@
       "url": "https://bank.vooqqqm.com/activities/3712.html",
       "sources": [],
       "relatedCoupons": [
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -18915,7 +19148,8 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -19136,6 +19370,7 @@
       "url": "https://bank.vooqqqm.com/activities/3705.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -19175,6 +19410,7 @@
       "url": "https://bank.vooqqqm.com/activities/3704.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -19326,7 +19562,8 @@
       "url": "https://bank.vooqqqm.com/activities/3700.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -19401,6 +19638,7 @@
       "url": "https://bank.vooqqqm.com/activities/3698.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution"
       ]
     },
@@ -20023,7 +20261,10 @@
       "offer": "揭阳建行社保卡客户通过建行生活App绑定社保卡，每月可领1张满30元减10元古城游船优惠券；每月发券10000张，领后7天内有效，过期自动失效，领完即止",
       "participation": "登录建行生活App绑定揭阳建行社保卡，进入活动页领取满30减10元古城游船优惠券，在指定门店消费核销",
       "url": "https://bank.vooqqqm.com/activities/3680.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3679",
@@ -20463,7 +20704,10 @@
       "offer": "微信支付选上海银行借记卡购苏州惠民休闲年卡立减50元（A套餐119元、B套餐219元），另赠540元中石油礼包及2次9.9元观影，限1次共540名",
       "participation": "在微信支付内绑定上海银行借记卡，扫码办理苏州惠民休闲年卡并选择上海银行借记卡付款即可自动立减",
       "url": "https://bank.vooqqqm.com/activities/3668.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3667",
@@ -20683,7 +20927,11 @@
       "offer": "第一期金妆闪闪券单笔满500元享不低于9折、不高于85折随机立减，最高减1000元，每人每天限参与本区活动1次，资金池用完即止",
       "participation": "打开支付宝搜索“金山区消费券”或“金妆闪闪券”进入会场查看参与商户及详情，结账时使用支付宝“碰一下”支付直接抵扣立减",
       "url": "https://bank.vooqqqm.com/activities/3662.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "jd_tuangou",
+        "pdd_coupon_center"
+      ]
     },
     {
       "id": "3661",
@@ -21194,7 +21442,10 @@
       "offer": "300万元线上消费券资金池，每日0点发券且当日有效；普通商品折扣券享9折（10%补贴）单笔最高减1000元，每人每日限领核销1次；手机专享券享9折最高减500元，活动期限核销1次",
       "participation": "打开京东APP搜索“烟台黄渤海新区消费券”进入专区领取普通商品折扣券或手机专享券，当日下单符合条件的商品自动按9折抵扣，不与国家省市同类补贴叠加",
       "url": "https://bank.vooqqqm.com/activities/3648.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "jd_tuangou"
+      ]
     },
     {
       "id": "3647",
@@ -21909,6 +22160,7 @@
       "url": "https://bank.vooqqqm.com/activities/3628.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -21987,6 +22239,9 @@
       "url": "https://bank.vooqqqm.com/activities/3626.html",
       "sources": [
         "https://www.shhuangpu.gov.cn/fw/003001/20261130/5efe071a-c751-43d1-a03c-cf527722e3c3.html"
+      ],
+      "relatedCoupons": [
+        "fliggy_daily_hotel"
       ]
     },
     {
@@ -22434,7 +22689,9 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
-        "meituan_waimai"
+        "jd_tuangou",
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -22476,6 +22733,7 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "jd_tuangou",
         "meituan_waimai"
       ]
     },
@@ -22841,7 +23099,8 @@
         "https://www.hsbank.com.cn/gryw/grydjr/zxggydjr/202612/t20261216_796257.html"
       ],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "kfc_order"
       ]
     },
     {
@@ -22993,7 +23252,8 @@
         "https://www.shhuangpu.gov.cn/fw/003001/20261217/03375d82-349b-4162-8f77-d6686a166be5.html"
       ],
       "relatedCoupons": [
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -23070,6 +23330,7 @@
       "url": "https://bank.vooqqqm.com/activities/3586.html",
       "sources": [],
       "relatedCoupons": [
+        "kfc_order",
         "meituan_waimai"
       ]
     },
@@ -23110,7 +23371,8 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -23257,7 +23519,10 @@
       "offer": "【活动时间】2026年11月10日至2026年12月31日。【活动对象】建行数字人民币一、二类钱包用户，活动地区为北京、上海、江苏、浙江（杭州宁波温州湖州绍兴金华）、广东、四川、重庆、山东（济南青岛）、福建（福州厦门）、大连、长沙、昆明、西安、南宁、海南等数币试点地区，以GPS定位为准。【活动内容】在瑞幸咖啡App使用建行数字人民币一、二类钱包支付：每周一首笔满9元立减3元；每周二至周日满9元订单享随机减优惠最高减8元；每位客户单日限享1次，每日优惠总次数2万次额满即止。【官方来源与核验日期】中国建设银行官方公众号遇建咖啡数币有礼活动细则全文，核验日期2026-12-18。",
       "participation": "下载数字人民币App，开通建设银行钱包并升级为二类实名钱包，在我的-钱包快付管理搜索瑞幸咖啡选择建设银行钱包开通钱包快付，然后在瑞幸咖啡App下单，支付方式选数字人民币-建设银行钱包完成支付即享满减",
       "url": "https://bank.vooqqqm.com/activities/3580.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "luckin_coffee"
+      ]
     },
     {
       "id": "3579",
@@ -23549,6 +23814,7 @@
       "url": "https://bank.vooqqqm.com/activities/3572.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -23876,7 +24142,10 @@
       "offer": "【活动时间】上海银行借记卡微信支付优惠当期至2026年12月31日。【活动对象】上海银行借记卡客户（电子二三类户除外）。【优惠内容】瑞幸咖啡App或微信小程序点单，微信支付用上海银行借记卡付款，单笔满9.9元随机立减1至3元。【次数与名额】每人每日限1次、每月限4次，每日限量4000个名额、每月限量50000个名额，先到先得。【官方来源与核验日期】上海银行官方微信公众号借记卡微信支付优惠活动推文（借记卡微信支付多商户系列），核验日期2026-12-17。",
       "participation": "在瑞幸咖啡App或瑞幸微信小程序点单，支付时选择微信支付并使用绑定的上海银行借记卡付款即享随机立减",
       "url": "https://bank.vooqqqm.com/activities/3563.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "luckin_coffee"
+      ]
     },
     {
       "id": "3562",
@@ -24743,6 +25012,10 @@
       "url": "https://bank.vooqqqm.com/activities/3539.html",
       "sources": [
         "https://ffp.hnair.com/FFPClub/cn/hdzq/cxhd/202612/t20261201_90524.html"
+      ],
+      "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay"
       ]
     },
     {
@@ -24784,6 +25057,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -24826,6 +25101,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -24865,6 +25142,7 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -24906,7 +25184,10 @@
         "https://www.shhk.gov.cn/xwzx/002014/20261210/c3f273f4-e4fe-4845-98a4-183e0b85d68c.html"
       ],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "luckin_coffee",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25025,6 +25306,7 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -25239,6 +25521,9 @@
       "url": "https://bank.vooqqqm.com/activities/3526.html",
       "sources": [
         "https://sww.sh.gov.cn/swdt/20261215/bb8ad989030a4d2583652444685fde4f.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -25276,6 +25561,7 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -25385,7 +25671,9 @@
         "https://www.shanghai.gov.cn/nw17239/20261130/4a3b967f67ca4752b204ee17684e1af9.html"
       ],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "luckin_coffee",
+        "meituan_tuangou"
       ]
     },
     {
@@ -25597,7 +25885,8 @@
         "https://www.shpt.gov.cn/bm-ms/20261201/974842.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25633,7 +25922,8 @@
       "url": "https://bank.vooqqqm.com/activities/3515.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25674,7 +25964,10 @@
         "https://wlt.xizang.gov.cn/xccx/hzhd/202611/t20261125_570446.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "fliggy_daily_hotel",
+        "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25716,6 +26009,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -25789,6 +26083,9 @@
       "url": "https://bank.vooqqqm.com/activities/3511.html",
       "sources": [
         "https://www.shanghai.gov.cn/nw17239/20261201/5dc99ad64be6428092bd0268f4e8ce50.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -25827,7 +26124,8 @@
         "https://www.jiangmen.gov.cn/bmpd/jmswhgdlytyj/zwgk/gzdt/content/post_3530715.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25865,6 +26163,9 @@
       "url": "https://bank.vooqqqm.com/activities/3509.html",
       "sources": [
         "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721428.shtml"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25899,6 +26200,9 @@
       "url": "https://bank.vooqqqm.com/activities/3508.html",
       "sources": [
         "https://www.shanghai.gov.cn/nw17239/20260202/7f9e5b82ce044950970b09474219f28d.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25932,6 +26236,9 @@
       "url": "https://bank.vooqqqm.com/activities/3507.html",
       "sources": [
         "https://www.shanghai.gov.cn/nw17239/20260202/7f9e5b82ce044950970b09474219f28d.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -25970,6 +26277,9 @@
       "url": "https://bank.vooqqqm.com/activities/3506.html",
       "sources": [
         "https://www.sda.cn/about/news/show/7422.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -26048,6 +26358,7 @@
         "https://www.xizang.gov.cn/zmhd/hygq/202607/t20260709_549218.html"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -26366,7 +26677,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
-        "huaxiaozhu_taxi"
+        "huaxiaozhu_taxi",
+        "luckin_coffee"
       ]
     },
     {
@@ -26558,6 +26870,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "luckin_coffee",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -26598,6 +26912,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -27154,6 +27469,8 @@
         "https://www.icbc.com.cn/page/944246882430066688.html"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -27313,6 +27630,7 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -27436,7 +27754,8 @@
       "relatedCoupons": [
         "hotel_distribution",
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -27515,6 +27834,7 @@
         "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1257719484043?type=1"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -27630,6 +27950,8 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -27710,6 +28032,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "luckin_coffee",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -27751,6 +28075,7 @@
         "https://creditcardapp.bankcomm.com/openapps/cms/5641786699396815.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -27793,6 +28118,7 @@
         "https://creditcardapp.bankcomm.com/openapps/cms/5641786699396815.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -27915,6 +28241,8 @@
         "https://ccc.spdb.com.cn/miniSite/2064/157f044/tk.shtml"
       ],
       "relatedCoupons": [
+        "jd_drinks",
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -27956,6 +28284,8 @@
         "https://ccc.spdb.com.cn/miniSite/2277/0aa640c/tk.shtml"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -27995,6 +28325,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28035,6 +28367,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28076,6 +28410,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28117,7 +28453,9 @@
         "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_958bbec0b6984e31a9162a12c6febf49.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28155,6 +28493,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28192,7 +28532,10 @@
       "offer": "【活动时间】2026年12月1日至2026年12月31日\n\n【参与对象】全国游客（不限户籍、不限银行卡）\n\n【优惠内容】宁夏2026—2027年“冬游宁夏·享受阳光”五市文旅联动惠民政策：中卫市沙坡头景区（国家5A级旅游景区）2026年12月份面向游客免景区首道门票；同期12月31日景区开展沙漠星空跨年夜活动，配套篝火音乐会与沙漠暖食市集\n\n【使用提示】免票范围仅限景区首道门票，景区内二次消费或交通/体验项目按景区现场公示标准执行；建议出行前通过“一码游中卫”平台查询实时开放与预约要求\n\n【官方来源】国务院新闻办公室官网·宁夏回族自治区政府新闻办吹风会实录（http://www.scio.gov.cn/xwfb/dfxwfb/gssfbh/nx_13855/202612/t20261211_1019682.html）",
       "participation": "打开“一码游中卫”智慧平台或前往沙坡头景区官方售票预约通道查询当日开放信息，12月期间按景区指引核验入园即可享受免首道门票优惠。",
       "url": "https://bank.vooqqqm.com/activities/3446.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3445",
@@ -28498,6 +28841,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28539,7 +28883,9 @@
         "https://whly.hebei.gov.cn/c/2026-11-16/587000.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28582,6 +28928,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28624,6 +28971,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28662,6 +29010,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28699,6 +29048,8 @@
         "https://www.gswbj.gov.cn/a/2026/11/26/30397.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28737,6 +29088,8 @@
         "https://www.gswbj.gov.cn/a/2026/11/26/30397.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28775,6 +29128,8 @@
         "https://www.gswbj.gov.cn/a/2026/11/26/30397.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28812,6 +29167,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28849,6 +29205,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28886,6 +29243,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28921,6 +29279,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28958,6 +29317,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -28999,7 +29359,9 @@
         "https://rd.xjyl.gov.cn/html/web/baixinghuati/2121067602808684545.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29037,6 +29399,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29078,7 +29441,9 @@
         "https://www.gz.gov.cn/zlgz/wlzx/content/post_11152787.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29121,6 +29486,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29158,6 +29524,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29199,6 +29566,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29237,6 +29605,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29314,6 +29683,9 @@
       "url": "https://bank.vooqqqm.com/activities/3415.html",
       "sources": [
         "https://www.sohu.com/a/1113948521_120684009"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -29352,6 +29724,8 @@
         "https://sww.sh.gov.cn/swdt/20261211/ea68efd0d0384c85964c418d542eb1a3.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29392,6 +29766,8 @@
         "https://sww.sh.gov.cn/swdt/20261211/ea68efd0d0384c85964c418d542eb1a3.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29433,7 +29809,8 @@
         "https://cdwglj.chengdu.gov.cn/cdwglj/c133208/2026-12/04/content_a832085a6e6f44b99a6c88b52128155d.shtml"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -29506,7 +29883,12 @@
       "offer": "【活动时间】2026-12-01 12:00:00至2027-01-03 23:59:59（数量有限，先到先得）\n\n【参与对象】通过指定AI入口预订上海黄浦区活动酒店的个人消费者（不限银行卡种）\n\n【优惠内容】1.宿在黄浦：通过「飞猪帮帮」「支付宝-阿宝」「千问」预订活动页面展示的黄浦区指定酒店，支付享85折，单笔最高立减200元，每人限享1次；2.玩在黄浦：酒店订单支付完成后自动发放70元专属券包至支付宝卡包（含餐饮满100减20、文体旅满50减10、零售满200减40三张券，每人限领1份），且专属券包可与黄浦碰一下随机立减叠加\n\n【官方来源】上海本地宝公告（https://sh.bendibao.com/youhui/2026121/310685.shtm）",
       "participation": "打开飞猪「飞猪帮帮」、支付宝「阿宝」或「千问」进入黄浦新春奇遇券活动页 → 预订指定黄浦酒店自动享85折最高减200元，支付完成后自动获赠70元券包至支付宝卡包",
       "url": "https://bank.vooqqqm.com/activities/3410.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay",
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3409",
@@ -29543,6 +29925,8 @@
         "https://www.jxln.gov.cn/lnzf/c104708/202602/c0f6562a6fa44f5bae9e1a7f0639862b.shtml"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29584,7 +29968,8 @@
         "https://ffp.hnair.com/FFPClub/cn/hdzq/cxhd/202511/t20251106_81087.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -29622,6 +30007,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29660,6 +30046,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29702,6 +30089,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -29855,6 +30243,8 @@
         "https://www.gz.gov.cn/xw/zwlb/bmdt/swhgdlyj/content/post_11148904.html"
       ],
       "relatedCoupons": [
+        "jd_tuangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -29934,6 +30324,12 @@
       "url": "https://bank.vooqqqm.com/activities/3398.html",
       "sources": [
         "https://www.sipac.gov.cn/szgyyq/tsyq/202612/248e23c65e914222a2ef5e5f32ee5eb9.shtml"
+      ],
+      "relatedCoupons": [
+        "meituan_drinks_hub",
+        "meituan_shangou",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -29972,6 +30368,12 @@
       "url": "https://bank.vooqqqm.com/activities/3397.html",
       "sources": [
         "https://www.sipac.gov.cn/szgyyq/tsyq/202612/248e23c65e914222a2ef5e5f32ee5eb9.shtml"
+      ],
+      "relatedCoupons": [
+        "heytea_order",
+        "meituan_drinks_hub",
+        "meituan_tuangou",
+        "nayuki_tea"
       ]
     },
     {
@@ -30008,7 +30410,10 @@
       "offer": "2026年品质电商嘉年华·柳州市四季度餐饮消费券设满10减2、满50减10、满100减20、满200减40、满300减60五档全8折优惠，先到先得、资金用完即止",
       "participation": "1. 渠道一：打开云闪付APP或银行APP（云闪付版）进入活动专区领取餐饮消费券，到柳州参与活动的餐饮商家出示付款码结算自动核销；2. 渠道二：打开美团APP搜索“广西餐饮消费券”或“品质电商嘉年华”进入主会场领券，购买到店餐饮团购产品结算时自动立减。",
       "url": "https://bank.vooqqqm.com/activities/3396.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3395",
@@ -30589,6 +30994,8 @@
         "https://sww.huangshi.gov.cn/xxgk/fdzdgknr/tzgg/202612/t20261208_1380102.html"
       ],
       "relatedCoupons": [
+        "jd_tuangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -30630,7 +31037,9 @@
         "https://www.xiantao.gov.cn/hdjl/xwfbh/202609/t20260919_6017586_app.shtml"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -30671,6 +31080,8 @@
       "sources": [],
       "relatedCoupons": [
         "eleme_waimai",
+        "jd_tuangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -30710,6 +31121,10 @@
       "url": "https://bank.vooqqqm.com/activities/3377.html",
       "sources": [
         "https://www.yunan.gov.cn/yaqrmzf/yshj/ysdt/content/post_2041521.html"
+      ],
+      "relatedCoupons": [
+        "jd_tuangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -30788,6 +31203,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -30826,6 +31243,9 @@
       "url": "https://bank.vooqqqm.com/activities/3374.html",
       "sources": [],
       "relatedCoupons": [
+        "jd_tuangou",
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -30979,6 +31399,7 @@
       "relatedCoupons": [
         "eleme_waimai",
         "jd_waimai",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -31259,6 +31680,7 @@
         "https://www.gwbank.com.cn/data/tosend/resource/upload/%E5%85%B3%E4%BA%8E%E4%B8%AA%E4%BA%BA%E5%AE%A2%E6%88%B7%E6%9D%83%E7%9B%8A%E6%B4%BB%E5%8A%A8%E8%B0%83%E6%95%B4%E7%9A%84%E5%85%AC%E5%91%8A%EF%BC%88%E5%AE%9A%E7%A8%BF%EF%BC%89.pdf"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -31302,6 +31724,7 @@
       "relatedCoupons": [
         "didi_taxi",
         "jd_waimai",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -31345,6 +31768,7 @@
       "relatedCoupons": [
         "didi_taxi",
         "jd_waimai",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -32225,6 +32649,9 @@
       "url": "https://bank.vooqqqm.com/activities/3335.html",
       "sources": [
         "https://m.ly.com/scenery/scenerydetail_21092.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -32261,7 +32688,10 @@
       "offer": "自乐山机场首航日2026年12月16日至2027年12月31日，持有效进港登机凭证的旅客在峨眉山、乐山大佛、东方佛都、乌木文化博览苑、峨眉山四溪沟、大千纸故里研学园享首道门票5折；东风堰—千佛岩、黑竹沟、郭沫若故居、沐川竹海、农夫山泉峨眉山工业旅游区0元免首道门票（未预约可免预约入园）；核验票根另领住宿、餐饮8折券各1张；自驾乘机享机场7天免费停车。",
       "participation": "搭乘进港航班抵达乐山机场后，保留本人有效进港登机凭证及身份证件，前往参与景区窗口核验享5折或免首道门票，并按现场指引核验票根申领住宿、餐饮8折消费券。",
       "url": "https://bank.vooqqqm.com/activities/3334.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3333",
@@ -32296,7 +32726,10 @@
       "offer": "2026年9月4日至2027年9月3日，大理机场抵港旅客（及昆明长水机场进港3日内从大理离港、或持怒江/临沧/保山/迪庆/楚雄五州市身份证3日内从大理离港旅客），凭本人登机牌或订票信息及有效身份证，3日内（含抵港/离港日）可免费多次进入宾川鸡足山、大理蝴蝶泉公园、洱源西湖免首道门票；崇圣寺三塔、大理海洋世界、南诏风情岛等9家A级景区及苍山洗马潭/感通索道、洱海游船、苍山石门关高空栈道享8.5折。不含景区内电瓶车、讲解、餐饮等二次消费。",
       "participation": "乘机抵达大理机场（或符合条件的离港航班）后，在3日内携带本人纸质登机牌或电子订票信息及有效身份证，前往参与景区售票窗口核验办理免票或8.5折优惠入园。",
       "url": "https://bank.vooqqqm.com/activities/3333.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3332",
@@ -32332,7 +32765,10 @@
       "offer": "自2026年12月16日起，购买并实际使用九寨沟景区全价门票的游客（两景区门票使用日期前后相隔不超过7日含第7日），通过“阿坝旅游”微信小程序订购“九寨沟—黄龙联票”，可享黄龙景区全价门票9折优惠：淡季（12月16日至次年5月31日）原价60元折后54元/人，旺季（6月1日至12月15日）原价170元折后153元/人。优惠仅限阿坝旅游小程序联票渠道，不含索道及观光车票，不可与其他门票优惠叠加；若游览黄龙后退九寨沟门票须扣除黄龙9折优惠差额。票务咨询0837-7249188。",
       "participation": "打开微信“阿坝旅游”小程序订购“九寨沟—黄龙联票”，按需在九寨沟门票使用前后7日内（含第7日）核验入园，其他渠道不适用本优惠。",
       "url": "https://bank.vooqqqm.com/activities/3332.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3331",
@@ -32368,7 +32804,10 @@
       "offer": "2026年11月1日至2027年3月31日期间（为期5个月），杭州千岛湖景区（含中心湖区和东南湖区）面向游客实行大门票0元全免政策，同时景区游船艇交通费用同步实行7折优惠（乘船仍需支付折后交通费）。具体入园预约及船班时刻以千岛湖景区官方购票平台实时展示为准。",
       "participation": "通过千岛湖景区官方预约购票渠道或景区售票窗口选择中心湖区或东南湖区入园，大门票自动免收，按需购买7折游船艇交通票即可登船游览。",
       "url": "https://bank.vooqqqm.com/activities/3331.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3330",
@@ -32404,7 +32843,10 @@
       "offer": "2026年12月1日至2027年3月31日，松坪沟景区面向全国所有游客实行0元免门票政策（淡季原价35元/人，旺季70元/人）。景区内观光车（往返70元/人、单程50元/人）、游艇等项目属自愿自费消费。营业时间8:30至17:30，建议16:00前入园；咨询电话0837-8878985。",
       "participation": "通过携程、抖音或微信小程序实名预约松坪沟景区门票，抵达后凭本人身份证检票入园，并第一时间前往游客中心报备本人真实姓名及电话号码即可享受免票。",
       "url": "https://bank.vooqqqm.com/activities/3330.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3329",
@@ -32440,7 +32882,10 @@
       "offer": "2026-2027敦煌冬春游“金八条”：雅丹窑洞酒店半价（5折）入住且连住两晚赠送体验项目；敦煌文化研学季联盟酒店含双早房价最高不超280元；多处景区停车场全年免费开放；游客凭景区票根或合作酒店入住凭证享餐饮满减、特色套餐及文创折扣；莫高窟等核心景区执行淡季票价且推出联票套票。",
       "participation": "通过景区窗口、线上合作平台或旅行社预订敦煌冬春游合作酒店及联票套票，凭景区票根或合作酒店入住凭证在参与餐饮及文创商户核验享优惠。",
       "url": "https://bank.vooqqqm.com/activities/3329.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3328",
@@ -32476,7 +32921,10 @@
       "offer": "舟山市文广旅体局于2026年12月1日至2027年2月28日在抖音平台面向全国游客开展“大海鲜生·福在舟山”旅游惠民季百万文旅消费券活动，分12批次滚动发放（未核销券滚入下轮奖池），核销周期延长为两周内核销。设三类券包：最高优惠30元景区消费券包（覆盖普陀山、大青山等8大景区）、最高优惠200元住宿消费券包（覆盖40余家酒店民宿）、最高优惠150元餐饮消费券包（覆盖20余家餐饮商家）。",
       "participation": "在发券周期内打开抖音App搜索舟山旅游惠民季文旅消费券活动专区领取对应景区、住宿或餐饮消费券包，在两周有效期内于参与活动的舟山景区、酒店民宿或餐饮商家核销抵扣。",
       "url": "https://bank.vooqqqm.com/activities/3328.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3327",
@@ -32508,7 +32956,10 @@
       "offer": "2026年11月1日至2027年2月28日期间，国家5A级景区、世界文化遗产西夏陵每周一、周三面向游客免首道门票（法定节假日除外）。免票范围仅限景区首道门票，不含观光车（20元/人）、3D/4D电影及其他园内二次消费项目。游客需提前一天预约（官方预约电话0951-5668966或通过官方合作平台预订0元免费预约票）并凭有效证件入园。",
       "participation": "出行前至少提前一天拨打景区官方预约电话0951-5668966或在官方合作购票平台预订西夏陵景区“免费预约票”（限周一、周三，法定节假日除外），入园日凭本人身份证核验免费入园。",
       "url": "https://bank.vooqqqm.com/activities/3327.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3326",
@@ -32544,7 +32995,10 @@
       "offer": "依托“一码游贵州”等平台文旅消费券，游客享息烽南山天沐温泉、乌当保利国际温泉等贵阳全市9家正常营业温泉景区门票8折；联动东方航空推出贵阳往返航班部分公务舱及经济舱机票直减10%（即9折），享“易退改”及贵阳始发机场优先选座值机；部分温泉与六盘水梅花山、玉舍滑雪场票根联动互享优惠。",
       "participation": "在微信搜索“一码游贵州”小程序领取文旅消费券并预订贵阳9家营业温泉景区门票自动享8折；通过东方航空官方渠道预订贵阳往返指定舱位机票享直减10%及优先选座值机服务。",
       "url": "https://bank.vooqqqm.com/activities/3326.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3325",
@@ -32577,7 +33031,10 @@
       "offer": "涵盖三清山主景区（每日限30名）、铜钹山四点联票（原价210元）、龟峰（原价60元，至12月31日）、江湾、灵山、玉帘瀑布（每日限30名）、文公山、神农宫、忠义文化园、鄱阳湖国家湿地公园共10家景区；须本人独立背诵，每人每日限1次，观光车/游船等二次消费自理，中秋、国庆、春节法定节假日除外。",
       "participation": "携带本人身份证及有效学生证，前往参与活动景区游客中心或售票处专属背诵点位，现场独立背诵对应诗词名篇通关后领取当日免票入园。",
       "url": "https://bank.vooqqqm.com/activities/3325.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3324",
@@ -32613,7 +33070,10 @@
       "offer": "全国属马游客于2026年2月17日至2027年2月5日（五一、十一假期除外），通过“云游江西”微信小程序申领电子优惠卡，生日当月可0元免吉安武功山景区大门票（原价70元，不含景区交通及索道）；另安福户籍游客于2026年2月6日至12月31日享4次免门票。",
       "participation": "在微信搜索“云游江西”小程序申领属马游客电子优惠卡，生日当月携带本人有效身份证件及电子优惠卡前往吉安武功山景区核验免大门票入园。",
       "url": "https://bank.vooqqqm.com/activities/3324.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3323",
@@ -32648,7 +33108,10 @@
       "offer": "2026年12月4日至2027年1月31日期间，凭凤凰传奇“吉祥如意”、周深“深深的”、谢霆锋进化演唱会南宁站已核验的纸质门票、电子票根或购票凭证，到南宁花花大世界景区游玩可享成人门票半价优惠，优惠价20元/人次。法定节假日和大型活动期间不适用，详情可咨询景区电话0771-6264661。",
       "participation": "携带凤凰传奇、周深或谢霆锋南宁站演唱会已核验纸质门票、电子票根或购票凭证，前往南宁花花大世界景区售票窗口核验后即可按半价20元/人次购票入园。",
       "url": "https://bank.vooqqqm.com/activities/3323.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3322",
@@ -32684,7 +33147,10 @@
       "offer": "2026年12月1日至2027年1月31日期间，商洛市户籍居民（以身份证地址为准）凭本人有效身份证前往陕西金丝峡景区票务窗口换票，即可享受景区大门票0元免费入园政策。本次免票政策不含景区内其他二次消费项目，景区咨询服务电话0914-6566888。",
       "participation": "商洛市户籍居民携带本人有效身份证件前往陕西金丝峡景区票务窗口核验身份并换领免费入园凭证后即可入园。",
       "url": "https://bank.vooqqqm.com/activities/3322.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3321",
@@ -32720,7 +33186,10 @@
       "offer": "2026年5月8日至2026年12月31日期间，陕西省汉中市面向湖北省恩施州全体居民推出文旅互惠政策：汉中市30家旅游景区（点）对恩施州居民开放优免，其中25家享0元免门票、5家享门票优惠，同时34家合作酒店民宿实行8折住宿优惠（景区内二次消费项目及酒店房型以现场公示为准）。",
       "participation": "恩施州居民出行前携带本人有效身份证等户籍或居住凭证，前往汉中市参与活动的30家景区售票处及34家合作酒店民宿核验身份即可享受免门票或门票优惠及住宿8折礼遇。",
       "url": "https://bank.vooqqqm.com/activities/3321.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3320",
@@ -32756,7 +33225,10 @@
       "offer": "2026年5月7日至2026年12月31日期间，湖北省恩施州面向陕西省汉中市全体居民推出文旅互惠政策：汉中居民游览恩施州23个参与活动景区可享0元免首道大门票优惠，入住20家合作酒店可享携程价8折优惠（景区观光车、索道等二次消费项目及酒店具体适用房型以现场公示为准）。",
       "participation": "汉中市居民出行前携带本人有效身份证等户籍或居住凭证，前往恩施州参与活动的23个景区售票处及20家合作酒店核验身份即可享受免首道大门票及携程价8折住宿优惠。",
       "url": "https://bank.vooqqqm.com/activities/3320.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3319",
@@ -32792,7 +33264,10 @@
       "offer": "配合西康高铁开通，陕西商洛镇安县推出“铁旅融合”惠民政策：自2026年9月28日至2026年12月31日，所有乘坐西康高铁抵达镇安站的游客凭本人高铁车票，可在木王山景区和侏罗纪梦幻世界享0元免门票游览；前往塔云山景区可享门票7折优惠（不含景交等二次消费，具体以景区现场公示为准）。",
       "participation": "乘坐西康高铁抵达镇安站后，保留本人有效高铁车票或购票凭证与身份证，前往木王山、侏罗纪梦幻世界或塔云山景区售票窗口核验即可享受免门票或7折门票优惠。",
       "url": "https://bank.vooqqqm.com/activities/3319.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3318",
@@ -32827,7 +33302,10 @@
       "offer": "2024年5月13日至2026年12月31日期间，四川省甘孜州全部101个A级旅游景区面向浙江省对口援助市（杭州市、金华市、台州市）户籍市民实施免门票感恩特惠政策。符合条件的游客凭本人有效户籍身份证明前往甘孜州A级景区游览即可享受门票0元减免（景区观光车、索道等二次消费项目以各景区现场公示为准）。",
       "participation": "杭州市、金华市、台州市户籍市民出行前备好本人有效身份证等户籍证明，前往甘孜州各A级旅游景区售票窗口或官方预约通道核验身份后办理0元免门票入园。",
       "url": "https://bank.vooqqqm.com/activities/3318.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3317",
@@ -32899,7 +33377,10 @@
       "offer": "依据连云港市“1+1+N+淡季优惠”国有A级景区门票惠民政策，2026年12月1日至12月31日面向全国所有游客免首道门票，覆盖9家国有售票A级景区：海上云台山景区、孔望山景区、桃花涧景区、二郎神文化遗迹公园、汤沟酒生态文化旅游区、秦山岛景区、伊园景区、潮河湾景区、宿城船山飞瀑景区。无需提前预约（建议携带身份证），不含景区内观光车、游乐及夜游等二次消费项目。",
       "participation": "2026年12月活动期内直接前往上述9家连云港国有A级景区售票或检票入口，无需提前预约，建议携带本人有效身份证件核验免费入园（园内交通及二次消费按景区规定另计）。",
       "url": "https://bank.vooqqqm.com/activities/3316.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3315",
@@ -32935,7 +33416,10 @@
       "offer": "上海野生动物园迎新春多档免票及特惠福利：1）2026年12月11日至12月27日，凡阴历生肖属羊人群凭本人身份证刷证免票入园，且1名成人可免费携带1名1.5米以下儿童；2）即日起至2026年12月31日，全国现役军人、退役军人及“三属”凭有效证件免票入园，并可免费携带1名1.5米以下儿童；3）即日起至12月15日另有大学生三人票99元、成人票131元（可免带1名1.5米以下儿童）及个人年卡631元（原价768元，优惠延至12月27日）。",
       "participation": "属羊游客携带本人有效身份证直接刷证入园，现役/退役军人及“三属”凭有效证件核验入园；特惠门票可通过美团、携程、抖音或景区官方小程序预订。",
       "url": "https://bank.vooqqqm.com/activities/3315.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3314",
@@ -32971,7 +33455,10 @@
       "offer": "即日起至2026年12月31日，游客持北京南山滑雪场、云佛山滑雪场或古北水镇的票根或预约凭证，前往北京密云日光山谷景区入园时出示上述凭证，即可享日光山谷大门票0元免费入园，无需另购门票。",
       "participation": "携带南山滑雪场、云佛山滑雪场或古北水镇的纸质票根或电子预约凭证，前往北京密云日光山谷景区入口核验即可免费入园。",
       "url": "https://bank.vooqqqm.com/activities/3314.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3313",
@@ -33007,7 +33494,10 @@
       "offer": "2026年12月5日至2026年12月31日，南京牛首山文化旅游区推出跨年季多档特惠套票：1）12月31日跨年夜大学生特惠套票买一赠一，仅需80元含2名大学生白天与夜场入园权益；2）12月5日至12月30日三人同行一人免单，全价套票320元/套（含3张全价票或2张全价+1张半价票）、半价套票160元/套（含3张半价票）；另有牛首山+金陵小城双园联票160元起。景区咨询热线400-165-6363。",
       "participation": "通过南京牛首山文化旅游区官方购票渠道选择对应大学生跨年买一赠一套票或三人同行一人免单套票实名预订并按期入园核验。",
       "url": "https://bank.vooqqqm.com/activities/3313.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3312",
@@ -33043,7 +33533,10 @@
       "offer": "2026年12月1日至2026年12月31日期间，四川宜宾兴文石海景区首道大门票面向所有游客实行0元免费政策，不限户籍与年龄。观光车、溶洞游船等景区交通以及演艺、餐饮等二次消费项目另行收费，具体入园预约与营业时间以兴文石海景区官方渠道公告为准。",
       "participation": "前往四川宜宾兴文石海景区官方预约平台或线下售票窗口办理入园登记，首道门票自动免收，如需乘坐观光车或游船可按需另行购票。",
       "url": "https://bank.vooqqqm.com/activities/3312.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3311",
@@ -33078,6 +33571,9 @@
       "url": "https://bank.vooqqqm.com/activities/3311.html",
       "sources": [
         "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?channel=touch&sightId=5294&cat=from_area%3Dspu_sightintroduce"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -33114,7 +33610,10 @@
       "offer": "持本人2026年12月1日至12月31日期间已核销的青城山—都江堰、安仁古镇刘氏庄园博物馆、大熊猫繁育基地、碧峰峡、四姑娘山、达瓦更扎、神木垒、蒙顶山共8家联盟景区纸质票根或电子票，可享成都天台山旅游景区门票5折优惠；不含观光车、徒步资格等二次消费项目。",
       "participation": "携带本人12月已核销的上述8家指定联盟景区纸质票根或电子票凭证，前往成都天台山旅游景区游客中心售票窗口核验办理5折优惠门票入园。",
       "url": "https://bank.vooqqqm.com/activities/3310.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3309",
@@ -33150,7 +33649,10 @@
       "offer": "乘坐高铁抵达烟台站、蓬莱站的旅客，凭本人3日内（含）高铁购票凭证（含铁路12306 App订单截图或电子发票）及身份证，每人限用1次（不可叠加）：崆峒胜境成人门票+船票原价259元优惠至179元（提前1天预订再减10元）；蓬莱阁门票+环幕影视城+单程索道套票原价200元优惠至145元；三仙山原价120元优惠至85元；八仙过海原价80元优惠至65元。",
       "participation": "乘坐高铁抵达烟台站或蓬莱站后3日内（含），携带本人有效身份证件及铁路12306 App订单截图或电子发票至参与景区售票处核验购买优惠门票或套票。",
       "url": "https://bank.vooqqqm.com/activities/3309.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3308",
@@ -33186,7 +33688,10 @@
       "offer": "乘坐西康高铁来陕西商洛柞水的游客，凭本人高铁车票可享柞水溶洞景区首道大门票5折优惠（不含中秋、国庆假期）、云山湖温泉度假区首道门票8折优惠（均至2026年12月31日）；另含秦楚古道免门票、终南山寨及峡谷运动乐园等8折（至2026年闭园）。",
       "participation": "乘坐西康高铁抵达柞水后，持本人西康高铁车票及有效身份证件前往柞水溶洞景区、云山湖温泉度假区等参与景区售票窗口核验购票即可享5折或8折优惠。",
       "url": "https://bank.vooqqqm.com/activities/3308.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3307",
@@ -33222,7 +33727,10 @@
       "offer": "凭7日内西康高铁到安康车票或购票记录，可享安康全市所有收费景区首道门票0元免费（法定节假日除外）；叠加平利马盘山景区就餐8折、住宿3折，平利天书峡就餐8折、住宿5折，平利长安女娲茶镇及石泉饶峰驿站、中坝作坊小镇酒店民宿8折、非遗体验6折、庖汤宴9折；凭到安康西站电子发票还可参与专区免费抽奖赢4张景区门票抵扣券。",
       "participation": "乘坐西康高铁抵达安康后7日内，携带本人有效高铁车票或购票记录及身份证至安康全市参与活动的收费景区及合作民宿酒店现场核验即可享受免票或折扣优惠。",
       "url": "https://bank.vooqqqm.com/activities/3307.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3306",
@@ -33258,7 +33766,10 @@
       "offer": "身份证号34（安徽）/3201（南京）/4201（武汉）/3601（南昌）开头或在四地落户、就业、就读的游客，购买“一次购票、终身免费”专属全价活动票并在2026年内首次刷实体身份证入园后，自动激活本人终身无限次免天柱山风景区大门票及山谷流泉文化园门票；不含景区交通、索道及夜游等二次消费。",
       "participation": "在微信或支付宝搜索“天柱山旅游官方平台”小程序或至景区窗口核验四地户籍/就业/就读证明，购买“一次购票、终身免费”专属全价活动票，并在2026年12月31日前首次刷实体身份证入园激活。",
       "url": "https://bank.vooqqqm.com/activities/3306.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3305",
@@ -33290,7 +33801,10 @@
       "offer": "广东省中山市市民凭本人有效身份证原件，在广济桥、潮州府署等潮州古城9家核心景区现场报名“中山市民惠游潮州”体验活动申领惠游凭证，即可0元免9家景区首道门票；每人限申领1次，凭证自申领日起7日内有效。",
       "participation": "中山市民携带本人身份证原件前往广济桥、潮州府署等潮州古城9家核心景区指定窗口，现场报名“中山市民惠游潮州”体验活动申领惠游凭证，7日内凭凭证及身份证免票入园。",
       "url": "https://bank.vooqqqm.com/activities/3305.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3304",
@@ -33364,7 +33878,8 @@
       "url": "https://bank.vooqqqm.com/activities/3303.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -33397,7 +33912,10 @@
       "offer": "古密州核心区域五地（日照、诸城、安丘、高密、胶州）居民免五莲山旅游景区（五莲山、九仙山）首道大门票；观光车、索道、停车及园内二次消费自理；五莲县居民按原有政策执行不参与本活动；不与其他同类免票政策叠加。",
       "participation": "携带本人身份证、户口本或居住证等有效证件，直接前往五莲山旅游景区检票口核验人证相符后即可免首道门票入园。",
       "url": "https://bank.vooqqqm.com/activities/3302.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3301",
@@ -33433,7 +33951,10 @@
       "offer": "全国18周岁及以下人群免黄山风景区（冬游全价150元/半价75元）、花山谜窟景区、太平湖景区首道门票；不含景区内索道、景交换乘、游船、“探谜现场”演绎等二次消费项目；中秋、国庆假期除外。",
       "participation": "在微信或支付宝搜索“黄山旅游官方平台”小程序，至少提前1天实名预约18周岁及以下免票活动票种，入园时携带本人有效身份证件核验入园。",
       "url": "https://bank.vooqqqm.com/activities/3301.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3300",
@@ -33543,7 +34064,10 @@
       "offer": "2026年12月1日至12月30日面向全国游客取消120元古北水镇大门票实行免费预约入园，每日投放10000张免票名额，活动周期内每张身份证可预约3次（可代同行人预约），预约爽约超3次永久取消预约资格；预订当天旗下酒店客栈、购司马台长城门票+索道套票或持年卡游客免预约；港澳台及外籍游客可至游客服务中心售票处预约登记。",
       "participation": "在微信搜索关注“古北水镇旅游”官方公众号，至少提前3天实名预约12月免费入园名额，入园当日携带本人身份证原件刷证入园。",
       "url": "https://bank.vooqqqm.com/activities/3298.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3297",
@@ -34215,7 +34739,8 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -34290,6 +34815,11 @@
       "url": "https://bank.vooqqqm.com/activities/3272.html",
       "sources": [
         "https://www.spdbccc.com.cn/zh/wap/channel/app/2026/cy/tk1.html"
+      ],
+      "relatedCoupons": [
+        "luckin_coffee",
+        "meituan_drinks_hub",
+        "nayuki_tea"
       ]
     },
     {
@@ -34402,6 +34932,9 @@
       "url": "https://bank.vooqqqm.com/activities/3269.html",
       "sources": [
         "https://www.nbcb.com.cn/mobile/home/xykqyyl/202610/t20261022_1232738.shtml"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -34437,7 +34970,10 @@
       "offer": "2026年12月1日至2027年1月10日每日10:00至23:59，消费者前往上海市松江区参与活动的线下黄金珠宝门店消费，结算时使用支付宝“碰一下”付款，无需提前抢券，系统自动匹配满减档位：单笔满2000元减200元、满6000元减600元、满10000元减1000元。名额有限先到先得，不与国补、省补叠加使用。",
       "participation": "在活动时段内前往上海市松江区参与活动的线下黄金珠宝门店选购商品，收银台结账时直接使用支付宝“碰一下”付款，达到对应消费门槛即可自动立减。",
       "url": "https://bank.vooqqqm.com/activities/3268.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3267",
@@ -34597,6 +35133,9 @@
       "url": "https://bank.vooqqqm.com/activities/3264.html",
       "sources": [
         "https://whlyj.taian.gov.cn/art/2026/7/21/art_69781_10313356.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -34634,6 +35173,9 @@
       "url": "https://bank.vooqqqm.com/activities/3263.html",
       "sources": [
         "https://www.tjxzf.gov.cn/tjly/lyzx/14022287.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -34669,6 +35211,9 @@
       "url": "https://bank.vooqqqm.com/activities/3262.html",
       "sources": [
         "https://tyj.hubei.gov.cn/bmdt/ztzl/2026ztzq/2026zqjc/202605/t20260529_5946508.shtml"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -34707,6 +35252,9 @@
       "url": "https://bank.vooqqqm.com/activities/3261.html",
       "sources": [
         "https://www.wuhan.gov.cn/ztzl/24zt/csrl/202609/t20260901_2841439.shtml"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -34747,6 +35295,7 @@
         "https://global.hennnahotel.com/zh-hans/kanazawa-korinbo/6294/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution"
       ]
     },
@@ -34788,6 +35337,7 @@
         "https://www.psbc.com/cn/grfw/xyk/xykqjf/bzxl/202510/t20251017_370933.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -34867,7 +35417,10 @@
       "offer": "兴业银行状态正常信用卡主卡及附属卡持卡人（公务卡、Visa/Mastercard单品牌外币卡除外）每日9:00抢美团到店券，分满10元立减5元、满50元立减25元两档；每户每月每档限享1次，活动总名额12000个；可叠加美团平台福利；覆盖贵阳、遵义、六盘水三地核心商圈及口碑餐饮门店；全额退款退回未过期红包，部分退款或逾期不退。",
       "participation": "更新并登录兴业生活App实名绑定兴业银行信用卡，每日9:00进入“烟火贵州”专区领取美团到店券，在美团消费贵阳、遵义、六盘水指定餐饮门店时使用兴业信用卡支付自动立减。",
       "url": "https://bank.vooqqqm.com/activities/3257.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "3256",
@@ -35626,7 +36179,8 @@
         "https://snjingyang.gov.cn/xwzx/gggs/202612/t20261203_2144039.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -35667,7 +36221,9 @@
         "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/qtfdzdgknr/zfgb/zfgb2026/2026_11/swszfbgs202611/202612/t20261211_1617396.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -35709,6 +36265,7 @@
         "https://creditcard.cmbc.com.cn/tyglweb/statics/tyglweb/home/cn/active/wap/wonderful/active/bfzbjkxbkWAP/index.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -35750,6 +36307,8 @@
         "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721428.shtml"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -35789,6 +36348,10 @@
       "url": "https://bank.vooqqqm.com/activities/3233.html",
       "sources": [
         "https://hct.henan.gov.cn/2026/10-19/3438415.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -36062,7 +36625,8 @@
         "https://www.xjsw.gov.cn/xxgk/fdzdgknr/zdly/lyly/content_43131"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -36253,7 +36817,8 @@
       "relatedCoupons": [
         "eleme_waimai",
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -36480,6 +37045,9 @@
       "url": "https://bank.vooqqqm.com/activities/3214.html",
       "sources": [
         "https://www.nbcb.com.cn/mobile/home/xykqyyl/202607/t20260701_1220296.shtml"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -36520,6 +37088,7 @@
         "https://pages.ch.com/act/2605huiyuanzhekouquan"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -36561,6 +37130,7 @@
         "https://m.airchina.com.cn/c/invoke/activity/xszqh5%40pg"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -37328,7 +37898,9 @@
       "url": "https://bank.vooqqqm.com/activities/3191.html",
       "sources": [],
       "relatedCoupons": [
-        "meituan_waimai"
+        "jd_tuangou",
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -37443,6 +38015,7 @@
         "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202611/t20261126_4958584.html"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -37518,6 +38091,8 @@
         "https://www.abchina.com/cn/CreditCard/Special0ffers/All/wbnhjthshmdmyb20261210.htm"
       ],
       "relatedCoupons": [
+        "kfc_order",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -37559,6 +38134,8 @@
         "https://www.abchina.com/cn/CreditCard/Special0ffers/All/wbnhjthshmdmsy20261210.htm"
       ],
       "relatedCoupons": [
+        "kfc_order",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -39603,7 +40180,8 @@
       "url": "https://bank.vooqqqm.com/activities/3119.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -40147,7 +40725,8 @@
       "relatedCoupons": [
         "didi_taxi",
         "meituan_waimai",
-        "movie_tickets"
+        "movie_tickets",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -40565,7 +41144,9 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
-        "meituan_waimai"
+        "luckin_coffee",
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -40678,6 +41259,7 @@
       "url": "https://bank.vooqqqm.com/activities/3084.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -40865,6 +41447,7 @@
         "https://www.abchina.com/cn/PersonalServices/ABCPromotion/National/mtlmyk20260924.htm"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -41232,6 +41815,9 @@
       "url": "https://bank.vooqqqm.com/activities/3065.html",
       "sources": [
         "https://www.cqcbank.com.cn/cn/jrfw/grjr/yhhd/103847.html"
+      ],
+      "relatedCoupons": [
+        "luckin_coffee"
       ]
     },
     {
@@ -41535,6 +42121,8 @@
         "https://mp.weixin.qq.com/s?__biz=MzkwNjI2Njc3OA==&mid=2247504044&idx=2&sn=c5fef8e2f1023cbb237fb50affd70f0d&chksm=c1a8c6580142ef31499dcd3d189e19fb2ea7926289c0a1ac4e623ca841a5e9935805a587c6c2#rd"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -41610,6 +42198,9 @@
       "url": "https://bank.vooqqqm.com/activities/3054.html",
       "sources": [
         "https://mp.weixin.qq.com/s?__biz=MzAwODM2MDgxNQ==&mid=2649643461&idx=3&sn=9636d159532767193733d4c0b01aa230&chksm=82f2be8a53fcc327b5b7bab07d31c675e93c26d56db2b209b7fcae238158f5d1b0ee89b05d70#rd"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center"
       ]
     },
     {
@@ -42051,6 +42642,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42091,6 +42683,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42130,6 +42723,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42169,6 +42763,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42206,6 +42801,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42242,6 +42838,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42282,6 +42879,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42319,6 +42917,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42359,6 +42958,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42399,6 +42999,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42432,7 +43033,10 @@
       "offer": "【活动时间】即日起至2026-12-31（大学生85折不含元旦、除夕及春节假期）\n\n【参与对象】2010年至2019年出生的全国中小学生、陪同家长及全国在校大学生（不限银行卡）\n\n【优惠内容】1. 全国中小学生（2010–2019年出生）凭学生证、身份证或户口本等有效证件免费0元入园畅滑；2. 陪同家长享门票85折优惠；3. 全国在校大学生凭本人有效学生证享雪场购票85折优惠\n\n【来源参考】凤凰网黑龙江（https://hlj.ifeng.com/c/8yeVLW1x2n0）",
       "participation": "符合条件的全国中小学生（携带学生证、身份证或户口本）及陪同家长、或全国在校大学生（携带本人有效学生证）前往齐齐哈尔碾子山滑雪场售票处现场核验证件，即可享0元免费滑雪或85折购票优惠",
       "url": "https://bank.vooqqqm.com/activities/3032.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3031",
@@ -42463,7 +43067,10 @@
       "offer": "【活动时间】每月第二个周三8:30至18:00（2026年12月开放日为2026-12-09，提前一日开放线上预约）\n\n【参与对象】西安市民（含非西安身份证号但户籍在西安者）或持西安市居住证人员（不限银行卡）\n\n【优惠内容】免费游览大明宫国家遗址公园收费区域，涵盖丹凤门遗址博物馆、大明宫遗址博物馆及各大殿遗址（每期预约名额5000名，一人一证，先约先得）\n\n【使用规则】须在「大明宫国家遗址公园」官方微信公众号按提示填写姓名、身份证件号及手机号实名预约，不可重复预订；开放日当天持本人身份证或西安市居住证原件及预约二维码检票入园\n\n【来源参考】西安本地宝（https://m.xa.bendibao.com/tour/jingdianbao/）；起点新闻（https://qidian.sxtvs.com/timing/share/content/10706162）",
       "participation": "关注「大明宫国家遗址公园」官方微信公众号 → 提前线上实名预约当月第二周周三免费开放日名额 → 开放日当天携带本人身份证（或西安市居住证）及预约二维码至景区闸口0元入园",
       "url": "https://bank.vooqqqm.com/activities/3031.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3030",
@@ -42501,6 +43108,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -42534,7 +43142,10 @@
       "offer": "【活动时间】2026-01-01至2026-12-31（劳动节、国庆节假期不适用）\n\n【参与对象】生肖属马的游客，以身份证、护照或在华永居证公历出生年月为准（不限银行卡）\n\n【优惠内容】属马游客在生日当月凭本人有效身份证件原件，可0元免江西龟峰景区首道大门票（入园需另购5元保险票；观光车20元/人、游船80元/人及园内二次消费可自愿选择购买）\n\n【来源参考】新华网（https://app.xinhuanet.com/news/article.html?articleId=9007b45758b5a43c39464116f497b6f1）",
       "participation": "12月生日的属马游客携带本人身份证、护照或永居证原件 → 至江西龟峰景区售票窗口核验并购买5元保险票即可0元免大门票入园",
       "url": "https://bank.vooqqqm.com/activities/3029.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3028",
@@ -42566,7 +43177,10 @@
       "offer": "【活动时间】2026-01-24至2026-12-31\n\n【参与对象】生肖属马（1966、1978、1990、2002、2014年等）或姓氏为「马」的全国游客（不限银行卡）\n\n【优惠内容】持本人有效身份证原件现场核实信息后，即可0元免首道入园门票畅游北京冶仙塔景区（仅限景区入园首道门票，不含园内二次消费项目）\n\n【来源参考】央视网（https://news.cctv.com/2026/01/24/ARTIRxep7OPKzM8iy8U4mlU4260124.shtml）及新华网（https://app.xinhuanet.com/news/article.html?articleId=9007b45758b5a43c39464116f497b6f1）",
       "participation": "携带属马或姓马的本人有效身份证原件 → 直接前往北京密云冶仙塔景区检票处核验信息0元免首道门票入园",
       "url": "https://bank.vooqqqm.com/activities/3028.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3027",
@@ -42602,7 +43216,10 @@
       "offer": "【活动时间】2026-08-15至2026-12-31\n\n【参与对象】购买多彩贵州航空飞机票且目的地为贵州省内机场的旅客，或乘高铁终点站为贵州的省内外游客（不限银行卡）\n\n【优惠内容】1. 多彩贵州航空机票票根：凭票根在「一码游贵州」平台领取500元票根消费券；2. 入黔高铁票根：凭终点站为贵州的高铁票根5日内通过「一码游贵州」领券，在省内餐饮、商超、零售、加油、民宿专区消费用云闪付App支付享8折抵扣\n\n【来源参考】贵州玉屏县人民政府网（https://www.yp.gov.cn/contents/2026/09/23/receive-42f15c0c-fe1d-4831-888f-6b91b3ec97e1.html）",
       "participation": "购买目的地为贵州的多彩贵州航空机票或高铁票 → 登录「一码游贵州」平台上传票根领取500元消费券或8折券 → 在省内合作餐饮、商超、加油及民宿使用云闪付App付款抵扣",
       "url": "https://bank.vooqqqm.com/activities/3027.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3026",
@@ -42634,7 +43251,10 @@
       "offer": "【活动时间】预计2026年12月下旬开园至2027年2月上旬（运营周期约50天，每日9:30-21:30，具体开闭园日以园区公告为准）\n\n【参与对象】全国游客（不限银行卡），满足对应姓名或生肖条件并持本人有效身份证\n\n【优惠内容】1. 姓名含「冰」或「雪」的游客凭身份证在园区售票处登记，周一/三/五/日可0元免费体验超级冰爬犁1次，周二/四/六/日可0元免费体验冰上自行车1次；2. 姓「杨/阳/羊/扬」且属羊的游客凭身份证登记，可0元免费体验超级冰滑梯、欢乐雪滑梯各1次\n\n【来源参考】凤凰网黑龙江（https://hlj.ifeng.com/c/8yedhgOuJIe）",
       "participation": "开园后携带本人有效身份证前往哈尔滨松花江冰雪嘉年华园区售票处登记核验 → 免费领取对应冰爬犁、冰上自行车或超级冰滑梯/欢乐雪滑梯体验资格",
       "url": "https://bank.vooqqqm.com/activities/3026.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3025",
@@ -42704,7 +43324,10 @@
       "offer": "【活动时间】2026-09-10至2026-12-31（工作日及周末全天免票，法定节假日暂停免票）\n\n【参与对象】长沙市望城区户籍居民及常住居民（不限银行卡）\n\n【优惠内容】无需预约、随到随进，凭本人身份证、户口本、居住证、房产证明或社区常住证明原件现场核验，即可0元免门票游览长沙黑麋峰国家森林公园（游乐、餐饮、住宿、露营等二次消费自理；严禁骑行入园与携带火种）\n\n【来源参考】湖南红网（https://hn.rednet.cn/content/646043/54/16260294.html）",
       "participation": "携带望城区户籍或常住有效证件原件 → 工作日或周末直接前往长沙黑麋峰国家森林公园入口现场核验0元免票入园",
       "url": "https://bank.vooqqqm.com/activities/3024.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3023",
@@ -42738,7 +43361,10 @@
       "offer": "【活动时间】2026-11-08至2026-12-31\n\n【参与对象】持有四川省成都市、重庆市有效居民身份证原件的游客（仅限本人使用，不得转借，不限银行卡）\n\n【优惠内容】活动期间凭本人有效居民身份证原件，无需购票即可0元免费游览周口太昊伏羲陵、弦歌台、鹿邑明道宫三大景区（不含景区二次消费项目；明道宫冬季开放时间为每日8:00-17:00）\n\n【来源参考】周口文旅/搜狐（https://m.sohu.com/a/1098824164_121106991/?pvid=000115_3w_a&scm=10001.8085_13-8085_13.0.0-0-0-0-0.0）",
       "participation": "携带本人成都或重庆有效居民身份证原件 → 直接前往周口太昊伏羲陵、弦歌台或鹿邑明道宫入口核验0元免门票入园",
       "url": "https://bank.vooqqqm.com/activities/3023.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3022",
@@ -42774,7 +43400,10 @@
       "offer": "【活动时间】即日起至2026-12-31\n\n【参与对象】陕西、甘肃、青海、宁夏、新疆五省区户籍游客（不限银行卡）\n\n【优惠内容】凭本人身份证及5日内抵达十堰东站的12306火车票/高铁票，享武当山景区门票半价82元/人、双程索道8折120元/人；西安始发省外游客凭当日高铁票在十堰东站出站口登记可乘直达武当山免费专线（详询0719-8012666）\n\n【来源参考】北京日报/十堰融媒（https://peking.bjd.com.cn/content/s6a21286be4b03fa51a7f4f6d.html）",
       "participation": "持陕甘青宁新户籍本人身份证及5日内抵达十堰东站的高铁票 → 前往武当山景区游客中心窗口核验即享门票半价82元及双程索道8折120元",
       "url": "https://bank.vooqqqm.com/activities/3022.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3021",
@@ -42810,7 +43439,10 @@
       "offer": "【活动时间】即日起至2026-12-31\n\n【参与对象】非威海市户籍游客（不限银行卡）\n\n【优惠内容】凭7日内本人来威交通凭证（飞机票、12306火车票、轮船票、高速通行费凭证均可）及本人有效身份证原件，享威海荣成赤山风景区门票半价优惠，即70元/人\n\n【来源参考】凤凰网山东（https://sd.ifeng.com/c/8yedhgOuJ96）",
       "participation": "持本人有效身份证及7日内抵达威海的机票、火车票、船票或高速通行费凭证 → 前往威海荣成赤山风景区售票窗口核验即享门票5折70元/人",
       "url": "https://bank.vooqqqm.com/activities/3021.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "3020",
@@ -43320,6 +43952,8 @@
       "url": "https://bank.vooqqqm.com/activities/2997.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -43621,7 +44255,9 @@
         "https://mp.weixin.qq.com/s?__biz=MzI1OTYwOTU5Ng==&mid=2247704964&idx=5&sn=1a116c1f26bb8e032766370b7c7a5727&chksm=ebe674fc1d865235cc43b1dafd35136af8b1be335106e2281ab735d240af2f5cc9921e98a381&scene=0&xtrack=1#rd"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -44324,7 +44960,10 @@
       "offer": "【活动时间】2026-11-24至2026-12-31\n\n【参与对象】全国各地所有游客（不限户籍、不限银行卡）\n\n【优惠内容】河南淇县朝阳山景区免门票开放期延续，全国游客无需提前预约，直接到景区即可0元免门票入园游览太行冬景，现场另有多项免费趣味体验项目\n\n【来源参考】青春鹤壁/搜狐（https://www.sohu.com/a/1107712249_121106991）",
       "participation": "活动期间直接前往河南鹤壁淇县朝阳山景区 → 无需提前线上预约，现场直接0元免门票入园游览",
       "url": "https://bank.vooqqqm.com/activities/2969.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2968",
@@ -44355,7 +44994,10 @@
       "offer": "【活动时间】2026-11-21至2026-12-31\n\n【参与对象】全国所有游客（不限户籍、不限银行卡）\n\n【优惠内容】通过「八里河景区」微信公众号提前预约，散客凭本人有效身份证件原件与公众号预约码现场核验即可0元免费入园游览国家5A级八里河旅游区\n\n【使用规则】免票政策仅含景区入园大门票，不含南湖阁、观光车、游船、游乐项目等二次消费\n\n【来源参考】解放日报（https://m.jfdaily.com/sgh/detail?id=4098093）",
       "participation": "关注「八里河景区」微信公众号完成免费入园预约 → 携带本人有效身份证件原件及公众号预约码至八里河旅游区现场核验0元入园",
       "url": "https://bank.vooqqqm.com/activities/2968.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2966",
@@ -44387,7 +45029,10 @@
       "offer": "【活动时间】2026-02-17至2027-02-05（不含五一、十一假期）\n\n【参与对象】生肖属马的全球游客（以身份证、护照或在华永居证上的公历出生年月为准，不限银行卡）\n\n【优惠内容】在生日当月提前通过「云游江西」或「一机游庐山」微信小程序申领，并在庐山景区线下窗口核验后兑换0元免费门票入园，可环游庐山核心景区、桃花源、秀峰、观音桥、白鹿洞书院、三叠泉、碧龙潭、石门涧（不含景区内二次消费项目）\n\n【来源参考】新华网（https://app.xinhuanet.com/news/article.html?articleId=9007b45758b5a43c39464116f497b6f1）",
       "participation": "生日当月提前打开「云游江西」或「一机游庐山」微信小程序申领属马免票资格 → 携带本人有效身份证件至庐山景区线下窗口核验换取免费门票入园",
       "url": "https://bank.vooqqqm.com/activities/2966.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2965",
@@ -44535,6 +45180,8 @@
       "url": "https://bank.vooqqqm.com/activities/2961.html",
       "sources": [],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -44647,6 +45294,8 @@
       "url": "https://bank.vooqqqm.com/activities/2957.html",
       "sources": [],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -46573,6 +47222,7 @@
       "url": "https://bank.vooqqqm.com/activities/2892.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution"
       ]
     },
@@ -49816,6 +50466,7 @@
         "https://rsj.zjk.gov.cn/single/696/256991.html"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -52317,6 +52968,9 @@
       "url": "https://bank.vooqqqm.com/activities/2723.html",
       "sources": [
         "https://m.icbc.com.cn/page/721854059660066829.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -52395,7 +53049,8 @@
         "https://big5.icbc.com.cn/column/1438058481826807859.html"
       ],
       "relatedCoupons": [
-        "didi_taxi"
+        "didi_taxi",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -53396,7 +54051,10 @@
       "offer": "【活动时间】2026-09-24至2026-12-31\n\n【参与对象】23周岁以下外地游客（不限银行卡种），须持5日内抵达萍乡站或萍乡北站的铁路乘车凭证及本人身份证\n\n【优惠内容】凭铁路乘车凭证与身份证享武功山景区门票特惠50元/人，花涧里、龙溪秘境景区门票特惠20元/人，以及合作酒店、餐饮门店最低8.5折优惠\n\n【官方来源】搜狐萍乡消费攻略（https://www.sohu.com/a/1080617554_121106832）",
       "participation": "购买并乘坐抵达萍乡站或萍乡北站的火车/高铁 → 抵达5日内携铁路乘车凭证及本人身份证到武功山、花涧里、龙溪秘境售票处或合作酒店餐饮门店核验享特惠",
       "url": "https://bank.vooqqqm.com/activities/2685.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2684",
@@ -53604,7 +54262,10 @@
       "offer": "【活动时间】2026-12-02至2026-12-31（用完即止）\n\n【参与对象】在安徽省铜陵市参与活动门店消费的个人消费者（不限银行卡种）\n\n【优惠内容】「徽动消费·乐购铜陵」第五批政府消费券（餐饮100万元、百货10万元），到店通过建行生活App扫码即领即用，每种类型每人限领用1张：1.餐饮满50减5、满100减10、满200减20、满300减30元；2.百货商场（不含超市便利店及黄金家电烟酒）满200减40、满500减100元；若对应档位不足可跨额度用低面额券\n\n【官方来源】铜陵新闻网/新浪财经（https://finance.sina.cn/2026-12-01/detail-inkarnqh9736113.d.html?vt=4&cid=76675&node_id=76675）",
       "participation": "在铜陵参与活动的餐饮或百货门店消费 → 打开建行生活App扫描店内活动码即领即用自动立减",
       "url": "https://bank.vooqqqm.com/activities/2677.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2676",
@@ -53715,6 +54376,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
         "meituan_waimai",
         "movie_tickets"
       ]
@@ -53753,7 +54415,10 @@
       "offer": "【活动时间】2026-12-05至2027-04-10（分三阶段每日10:00-17:00发券：第一阶段2026-12-05/12-26及2027-01-09/02-11/02-27/04-10；元旦阶段2026-12-31至2027-01-02；春节阶段2027-02-05至02-09；券自领取起10个自然日含当日有效）\n\n【参与对象】云闪付App定位在四川省的个人消费者（不限银行卡种）\n\n【优惠内容】畅游景区券5折满减三档：满30元减15元、满80元减40元、满100元减50元；适用于南充市内旅游景区景点（含研学/露营基地）、主城区嘉陵江江上游及部分演艺项目，先到先得\n\n【官方来源】南充文旅官方发布/搜狐刊载（https://www.sohu.com/a/1109461941_121106884）",
       "participation": "在领券日10:00至17:00打开云闪付App（定位四川省）→ 首页「本地精彩」或「四川消费券」进入「南充市消费券-文旅消费·乐享南充」领券 → 10日内到参与景区或演艺项目核销",
       "url": "https://bank.vooqqqm.com/activities/2671.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2670",
@@ -53862,6 +54527,10 @@
       "url": "https://bank.vooqqqm.com/activities/2667.html",
       "sources": [
         "https://swj.fuzhou.gov.cn/zwgk/swgz/202606/t20260604_5330570.htm"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -54367,6 +55036,7 @@
       "url": "https://bank.vooqqqm.com/activities/2651.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -54441,6 +55111,7 @@
       "url": "https://bank.vooqqqm.com/activities/2649.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -54622,7 +55293,10 @@
       "offer": "【活动时间】2026-12-04至2027-01-10（每日10:00发放，文旅消费券总资金100万元，先到先得）\n\n【参与对象】本地居民及境内外游客（不限银行卡种），活动期间同一用户可享住宿和景区门票优惠各1次\n\n【优惠内容】1.酒店/民宿消费券（先领券并在领券当日23:59:59前下单）：满300减30、满500减50、满800减100、满1000减120元（按平台/商家促销后实际成交价计算满减门槛）；2.景区门票（无需领券下单自动减）：满50减5、满100减10、满200减20、满400减50元\n\n【官方来源】上海本地宝公告（https://m.sh.bendibao.com/youhui/310699.html）",
       "participation": "每日10:00起打开携程旅行App、去哪儿App或支付宝搜索「松江区消费券」进入文旅会场 → 预订松江酒店民宿先领券当日下单抵扣，景区门票在专题页或详情页直接下单自动满减",
       "url": "https://bank.vooqqqm.com/activities/2641.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2640",
@@ -54658,7 +55332,10 @@
       "offer": "【活动时间】2026-12-01至2027-01-10（每天10:00:00至23:59:59，餐饮消费券总资金100万元，先到先得）\n\n【参与对象】在上海市松江区参与活动餐饮门店堂食消费的市民和游客（不限银行卡种）\n\n【优惠内容】无需提前抢券，到店堂食使用支付宝线下付款单笔满30元即可参与随机立减，优惠金额为5元至300元；每人每天限享1次，与松江零售消费券优惠分别计算，具体立减金额以支付宝付款页显示为准\n\n【官方来源】上海本地宝公告（https://m.sh.bendibao.com/youhui/310699.html）",
       "participation": "在支付宝App搜索「松江区消费券」或「松江迎新消费券」查看参与门店与资金进度 → 到参与活动餐饮门店堂食并用支付宝线下付款满30元自动立减",
       "url": "https://bank.vooqqqm.com/activities/2640.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2639",
@@ -54732,7 +55409,10 @@
       "offer": "【活动时间】2026-10-01至2027-02-28（分三批每日10:00投放：第一批2026-10-01至10-31；第二批元旦假期2026-12-18至2027-01-11；第三批春节假期2027-02-01至02-28，未核销额度结转下批）\n\n【参与对象】登录携程旅行App或小程序的实名认证个人消费者（不限银行卡种）\n\n【优惠内容】1.住宿类消费券：满300元减50元、满500元减100元、满1000元减260元；2.文旅类消费券：满50元减10元、满100元减20元、满200元减50元。适用带「金山消费券」标签的在线酒店及门票玩乐产品，可叠加携程双旦/春节官方大促及支付宝/微信支付类补贴，先到先得\n\n【官方来源】解放日报/上观新闻（https://www.jfdaily.com/sgh/detail?id=4067268）",
       "participation": "升级并打开携程旅行App或携程小程序 → 进入「酒店」或「门票/玩乐」频道定位上海金山区，选择带「金山消费券」标签产品点击「领券订」下单立减",
       "url": "https://bank.vooqqqm.com/activities/2637.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2636",
@@ -54770,7 +55450,9 @@
       "url": "https://bank.vooqqqm.com/activities/2636.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -54809,6 +55491,7 @@
       "url": "https://bank.vooqqqm.com/activities/2635.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -54848,6 +55531,7 @@
       "url": "https://bank.vooqqqm.com/activities/2633.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -54923,6 +55607,7 @@
       "url": "https://bank.vooqqqm.com/activities/2631.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -54998,7 +55683,9 @@
       "url": "https://bank.vooqqqm.com/activities/2629.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -55112,6 +55799,7 @@
         "https://www.sc.com/cn/promotions/jing-dong-campaign/"
       ],
       "relatedCoupons": [
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -55222,7 +55910,9 @@
       "url": "https://bank.vooqqqm.com/activities/2622.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -55262,6 +55952,7 @@
       "url": "https://bank.vooqqqm.com/activities/2621.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -55372,6 +56063,7 @@
       "sources": [],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -55413,6 +56105,7 @@
         "https://wlgd.shenyang.gov.cn/bsfw/yhyshj/hqlmzc/202609/t20260930_5097700.html"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -55523,7 +56216,10 @@
       "offer": "【活动时间】2026-12-22至2026-12-25\n\n【参与对象】手机定位在湖北省广水市域内且开启手机NFC使用支付宝「碰一下」支付的消费者（不限卡种）\n\n【优惠内容】本轮投放总金额20万元，无需提前领券，在广水市公示商超线下门店通过支付宝NFC「碰一下」支付自动抵扣，设满30元减5元、满50元减8元、满100元减20元三档满减，可与商户门店优惠叠加，资金用完即止\n\n【官方来源】广水市人民政府门户网站部门文件（http://www.guangshui.gov.cn/zwgk/zc/qtzd/ywwj_9504/202611/t20261103_1463752.shtml）",
       "participation": "开启手机NFC功能并定位在湖北广水市 → 在广水市公示参与活动的商超线下门店结账时使用支付宝「碰一下」付款 → 满30元起自动触发对应档位立减",
       "url": "https://bank.vooqqqm.com/activities/2614.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_shangou"
+      ]
     },
     {
       "id": "2612",
@@ -55595,7 +56291,11 @@
       "offer": "【活动时间】2026-11-07至2026-12-31（每周六、周日上午10:00起发券）\n\n【参与对象】手机定位在广西壮族自治区的云闪付App消费者（储蓄卡及信用卡通用）\n\n【优惠内容】「惠享贺城」零售通用消费券设三档面额：满100元减10元、满200元减30元、满300元减50元，适用于贺州市参与活动的商超、百货及成品油加油站等商户，每活动日发放数量有限，先领先得，领完即止\n\n【官方来源】贺州市商务局（贺州商务官方发布）",
       "participation": "每周六、周日上午10点打开云闪付App → 首页进入「广西消费券」→ 点击「2026年广西精品消费月零售消费券活动专区」选择贺州领券 → 到参与商超百货加油站用云闪付付款核销",
       "url": "https://bank.vooqqqm.com/activities/2610.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2609",
@@ -55634,6 +56334,8 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -55675,6 +56377,8 @@
         "https://m.ganzitv.com/cms/content/185774314"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -55942,6 +56646,9 @@
       "url": "https://bank.vooqqqm.com/activities/2600.html",
       "sources": [
         "https://swt.yn.gov.cn/gzdt/gzdt/202612/t20261205_4396803.html"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou"
       ]
     },
     {
@@ -55982,7 +56689,8 @@
         "https://swt.guizhou.gov.cn/xwzx/swdt/202612/t20261204_91178454.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -56284,6 +56992,7 @@
         "https://mp.weixin.qq.com/s/tABY8_eFIIMadpsNKG1raA"
       ],
       "relatedCoupons": [
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -56326,7 +57035,9 @@
       ],
       "relatedCoupons": [
         "jd_waimai",
-        "movie_tickets"
+        "luckin_coffee",
+        "movie_tickets",
+        "starbucks_order"
       ]
     },
     {
@@ -56367,6 +57078,7 @@
         "https://mp.weixin.qq.com/s/2VzGiX8pDBA7-wuihSgv-Q"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -56482,6 +57194,9 @@
       "url": "https://bank.vooqqqm.com/activities/2586.html",
       "sources": [
         "https://www.jyg.gov.cn/wlj/xwdt/bmdt/tpxw/art/2026/art_a24399f2873f42de987368719ecadf3b.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -57257,6 +57972,8 @@
         "https://www.hsbc.com.cn/credit-cards/offers/high-end-hotel/"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -57337,6 +58054,8 @@
         "https://m.unionpayintl.com/cardholderServ/serviceCenter/wap/merchant/12562451710974?type=1"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -57492,6 +58211,10 @@
       "url": "https://bank.vooqqqm.com/activities/2571.html",
       "sources": [
         "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/1158141259822?type=1"
+      ],
+      "relatedCoupons": [
+        "jd_drinks",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -57532,6 +58255,8 @@
         "https://ccc.spdb.com.cn/miniSite/2303/3453a9e/tk.shtml"
       ],
       "relatedCoupons": [
+        "jd_drinks",
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -57574,6 +58299,8 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -57691,6 +58418,8 @@
         "https://www.visa.cn/zh_cn/visa-offers-and-perks/banyan-group/172676"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -57771,6 +58500,7 @@
         "https://www.yp.gov.cn/contents/2026/09/25/receive-22dae7ba-cbf5-4ee8-8119-1763c8ac693c.html"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -57810,6 +58540,9 @@
       "url": "https://bank.vooqqqm.com/activities/2563.html",
       "sources": [
         "https://www.abchina.com/cn/CreditCard/Special0ffers/All/dplj20251226.htm"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -57890,6 +58623,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
         "meituan_waimai",
         "tongcheng_internal_hotel"
       ]
@@ -57930,6 +58664,9 @@
       "url": "https://bank.vooqqqm.com/activities/2560.html",
       "sources": [
         "https://sww.huangshi.gov.cn/xwzx/gzdt/202609/t20260922_1361735.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -57970,6 +58707,7 @@
         "https://sww.huangshi.gov.cn/xwzx/gzdt/202609/t20260922_1361735.html"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -58011,6 +58749,7 @@
         "https://www.yp.gov.cn/contents/2026/09/25/receive-22dae7ba-cbf5-4ee8-8119-1763c8ac693c.html"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -58052,6 +58791,8 @@
         "https://www.yp.gov.cn/contents/2026/09/25/receive-22dae7ba-cbf5-4ee8-8119-1763c8ac693c.html"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -58130,6 +58871,7 @@
         "https://www.shanghai.gov.cn/nw17239/20261201/a492ba4ff1554b48aa4073c66c09ab19.html"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -58168,6 +58910,7 @@
         "https://www.shanghai.gov.cn/nw17239/20261130/2838f8fe177a4c2e9d5b405b224a53ab.html"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -58243,7 +58986,9 @@
       "url": "https://bank.vooqqqm.com/activities/2552.html",
       "sources": [],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -58321,6 +59066,8 @@
       "url": "https://bank.vooqqqm.com/activities/2550.html",
       "sources": [],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -58397,6 +59144,8 @@
       "url": "https://bank.vooqqqm.com/activities/2548.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -58437,6 +59186,7 @@
       "url": "https://bank.vooqqqm.com/activities/2547.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -58510,7 +59260,10 @@
       "offer": "满50减10元、满100减20元、满200减40元、满500减100元餐饮消费券（每人每轮4选2限领2张）",
       "participation": "每周一上午10:00打开美团App或大众点评App（或抖音App），搜索“乐享湖南”直达活动专区，在满50减10元、满100减20元、满200减40元、满500减100元四档餐饮消费券中任选2张领取，购买活动商户团购套餐并到店核销。",
       "url": "https://bank.vooqqqm.com/activities/2545.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2544",
@@ -58584,6 +59337,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
         "meituan_waimai",
         "tongcheng_internal_hotel"
       ]
@@ -58624,7 +59378,9 @@
       "url": "https://bank.vooqqqm.com/activities/2541.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -58698,7 +59454,10 @@
       "offer": "满100减20元、满200减40元、满300减60元、满500减100元武汉假日餐饮消费券",
       "participation": "打开美团App或大众点评App，在搜索框搜索“武汉假日餐饮消费券”或“龙虾消费券”跳转至领取界面领券，在武汉市内参与活动的线下实体餐饮门店堂食买单时直接抵扣。",
       "url": "https://bank.vooqqqm.com/activities/2539.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2538",
@@ -58736,8 +59495,10 @@
       "url": "https://bank.vooqqqm.com/activities/2538.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -58774,7 +59535,10 @@
       "offer": "满100元减20元荆门零售餐饮通用消费券（总资金500万元）",
       "participation": "手机定位在湖北省荆门市地域范围内，打开云闪付App或美团App完成实名认证后直接搜索“荆门消费券”，进入“乐享湖北·荆彩消费”专区抢领满100元减20元零售餐饮通用消费券，在全市参与活动的线下超市百货及实体餐饮门店核销抵扣。",
       "url": "https://bank.vooqqqm.com/activities/2537.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2536",
@@ -58884,6 +59648,7 @@
       "url": "https://bank.vooqqqm.com/activities/2534.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -58959,8 +59724,10 @@
       "url": "https://bank.vooqqqm.com/activities/2532.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai",
-        "movie_tickets"
+        "movie_tickets",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -59000,6 +59767,7 @@
       "sources": [],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
         "meituan_waimai",
         "tongcheng_internal_hotel"
       ]
@@ -59076,6 +59844,9 @@
       "url": "https://bank.vooqqqm.com/activities/2529.html",
       "sources": [],
       "relatedCoupons": [
+        "jd_drinks",
+        "meituan_drinks_hub",
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -59115,6 +59886,7 @@
       "url": "https://bank.vooqqqm.com/activities/2528.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai",
         "movie_tickets",
         "tongcheng_internal_hotel"
@@ -59192,6 +59964,8 @@
       "url": "https://bank.vooqqqm.com/activities/2526.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -59228,7 +60002,10 @@
       "offer": "滑雪场、A级景区首道门票及温泉享85折电子消费券立减，单笔最高减300元（每人雪季最多核销15张，总资金池3000万元）",
       "participation": "1. 2026年11月28日至2027年3月31日期间，国内游客通过“悠游吉林”微信公众号或吉林省直主要媒体平台进入冰雪消费券专区领券（总奖池3000万元，领完即止）；2. 在吉林省内资质合规的旅游滑雪场、雪季运营的A级旅游景区（首道门票）及温泉企业消费（借记卡、信用卡均支持）；3. 核销电子消费券即可享85折满减优惠，单笔最高立减300元（整个雪季每位用户最多可核销15张）。",
       "url": "https://bank.vooqqqm.com/activities/2525.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2524",
@@ -59338,6 +60115,7 @@
       "url": "https://bank.vooqqqm.com/activities/2522.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -59378,6 +60156,8 @@
       "sources": [],
       "relatedCoupons": [
         "meituan_waimai",
+        "pdd_coupon_center",
+        "pdd_flash_sale",
         "tongcheng_internal_hotel"
       ]
     },
@@ -59523,6 +60303,7 @@
       "url": "https://bank.vooqqqm.com/activities/2517.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -59562,6 +60343,9 @@
       "url": "https://bank.vooqqqm.com/activities/2516.html",
       "sources": [],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -59601,6 +60385,7 @@
       "url": "https://bank.vooqqqm.com/activities/2515.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -60385,6 +61170,8 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -60424,6 +61211,10 @@
       "url": "https://bank.vooqqqm.com/activities/2495.html",
       "sources": [
         "https://creditcard.cmbc.com.cn/tyglweb/statics/tyglweb/home/cn/active/web/wonderful/active/jhmsrPC/index.html"
+      ],
+      "relatedCoupons": [
+        "meituan_drinks_hub",
+        "meituan_tuangou"
       ]
     },
     {
@@ -60541,6 +61332,8 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
+        "fliggy_daily_hotel",
+        "fliggy_homestay",
         "movie_tickets"
       ]
     },
@@ -60580,6 +61373,11 @@
       "url": "https://bank.vooqqqm.com/activities/2491.html",
       "sources": [
         "https://creditcard.cmbc.com.cn/tyglweb/statics/tyglweb/home/cn/active/wap/wonderful/active/bfzbjkxbkWAP/index.html"
+      ],
+      "relatedCoupons": [
+        "jd_drinks",
+        "meituan_drinks_hub",
+        "starbucks_order"
       ]
     },
     {
@@ -60696,7 +61494,9 @@
         "https://www.nbcb.com.cn/creditcard/card_guide/xykqyyl/202512/t20251231_1200433.shtml"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -60777,6 +61577,8 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -60894,6 +61696,8 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -60978,7 +61782,8 @@
       ],
       "relatedCoupons": [
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -61055,6 +61860,10 @@
       "url": "https://bank.vooqqqm.com/activities/2479.html",
       "sources": [
         "https://creditcard.cib.com.cn/promotion/national/20260819_1.html"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -61095,6 +61904,8 @@
         "https://www.abchina.com.cn/cn/PersonalServices/ABCPromotion/National/jdfq20261029.htm"
       ],
       "relatedCoupons": [
+        "jd_drinks",
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -61136,6 +61947,9 @@
         "https://www.abchina.com.cn/cn/PersonalServices/ABCPromotion/National/yry20251231.htm"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -61331,6 +62145,7 @@
       "relatedCoupons": [
         "didi_taxi",
         "meituan_waimai",
+        "pdd_coupon_center",
         "tongcheng_internal_hotel"
       ]
     },
@@ -61828,6 +62643,7 @@
         "https://www.abchina.com/cn/PersonalServices/ABCPromotion/National/mtnhrljyh20261019.htm"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -62059,7 +62875,9 @@
         "https://www.psbc.com/cn/grfw/yhhd/202611/t20261118_485940.html"
       ],
       "relatedCoupons": [
+        "jd_drinks",
         "jd_waimai",
+        "meituan_drinks_hub",
         "meituan_waimai"
       ]
     },
@@ -62101,6 +62919,8 @@
         "https://www.psbc.com/cn/grfw/yhhd/202612/t20261201_490114.html"
       ],
       "relatedCoupons": [
+        "kfc_order",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -62139,6 +62959,10 @@
       "url": "https://bank.vooqqqm.com/activities/2448.html",
       "sources": [
         "https://www.psbc.com/cn/grfw/yxk/jjkyhhd/202606/t20260629_435966.html"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -62180,6 +63004,7 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
+        "fliggy_daily_hotel",
         "jd_waimai",
         "tongcheng_internal_hotel"
       ]
@@ -62261,6 +63086,8 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -62416,7 +63243,8 @@
         "https://creditcard.cib.com.cn/promotion/national/20261116_1.html"
       ],
       "relatedCoupons": [
-        "eleme_waimai"
+        "eleme_waimai",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -62568,6 +63396,8 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -62763,6 +63593,7 @@
         "https://creditcard.ecitic.com/heyue/xieyi477.html"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -62802,6 +63633,9 @@
       "url": "https://bank.vooqqqm.com/activities/2431.html",
       "sources": [
         "https://creditcard.ecitic.com/heyue/xieyi500.html"
+      ],
+      "relatedCoupons": [
+        "jd_tuangou"
       ]
     },
     {
@@ -62880,7 +63714,9 @@
         "https://www.nbcb.com.cn/creditcard/card_guide/xykqyyl/202610/t20261022_1232738.shtml"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "jd_tuangou",
         "tongcheng_internal_hotel"
       ]
     },
@@ -62998,7 +63834,9 @@
         "https://creditcard.cib.com.cn/promotion/national/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -63040,6 +63878,7 @@
         "https://www.nbcb.com.cn:65530/mobile/home/xykqyyl/202607/t20260701_1220298.shtml"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -63117,6 +63956,9 @@
       "url": "https://bank.vooqqqm.com/activities/2423.html",
       "sources": [
         "https://m.unionpayintl.com/ZT/SPCBTC/details8.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -63192,6 +64034,10 @@
       "url": "https://bank.vooqqqm.com/activities/2421.html",
       "sources": [
         "https://www.psbc.com/cn/grfw/yhhd/202608/t20260831_458064.html"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -63384,6 +64230,7 @@
         "https://mp.weixin.qq.com/s?__biz=MzIxNjQ4NzQ5OA==&mid=2247555258&idx=1&sn=9c60660e384cee25fe592b6d8cc2bd09&chksm=96f05577dc3801678b699fd55c421813e391247ecaee2cd06cf994e3812d8c1a8fa9219bb1b2#rd"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -63724,6 +64571,11 @@
       "url": "https://bank.vooqqqm.com/activities/2409.html",
       "sources": [
         "https://www.psbc.com/cn/grfw/yhhd/202611/t20261118_485942.html"
+      ],
+      "relatedCoupons": [
+        "jd_drinks",
+        "luckin_coffee",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -63765,6 +64617,7 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -63806,6 +64659,7 @@
         "https://www.psbc.com/cn/grfw/yxk/jjkyhhd/202607/t20260727_447304.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -63848,6 +64702,8 @@
         "https://www.psbc.com/cn/grfw/yxk/jjkyhhd/202512/t20251229_387686.html"
       ],
       "relatedCoupons": [
+        "jd_drinks",
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -63889,7 +64745,10 @@
         "https://www.psbc.com/cn/grfw/yxk/jjkyhhd/202610/t20261023_475224.html"
       ],
       "relatedCoupons": [
-        "movie_tickets"
+        "heytea_order",
+        "meituan_drinks_hub",
+        "movie_tickets",
+        "nayuki_tea"
       ]
     },
     {
@@ -63966,6 +64825,10 @@
       "url": "https://bank.vooqqqm.com/activities/2403.html",
       "sources": [
         "https://creditcard.cib.com.cn/promotion/national/"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -64007,6 +64870,8 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -64048,7 +64913,9 @@
         "https://www.psbc.com/cn/grfw/yxk/jjkyhhd/202606/t20260629_435970.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -64127,7 +64994,9 @@
         "https://www.abchina.com/cn/PersonalServices/ABCPromotion/National/qnecx20261201.htm"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -64321,7 +65190,9 @@
         "https://www.abchina.com/CN/personalservices/ABCPromotion/National/xccxyd20261201.htm"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -64361,6 +65232,12 @@
       "url": "https://bank.vooqqqm.com/activities/2392.html",
       "sources": [
         "https://www.abchina.com/cn/CreditCard/Special0ffers/All/yfg20261126.htm"
+      ],
+      "relatedCoupons": [
+        "heytea_order",
+        "luckin_coffee",
+        "meituan_drinks_hub",
+        "nayuki_tea"
       ]
     },
     {
@@ -64511,6 +65388,9 @@
       "url": "https://bank.vooqqqm.com/activities/2388.html",
       "sources": [
         "https://swhzj.luzhou.gov.cn/xwzx/xfcj/content_1164438"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -65803,6 +66683,10 @@
       "url": "https://bank.vooqqqm.com/activities/2354.html",
       "sources": [
         "https://www.psbc.com/cn/grfw/yhhd/202606/t20260605_428820.html"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -65843,7 +66727,9 @@
         "https://www.psbc.com/cn/grfw/yhhd/202606/t20260601_427726.html"
       ],
       "relatedCoupons": [
+        "jd_tuangou",
         "jd_waimai",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -65885,7 +66771,9 @@
         "https://www.psbc.com/cn/grfw/yhhd/202606/t20260601_427724.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -65923,7 +66811,11 @@
       "offer": "【活动时间】2026年12月1日至12月31日，美团、抖音专区每日上午10点限量发放，先到先得。\n\n【活动对象】平台实名认证用户，订单需在贺州市范围内核销。\n\n【优惠内容】门票类消费券共6档：满25减8元、满50减16元、满100减25元、满400减100元、满500减125元、满1500减375元；活动周期内每轮次限领6档各1张，单笔订单限用1张同档券，券当轮次内有效。另凭终点站为贺州站/钟山西的高铁动车票根或ETC入贺记录，可在微信「一键游广西·桂票通」小程序领票根专享券包（门票1折最高减100元、住宿7折最高减200元、二消5折最高减100元、文创及线路7折券等），每位用户限4次，领券截至12月28日。\n\n【费用与排除项】虚拟商品、烟酒类不予核销；可与商户自有优惠叠加，不可叠加其他本活动券；全额退款且券在有效期内券返还，部分退款优惠不返还。\n\n【官方来源与核验日期】贺州市文化广电和旅游局官网2026年11月30日公告，核验日期：2026-12-02。",
       "participation": "打开美团或抖音App搜索「八方来贺」或「贺州文旅消费券」→ 进入活动专区每日10点领券 → 购买贺州参与商家的景区门票、套餐等商品，结算达到门槛自动抵扣；凭到贺高铁票或ETC票根可另在微信「一键游广西·桂票通」小程序上传申领住宿等专享券包",
       "url": "https://bank.vooqqqm.com/activities/2350.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "2349",
@@ -66004,6 +66896,7 @@
         "https://cqcbank.com/cn/jrfw/grjr/yhhd/101064.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -66118,6 +67011,9 @@
       "url": "https://bank.vooqqqm.com/activities/2345.html",
       "sources": [
         "https://swj.yichang.gov.cn/content-40728-976259-1.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -66307,7 +67203,8 @@
       "relatedCoupons": [
         "didi_taxi",
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -66500,6 +67397,8 @@
         "https://www.psbc.com/cn/grfw/yhhd/202610/t20261019_473783.html"
       ],
       "relatedCoupons": [
+        "jd_drinks",
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -66769,6 +67668,8 @@
         "https://www.psbc.com/cn/grfw/yhhd/202609/t20260929_466641.html"
       ],
       "relatedCoupons": [
+        "jd_drinks",
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -67380,6 +68281,8 @@
         "https://www.cgbchina.com.cn/Info/27661782"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -67496,6 +68399,9 @@
       "url": "https://bank.vooqqqm.com/activities/2307.html",
       "sources": [
         "https://www.abchina.com/CN/personalservices/ABCPromotion/National/ylzrbjk20261130.htm"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -67686,6 +68592,10 @@
       "url": "https://bank.vooqqqm.com/activities/2302.html",
       "sources": [
         "https://www.psbc.com/cn/grfw/yhhd/202611/t20261118_485942.html"
+      ],
+      "relatedCoupons": [
+        "luckin_coffee",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -67726,7 +68636,9 @@
         "https://www.psbc.com/cn/grfw/yhhd/202601/t20260116_391831.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -67768,6 +68680,7 @@
         "https://www.csair.com/mcms/mcms/CN/zh/2025/20250121_3/flight.html?site=wa&lang=zh&utm_source=gw&utm_campaign=cysj&utm_channel=wazhpc-lb&rc=JWYY45&orderChannel=HLB"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -67923,7 +68836,8 @@
         "https://www.abchina.com/CN/personalservices/ABCPromotion/National/mtcxlxyh20261130.htm"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -68077,6 +68991,7 @@
         "https://www.abchina.com/cn/PersonalServices/ABCPromotion/National/fqmj20260924.htm"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -71017,7 +71932,9 @@
         "https://www.nfnews.com/content/EynGLGn53Z.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "fliggy_daily_hotel",
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -71091,6 +72008,7 @@
       "url": "https://bank.vooqqqm.com/activities/2173.html",
       "sources": [],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -71425,7 +72343,10 @@
       "offer": "【活动时间】2026年11月6日至2027年1月3日，共9轮，每轮周一至周日；消费券提前消耗完则活动提前结束。\n\n【活动对象】手机定位在广西14个地市的消费者（含外来游客），美团App、云闪付App实名用户。\n\n【优惠内容】餐饮消费券设5档面额：满10减2、满50减10、满100减20、满200减40、满300减60元；美团渠道用于餐饮团购到店核销，云闪付渠道到店出示付款码支付核销。\n\n【次数与名额】每周为一个轮次，每轮每天上午10:00发放；同一消费者在每个地市专区每档面额每轮限领1张，领券后当轮周日24点前有效，逾期自动失效；数量有限先到先得。\n\n【费用、退款与排除项】每张券限单笔订单一件商品，不可拆分叠加；退款时券在有效期内自动退还可再用，过期不返还；禁兑换现金、找零、充值储值卡。\n\n【官方来源与核验日期】广西壮族自治区商务厅官网《2026年品质电商嘉年华——“寻味广西”餐饮消费券活动规则公告》（2026-11-05发布），核验日期：2026-12-01。",
       "participation": "打开美团App或云闪付App → 搜索“广西餐饮消费券”“寻味广西”进入定位所在地市专区 → 每天上午10点领券 → 在参与活动的餐饮商户到店消费，美团渠道下单团购到店核销、云闪付渠道出示付款码支付核销，满对应档位自动立减",
       "url": "https://bank.vooqqqm.com/activities/2118.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2117",
@@ -72789,7 +73710,10 @@
       "offer": "【活动时间】2026年11月28日至2027年1月8日，每6天一轮共7轮，每轮发放日9点发放。\n\n【活动对象】手机定位呼和浩特的消费者。\n\n【优惠内容】满99减20、满199减50、满299减80、满399减100四档餐饮满减券，到店美团付款直接抵用。\n\n【次数与名额】滚动发放、总额控制、先到先得，发完即止；消费券仅限参与活动的餐饮商户线下到店使用。\n\n【费用、退款与排除项】消费券不可兑现不找零；具体退款规则见美团活动页面。\n\n【官方来源与核验日期】呼和浩特市商务局官网（swj.huhhot.gov.cn）2026-11-27公告，核验日期：2026-11-30。",
       "participation": "美团App或大众点评App搜索\"2026呼和浩特冰雪餐饮消费券\"进入活动专区领券 → 到参与活动的餐饮门店就餐 → 美团App付款时消费券直接抵用，可在美团App-我的-红包卡券查看",
       "url": "https://bank.vooqqqm.com/activities/2079.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "meituan_tuangou"
+      ]
     },
     {
       "id": "2078",
@@ -74196,6 +75120,7 @@
         "https://d.hnair.com/UVKZY"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -74351,7 +75276,10 @@
         "https://creditcardapp.bankcomm.com/openapps/cms/3361732773919816.html"
       ],
       "relatedCoupons": [
-        "movie_tickets"
+        "heytea_order",
+        "luckin_coffee",
+        "movie_tickets",
+        "nayuki_tea"
       ]
     },
     {
@@ -74436,6 +75364,7 @@
       ],
       "relatedCoupons": [
         "hotel_distribution",
+        "meituan_tuangou",
         "meituan_waimai",
         "movie_tickets"
       ]
@@ -74521,6 +75450,8 @@
         "https://www.psbc.com/cn//grfw/yhhd/202601/t20260116_391833.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -74562,6 +75493,7 @@
         "https://m.icbc.com.cn/page/721853587217858565.html"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -74714,6 +75646,8 @@
         "https://m.airchina.com.cn/ac/c/invoke/activity26/shzjwlweb@pg"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -74755,6 +75689,7 @@
         "https://m.airchina.com.cn/c/invoke/firstTakeAir/H5Page@pg"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -74796,6 +75731,7 @@
         "https://www.csair.com/mcms/mcms/CN/zh/2026/20260430_20/flight.html?site=nz&lang=zh&utm_source=gw&utm_campaign=jty&utm_channel=nzzhpc-lb&rc=JWYY73&orderChannel=HLB"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "tongcheng_internal_hotel"
       ]
     },
@@ -74873,6 +75809,9 @@
       "url": "https://bank.vooqqqm.com/activities/2020.html",
       "sources": [
         "https://swj.shiyan.gov.cn/sswj/sfgwgkml/tzgg/202609/t20260923_5005489.shtml"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -75171,6 +76110,9 @@
       "url": "https://bank.vooqqqm.com/activities/2012.html",
       "sources": [
         "https://www.whrcbank.com/p1/ElectronicActivity/20261116/84238.html"
+      ],
+      "relatedCoupons": [
+        "luckin_coffee"
       ]
     },
     {
@@ -75427,6 +76369,9 @@
       "url": "https://bank.vooqqqm.com/activities/2002.html",
       "sources": [
         "https://www.heyuan.gov.cn/hysswbj/gkmlpt/content/0/722/post_722339.html"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center"
       ]
     },
     {
@@ -75845,7 +76790,8 @@
         "https://www.asia.ccb.com/hongkong_sc/personal/credit_cards/promotions/shlegoland/index.html"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -76254,7 +77200,8 @@
         "https://actship-activityui.paas.cmbchina.com/ActPage.html?activityId=AGP20260528093606bAbfCMcw"
       ],
       "relatedCoupons": [
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -77411,6 +78358,9 @@
       "url": "https://bank.vooqqqm.com/activities/1944.html",
       "sources": [
         "https://www.xuanzhou.gov.cn/InFeedback/show/146877.html"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -77449,6 +78399,9 @@
       "url": "https://bank.vooqqqm.com/activities/1943.html",
       "sources": [
         "https://sww.huangshi.gov.cn/xwzx/gzdt/202609/t20260922_1361735.html"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -78078,6 +79031,9 @@
       "url": "https://bank.vooqqqm.com/activities/1924.html",
       "sources": [
         "https://www.beijing.gov.cn/fuwu/bmfw/bmzt/yjhx/"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou"
       ]
     },
     {
@@ -78116,6 +79072,9 @@
       "url": "https://bank.vooqqqm.com/activities/1923.html",
       "sources": [
         "https://www.beijing.gov.cn/fuwu/bmfw/bmzt/yjhx/"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou"
       ]
     },
     {
@@ -78422,6 +79381,7 @@
         "https://mp.weixin.qq.com/s?__biz=MzI4NzIwOTkwNw==&mid=2650570603&idx=2&sn=73c08a25916afd44652079357d349407&chksm=f2130b414223a48aa0a7e04253dccc4a0de88c76f92178a2b21ac5e4ccd1da5743357ac43857#rd"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -78498,6 +79458,12 @@
       "url": "https://bank.vooqqqm.com/activities/566.html",
       "sources": [
         "https://www.icbc.com.cn/page/1207983462620291072.html"
+      ],
+      "relatedCoupons": [
+        "luckin_coffee",
+        "meituan_tuangou",
+        "nayuki_tea",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -78879,6 +79845,7 @@
         "https://mp.weixin.qq.com/s?__biz=MzA5NDA1NzA3OQ==&mid=2664906784&idx=1&sn=a5239c68fcd5e38514d60b19cda7c876&chksm=8ad54af0bb76a9ca905d1b4138efe63049e1916c01a0162f4746cacc65677d288b55a6feed93#rd"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -79032,6 +79999,9 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79071,6 +80041,12 @@
       "url": "https://bank.vooqqqm.com/activities/1900.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "kfc_order",
+        "luckin_coffee",
+        "meituan_shangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -79111,6 +80087,9 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79152,7 +80131,9 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "meituan_waimai"
+        "meituan_shangou",
+        "meituan_waimai",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -79193,6 +80174,9 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79235,7 +80219,8 @@
       ],
       "relatedCoupons": [
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -79274,6 +80259,12 @@
       "url": "https://bank.vooqqqm.com/activities/1893.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "kfc_order",
+        "luckin_coffee",
+        "meituan_shangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -79350,6 +80341,10 @@
       "url": "https://bank.vooqqqm.com/activities/1890.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -79388,6 +80383,10 @@
       "url": "https://bank.vooqqqm.com/activities/1889.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "jd_tuangou",
+        "meituan_shangou"
       ]
     },
     {
@@ -79428,6 +80427,9 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79467,6 +80469,10 @@
       "url": "https://bank.vooqqqm.com/activities/1887.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -79507,6 +80513,9 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79548,6 +80557,8 @@
         "https://pay.weixin.qq.com/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79589,6 +80600,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79630,6 +80643,9 @@
         "https://www.ly.com/"
       ],
       "relatedCoupons": [
+        "didi_hotel",
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79709,6 +80725,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79750,6 +80768,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79791,6 +80811,9 @@
         "https://pay.weixin.qq.com/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79832,6 +80855,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -79871,6 +80896,12 @@
       "url": "https://bank.vooqqqm.com/activities/1877.html",
       "sources": [
         "https://www.alipay.com/"
+      ],
+      "relatedCoupons": [
+        "kfc_order",
+        "luckin_coffee",
+        "meituan_shangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -79950,7 +80981,8 @@
       ],
       "relatedCoupons": [
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -80070,6 +81102,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -80109,6 +81143,12 @@
       "url": "https://bank.vooqqqm.com/activities/1871.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "kfc_order",
+        "luckin_coffee",
+        "meituan_shangou",
+        "meituan_tuangou"
       ]
     },
     {
@@ -80150,7 +81190,8 @@
       ],
       "relatedCoupons": [
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -80229,7 +81270,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -80270,7 +81312,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -80349,7 +81392,9 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -80499,6 +81544,9 @@
       "url": "https://bank.vooqqqm.com/activities/1861.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -80921,6 +81969,9 @@
       "url": "https://bank.vooqqqm.com/activities/1853.html",
       "sources": [
         "https://www.abchina.com/"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou"
       ]
     },
     {
@@ -80959,6 +82010,9 @@
       "url": "https://bank.vooqqqm.com/activities/1852.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -81037,7 +82091,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -81414,7 +82469,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -81455,7 +82511,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -81496,7 +82553,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -81880,6 +82938,9 @@
       "url": "https://bank.vooqqqm.com/activities/1827.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -81920,7 +82981,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -82036,7 +83098,10 @@
       "offer": "【优惠额度】定额立减60元（购买239元好客山东一码通·齐鲁畅游卡，实付179元）。\n【发放与核销】在云闪付收银台选择山东省社保卡金融借记账户支付旅游年票订单时直接立减60元。活动期间每人限享1次，名额有限，先到先得。\n【参与对象与规则】持有山东省内发行的金融社保卡（借记卡账户已激活）并绑定云闪付App的实名用户；仅限在「好客山东一码通」小程序购买并调用云闪付付款参与。",
       "participation": "1. 先在云闪付App「卡管理」中绑定本人已激活金融功能的山东省社会保障卡（银联借记卡）；\n2. 打开微信搜索并进入「好客山东一码通」官方微信小程序；\n3. 选择购买原价239元的「好客山东一码通·齐鲁畅游卡」全省旅游年票；\n4. 付款时选择【云闪付支付】调起云闪付App，并选择绑定的【山东省社会保障卡（借记卡）】完成扣款，收银台直接定额立减60元（仅需实付179元）。",
       "url": "https://bank.vooqqqm.com/activities/1823.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "scenic_tickets_promotion"
+      ]
     },
     {
       "id": "1822",
@@ -82232,6 +83297,9 @@
       "url": "https://bank.vooqqqm.com/activities/1818.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "meituan_tuangou"
       ]
     },
     {
@@ -82473,6 +83541,7 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -82704,7 +83773,8 @@
         "https://www.95516.com/"
       ],
       "relatedCoupons": [
-        "hotel_distribution"
+        "hotel_distribution",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -83660,6 +84730,9 @@
         "https://mp.weixin.qq.com/s/DU82m1KD1rAJ16_estbmSw"
       ],
       "relatedCoupons": [
+        "heytea_order",
+        "luckin_coffee",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -83701,6 +84774,8 @@
         "https://mp.weixin.qq.com/s/b97V1fVfhF13VmadXXWCCg"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -84308,7 +85383,10 @@
         "https://content.cup.com.cn/UCIWeb/outputWeb/coupon/coupon.html#/couponDetail?couponId=2102026071705873"
       ],
       "relatedCoupons": [
-        "meituan_waimai"
+        "heytea_order",
+        "meituan_tuangou",
+        "meituan_waimai",
+        "nayuki_tea"
       ]
     },
     {
@@ -84383,7 +85461,10 @@
       "offer": "【优惠额度】15元购买30元百果园水果代金券（5折立省15元）。\n【参与限制】支持建设银行借记卡（储蓄卡）参与；同一用户每自然月限购1至2张，每日定时限量投放（如上午10:00），先到先得；代金券有效期内未核销支持到期自动退款。",
       "participation": "1. 打开建行生活App并绑定名下建设银行借记卡（储蓄卡）或开通建行生活钱包；\n2. 在首页进入“商超美食”或“好券中心”搜索“百果园”，点击抢购“15元购30元百果园代金券”（部分活动时段或城市另有19.6元购20元券）；\n3. 选择建设银行借记卡完成支付，购券后在全国百果园指定线下门店或百果园小程序买水果出示券码即可抵扣30元（立省15元）。",
       "url": "https://bank.vooqqqm.com/activities/1761.html",
-      "sources": []
+      "sources": [],
+      "relatedCoupons": [
+        "pagoda_fruit"
+      ]
     },
     {
       "id": "1760",
@@ -84661,6 +85742,9 @@
       "url": "https://bank.vooqqqm.com/activities/1754.html",
       "sources": [
         "https://www.cmbc.com.cn/"
+      ],
+      "relatedCoupons": [
+        "pagoda_fruit"
       ]
     },
     {
@@ -84737,6 +85821,10 @@
       "url": "https://bank.vooqqqm.com/activities/1752.html",
       "sources": [
         "https://www.bankcomm.com/"
+      ],
+      "relatedCoupons": [
+        "nayuki_tea",
+        "pagoda_fruit"
       ]
     },
     {
@@ -84968,6 +86056,10 @@
       "url": "https://bank.vooqqqm.com/activities/1746.html",
       "sources": [
         "https://www.citicbank.com/"
+      ],
+      "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_watsons"
       ]
     },
     {
@@ -85047,6 +86139,9 @@
       "url": "https://bank.vooqqqm.com/activities/1744.html",
       "sources": [
         "https://www.cmbchina.com/"
+      ],
+      "relatedCoupons": [
+        "starbucks_order"
       ]
     },
     {
@@ -85125,6 +86220,8 @@
         "https://content.cup.com.cn/UCIWeb/outputWeb/coupon/coupon.html#/couponDetail?couponId=2102026072908690"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -85319,6 +86416,8 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
+        "jd_tuangou",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -85398,7 +86497,9 @@
         "https://www.spdb.com.cn/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -85440,6 +86541,7 @@
         "https://www.bankcomm.com/"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -85481,6 +86583,7 @@
         "https://www.icbc.com.cn/"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -85520,6 +86623,12 @@
       "url": "https://bank.vooqqqm.com/activities/1732.html",
       "sources": [
         "https://www.bocd.com.cn/"
+      ],
+      "relatedCoupons": [
+        "heytea_order",
+        "luckin_coffee",
+        "nayuki_tea",
+        "starbucks_order"
       ]
     },
     {
@@ -85560,6 +86669,8 @@
         "https://www.icbc.com.cn/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -85602,6 +86713,7 @@
         "https://www.cib.com.cn/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -85641,6 +86753,10 @@
       "url": "https://bank.vooqqqm.com/activities/1729.html",
       "sources": [
         "https://www.cmbc.com.cn/"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -85679,6 +86795,10 @@
       "url": "https://bank.vooqqqm.com/activities/1728.html",
       "sources": [
         "https://www.cib.com.cn/"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -85717,6 +86837,10 @@
       "url": "https://bank.vooqqqm.com/activities/1725.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay"
       ]
     },
     {
@@ -85757,6 +86881,7 @@
         "https://www.cmbchina.com/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -85796,6 +86921,11 @@
       "url": "https://bank.vooqqqm.com/activities/1723.html",
       "sources": [
         "https://www.bankofbeijing.com.cn/"
+      ],
+      "relatedCoupons": [
+        "jd_drinks",
+        "luckin_coffee",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -85834,6 +86964,12 @@
       "url": "https://bank.vooqqqm.com/activities/1721.html",
       "sources": [
         "https://www.cgbchina.com.cn/"
+      ],
+      "relatedCoupons": [
+        "kfc_order",
+        "luckin_coffee",
+        "meituan_tuangou",
+        "nayuki_tea"
       ]
     },
     {
@@ -85912,6 +87048,7 @@
         "https://bank.pingan.com/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -86035,6 +87172,7 @@
         "https://www.bankofbeijing.com.cn/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -86076,6 +87214,7 @@
         "https://www.bosc.cn/"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -86117,7 +87256,9 @@
         "https://www.boc.cn/"
       ],
       "relatedCoupons": [
+        "didi_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -86160,7 +87301,9 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -86284,6 +87427,12 @@
       "url": "https://bank.vooqqqm.com/activities/1710.html",
       "sources": [
         "https://www.abchina.com/"
+      ],
+      "relatedCoupons": [
+        "heytea_order",
+        "jd_drinks",
+        "meituan_drinks_hub",
+        "nayuki_tea"
       ]
     },
     {
@@ -86322,6 +87471,11 @@
       "url": "https://bank.vooqqqm.com/activities/1709.html",
       "sources": [
         "https://www.psbc.com/"
+      ],
+      "relatedCoupons": [
+        "jd_drinks",
+        "luckin_coffee",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -86362,7 +87516,9 @@
         "https://www.cib.com.cn/"
       ],
       "relatedCoupons": [
-        "meituan_waimai"
+        "meituan_tuangou",
+        "meituan_waimai",
+        "scenic_tickets_promotion"
       ]
     },
     {
@@ -86444,6 +87600,8 @@
         "https://www.boc.cn/"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
+        "fliggy_homestay",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -86487,6 +87645,8 @@
       ],
       "relatedCoupons": [
         "eleme_waimai",
+        "kfc_order",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -86526,6 +87686,12 @@
       "url": "https://bank.vooqqqm.com/activities/1704.html",
       "sources": [
         "https://www.bankcomm.com/"
+      ],
+      "relatedCoupons": [
+        "heytea_order",
+        "jd_drinks",
+        "meituan_drinks_hub",
+        "nayuki_tea"
       ]
     },
     {
@@ -86566,6 +87732,7 @@
         "https://www.cmbc.com.cn/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -86605,6 +87772,10 @@
       "url": "https://bank.vooqqqm.com/activities/1702.html",
       "sources": [
         "https://www.abchina.com/"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -86688,6 +87859,7 @@
         "https://content.cup.com.cn/UCIWeb/outputWeb/coupon/coupon.html#/couponDetail?couponId=2102026051584918"
       ],
       "relatedCoupons": [
+        "jd_tuangou",
         "jd_waimai"
       ]
     },
@@ -86730,6 +87902,7 @@
       ],
       "relatedCoupons": [
         "didi_taxi",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -86771,6 +87944,7 @@
         "https://content.cup.com.cn/UCIWeb/outputWeb/coupon/coupon.html#/couponDetail?couponId=2102026092930759"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
@@ -86812,6 +87986,7 @@
         "https://www.ccb.com/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -86853,6 +88028,7 @@
         "https://www.icbc.com.cn/"
       ],
       "relatedCoupons": [
+        "meituan_tuangou",
         "movie_tickets"
       ]
     },
@@ -86894,6 +88070,7 @@
         "https://www.cib.com.cn/"
       ],
       "relatedCoupons": [
+        "didi_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -86934,6 +88111,9 @@
       "url": "https://bank.vooqqqm.com/activities/1684.html",
       "sources": [
         "https://www.abchina.com/"
+      ],
+      "relatedCoupons": [
+        "pagoda_fruit"
       ]
     },
     {
@@ -86974,6 +88154,8 @@
         "https://www.cmbc.com.cn/"
       ],
       "relatedCoupons": [
+        "burgerking_order",
+        "meituan_tuangou",
         "meituan_waimai"
       ]
     },
@@ -87015,6 +88197,7 @@
         "https://www.bankcomm.com/"
       ],
       "relatedCoupons": [
+        "didi_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -87055,6 +88238,10 @@
       "url": "https://bank.vooqqqm.com/activities/1681.html",
       "sources": [
         "https://www.bosc.cn/"
+      ],
+      "relatedCoupons": [
+        "jd_drinks",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -87095,7 +88282,9 @@
         "https://www.cmbc.com.cn/"
       ],
       "relatedCoupons": [
-        "meituan_waimai"
+        "meituan_shangou",
+        "meituan_waimai",
+        "meituan_watsons"
       ]
     },
     {
@@ -87134,6 +88323,10 @@
       "url": "https://bank.vooqqqm.com/activities/1679.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "jd_drinks",
+        "meituan_drinks_hub"
       ]
     },
     {
@@ -87174,7 +88367,9 @@
         "https://www.hxb.com.cn/"
       ],
       "relatedCoupons": [
+        "didi_hotel",
         "hotel_distribution",
+        "scenic_tickets_promotion",
         "tongcheng_internal_hotel"
       ]
     },
@@ -87214,6 +88409,10 @@
       "url": "https://bank.vooqqqm.com/activities/1675.html",
       "sources": [
         "https://www.95516.com/"
+      ],
+      "relatedCoupons": [
+        "heytea_order",
+        "nayuki_tea"
       ]
     },
     {
@@ -87252,6 +88451,12 @@
       "url": "https://bank.vooqqqm.com/activities/1674.html",
       "sources": [
         "https://www.spdb.com.cn/"
+      ],
+      "relatedCoupons": [
+        "heytea_order",
+        "luckin_coffee",
+        "nayuki_tea",
+        "starbucks_order"
       ]
     },
     {
@@ -87328,6 +88533,10 @@
       "url": "https://bank.vooqqqm.com/activities/1390.html",
       "sources": [
         "https://content.cup.com.cn/UCIWeb/outputWeb/coupon/coupon.html#/couponDetail?couponId=2102026072908768"
+      ],
+      "relatedCoupons": [
+        "pdd_coupon_center",
+        "pdd_flash_sale"
       ]
     },
     {
@@ -87563,7 +88772,8 @@
       "relatedCoupons": [
         "eleme_waimai",
         "jd_waimai",
-        "meituan_waimai"
+        "meituan_waimai",
+        "pdd_coupon_center"
       ]
     },
     {
@@ -87604,6 +88814,7 @@
         "https://www.unionpayintl.com/cardholderServ/serviceCenter/merchant/11768234143?type=1"
       ],
       "relatedCoupons": [
+        "fliggy_daily_hotel",
         "hotel_distribution",
         "tongcheng_internal_hotel"
       ]
@@ -90032,6 +91243,7 @@
         "https://content.cup.com.cn/UCIWeb/outputWeb/coupon/coupon.html#/couponDetail?couponId=2102026061294278"
       ],
       "relatedCoupons": [
+        "meituan_shangou",
         "meituan_waimai"
       ]
     },
