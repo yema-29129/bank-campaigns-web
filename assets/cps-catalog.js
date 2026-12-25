@@ -667,5 +667,472 @@ window.CPS_OFFERS = [
     "keys": [],
     "expires": null,
     "generic_fallback": false
+  },
+  {
+    "offer_id": "taobao-shangou",
+    "title": "淘宝闪购补贴红包",
+    "match_keywords": [
+      "淘宝闪购",
+      "淘宝外卖",
+      "天猫闪购",
+      "支付宝外卖",
+      "闪购"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "taobao_shangou_hub"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "meituan-drinks-cafe",
+    "title": "美团大牌咖啡茶饮券包",
+    "match_keywords": [
+      "咖啡",
+      "奶茶",
+      "茶饮",
+      "星巴克",
+      "瑞幸",
+      "霸王茶姬",
+      "喜茶",
+      "奈雪",
+      "库迪",
+      "古茗",
+      "沪上阿姨"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "meituan_cafe_tea"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "jd-drinks-cafe",
+    "title": "京东咖啡奶茶补贴会场",
+    "match_keywords": [
+      "京东咖啡",
+      "瑞幸咖啡",
+      "库迪咖啡",
+      "茶百道",
+      "冰饮",
+      "下午茶"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "jd_cafe_tea"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "jd-tuangou",
+    "title": "京东到店餐饮团购券",
+    "match_keywords": [
+      "京东团购",
+      "到店餐饮",
+      "火锅团购",
+      "自助餐",
+      "烤肉"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "jd_local_tuangou"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "t3-ride",
+    "title": "T3出行打车百元券包",
+    "match_keywords": [
+      "T3出行",
+      "上海打车",
+      "广州打车",
+      "深圳打车",
+      "网约车",
+      "打车",
+      "出租车",
+      "通勤打车"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "t3_taxi"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tongcheng-taxi-hitch",
+    "title": "同程打车与顺风车立减券",
+    "match_keywords": [
+      "同程打车",
+      "顺风车",
+      "跨城打车",
+      "接送机打车",
+      "网约车优惠"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "tongcheng_taxi"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "fliggy-car-rental",
+    "title": "飞猪国内租车自驾优惠",
+    "match_keywords": [
+      "国内租车",
+      "飞猪租车",
+      "自驾租车",
+      "神州租车",
+      "一嗨租车",
+      "机场租车"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "fliggy_domestic_car"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "fliggy-luxury-hotel",
+    "title": "飞猪高星酒店特惠券",
+    "match_keywords": [
+      "高星酒店",
+      "五星酒店",
+      "万豪",
+      "希尔顿",
+      "洲际",
+      "凯悦",
+      "度假酒店"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "fliggy_star_hotel"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-shanghai-hotel",
+    "title": "携程上海酒店特惠比价",
+    "match_keywords": [
+      "上海酒店",
+      "上海住宿",
+      "上海迪士尼酒店",
+      "外滩酒店",
+      "虹桥酒店",
+      "浦东酒店",
+      "乐游上海"
+    ],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-guangzhou-hotel",
+    "title": "携程广州酒店特惠比价",
+    "match_keywords": [
+      "广州酒店",
+      "广州住宿",
+      "广交会酒店",
+      "珠江新城酒店",
+      "长隆酒店",
+      "广东文旅"
+    ],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-car-rental",
+    "title": "携程租车自驾比价",
+    "match_keywords": [
+      "携程租车",
+      "自驾游",
+      "三亚租车",
+      "云南租车",
+      "新疆租车",
+      "落地自驾"
+    ],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "fliggy-vacation-deals",
+    "title": "飞猪自由行度假套餐",
+    "match_keywords": [
+      "自由行",
+      "酒景套餐",
+      "度假套餐",
+      "跟团游",
+      "周末游"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "fliggy_vacation"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "airhelp-flight-claim",
+    "title": "AirHelp 国际航班延误索赔",
+    "match_keywords": [
+      "航班延误",
+      "航班取消",
+      "拒载索赔",
+      "欧盟航班",
+      "国际航班理赔",
+      "延误险"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-macau-hotel",
+    "title": "携程澳门酒店特惠比价",
+    "match_keywords": [
+      "澳门酒店",
+      "澳门住宿",
+      "澳门威尼斯人",
+      "澳门金沙",
+      "澳门伦敦人",
+      "澳门巴黎人",
+      "新濠天地",
+      "永利皇宫",
+      "银河酒店"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-global-hotel",
+    "title": "携程海外国际酒店预订",
+    "match_keywords": [
+      "国际酒店",
+      "海外酒店",
+      "日本酒店",
+      "东京酒店",
+      "大阪酒店",
+      "首尔酒店",
+      "曼谷酒店",
+      "新加坡酒店"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-hk-airport-express",
+    "title": "Klook 香港机场快线与港铁交通票",
+    "match_keywords": [
+      "香港机场快线",
+      "机场快线",
+      "港铁",
+      "香港地铁",
+      "MTR",
+      "八达通",
+      "香港交通",
+      "青衣站",
+      "九龙站",
+      "香港站"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-hk-disneyland",
+    "title": "携程香港迪士尼与景区门票",
+    "match_keywords": [
+      "香港迪士尼",
+      "港迪",
+      "太平山顶缆车",
+      "昂坪360",
+      "香港摩天轮",
+      "维港游船",
+      "香港故宫"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-japan-jr-pass",
+    "title": "Klook 日本 JR Pass 铁路周游券",
+    "match_keywords": [
+      "JR Pass",
+      "日本铁路",
+      "新干线",
+      "西瓜卡",
+      "Suica",
+      "ICOCA",
+      "关西周游卡",
+      "日本交通"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "saily-global-esim",
+    "title": "Saily 港澳及全球出境 eSIM",
+    "match_keywords": [
+      "Saily",
+      "出境eSIM",
+      "海外流量",
+      "日本eSIM",
+      "韩国eSIM",
+      "泰国eSIM",
+      "欧洲eSIM",
+      "美国eSIM"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "economybookings-car",
+    "title": "EconomyBookings 全球租车比价",
+    "match_keywords": [
+      "台湾租车",
+      "海外自驾",
+      "国际租车",
+      "欧洲租车",
+      "美国租车",
+      "澳洲租车",
+      "Sixt",
+      "Alamo",
+      "Enterprise"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "kiwitaxi-airport-transfer",
+    "title": "Kiwitaxi 海外机场专车接送",
+    "match_keywords": [
+      "接送机",
+      "海外包车",
+      "机场接送",
+      "跨境专车",
+      "曼谷接机",
+      "东京接机",
+      "香港接机"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-forex-exchange",
+    "title": "携程外币兑换免预约取钞",
+    "match_keywords": [
+      "外币兑换",
+      "换港币",
+      "换日元",
+      "换泰铢",
+      "换汇",
+      "现钞预约",
+      "机场取钞"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "jd-miaosha",
+    "title": "京东秒杀特价好物会场",
+    "match_keywords": [
+      "京东秒杀",
+      "限时秒杀",
+      "日用囤货",
+      "粮油纸品",
+      "小家电"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "jd_miaosha_channel"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "meituan-pharmacy",
+    "title": "美团买药急送立减券",
+    "match_keywords": [
+      "买药",
+      "药店",
+      "美团买药",
+      "家庭常备药",
+      "护理",
+      "健康"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "meituan_pharmacy_coupon"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "watsons-shangou",
+    "title": "屈臣氏美团闪购专场券",
+    "match_keywords": [
+      "屈臣氏",
+      "个护",
+      "美妆",
+      "护肤",
+      "洗护",
+      "面膜",
+      "防晒"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "watsons_flash_coupon"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "meituan-leisure-beauty",
+    "title": "美团休闲玩乐丽人红包",
+    "match_keywords": [
+      "休闲娱乐",
+      "按摩足疗",
+      "KTV",
+      "洗浴汗蒸",
+      "美发",
+      "美甲",
+      "丽人"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "meituan_leisure"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
   }
 ];

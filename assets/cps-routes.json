@@ -1,71 +1,71 @@
 {
   "routes": {
     "meituan-delivery": {
-      "url": "https://dpurl.cn/Wa15WK4z",
+      "url": "https://dpurl.cn/bD03aGQz",
       "expires": "2027-12-31"
     },
     "jd-delivery": {
-      "url": "https://u.jd.com/h6NzlOy",
+      "url": "https://u.jd.com/h6jba1P",
       "expires": "2027-12-31"
     },
     "eleme-delivery": {
-      "url": "https://u.ele.me/xXQDjxXE",
+      "url": "https://u.ele.me/RMq6rgtG",
       "expires": "2030-12-10"
     },
     "didi-ride": {
-      "url": "https://kurl04.cn/thSSDv",
+      "url": "https://kurl05.cn/thdpDX",
       "expires": "2027-12-31"
     },
     "huaxiaozhu-ride": {
-      "url": "https://kurl04.cn/thSSLC",
+      "url": "https://kurl04.cn/thdphb",
       "expires": "2027-12-31"
     },
     "didi-designated-driver": {
-      "url": "https://kurl05.cn/thSScs",
+      "url": "https://kurl05.cn/thdpL5",
       "expires": "2027-12-31"
     },
     "fliggy-hotel": {
-      "url": "https://a.feizhu.com/3jvNAk",
+      "url": "https://a.feizhu.com/1e6hIF",
       "expires": "2027-12-31"
     },
     "meituan-hotel": {
-      "url": "https://kurl05.cn/thSScd",
+      "url": "https://kurl04.cn/thdp9p",
       "expires": "2027-12-31"
     },
     "tongcheng-hotel": {
-      "url": "https://kurl05.cn/thSSLE",
+      "url": "https://kurl05.cn/thdpDy",
       "expires": "2027-12-31"
     },
     "meituan-flight": {
-      "url": "https://dpurl.cn/3XPTEndz",
+      "url": "https://dpurl.cn/qqENNdVz",
       "expires": "2027-12-31"
     },
     "didi-flight": {
-      "url": "https://kurl04.cn/thSScN",
+      "url": "https://kurl05.cn/thdpTa",
       "expires": "2027-12-31"
     },
     "didi-station-bus": {
-      "url": "https://kurl04.cn/thSSL1",
+      "url": "https://kurl05.cn/thdpko",
       "expires": "2027-12-31"
     },
     "tongcheng-outbound-hotel": {
-      "url": "https://kurl05.cn/thSSc8",
+      "url": "https://kurl04.cn/thdpLk",
       "expires": "2027-12-31"
     },
     "fliggy-visa": {
-      "url": "https://a.feizhu.com/1v5g9o",
+      "url": "https://a.feizhu.com/35ouHb",
       "expires": "2027-12-31"
     },
     "parcel-shipping": {
-      "url": "https://kurl04.cn/thSSL0",
+      "url": "https://kurl05.cn/thdpX9",
       "expires": "2027-12-31"
     },
     "movie-tickets": {
-      "url": "https://kurl04.cn/thSSLB",
+      "url": "https://kurl04.cn/thdpnh",
       "expires": "2027-12-31"
     },
     "member-cards": {
-      "url": "https://kurl04.cn/thSScm",
+      "url": "https://kurl05.cn/thdpTp",
       "expires": "2027-12-31"
     },
     "ctrip-hk-hotel": {
@@ -85,23 +85,23 @@
       "expires": null
     },
     "meituan-tuangou": {
-      "url": "https://dpurl.cn/4eDhTsuz",
+      "url": "https://dpurl.cn/wndX6e4z",
       "expires": "2027-12-31"
     },
     "meituan-shangou": {
-      "url": "https://dpurl.cn/oihbt42z",
+      "url": "https://dpurl.cn/684v6zMz",
       "expires": "2027-12-31"
     },
     "fliggy-scenic-tickets": {
-      "url": "https://a.feizhu.com/3Sg31h",
+      "url": "https://a.feizhu.com/2CJlAV",
       "expires": "2027-12-31"
     },
     "jd-mall-subsidy": {
-      "url": "https://u.jd.com/mGKFazo",
+      "url": "https://u.jd.com/hDjOBMY",
       "expires": "2027-12-31"
     },
     "pdd-coupon-center": {
-      "url": "https://p.pinduoduo.com/2KYkDekX?sc=EFAC",
+      "url": "https://p.pinduoduo.com/s6EkDUZi?sc=EFAC",
       "expires": "2027-12-31"
     },
     "klook-outbound-deals": {
@@ -119,6 +119,110 @@
     "qeeq-global-car": {
       "url": "https://qeeq.tpk.mx/UjmSxALR",
       "expires": null
+    },
+    "taobao-shangou": {
+      "url": "https://kurl05.cn/thdpge",
+      "expires": "2027-12-31"
+    },
+    "meituan-drinks-cafe": {
+      "url": "https://dpurl.cn/fVV6Ihhz",
+      "expires": "2027-12-31"
+    },
+    "jd-drinks-cafe": {
+      "url": "https://u.jd.com/hgjn8Q1",
+      "expires": "2027-12-31"
+    },
+    "jd-tuangou": {
+      "url": "https://u.jd.com/hgjnPtt",
+      "expires": "2027-12-31"
+    },
+    "t3-ride": {
+      "url": "https://1.yoourl.net/RaYwO0",
+      "expires": "2027-12-31"
+    },
+    "tongcheng-taxi-hitch": {
+      "url": "https://s.ly.com/49r4c27vg",
+      "expires": "2027-12-31"
+    },
+    "fliggy-car-rental": {
+      "url": "https://a.feizhu.com/370yk7",
+      "expires": "2027-12-31"
+    },
+    "fliggy-luxury-hotel": {
+      "url": "https://a.feizhu.com/1z7xYN",
+      "expires": "2027-12-31"
+    },
+    "ctrip-shanghai-hotel": {
+      "url": "https://t.ctrip.cn/kG4ROLT",
+      "expires": null
+    },
+    "ctrip-guangzhou-hotel": {
+      "url": "https://t.ctrip.cn/7zfRovf",
+      "expires": null
+    },
+    "ctrip-car-rental": {
+      "url": "https://t.ctrip.cn/iJngWgl",
+      "expires": null
+    },
+    "fliggy-vacation-deals": {
+      "url": "https://a.feizhu.com/4MaI4t",
+      "expires": "2027-12-31"
+    },
+    "airhelp-flight-claim": {
+      "url": "https://airhelp.tpk.mx/mw4UWeAw",
+      "expires": null
+    },
+    "ctrip-macau-hotel": {
+      "url": "https://t.ctrip.cn/ap29UIq",
+      "expires": null
+    },
+    "ctrip-global-hotel": {
+      "url": "https://t.ctrip.cn/8S8ue0z",
+      "expires": null
+    },
+    "klook-hk-airport-express": {
+      "url": "https://klook.tpk.mx/jpnnlKUk",
+      "expires": null
+    },
+    "ctrip-hk-disneyland": {
+      "url": "https://t.ctrip.cn/wbE0khq",
+      "expires": null
+    },
+    "klook-japan-jr-pass": {
+      "url": "https://klook.tpk.mx/weB7uXaE",
+      "expires": null
+    },
+    "saily-global-esim": {
+      "url": "https://saily.tpk.mx/wCWm77Yn",
+      "expires": null
+    },
+    "economybookings-car": {
+      "url": "https://economybookings.tpk.mx/ZVZZX6Md",
+      "expires": null
+    },
+    "kiwitaxi-airport-transfer": {
+      "url": "https://kiwitaxi.tpk.mx/bGtHaMud",
+      "expires": null
+    },
+    "ctrip-forex-exchange": {
+      "url": "https://t.ctrip.cn/zfB5dqK",
+      "expires": null
+    },
+    "jd-miaosha": {
+      "url": "https://u.jd.com/haj0uqr",
+      "expires": "2027-12-31"
+    },
+    "meituan-pharmacy": {
+      "url": "https://dpurl.cn/9l824eaz",
+      "expires": "2027-12-31"
+    },
+    "watsons-shangou": {
+      "url": "https://dpurl.cn/a14gKzvz",
+      "expires": "2027-12-31"
+    },
+    "meituan-leisure-beauty": {
+      "url": "https://dpurl.cn/HCJOgz7z",
+      "expires": "2027-12-31"
     }
   }
 }

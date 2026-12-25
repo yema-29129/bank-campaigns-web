@@ -2,11 +2,13 @@
 from html import escape
 import re
 
+from coupon_catalog import CENTER, REL, TICKET_SVG
 from seo_geo import SITE, topic_link
 
 GUIDES = {
     "boc-chill-card": {
         "lang": "zh-HK",
+        "group": "card",
         "title": "中銀 Chill Card 10%回贈攻略：上限、門檻與海外網購5%",
         "summary": "2026年12月中銀 Chill Card（BOC Chill World / Platinum Mastercard）回贈詳解：指定商戶 10% 與海外/網購 5% 回贈、每月 HK$1,500 實體門檻、HK$150 額外回贈上限及迎新核對。",
         "as_of": "2026-12-15",
@@ -28,9 +30,11 @@ GUIDES = {
                     ("中銀香港回贈條款", "https://www.bochk.com/dam/boccreditcard/chillcard/chill_tnc_TC.pdf")),
         "parent": "hk-credit-card-rewards",
         "match": r"Chill Card",
+        "coupons": ("ctrip-hk-hotel", "klook-hk-airport-express", "klook-outbound-deals", "airalo-hong-kong-esim"),
     },
     "aeon-card": {
         "lang": "zh-HK",
+        "group": "card",
         "title": "AEON 信用卡積分換領、查詢及回贈攻略（2026）",
         "summary": "2026香港 AEON 信用卡積分換領教學：AEON HK App 查積分到期日、10萬積分換 HK$400「積分錢」簽賬回贈、WAKUWAKU 6% 網購、紫賞生活額外積分上限與每月 2/20 號感謝日 95 折。",
         "as_of": "2026-12-15",
@@ -53,9 +57,11 @@ GUIDES = {
                     ("AEON 紫賞生活條款", "https://www.aeon.com.hk/tc/privilege/promotion_purplepremium.html")),
         "parent": "hk-credit-card-rewards",
         "match": r"AEON",
+        "coupons": ("ctrip-hk-hotel", "klook-japan-jr-pass", "klook-outbound-deals", "airalo-global-esim"),
     },
     "citic-motion": {
         "lang": "zh-HK",
+        "group": "card",
         "title": "信銀國際 Motion 信用卡 6%回贈：食肆網購門檻與$200上限",
         "summary": "2026年12月信銀國際 Motion 信用卡（inMotion / 中信 Motion）攻略：每月合資格簽賬滿 HK$3,800 享食肆及網購 6% 現金回贈、額外回贈 HK$200 上限與排除項。",
         "as_of": "2026-12-15",
@@ -76,8 +82,10 @@ GUIDES = {
         "sources": (("信銀國際 Motion 官方權益", "https://www.cncbinternational.com/personal/promotions/motion_credit_card/tc/index.html"),),
         "parent": "hk-credit-card-rewards",
         "match": r"Motion",
+        "coupons": ("ctrip-hk-hotel", "ctrip-hk-disneyland", "klook-outbound-deals", "kkday-outbound-tours"),
     },
     "sg-banks": {
+        "group": "card",
         "title": "新加坡银行优惠与工行新加坡分行",
         "summary": "查新加坡发卡银行的本地活动与出境消费优惠，核对发卡地、结算币种、客户资格及境外交易费。",
         "as_of": "2026-12-01",
@@ -97,8 +105,10 @@ GUIDES = {
         "sources": (("中国工商银行新加坡分行", "https://singapore.icbc.com.cn/"),),
         "parent": "travel-card-offers",
         "match": r"新加坡|Singapore|SGD",
+        "coupons": ("ctrip-global-hotel", "tongcheng-outbound-hotel", "klook-outbound-deals", "airalo-global-esim"),
     },
     "utility-bills": {
+        "group": "payment",
         "title": "生活缴费与电费立减：微信/云闪付/网上国网",
         "summary": "2026年12月最新水电燃气生活缴费立减汇总：涵盖微信支付生活缴费红包、云闪付各省（含吉林不限卡）缴费满减、建行生活缴费券及网上国网电费立减入口。",
         "as_of": "2026-12-15",
@@ -120,8 +130,10 @@ GUIDES = {
         "sources": (("国家电网官网", "https://www.sgcc.com.cn/"),),
         "parent": "wechat-pay",
         "match": r"缴费|网上国网|电费|水费|燃气",
+        "coupons": ("member-cards", "jd-mall-subsidy", "pdd-coupon-center", "meituan-shangou"),
     },
     "alipay-rules": {
+        "group": "payment",
         "title": "网商银行福利金怎么领取？支付宝百次立减规则与限次",
         "summary": "一步查清网商银行福利金领取入口、领取条件与1万福利金抵1元抵现规则，以及2026支付宝百次立减怎么开通、活动次数获取和每日限用1-2次细则。",
         "as_of": "2026-12-15",
@@ -144,39 +156,271 @@ GUIDES = {
                     ("网商银行福利金规则", "https://render.mybank.cn/p/yuyan/180020590000000069/index.html")),
         "parent": "alipay",
         "match": r"网商银行|百次立减",
+        "coupons": ("taobao-shangou", "eleme-delivery", "fliggy-hotel", "didi-ride"),
+    },
+    "shanghai-metro": {
+        "group": "platform",
+        "seo_title": "2026上海地铁调价省钱攻略：计次票与银行乘车立减",
+        "title": "2026上海地铁调价省钱攻略：30天计次票、满90打9折与银行卡乘车立减",
+        "summary": "针对2026年12月1日起实施的上海地铁新票价方案（3元起乘缩至0-4公里），详解35/45/60/90次计次票回本测算、自然月满90元打9折及云闪付、浦发、工行、兴业乘车码立减叠加方案。",
+        "as_of": "2026-12-25",
+        "rows": (
+            ("2026-12-01 调价核心", "起乘价维持 3 元不变，起乘里程由 0—6 公里调整为 0—4 公里，常规线网最高 15 元封顶（不含磁浮、金山铁路、市域机场线）。"),
+            ("30天计次票四档价格", "35次 190元（均价 5.43元）、45次 210元（均价 4.67元）、60次 270元（均价 4.50元）、90次 390元（均价 4.33元），激活起30日有效。"),
+            ("月累计满额9折门槛", "同一支付渠道（同一实体交通卡或同一App乘车码）自然月累计满 90 元后，当月超出部分享 9 折优惠。"),
+            ("公交换乘与银行立减", "上海公交与地铁 120 分钟内换乘立减 1 元；另可叠加下方云闪付地铁优惠卡、浦发交通卡充值立减及各行乘车码优惠。"),
+        ),
+        "sections": (
+            ("调价后选「30天计次票」还是「月满90打9折 + 银行乘车券」？", "按每月22个工作日往返44次测算：若单程原价为 3—4 元，直接走同一乘车码凑满90元享9折并叠加银行1分钱/立减2元乘车券更省；若单程原价在 5 元及以上（中长途跨区通勤），购买 45次210元（单次折合4.67元）或 60次270元（单次4.50元）计次票封顶优势明显。"),
+            ("怎样把银行乘车码优惠与上海换乘优惠吃到极致？", "注意自然月满90元打9折要求固定同一支付入口（如固定用随申行/大都会绑定的云闪付或支付宝，不要今天刷微信明天刷交通卡分散累计额）。若持有浦发借记卡交通卡充值满30减8.8元，可先充值进手机NFC上海交通卡，既拿银行充值立减，又能同时累计月满90元9折与公交换乘减1元。"),
+            ("地铁末班车后或短途多人同行的替代比价", "3—4公里以内若 2—3 人同行，调价后单人地铁3元×3人=9元，有时与领取网约车立减券后的短途起步价相当，雨天或夜间可先领下方出行券包对比一口价。"),
+        ),
+        "faq": (
+            ("2026年上海地铁调价后3元能坐几公里？什么时候开始执行？", "自 2026 年 12 月 1 日起，上海地铁常规线路起乘价仍为 3 元，但 3 元起乘里程由原来的 0—6 公里调整为 0—4 公里，4 公里以上按递远递减原则分段计价，常规线网封顶 15 元。"),
+            ("上海地铁 30 天计次票在哪里买？没坐完能退吗？", "可通过 Metro大都会 App 或随申行平台购买35次/45次/60次/90次计次票；购买后须在规定期限内激活，激活后30个自然日内有效，启用后按官方退票规则核算，建议长途固定通勤族按当月实际出勤天数选购。"),
+            ("微信、支付宝和云闪付混着刷上海地铁，能凑满 90 元打 9 折吗？", "不能跨渠道合并累计。月度满 90 元享 9 折按单一支付账户/卡号独立统计，建议月初选定优惠力度最大的一个银行乘车码或手机 NFC 交通卡固定刷满整月。"),
+        ),
+        "sources": (("上海地铁官方票价与服务指南", "https://www.shmetro.com/"),
+                    ("上海市交通委员会公开政策", "https://jtw.sh.gov.cn/")),
+        "parent": "travel-fuel",
+        "match": r"上海.*(?:地铁|交通|乘车|公交|申通|随申)|(?:浦发|上海银行).*(?:交通|乘车|地铁)|41城地铁|指定城市.*上海",
+        "coupons": ("didi-station-bus", "didi-ride", "t3-ride", "huaxiaozhu-ride", "ctrip-shanghai-hotel"),
+    },
+    "shanghai-taxi": {
+        "group": "platform",
+        "seo_title": "2026上海打车优惠汇总：网约车新规领券与银行立减",
+        "title": "2026上海打车优惠汇总：出租汽车新规后滴滴/T3/花小猪领券比价与银行支付立减",
+        "summary": "2026年12月20日《上海市出租汽车条例》巡网一体化新规落地后特惠车减少，整理上海合规网约车（滴滴、T3出行、花小猪、同程打车）每日券包与微信支付宝银行卡收银台二次立减方案。",
+        "as_of": "2026-12-25",
+        "rows": (
+            ("新规背景（2026-12-20）", "《上海市出租汽车条例》正式施行巡网一体化监管、清退无证运力，低价无证特惠车显著减少，高峰期合规快车与出租车需求上升。"),
+            ("第一步：多平台先领券", "出发前同时领齐滴滴打车红包、T3出行百元礼包、花小猪券包与同程聚合打车券，对比同一路线券后一口价与预计接驾时长。"),
+            ("第二步：收银台叠银行卡", "关闭打车App免密极速扣款，行程结束后手动选择微信支付、支付宝或云闪付，切换有立减金或随机立减的上海本地及全国银行卡付款。"),
+            ("虹桥/浦东机场接驳贴士", "往返虹桥枢纽、浦东机场等中长途路线（车费通常 80—200 元），优先核对大额阶梯打车券及信用卡满100立减或接送机权益。"),
+        ),
+        "sections": (
+            ("上海网约车新规实施后，为什么不能只看单一打车App？", "2026年12月20日新规严查人车双证合规后，单一平台在早晚高峰或商圈雨天容易出现特惠车型排队久、动态溢价波动的情况。实测最省钱且叫车最快的方法是：提前把滴滴、T3出行、花小猪和同程聚合打车的日常券包领进账号，叫车时对比「券后一口价」与「周边空闲合规车接驾分钟数」。"),
+            ("打车平台优惠券怎样和银行微信立减金双重叠加？", "打车券属于平台订单内直减，银行微信立减金或支付宝银行卡满减属于支付收银台抵扣，两者互不冲突。操作关键是先在打车App内把「微信/支付宝免密自动扣款」改为手动确认支付：假设车费32元、用掉7元打车券后应付25元，跳转微信收银台时选满20减5元的银行立减金，最终实付仅20元。"),
+            ("酒后代驾与跨区车站巴士的低成本替代", "夜间聚餐返程可单独领取滴滴代驾立减券；若是虹桥火车站、上海南站或迪士尼等热门节点，也可对比滴滴站点巴士与地铁换乘方案。"),
+        ),
+        "faq": (
+            ("2026年12月上海网约车新规后打车变贵了怎么省钱？", "新规清退不合规低价车辆后，裸叫快车成本有所上升。建议固定先领滴滴、T3出行、花小猪等多平台日领打车券，再叠加银行微信立减金或信用卡出行返现，综合可省 15%—35%。"),
+            ("打车开启了微信免密支付，还能自动用掉银行立减金吗？", "若默认扣款卡恰好符合立减金门槛会自动抵扣，但很多时候默认零钱或非活动卡会导致漏享优惠。建议关闭打车免密支付，下车后在收银台手动确认看到「立减 X 元」后再付款。"),
+            ("上海浦东机场、虹桥机场打车用哪张券划算？", "超过 30 公里的机场长途订单建议优先使用按比例打折（如 8 折/85 折最高减 20—30 元）的平台券，并检查手头白金信用卡是否带有免费或低价境内机场接送机权益。"),
+        ),
+        "sources": (("上海市人民政府《上海市出租汽车条例》解读", "https://www.shanghai.gov.cn/"),
+                    ("上海市交通委员会出行服务", "https://jtw.sh.gov.cn/")),
+        "parent": "travel-fuel",
+        "match": r"上海.*(?:打车|出行|滴滴|高德|交通|消费券)|(?:打车|滴滴|网约车|出行).*(?:立减|红包|满减)",
+        "coupons": ("didi-ride", "t3-ride", "huaxiaozhu-ride", "tongcheng-taxi-hitch", "didi-designated-driver", "didi-station-bus"),
+    },
+    "guangzhou-metro": {
+        "group": "platform",
+        "seo_title": "2026广州地铁乘车优惠：羊城通阶梯折扣与银行立减",
+        "title": "2026广州地铁与羊城通乘车优惠攻略：满80打8折/满200打5折、万事达拍卡与乘车码立减",
+        "summary": "汇总2026广州地铁与广佛线最新省钱攻略：详解自然月满80元享8折、满200元享5折满额累进规则，以及万事达拍卡满2减1、广州公交30元月票与工行兴业乘车码1分钱叠加技巧。",
+        "as_of": "2026-12-25",
+        "rows": (
+            ("官方满额累进规则", "同一羊城通或同一广州公共交通乘车码自然月累计支出：0—80元原价；80—200元部分享 8 折；超出 200 元部分享 5 折（广佛地铁互通累计）。"),
+            ("拍卡与银行乘车码", "万事达卡广州地铁直接拍卡过闸享满2减1元；工行借记卡、兴业银联卡等乘车码享低至1分钱或最高减2元优惠。"),
+            ("常规公交月票补充", "高频搭乘广州市内指定常规公交线路的通勤族，可核对广州公交集团 30 元月票不限次活动。"),
+            ("核心避坑提醒", "羊城通实体卡/NFC、微信乘车码、支付宝乘车码之间的月度累计额相互独立，不可跨平台混算。"),
+        ),
+        "sections": (
+            ("月度车费多少元时选「满额累进」，多少元时选「银行乘车码立减」？", "广州地铁按自然月重置累计额：若您每月搭地铁总车费在 80 元以内（偶发进城或短途通勤），根本触发不了官方 8 折门槛，此时直接刷工行、兴业、万事达拍卡等单笔减 1—2 元的银行活动最划算；若您每天跨区往返（如番禺/增城/佛山往返珠江新城，月车费 180—300 元），应在月初第1天起锁定同一个广州公共交通乘车码或手机NFC羊城通，快速冲过80元与200元门槛拿 8 折及 5 折。"),
+            ("广佛同城搭乘佛山地铁能一起凑广州的满 80 打 8 折吗？", "可以。使用羊城通、广佛通或广州公共交通乘车码搭乘广州地铁全线网、广州常规公交水上巴士及已开通的佛山地铁线路，支出金额合并计入同一个自然月满额累进池。"),
+            ("广州南站、白云机场夜间抵穗的打车与住宿衔接", "高铁深夜抵达广州南站或白云机场若遇地铁停运，可先领下方滴滴、T3出行或同程打车立减券比价，外地来穗商旅可同步核对广东文旅消费券与广州酒店比价。"),
+        ),
+        "faq": (
+            ("广州地铁现在的优惠还是坐满 15 次打 6 折吗？", "不是，旧版“满15次6折”早已切换为现行按自然月支出金额阶梯打折的「满额累进」政策：月累计满80元至200元部分打8折，超出200元部分打5折，每月1日重新起算。"),
+            ("微信广州地铁乘车码和实体羊城通能享受一样的 8 折/5 折吗？", "享受同等的满额累进阶梯折扣，但两者的累计金额各自独立计算、不能合并。建议整月固定使用其中一种方式过闸。"),
+            ("外地游客来广州玩两三天怎么坐地铁最省？", "短期游客月累计达不到80元门槛，无需纠结累进折扣，直接优先使用万事达卡拍卡过闸立减，或在云闪付、支付宝、微信绑定有全国乘车立减活动的银行卡扫码过闸即可笔笔省钱。"),
+        ),
+        "sources": (("广州地铁官方票务与乘车指南", "https://www.gzmtr.com/"),
+                    ("岭南通·羊城通官方服务", "https://www.yctpay.com/")),
+        "parent": "travel-fuel",
+        "match": r"广州.*(?:地铁|公交|羊城通|乘车|拍卡|交通)|广东.*文旅|41城地铁|指定城市.*广州",
+        "coupons": ("didi-ride", "t3-ride", "tongcheng-taxi-hitch", "ctrip-guangzhou-hotel", "fliggy-hotel"),
+    },
+    "shenzhen-transit": {
+        "group": "platform",
+        "seo_title": "2026深圳地铁公交与口岸交通优惠：乘车码银行立减",
+        "title": "2026深圳地铁公交与深港跨境交通优惠：深圳通、1分购出行卡与口岸接驳攻略",
+        "summary": "整理2026深圳地铁与公交乘车优惠、支付宝深圳1分钱起购出行卡、工行与银联乘车码立减，以及罗湖/福田/莲塘/深圳湾口岸赴香港地铁和香港机场交通省钱方案。",
+        "as_of": "2026-12-25",
+        "rows": (
+            ("深圳通基础刷卡折扣", "深圳通实体卡及手机 NFC 深圳通搭深圳地铁享 95 折，公交分段阶梯折扣，且公交换乘地铁在规定时间内享 0.4 元换乘优惠。"),
+            ("乘车码与出行卡立减", "支付宝深圳出行卡常设 1 分钱起特惠购券包；工行借记卡、民生信用卡及云闪付乘车码可叠加单笔 1 折或立减 1—2 元。"),
+            ("口岸接驳与机场专线", "深圳不定期推出莲塘口岸周末免费接驳巴士、凭登机牌 0 元乘机场快线等官方惠民交通活动（见下方有效活动列表）。"),
+            ("深港过关无缝换乘", "过罗湖或落马洲（福田口岸）进入港铁东铁线后，切换云闪付港铁乘车码、支付宝易乘码或八达通继续享香港段优惠。"),
+        ),
+        "sections": (
+            ("深圳日常通勤：刷手机 NFC 深圳通还是刷支付宝/云闪付乘车码？", "普通二维码乘车码默认按原价计费（不享实体深圳通的 95 折），因此只有当您领取了支付宝深圳出行卡立减券、或绑定了银行乘车码满减（单笔减 1—2 元，折扣率相当于 5—7 折）时，刷乘车码才比刷深圳通 95 折更划算；若当月银行乘车名额已用完，切回手机 NFC 深圳通拿稳 95 折与换乘减免。"),
+            ("从深圳去香港市区或香港国际机场怎么走最省钱？", "去香港市区可在罗湖、福田口岸过关直接走港铁紫色闸机刷银联/云闪付或八达通；若是赶香港国际机场国际航班，经深圳湾/福田坐跨境直通巴士，或从九龙站/青衣站换乘香港机场快线（提前在线购买机场快线电子票比现场刷原价省约 20%—30%）比全程打的士节省数百港币。"),
+        ),
+        "faq": (
+            ("深圳地铁用微信或支付宝乘车码有 95 折吗？", "标准微信/支付宝深圳地铁乘车码按票面原价扣款，不自带深圳通卡的 95 折；但叠加支付宝深圳特惠出行卡或银行信用卡/借记卡乘车立减券后，单次实付往往比 95 折更低。"),
+            ("深圳通全国交通一卡通（带交通联合标志）能直接去香港刷港铁吗？", "带有「交通联合」标志的全国一卡通可在香港支持交通联合的指定巴士或路线按人民币汇率扣费，但港铁重铁全线目前更推荐使用八达通（含手机八达通）或走紫色闸机刷云闪付/支付宝/微信乘车码以享受银联及跨境立减。"),
+            ("深圳北站、宝安机场打车有哪些叠加优惠？", "建议提前领取下方滴滴打车、T3出行及花小猪出行券包对比一口价，并用绑定了微信立减金的深圳本地热门银行卡（如招行、平安、建行、工行）完成支付。"),
+        ),
+        "sources": (("深圳地铁集团官方服务", "https://www.szmc.net/"),
+                    ("深圳市深圳通有限公司官网", "https://www.shenzhentong.com/")),
+        "parent": "travel-fuel",
+        "match": r"深圳.*(?:地铁|公交|出行|口岸|机场|巴士|乘车)|41城地铁",
+        "coupons": ("didi-ride", "t3-ride", "huaxiaozhu-ride", "klook-hk-airport-express", "ctrip-hk-hotel"),
+    },
+    "beijing-transit": {
+        "group": "platform",
+        "seo_title": "2026北京地铁公交优惠：亿通行阶梯折扣与一卡通立减",
+        "title": "2026北京地铁与公交乘车优惠汇总：月满100打8折/满150打5折与银行一卡通立减",
+        "summary": "详解2026北京地铁自然月累计阶梯折扣（满100元8折、满150元5折）计算方法，汇总农行北京一卡通1分购6元券、邮储北京出行抽奖、工行与民生乘车码立减活动。",
+        "as_of": "2026-12-25",
+        "rows": (
+            ("北京地铁月累计折扣", "同一市政交通一卡通或同一亿通行/北京一卡通乘车码账户，每自然月支出满 100 元后享 8 折，满 150 元后享 5 折，满 400 元后恢复原价。"),
+            ("北京常规公交折扣", "使用市政交通一卡通（含手机 NFC 一卡通）刷卡乘坐北京市内常规公交享普通卡 5 折（学生卡 2.5 折）。"),
+            ("银行专项立减叠加", "农行借记卡一卡通 1 分购 6 元券、邮储北京借记卡出行抽奖、工行借记卡 41 城地铁 1 折最高减 2 元、民生 24 城支付宝地铁 5 折。"),
+            ("账户锁定原则", "北京地铁累计阶梯优惠绑定单一通行凭证，混用多个小程序或银行直刷拍卡会分散月度累计金额。"),
+        ),
+        "sections": (
+            ("北京长距离通勤族怎样算清「满150打5折」与银行充值券？", "北京轨道交通单程普遍在 4—7 元，每天往返 22 个工作日很容易突破 150 元进入 5 折区间。最划算的组合是：使用手机 NFC「北京互通卡（市政交通一卡通）」，通过北京一卡通 App 参加农行、工行、建行或云闪付的「一卡通充值立减」活动把钱充进卡里——这样充值时先白拿一次银行满减，进站刷卡时照样 100% 计入月满 100 元 8 折、满 150 元 5 折的官方累计池，还能顺带享受北京公交 5 折！"),
+            ("偶尔坐北京地铁或来京出差旅游怎么刷最省？", "当月在京坐地铁不足 100 元的旅客无需攒阶梯额度，直接打开云闪付、支付宝或亿通行绑定工行、民生、邮储等有单笔立减活动的银行卡扫码过闸，第一程就能直接减 1—2 元。"),
+        ),
+        "faq": (
+            ("北京地铁满 100 打 8 折、满 150 打 5 折包含首都机场线和大兴机场线吗？", "常规城市轨道交通线路计入月度累计优惠，首都机场线、大兴机场线等单独计价机场专线不计入常规轨道交通月度累计折扣范围，乘车前请以站内票价公示为准。"),
+            ("给手机 NFC 北京一卡通充值用了银行满减券，会影响地铁累计打折吗？", "完全不影响。银行立减发生在卡余额充值环节，闸机扣费仍按票面标准扣减卡内余额并正常累积 100 元/150 元阶梯门槛，属于长途通勤族最稳的“双吃”方案。"),
+            ("北京南站、北京西站、朝阳站高峰期打车怎么省钱？", "三大火车站夜间或雨雪天排队较长时，可提前领取下方滴滴打车、T3出行、花小猪及站点巴士优惠券，多平台同时比价并叠加微信银行立减金。"),
+        ),
+        "sources": (("北京市地铁运营有限公司官网", "https://www.bjsubway.com/"),
+                    ("北京市政交通一卡通官网", "https://www.bmac.com.cn/")),
+        "parent": "travel-fuel",
+        "match": r"北京.*(?:地铁|一卡通|出行|公交|交通|乘车)|41城地铁|24城支付宝地铁",
+        "coupons": ("didi-ride", "t3-ride", "huaxiaozhu-ride", "didi-station-bus", "ctrip-train"),
+    },
+    "hk-mtr": {
+        "group": "card",
+        "seo_title": "2026香港地铁MTR优惠：八达通云闪付5折与机场快线",
+        "title": "2026香港地铁（港铁MTR）乘车优惠攻略：八达通充值立减、云闪付5折与机场快线省钱指南",
+        "summary": "全面整理2026内地赴港及本地搭乘香港地铁（港铁MTR）省钱方案：对比紫色闸机（云闪付乘车码周末5折、支付宝易乘码、微信搭车码同行码）、八达通银联充值减25港币及香港机场快线特惠票。",
+        "as_of": "2026-12-25",
+        "rows": (
+            ("紫色智慧闸机扫码", "港铁重铁全线支持云闪付乘车码、银联手机Pay拍卡、内地支付宝乘车码/AlipayHK易乘码及微信搭车码（认准紫色闸机，按实时汇率自动扣款）。"),
+            ("银联与银行交通立减", "银联手机Pay或云闪付乘车码指定周末搭港铁满 HK$3 享最高 5 折（封顶减 HK$2）；银联卡充八达通满 HK$500 减 HK$25；广发等指定卡享香港交通立减。"),
+            ("香港机场快线优惠", "成人往返中环香港站/九龙站/青衣站提前在线买电子二维码车票比现场拍卡便宜约 20%—30%；2026-12-11 至 2027-02-14 期间 3—11 岁小童凭小童八达通免费搭机场快线。"),
+            ("转线与车厢等级必看", "尖沙咀站与尖东站出闸转线视作两段独立车程计费（使用八达通30分钟内转乘按规则合并，二维码扫码则分两次扣费）；东铁线头等车厢须入闸前在App选好或核准。"),
+        ),
+        "sections": (
+            ("去香港坐港铁：刷「支付宝/微信/云闪付紫色闸机」还是用「手机八达通」？", "1. 一日游或周末短途游客：直接走紫色闸机刷云闪付乘车码或银联 Apple Pay 拍卡最划算，不仅免去八达通押金和找零烦恼，碰上银联车船费 5 折活动每程直接省 HK$2，且微信/支付宝支持「同行码」（一部手机帮老人孩子轮流扫码过闸）。2. 多日深度游或频繁换乘巴士/小巴/天星小轮/叮叮车：开通 iPhone Apple Wallet 旅客八达通并叠加「银联充八达通满500减25港币」，既能拿充值 5% 立减，又能在尖沙咀/尖东转线、港铁特惠站拍卡减 HK$2 及巴士转乘时享受八达通独有的联乘折扣。"),
+            ("香港机场快线（Airport Express）与深圳口岸东铁线省钱秘诀", "香港机场快线现场刷原价往返香港站高达 HK$205，出发前在 Klook 等官方授权平台买电子二维码套票直接扫码入闸可立省数十港币，结账用境外返现信用卡还能再拿一笔回赠。若从罗湖或落马洲（福田口岸）搭东铁线南下，过境段车费较高（约 HK$40—55），建议优先查看微信「香港GO搭港铁」小程序领券或刷有境外笔笔返现的信用卡。"),
+        ),
+        "faq": (
+            ("内地支付宝和微信可以直接刷香港地铁吗？需要换港币吗？", "可以直接刷，不需要提前换港币。在内地版支付宝或微信搜索「香港乘车码/搭车码」开通后，对准港铁站内的紫色闸机扫码即可过闸，车费按优惠汇率自动折算人民币扣款，还可叠加银行跨境支付满减。"),
+            ("为什么在尖沙咀站换乘屯马线（尖东站）用乘车码被扣了两次钱？", "尖沙咀站与尖东站之间需先出闸再入闸：使用八达通在 30 分钟内完成转线会按一程连续车费合并计算，而使用微信、支付宝、云闪付二维码或信用卡直接拍卡会被系统视作两段独立车程分别计费。需在此站转线时建议优先刷八达通或改在美孚、南昌、红磡等站站内换乘。"),
+            ("香港机场快线二维码票怎么用？需要去柜台换实体票吗？", "不需要换实体票。在线购买 Klook 香港机场快线电子凭证后，打开手机上的乘车二维码，直接对准机场快线香港站、九龙站或青衣站的闸机扫描器即可出闸/入闸（机场站本身无闸机，在市区站扫码一次即完成核销）。"),
+        ),
+        "sources": (("港铁 MTR 官方车票及车费优惠", "https://www.mtr.com.hk/ch/customer/tickets/index.html"),
+                    ("八达通旅客及Apple Pay服务", "https://www.octopus.com.hk/tc/consumer/tourist/index.html")),
+        "parent": "overseas-deals",
+        "match": r"香港.*(?:交通|八达通|港铁|地铁|乘车|巴士|机场)|八达通|粤惠全球",
+        "coupons": ("klook-hk-airport-express", "klook-outbound-deals", "airalo-hong-kong-esim", "ctrip-hk-hotel", "ctrip-hk-disneyland"),
+    },
+    "hk-hotels": {
+        "group": "card",
+        "seo_title": "2026香港澳门酒店预订优惠：比价领券与信用卡回赠",
+        "title": "2026香港与澳门酒店预订优惠攻略：平台含税比价、银联万豪满减与港卡回赠叠加",
+        "summary": "2026赴香港、澳门住酒店省钱全攻略：系统对比携程港澳酒店、同程国际酒店满减券与前台刷卡活动（银联港澳万豪满1500减100、澳门金沙威尼斯人支付宝立减680元、中行机酒返6%），附押金预授权与DCC避坑指南。",
+        "as_of": "2026-12-25",
+        "rows": (
+            ("香港自住热门区域", "看维港夜景与购物选尖沙咀/铜锣湾；高性价比且港铁直达选旺角/油麻地/佐敦或港岛上环/湾仔；亲子去迪士尼可住东涌或园区酒店。"),
+            ("澳门自住热门区域", "一站式度假看秀购物选路氹金光大道（威尼斯人、伦敦人、巴黎人、银河、永利皇宫）；吃地道美食逛大三巴选澳门半岛（新马路/皇朝区）。"),
+            ("线上预付 vs 到店现付", "线上人民币预付可叠携程港澳比价、同程国际酒店满300减30至满3000减300及港卡网购4%—6%回赠；到店前台刷卡可吃银联万豪满1500减100及银行境外线下高额返现。"),
+            ("税费与押金避坑", "自 2025 年起香港恢复征收 3% 酒店房租税（比价时务必看「含税费总价」）；港澳酒店前台办理入住通常刷信用卡预授权 HK$500—2,000/晚作押金，退房后 2—4 周自动解冻。"),
+        ),
+        "sections": (
+            ("三步算出港澳酒店最低到手价（不花冤枉钱）", "第一步：用同一入住日期和取消条件（如均选「免费取消+无早」），同时打开携程香港/澳门酒店频道与同程国际酒店领券页对比「含税及服务费后的人民币总价」（香港酒店普遍另加 10% 服务费 + 3% 酒店房租税，澳门度假村另加 10% 服务费 + 5% 旅游税，只看裸房价极易被误导）。第二步：检查您手头的银行卡活动要求——若参加中行信用卡境外机酒超额返 6% 或 HSBC Red / 中银 Chill Card 线上签账回赠，直接在线上领满减券付款即可双吃；若参加「银联卡港澳万豪酒店线下刷卡满 1500 减 100」或「澳门金沙度假区支付宝线下消费满 3000 随机立减至高 680 元」，则必须选择「到店前台支付」或把房费留在酒店前台刷卡结算！"),
+            ("香港与澳门酒店入住押金（预授权）与 DCC 汇率陷阱防坑", "办理入住刷信用卡交押金或现场付房费时，POS 机屏幕若弹出「请选择结算币种：CNY（人民币）或 HKD/MOP（港币/澳门元）」，务必坚决选择当地币（HKD 或 MOP）！一旦误选 CNY 就会触发 DCC（动态货币转换），平白多付 3%—5% 的恶劣汇率加价，且还会导致很多银行的「境外外币消费返现」判定失效。刷银联卡直接走银联港币/澳门元通道则天然免收货币转换费。"),
+            ("港澳酒店 + 门票交通联订省钱组合", "赴港住尖沙咀或港岛可同步搭配 Klook 机场快线折扣票、香港迪士尼/海洋公园早鸟票及 Airalo 香港免换卡 eSIM；赴澳门住威尼斯人、伦敦人或巴黎人可善用酒店发财车（免费穿梭巴士）往返关闸、横琴口岸与港澳码头，交通费直接降为 0 元。"),
+        ),
+        "faq": (
+            ("订香港或澳门酒店，提前多久订最便宜？周几入住差价最大？", "港澳酒店周五、周六及内地法定节假日房价通常是周日至周四平日价的 1.6—2.5 倍（尤其是澳门路氹度假村）。建议至少提前 14—21 天预订带「免费取消」条款的含税好价锁房，若临近入住遇到平台闪促或发大额券再退旧订新。"),
+            ("香港恢复收 3% 酒店房租税了吗？平台报价包含吗？", "香港已恢复征收 3% 酒店房租税（连同多数酒店 10% 服务费合计约 13% 税费）。携程、同程等中文平台在房型列表底部或结算页会明确标注「含税/总价」，比价时请一律以提交订单前的最终含税实付金额为准。"),
+            ("没有信用卡只有储蓄卡或支付宝微信，住香港澳门酒店怎么交押金？", "绝大部分港澳酒店支持港币现钞（一般每晚 HK$500—1,000 现金押金，退房当场退还现钞），越来越多度假村（如澳门金沙旗下威尼斯人、伦敦人及香港主流连锁酒店）也已支持支付宝、微信或银联借记卡支付押金，若不想留外币现金可在机场或口岸备少量港币现钞。"),
+            ("澳门威尼斯人、金沙、伦敦人的支付宝立减和酒店订房券能一起用吗？", "线上预订房费吃的是旅行平台酒店满减券；到店后在金沙购物城邦餐饮、零售商户及合资格柜台用支付宝消费（切换至中国澳门地区领券）可享满额立减与专属汇率券包，两者分属订房与当地消费两个环节，可分别拿满优惠。"),
+        ),
+        "sources": (("香港旅游发展局官方住宿指南", "https://www.discoverhongkong.com/china/plan/accommodation.html"),
+                    ("澳门特别行政区政府旅游局酒店名录", "https://www.macaotourism.gov.mo/zh-hans/accommodation")),
+        "parent": "overseas-deals",
+        "match": r"(?:香港|澳门|港澳).*(?:酒店|住宿|万豪|金沙|威尼斯人|伦敦人|喜来登|美高梅|新濠|永利|度假)|境外机酒",
+        "coupons": ("ctrip-hk-hotel", "ctrip-macau-hotel", "tongcheng-outbound-hotel", "klook-hk-airport-express", "ctrip-hk-disneyland", "ctrip-hk-ocean-park"),
     },
 }
 
 
-def build_guides(document, entries, as_of):
+def render_guide_coupons(coupon_ids, active_coupons):
+    if not coupon_ids or not active_coupons:
+        return ""
+    by_id = {offer["offer_id"]: offer for offer in active_coupons}
+    chosen = [by_id[oid] for oid in coupon_ids if oid in by_id][:6]
+    if not chosen:
+        return ""
+    cards = "".join(
+        f'<a class="jtk-coupon-item" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">'
+        f'<span class="jtk-coupon-label">{TICKET_SVG}<span>{escape(offer["title"])}</span></span>'
+        '<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>'
+        for offer in chosen
+    )
+    return (
+        '<aside class="jtk-partner-box" data-nosnippet aria-label="本专题配套领券入口">'
+        '<div class="jtk-partner-head"><strong>本专题配套领券与比价入口（先领券再刷卡享双重优惠）</strong>'
+        f'<a class="jtk-partner-more" href="{CENTER}" target="_blank" rel="noopener noreferrer">全部领券 ↗</a></div>'
+        f'<div class="jtk-coupon-grid">{cards}</div>'
+        '<p class="jtk-partner-note">先领上方平台红包或查询含税比价，结账选择本专题对应银行卡或支付方式可享双重省钱（部分含推广合作，以收银台实际抵扣为准）。</p>'
+        '</aside>'
+    )
+
+
+def build_guides(document, entries, as_of, active_coupons=()):
     for slug, guide in GUIDES.items():
         url = SITE + topic_link(slug)
         language = guide.get("lang", "zh-CN")
-        title = f"{as_of.year}年{as_of.month}月{guide['title']}" if slug == "utility-bills" else guide["title"]
+        h1_title = f"{as_of.year}年{as_of.month}月{guide['title']}" if slug == "utility-bills" else guide["title"]
+        seo_title = guide.get("seo_title") or h1_title
         table = "".join(f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)}</td></tr>' for label, value in guide["rows"])
         rules = "".join(f'<section><h2>{escape(heading)}</h2><div><p>{escape(copy)}</p></div></section>'
                         for heading, copy in guide["sections"])
         faq = "".join(f'<div class="seo-faq-item"><h3>{escape(q)}</h3><p>{escape(a)}</p></div>' for q, a in guide["faq"])
-        sources = "".join(f'<li><a href="{escape(link)}">{escape(label)}</a></li>' for label, link in guide["sources"])
+        sources = "".join(f'<li><a href="{escape(link)}" rel="nofollow noopener" target="_blank">{escape(label)}</a></li>' for label, link in guide["sources"])
         related = [
             e for e in entries if re.search(guide["match"], " ".join(e[key] for key in ("title", "desc", "region", "bankName")), re.I)
-        ][:6]
+        ][:10]
         related_html = "".join(
-            f'<li><a href="/activities/{e["id"]}.html">{escape(e["seo"]["search_title"])}</a> · {e["validTo"]}</li>'
+            f'<li><a href="/activities/{e["id"]}.html">{escape(e["seo"]["search_title"])}</a>'
+            f'（<strong>{escape(e["seo"]["discount_phrase"])}</strong> · 截至 {e["validTo"]}）</li>'
             for e in related
         )
-        related_section = f'<h2>当前有效活动</h2><ul>{related_html}</ul>' if related else ""
+        related_section = f'<section id="live-offers"><h2>当前有效银行与支付优惠（{len(related)} 项精选）</h2><ul>{related_html}</ul></section>' if related else ""
+        coupons_box = render_guide_coupons(guide.get("coupons"), active_coupons)
         body = f"""<main class="info-shell"><article class="info-card">
-          <nav aria-label="专题导航"><a href="{topic_link(guide['parent'])}">查看相关专题</a> · <a href="/activities/topics/">全部专题</a></nav>
-          <h1>{escape(title)}</h1><p>{escape(guide['summary'])}</p>
+          <nav class="seo-breadcrumb" aria-label="面包屑导航"><a href="/">首页</a> <span aria-hidden="true">/</span> <a href="/activities/topics/">优惠专题</a> <span aria-hidden="true">/</span> <a href="{topic_link(guide['parent'])}">上级专题</a></nav>
+          <h1>{escape(h1_title)}</h1><p>{escape(guide['summary'])}</p>
+          <p class="seo-card-meta">专题核验更新：<time datetime="{guide.get('as_of', as_of.isoformat())}">{guide.get('as_of', as_of.isoformat())}</time> · 具体名额与票价规则以官方实时页面为准。</p>
           <table class="seo-facts"><tbody>{table}</tbody></table>
+          {coupons_box}
           {rules}
-          <section id="faq"><h2>常见问题</h2>{faq}</section>
           {related_section}
-          <h2>官方来源</h2><ul>{sources}</ul>
+          <section id="faq"><h2>常见问题解答（FAQ）</h2>{faq}</section>
+          <h2>官方参考来源</h2><ul>{sources}</ul>
         </article></main>"""
-        schema = {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
+        breadcrumb_schema = {
+            "@type": "BreadcrumbList",
+            "@id": f"{url}#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": "优惠专题", "item": f"{SITE}/activities/topics/"},
+                {"@type": "ListItem", "position": 3, "name": seo_title, "item": url},
+            ],
+        }
+        faq_schema = {"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in guide["faq"]
         ]}
-        yield slug, document(f"{title}｜羊毛助手", guide["summary"], url, "WebPage", body,
-                             lastmod=guide.get("as_of"), lang=language, extra_graph=[schema])
+        yield slug, document(f"{seo_title}｜羊毛助手", guide["summary"], url, "WebPage", body,
+                             lastmod=guide.get("as_of"), lang=language, extra_graph=[breadcrumb_schema, faq_schema])

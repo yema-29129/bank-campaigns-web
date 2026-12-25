@@ -9,11 +9,11 @@ TOPICS = "/activities/topics/"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 SHARDS = {
     "hk-cards": ("香港信用卡回贈與積分", ("hk-credit-card-rewards", "boc-chill-card", "aeon-card", "citic-motion"), r"香港|Chill Card|AEON|Motion"),
-    "travel-sg-overseas": ("订房、新加坡及境外刷卡", ("travel-card-offers", "sg-banks", "hk-overseas"), r"Agoda|Trip\.com|新加坡|境外|海外"),
+    "travel-sg-overseas": ("订房、港澳地铁酒店及境外刷卡", ("travel-card-offers", "hk-hotels", "hk-mtr", "sg-banks", "hk-overseas"), r"Agoda|Trip\.com|新加坡|境外|海外|香港酒店|澳门酒店|八达通"),
     "payment-limits": ("银行卡限额与付款失败", ("payment-limits",), None),
     "utility-bills": ("水电燃气及生活缴费", ("utility-bills",), r"水费|电费|燃气|缴费|网上国网"),
     "wechat-alipay": ("微信立减金和支付宝优惠", ("wechat-pay", "alipay", "alipay-rules"), r"微信|支付宝|网商银行"),
-    "unionpay-banks": ("云闪付及银行优惠", ("unionpay", "icbc", "abc", "ccb", "boc", "psbc", "bocom"), r"云闪付|银联|工商银行|农业银行|建设银行|中国银行|邮储银行|交通银行"),
+    "unionpay-banks": ("云闪付、银行及城市地铁打车优惠", ("unionpay", "shanghai-metro", "shanghai-taxi", "guangzhou-metro", "shenzhen-transit", "beijing-transit", "icbc", "abc", "ccb", "boc", "psbc", "bocom"), r"云闪付|银联|工商银行|农业银行|建设银行|中国银行|邮储银行|交通银行"),
 }
 
 TITLES = {

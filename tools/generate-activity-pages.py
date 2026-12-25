@@ -2059,9 +2059,10 @@ def topics_index_page(topic_stats, active_total, generated_on):
           </a>
         </li>"""
 
-    grouped_cards = {"payment": [], "card": [], "platform": [], "bank": []}
+    city_slugs = {"shanghai-metro", "shanghai-taxi", "guangzhou-metro", "shenzhen-transit", "beijing-transit", "hk-mtr", "hk-hotels"}
+    grouped_cards = {"city": [], "payment": [], "card": [], "platform": [], "bank": []}
     guide_topics = ({"slug": slug, "h1": guide["title"], "desc": guide["summary"],
-                     "group": "card" if guide.get("lang") == "zh-HK" else "payment"}
+                     "group": "city" if slug in city_slugs else (guide.get("group") or ("card" if guide.get("lang") == "zh-HK" else "payment"))}
                     for slug, guide in GUIDES.items())
     for manual_topic in (OVERSEAS_TOPIC, *MANUAL_TOPICS, *guide_topics):
         grouped_cards[manual_topic["group"]].append(topic_card(
@@ -2098,11 +2099,18 @@ def topics_index_page(topic_stats, active_total, generated_on):
       <p>{escape(summary)}</p>
       <p>数据更新日期：{generated_on.isoformat()} · <a href="/">返回首页实时筛选全部活动</a> · <a href="/activities/">查看完整活动目录</a></p>
       <nav class="topic-category-nav" aria-label="优惠专题分类">
+        <a href="#city-topics">城市地铁·打车·港澳酒店</a>
         <a href="#payment-topics">支付立减与红包</a>
         <a href="#card-topics">信用卡与境外</a>
         <a href="#platform-topics">电商平台与出行</a>
         <a href="#bank-topics">发卡银行</a>
       </nav>
+      <section class="topic-category-section" id="city-topics">
+      <h2>热门城市地铁、网约车打车与港澳酒店优惠专题</h2>
+      <ul class="activity-directory">
+{chr(10).join(grouped_cards["city"])}
+      </ul>
+      </section>
       <section class="topic-category-section" id="payment-topics">
       <h2>支付立减、消费券与红包</h2>
       <ul class="activity-directory">
@@ -2447,7 +2455,7 @@ def main():
         path = TOPICS_OUTPUT / f"{slug}.html"
         lang = "zh-HK" if slug == "hk-credit-card-rewards" else None
         write_if_changed(path, revise_metadata(path.read_text(), title, description, lang))
-    for slug, html in build_guides(document, current, args.as_of):
+    for slug, html in build_guides(document, current, args.as_of, ACTIVE_COUPONS):
         write_if_changed(TOPICS_OUTPUT / f"{slug}.html", html)
     prerender_home(OUTPUT.parent / "index.html", current)
     write_llms(OUTPUT.parent, current, args.as_of)

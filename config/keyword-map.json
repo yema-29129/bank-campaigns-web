@@ -7,8 +7,17 @@
   },
   "境外与订房": {
     "/activities/topics/travel-card-offers.html": ["agoda mastercard 88 折", "trip.com 信用卡", "安信 agoda", "trip.com hsbc", "trip.com everymile", "trip.com hsbc premier", "wewa agoda", "hsbc350f"],
+    "/activities/topics/hk-hotels.html": ["香港酒店优惠", "澳门酒店优惠", "香港订酒店哪家便宜", "澳门威尼斯人酒店优惠", "银联港澳酒店满减"],
+    "/activities/topics/hk-mtr.html": ["香港地铁优惠", "港铁乘车码优惠", "香港机场快线优惠", "八达通充值优惠", "云闪付港铁5折"],
     "/activities/topics/sg-banks.html": ["中国工商银行新加坡分行", "新加坡银行卡优惠"],
     "/activities/topics/hk-overseas.html": ["内地信用卡境外返现"]
+  },
+  "城市地铁与打车": {
+    "/activities/topics/shanghai-metro.html": ["上海地铁优惠", "上海地铁调价计次票", "上海地铁满90打9折", "上海地铁乘车码优惠", "上海交通卡充值优惠"],
+    "/activities/topics/shanghai-taxi.html": ["上海打车优惠", "上海网约车优惠券", "上海出租车新规打车省钱", "上海虹桥浦东机场打车优惠"],
+    "/activities/topics/guangzhou-metro.html": ["广州地铁优惠", "广州地铁满80打8折", "羊城通乘车优惠", "广州地铁万事达拍卡优惠"],
+    "/activities/topics/shenzhen-transit.html": ["深圳地铁优惠", "深圳通乘车码优惠", "深圳去香港机场交通优惠", "支付宝深圳出行卡优惠"],
+    "/activities/topics/beijing-transit.html": ["北京地铁优惠", "亿通行满100打8折", "北京一卡通充值优惠", "北京公交地铁银行卡立减"]
   },
   "支付限额": {
     "/activities/topics/payment-limits.html": ["邮储 微信 风控", "农行 京东 限额", "农行 支付宝 风控", "邮储 微信 限额", "交行 微信 风控", "工行 微信 风控", "交行 拼多多 限额", "邮储 拼多多 限额", "收款限额查询", "收款上限怎么查询", "收款额度怎么查看", "支付额度怎么查询"]

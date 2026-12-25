@@ -28,14 +28,14 @@
       "jutuike_rate_and_url": {
         "id": 1,
         "rate": "比例3%",
-        "url": "https://dpurl.cn/Wa15WK4z",
-        "channel": "yangmaozhushou",
+        "url": "https://dpurl.cn/bD03aGQz",
+        "channel": "yangmaozhushou_jtk",
         "start": "2020-07-15",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://dpurl.cn/Wa15WK4z",
+      "active_url": "https://dpurl.cn/bD03aGQz",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -67,14 +67,14 @@
       "jutuike_rate_and_url": {
         "id": 23,
         "rate": "最高20%",
-        "url": "https://u.jd.com/h6NzlOy",
-        "channel": "yangmaozhushou",
+        "url": "https://u.jd.com/h6jba1P",
+        "channel": "yangmaozhushou_jtk",
         "start": "2025-04-25",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://u.jd.com/h6NzlOy",
+      "active_url": "https://u.jd.com/h6jba1P",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -104,14 +104,14 @@
       "jutuike_rate_and_url": {
         "id": 3,
         "rate": "比例6%",
-        "url": "https://u.ele.me/xXQDjxXE",
-        "channel": "yangmaozhushou",
+        "url": "https://u.ele.me/RMq6rgtG",
+        "channel": "yangmaozhushou_jtk",
         "start": "2020-12-10",
         "expires": "2030-12-10"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://u.ele.me/xXQDjxXE",
+      "active_url": "https://u.ele.me/RMq6rgtG",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -144,19 +144,19 @@
       "jutuike_rate_and_url": {
         "id": 18,
         "rate": "2.5%+12元/人",
-        "url": "https://kurl04.cn/thSSDv",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl05.cn/thdpDX",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-07-06",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": {
         "rate": "新客14元/人+老客2.5%",
         "url": "https://vv.didi.cn/ykBRR8GR4?source_id=5a0eadccdcaea2959f7a&ref_from=dunion",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushouyz",
         "expires": "2026-12-31"
       },
       "active_provider": "jutuike",
-      "active_url": "https://kurl04.cn/thSSDv",
+      "active_url": "https://kurl05.cn/thdpDX",
       "commission_review": "待核对两渠道相同券面、实际结算及转化"
     },
     {
@@ -184,14 +184,14 @@
       "jutuike_rate_and_url": {
         "id": 67,
         "rate": "新客CPA10+老客CPS5%",
-        "url": "https://kurl04.cn/thSSLC",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl04.cn/thdphb",
+        "channel": "yangmaozhushou_jtk",
         "start": "2022-04-20",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl04.cn/thSSLC",
+      "active_url": "https://kurl04.cn/thdphb",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -222,14 +222,14 @@
       "jutuike_rate_and_url": {
         "id": 53,
         "rate": "CPA30元+5%",
-        "url": "https://kurl05.cn/thSScs",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl05.cn/thdpL5",
+        "channel": "yangmaozhushou_jtk",
         "start": "2023-10-20",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl05.cn/thSScs",
+      "active_url": "https://kurl05.cn/thdpL5",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -265,14 +265,14 @@
       "jutuike_rate_and_url": {
         "id": 29,
         "rate": "比例3.6-7.5%",
-        "url": "https://a.feizhu.com/3jvNAk",
-        "channel": "yangmaozhushou",
+        "url": "https://a.feizhu.com/1e6hIF",
+        "channel": "yangmaozhushou_jtk",
         "start": "2025-04-25",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://a.feizhu.com/3jvNAk",
+      "active_url": "https://a.feizhu.com/1e6hIF",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -302,14 +302,14 @@
       "jutuike_rate_and_url": {
         "id": 65,
         "rate": "比例1-5%",
-        "url": "https://kurl05.cn/thSScd",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl04.cn/thdp9p",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-05-17",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl05.cn/thSScd",
+      "active_url": "https://kurl04.cn/thdp9p",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -345,14 +345,14 @@
       "jutuike_rate_and_url": {
         "id": 19,
         "rate": "比例3-5%",
-        "url": "https://kurl05.cn/thSSLE",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl05.cn/thdpDy",
+        "channel": "yangmaozhushou_jtk",
         "start": "2021-01-01",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl05.cn/thSSLE",
+      "active_url": "https://kurl05.cn/thdpDy",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -385,14 +385,14 @@
       "jutuike_rate_and_url": {
         "id": 11,
         "rate": "最高15元",
-        "url": "https://dpurl.cn/3XPTEndz",
-        "channel": "yangmaozhushou",
+        "url": "https://dpurl.cn/qqENNdVz",
+        "channel": "yangmaozhushou_jtk",
         "start": "2026-01-14",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://dpurl.cn/3XPTEndz",
+      "active_url": "https://dpurl.cn/qqENNdVz",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -421,19 +421,19 @@
       "jutuike_rate_and_url": {
         "id": 95,
         "rate": "CPA15元+CPS0.5%",
-        "url": "https://kurl04.cn/thSScN",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl05.cn/thdpTa",
+        "channel": "yangmaozhushou_jtk",
         "start": "2026-07-29",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": {
         "rate": "新客20元/人，老客0.5%",
         "url": "https://v.didi.cn/Kmprv8R?source_id=5a0eadccdcaea2959f7a&ref_from=dunion",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushouyz",
         "expires": "2026-12-31"
       },
       "active_provider": "jutuike",
-      "active_url": "https://kurl04.cn/thSScN",
+      "active_url": "https://kurl05.cn/thdpTa",
       "commission_review": "待核对两渠道相同券面、实际结算及转化"
     },
     {
@@ -464,14 +464,14 @@
       "jutuike_rate_and_url": {
         "id": 156,
         "rate": "CPA最高10元/人+CPS2%",
-        "url": "https://kurl04.cn/thSSL1",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl05.cn/thdpko",
+        "channel": "yangmaozhushou_jtk",
         "start": "2026-09-30",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl04.cn/thSSL1",
+      "active_url": "https://kurl05.cn/thdpko",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -505,19 +505,19 @@
       "jutuike_rate_and_url": {
         "id": 51,
         "rate": "CPS2-5%",
-        "url": "https://kurl05.cn/thSSc8",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl04.cn/thdpLk",
+        "channel": "yangmaozhushou_jtk",
         "start": "2026-11-06",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": {
         "rate": "新客8%，老客5%",
         "url": "https://mp.elong.com/tenthousandaura/?activitycode=226d0cfd-44a5-48ba-bb76-3d2921546c5f&isSocket=HotelActivityId_15700&outToken=0d87b8e391ecbd01&if=5012016&of=5056929&outUserid=10605_5a0eadccdcaea2959f7a",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushouyz",
         "expires": "2026-12-31"
       },
       "active_provider": "jutuike",
-      "active_url": "https://kurl05.cn/thSSc8",
+      "active_url": "https://kurl04.cn/thdpLk",
       "commission_review": "待核对两渠道相同券面、实际结算及转化"
     },
     {
@@ -545,14 +545,14 @@
       "jutuike_rate_and_url": {
         "id": 142,
         "rate": "佣金0.5-10%",
-        "url": "https://a.feizhu.com/1v5g9o",
-        "channel": "yangmaozhushou",
+        "url": "https://a.feizhu.com/35ouHb",
+        "channel": "yangmaozhushou_jtk",
         "start": "2026-03-18",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://a.feizhu.com/1v5g9o",
+      "active_url": "https://a.feizhu.com/35ouHb",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -584,14 +584,14 @@
       "jutuike_rate_and_url": {
         "id": 122,
         "rate": "比例10%",
-        "url": "https://kurl04.cn/thSSL0",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl05.cn/thdpX9",
+        "channel": "yangmaozhushou_jtk",
         "start": "2023-12-19",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl04.cn/thSSL0",
+      "active_url": "https://kurl05.cn/thdpX9",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -623,14 +623,14 @@
       "jutuike_rate_and_url": {
         "id": 76,
         "rate": "平均10%以上，最高50%",
-        "url": "https://kurl04.cn/thSSLB",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl04.cn/thdpnh",
+        "channel": "yangmaozhushou_jtk",
         "start": "2022-06-17",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl04.cn/thSSLB",
+      "active_url": "https://kurl04.cn/thdpnh",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -663,14 +663,14 @@
       "jutuike_rate_and_url": {
         "id": 98,
         "rate": "最高10%",
-        "url": "https://kurl04.cn/thSScm",
-        "channel": "yangmaozhushou",
+        "url": "https://kurl05.cn/thdpTp",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-07-29",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://kurl04.cn/thSScm",
+      "active_url": "https://kurl05.cn/thdpTp",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -704,7 +704,7 @@
       "ctrip_rate_and_url": {
         "rate": "按业务与实际订单结算",
         "url": "https://t.ctrip.cn/yFwDVe3",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_ctrip",
         "expires": null
       },
       "active_provider": "ctrip",
@@ -740,7 +740,7 @@
       "ctrip_rate_and_url": {
         "rate": "按业务与实际订单结算",
         "url": "https://t.ctrip.cn/pQ0yuzS",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_ctrip",
         "expires": null
       },
       "active_provider": "ctrip",
@@ -769,7 +769,7 @@
       "ctrip_rate_and_url": {
         "rate": "按业务与实际订单结算",
         "url": "https://t.ctrip.cn/cuYVqMg",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_ctrip",
         "expires": null
       },
       "active_provider": null,
@@ -805,7 +805,7 @@
       "ctrip_rate_and_url": {
         "rate": "按业务与实际订单结算",
         "url": "https://t.ctrip.cn/vVBkuQT",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_ctrip",
         "expires": null
       },
       "active_provider": "ctrip",
@@ -841,7 +841,7 @@
       "travelpayouts_rate_and_url": {
         "rate": "按 Airalo 项目和实际订单结算",
         "url": "https://airalo.tpk.mx/VU1GVSh2",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_tp",
         "expires": null
       },
       "active_provider": "travelpayouts",
@@ -893,14 +893,14 @@
       "jutuike_rate_and_url": {
         "id": 82,
         "rate": "CPS按单结算",
-        "url": "https://dpurl.cn/4eDhTsuz",
-        "channel": "yangmaozhushou",
+        "url": "https://dpurl.cn/wndX6e4z",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-01-01",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://dpurl.cn/4eDhTsuz",
+      "active_url": "https://dpurl.cn/wndX6e4z",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -940,14 +940,14 @@
       "jutuike_rate_and_url": {
         "id": 2,
         "rate": "CPS按单结算",
-        "url": "https://dpurl.cn/oihbt42z",
-        "channel": "yangmaozhushou",
+        "url": "https://dpurl.cn/684v6zMz",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-01-01",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://dpurl.cn/oihbt42z",
+      "active_url": "https://dpurl.cn/684v6zMz",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -987,14 +987,14 @@
       "jutuike_rate_and_url": {
         "id": 62,
         "rate": "CPS按单结算",
-        "url": "https://a.feizhu.com/3Sg31h",
-        "channel": "yangmaozhushou",
+        "url": "https://a.feizhu.com/2CJlAV",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-01-01",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://a.feizhu.com/3Sg31h",
+      "active_url": "https://a.feizhu.com/2CJlAV",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -1033,14 +1033,14 @@
       "jutuike_rate_and_url": {
         "id": 102,
         "rate": "CPS按品类结算",
-        "url": "https://u.jd.com/mGKFazo",
-        "channel": "yangmaozhushou",
+        "url": "https://u.jd.com/hDjOBMY",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-01-01",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://u.jd.com/mGKFazo",
+      "active_url": "https://u.jd.com/hDjOBMY",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -1077,14 +1077,14 @@
       "jutuike_rate_and_url": {
         "id": 14,
         "rate": "CPS按单结算",
-        "url": "https://p.pinduoduo.com/2KYkDekX?sc=EFAC",
-        "channel": "yangmaozhushou",
+        "url": "https://p.pinduoduo.com/s6EkDUZi?sc=EFAC",
+        "channel": "yangmaozhushou_jtk",
         "start": "2024-01-01",
         "expires": "2027-12-31"
       },
       "yunzhan_rate_and_url": null,
       "active_provider": "jutuike",
-      "active_url": "https://p.pinduoduo.com/2KYkDekX?sc=EFAC",
+      "active_url": "https://p.pinduoduo.com/s6EkDUZi?sc=EFAC",
       "commission_review": "聚推客取链已核验"
     },
     {
@@ -1121,7 +1121,7 @@
       "travelpayouts_rate_and_url": {
         "rate": "按 Klook 项目和实际订单结算",
         "url": "https://klook.tpk.mx/RncxI8D4",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_tp",
         "expires": null
       },
       "active_provider": "travelpayouts",
@@ -1149,7 +1149,7 @@
         "海外"
       ],
       "keys": [],
-      "featured": false,
+      "featured": true,
       "audience": "预订港澳餐饮自助、日韩台特色体验、接送机与当地一日游的旅客",
       "discount": "港澳酒店自助餐、景点套票与交通接驳专属特惠",
       "coupon_rule_summary": "核对套餐使用日期、集合地点及凭证出示方式。",
@@ -1161,7 +1161,7 @@
       "travelpayouts_rate_and_url": {
         "rate": "按 KKday 项目和实际订单结算",
         "url": "https://kkday.tpk.mx/5bnE1ueR",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_tp",
         "expires": null
       },
       "active_provider": "travelpayouts",
@@ -1190,7 +1190,7 @@
         "境外"
       ],
       "keys": [],
-      "featured": false,
+      "featured": true,
       "audience": "赴澳门、日韩、东南亚、欧美澳留学或旅行需要免换卡上网的用户",
       "discount": "覆盖 200+ 国家与地区流量套餐，即买即装免漫游费",
       "coupon_rule_summary": "购买前确认手机为无锁国行外版或支持 eSIM 机型，落地自动激活。",
@@ -1202,7 +1202,7 @@
       "travelpayouts_rate_and_url": {
         "rate": "按 Airalo 项目和实际订单结算",
         "url": "https://airalo.tpk.mx/eQJOJoKm",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_tp",
         "expires": null
       },
       "active_provider": "travelpayouts",
@@ -1227,7 +1227,7 @@
         "境外租车"
       ],
       "keys": [],
-      "featured": false,
+      "featured": true,
       "audience": "海外自驾旅行、需要中文比价及全险保障的出境旅客",
       "discount": "全球主流车行比价特惠及免费取消保障",
       "coupon_rule_summary": "取车前核对驾照翻译认证件、主驾驶员名下国际信用卡押金要求。",
@@ -1239,12 +1239,938 @@
       "travelpayouts_rate_and_url": {
         "rate": "按 QEEQ 项目和实际订单结算",
         "url": "https://qeeq.tpk.mx/UjmSxALR",
-        "channel": "yangmaozhushou",
+        "channel": "yangmaozhushou_tp",
         "expires": null
       },
       "active_provider": "travelpayouts",
       "active_url": "https://qeeq.tpk.mx/UjmSxALR",
       "commission_review": "Travelpayouts 活动站专属项目链接核验通过"
+    },
+    {
+      "offer_id": "taobao-shangou",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "淘宝闪购补贴红包",
+      "match_keywords": [
+        "淘宝闪购",
+        "淘宝外卖",
+        "天猫闪购",
+        "支付宝外卖",
+        "闪购"
+      ],
+      "keys": [
+        "taobao_shangou_hub"
+      ],
+      "featured": true,
+      "audience": "使用淘宝或支付宝点即时餐饮与茶饮闪购的用户",
+      "discount": "每日可领即时零售与餐饮免单/满减补贴券",
+      "coupon_rule_summary": "定位收货地址后查看参与补贴的连锁茶饮与餐饮门店。",
+      "stacking": "结算走支付宝收银台可叠加银行卡支付宝立减或百次立减。",
+      "action": "闪购补贴",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 126,
+        "rate": "平均6%",
+        "url": "https://kurl05.cn/thdpge",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl05.cn/thdpge",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "meituan-drinks-cafe",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "美团大牌咖啡茶饮券包",
+      "match_keywords": [
+        "咖啡",
+        "奶茶",
+        "茶饮",
+        "星巴克",
+        "瑞幸",
+        "霸王茶姬",
+        "喜茶",
+        "奈雪",
+        "库迪",
+        "古茗",
+        "沪上阿姨"
+      ],
+      "keys": [
+        "meituan_cafe_tea"
+      ],
+      "featured": true,
+      "audience": "购买星巴克、瑞幸、喜茶、奈雪等连锁现制饮品的用户",
+      "discount": "连锁大牌咖啡奶茶专场商品券与满减红包",
+      "coupon_rule_summary": "按周边门店库存核对自提或外卖配送门槛。",
+      "stacking": "领饮品券后在微信或美团支付收银台叠加银行卡立减金。",
+      "action": "饮品神券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 25,
+        "rate": "最高10%",
+        "url": "https://dpurl.cn/fVV6Ihhz",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/fVV6Ihhz",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "jd-drinks-cafe",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "京东咖啡奶茶补贴会场",
+      "match_keywords": [
+        "京东咖啡",
+        "瑞幸咖啡",
+        "库迪咖啡",
+        "茶百道",
+        "冰饮",
+        "下午茶"
+      ],
+      "keys": [
+        "jd_cafe_tea"
+      ],
+      "featured": true,
+      "audience": "在京东秒送下单连锁咖啡与下午茶饮品的用户",
+      "discount": "大牌咖啡茶饮限时百亿补贴价",
+      "coupon_rule_summary": "查看参与秒送免运费的门店与单笔起送金额。",
+      "stacking": "京东支付绑定活动信用卡或借记卡可享双重立减。",
+      "action": "茶饮补贴",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 40,
+        "rate": "1-12%",
+        "url": "https://u.jd.com/hgjn8Q1",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://u.jd.com/hgjn8Q1",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "jd-tuangou",
+      "category": "food",
+      "region_scope": "domestic",
+      "title": "京东到店餐饮团购券",
+      "match_keywords": [
+        "京东团购",
+        "到店餐饮",
+        "火锅团购",
+        "自助餐",
+        "烤肉"
+      ],
+      "keys": [
+        "jd_local_tuangou"
+      ],
+      "featured": true,
+      "audience": "对比美团与京东到店堂食套餐价格的用户",
+      "discount": "连锁餐饮堂食代金券与套餐专享折扣",
+      "coupon_rule_summary": "购买前确认有效期、节假日通用规则及随时退条款。",
+      "stacking": "使用京东支付收银台叠加银行满减活动。",
+      "action": "团购优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 72,
+        "rate": "CPS按单结算",
+        "url": "https://u.jd.com/hgjnPtt",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://u.jd.com/hgjnPtt",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "t3-ride",
+      "category": "rides",
+      "region_scope": "domestic",
+      "title": "T3出行打车百元券包",
+      "match_keywords": [
+        "T3出行",
+        "上海打车",
+        "广州打车",
+        "深圳打车",
+        "网约车",
+        "打车",
+        "出租车",
+        "通勤打车"
+      ],
+      "keys": [
+        "t3_taxi"
+      ],
+      "featured": true,
+      "audience": "一二线城市日常通勤、地铁换乘及机场火车站接驳打车用户",
+      "discount": "每日可领百元打车礼包，新老客分档立减",
+      "coupon_rule_summary": "新规实施后高峰期建议同时对比 T3 出行与滴滴券后一口价及接驾时长。",
+      "stacking": "微信或支付宝自动扣款前可绑定有立减金的银行卡双重省钱。",
+      "action": "打车券包",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": {
+        "rate": "新客8元+老客5%",
+        "url": "https://1.yoourl.net/RaYwO0",
+        "channel": "yangmaozhushouyz",
+        "expires": "2027-12-31"
+      },
+      "active_provider": "yunzhan",
+      "active_url": "https://1.yoourl.net/RaYwO0",
+      "commission_review": "云瞻助手独立渠道码 yangmaozhushouyz 取链与官方 H5 落地核验通过"
+    },
+    {
+      "offer_id": "tongcheng-taxi-hitch",
+      "category": "rides",
+      "region_scope": "domestic",
+      "title": "同程打车与顺风车立减券",
+      "match_keywords": [
+        "同程打车",
+        "顺风车",
+        "跨城打车",
+        "接送机打车",
+        "网约车优惠"
+      ],
+      "keys": [
+        "tongcheng_taxi"
+      ],
+      "featured": true,
+      "audience": "市内聚合网约车比价及跨城顺风车出行用户",
+      "discount": "网约车与顺风车新老客专属立减券",
+      "coupon_rule_summary": "输入起终点对比经济型与特惠快车券后实付价，跨城顺风车留意确认接单时间。",
+      "stacking": "在微信支付或云闪付收银台叠加银行出行立减。",
+      "action": "出行立减",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 87,
+        "rate": "CPA5-10元+3%",
+        "url": "https://s.ly.com/49r4c27vg",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://s.ly.com/49r4c27vg",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "fliggy-car-rental",
+      "category": "rides",
+      "region_scope": "domestic",
+      "title": "飞猪国内租车自驾优惠",
+      "match_keywords": [
+        "国内租车",
+        "飞猪租车",
+        "自驾租车",
+        "神州租车",
+        "一嗨租车",
+        "机场租车"
+      ],
+      "keys": [
+        "fliggy_domestic_car"
+      ],
+      "featured": true,
+      "audience": "节假日周边自驾、高铁站或机场落地租车用户",
+      "discount": "新老客租车立减券与芝麻信用免押车型比价",
+      "coupon_rule_summary": "取车前核对车损免赔险范围、满油取还规则与免费取消时限。",
+      "stacking": "支付宝付款时可叠加对应银行支付宝满减或信用卡积分。",
+      "action": "租车优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 66,
+        "rate": "3%",
+        "url": "https://a.feizhu.com/370yk7",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/370yk7",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "fliggy-luxury-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "飞猪高星酒店特惠券",
+      "match_keywords": [
+        "高星酒店",
+        "五星酒店",
+        "万豪",
+        "希尔顿",
+        "洲际",
+        "凯悦",
+        "度假酒店"
+      ],
+      "keys": [
+        "fliggy_star_hotel"
+      ],
+      "featured": true,
+      "audience": "预订国内四五星级品牌酒店及周末度假套餐的用户",
+      "discount": "高星酒店专属满减红包与闪促套餐价",
+      "coupon_rule_summary": "核对含双早、行政酒廊礼遇及入住取消截止时间。",
+      "stacking": "结合飞猪会员与支付宝银行卡大额满减同时抵扣。",
+      "action": "高星特惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 79,
+        "rate": "3.6-7.5%",
+        "url": "https://a.feizhu.com/1z7xYN",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/1z7xYN",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "ctrip-shanghai-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "携程上海酒店特惠比价",
+      "match_keywords": [
+        "上海酒店",
+        "上海住宿",
+        "上海迪士尼酒店",
+        "外滩酒店",
+        "虹桥酒店",
+        "浦东酒店",
+        "乐游上海"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "赴上海出差、迪士尼游玩或周末住宿比价的旅客",
+      "discount": "按入住日期实时比价上海各商圈含税房价",
+      "coupon_rule_summary": "地铁调价后建议优先筛选靠近目标地铁线换乘站的酒店，核对免费取消条款。",
+      "stacking": "搭配上海文旅住宿消费券或银行信用卡携程支付满减。",
+      "action": "上海房价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟业务比例结算",
+        "url": "https://t.ctrip.cn/kG4ROLT",
+        "channel": "yangmaozhushou_ctrip",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/kG4ROLT",
+      "commission_review": "携程开放平台独立渠道标识转链与 200 OK 落地核验通过"
+    },
+    {
+      "offer_id": "ctrip-guangzhou-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "携程广州酒店特惠比价",
+      "match_keywords": [
+        "广州酒店",
+        "广州住宿",
+        "广交会酒店",
+        "珠江新城酒店",
+        "长隆酒店",
+        "广东文旅"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "赴广州商旅、长隆度假或广佛周边住宿的旅客",
+      "discount": "按入住日期实时对比广州热门商圈酒店含税价",
+      "coupon_rule_summary": "预订前核对是否含早、加床政策及延迟退房权益。",
+      "stacking": "可结合广东文旅消费券及银联/信用卡酒店立减。",
+      "action": "广州房价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟业务比例结算",
+        "url": "https://t.ctrip.cn/7zfRovf",
+        "channel": "yangmaozhushou_ctrip",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/7zfRovf",
+      "commission_review": "携程开放平台独立渠道标识转链与 200 OK 落地核验通过"
+    },
+    {
+      "offer_id": "ctrip-car-rental",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "携程租车自驾比价",
+      "match_keywords": [
+        "携程租车",
+        "自驾游",
+        "三亚租车",
+        "云南租车",
+        "新疆租车",
+        "落地自驾"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "国内旅游城市机场高铁站取还车、对比多家车行报价的用户",
+      "discount": "全国主流车行实时比价与免费取消车型筛选",
+      "coupon_rule_summary": "对比基础保险与尊享全险差价，取车时核对身份证与驾驶证有效期。",
+      "stacking": "支持携程程支付或微信支付宝叠加银行卡立减。",
+      "action": "车型比价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟业务比例结算",
+        "url": "https://t.ctrip.cn/iJngWgl",
+        "channel": "yangmaozhushou_ctrip",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/iJngWgl",
+      "commission_review": "携程开放平台独立渠道标识转链与 200 OK 落地核验通过"
+    },
+    {
+      "offer_id": "fliggy-vacation-deals",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "飞猪自由行度假套餐",
+      "match_keywords": [
+        "自由行",
+        "酒景套餐",
+        "度假套餐",
+        "跟团游",
+        "周末游"
+      ],
+      "keys": [
+        "fliggy_vacation"
+      ],
+      "featured": true,
+      "audience": "预订酒+景打包套餐、亲子度假及国内自由行线路的用户",
+      "discount": "官方度假会场酒景联订补贴优惠",
+      "coupon_rule_summary": "先囤未约可退套餐或按确定出行日期直订，核对二次预约库存。",
+      "stacking": "支付宝收银台可叠加发卡行旅游类消费满减。",
+      "action": "度假优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 144,
+        "rate": "0.5-15%",
+        "url": "https://a.feizhu.com/4MaI4t",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/4MaI4t",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "airhelp-flight-claim",
+      "category": "flights",
+      "region_scope": "outbound",
+      "title": "AirHelp 国际航班延误索赔",
+      "match_keywords": [
+        "航班延误",
+        "航班取消",
+        "拒载索赔",
+        "欧盟航班",
+        "国际航班理赔",
+        "延误险"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "过去3年内遇到欧盟、英国及国际航线延误超3小时或临时取消的旅客",
+      "discount": "依欧盟 EC261 等法规合规申索最高 600 欧元航司赔偿（不成功不收费）",
+      "coupon_rule_summary": "输入航班号与日期免费初筛是否符合法定赔偿条件，核对成功后的服务费比例。",
+      "stacking": "可与信用卡自带的航班延误险分开核对各自理赔条件。",
+      "action": "延误查询",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单结算",
+        "url": "https://airhelp.tpk.mx/mw4UWeAw",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://airhelp.tpk.mx/mw4UWeAw",
+      "commission_review": "Travelpayouts 独立渠道标识链接与目标落地核验通过"
+    },
+    {
+      "offer_id": "ctrip-macau-hotel",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程澳门酒店特惠比价",
+      "match_keywords": [
+        "澳门酒店",
+        "澳门住宿",
+        "澳门威尼斯人",
+        "澳门金沙",
+        "澳门伦敦人",
+        "澳门巴黎人",
+        "新濠天地",
+        "永利皇宫",
+        "银河酒店"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "赴澳门度假、对比路氹金光大道与澳门半岛酒店房价的旅客",
+      "discount": "实时对比澳门度假村酒店含税总价与连住优惠",
+      "coupon_rule_summary": "区分线上人民币预付价与到店港币/澳门元现付价，留意度假村押金预授权规则。",
+      "stacking": "若参加澳门金沙支付宝立减或银联万豪线下刷卡满减，请核对是否要求前台现场支付。",
+      "action": "澳门房价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟业务比例结算",
+        "url": "https://t.ctrip.cn/ap29UIq",
+        "channel": "yangmaozhushou_ctrip",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/ap29UIq",
+      "commission_review": "携程开放平台独立渠道标识转链与 200 OK 落地核验通过"
+    },
+    {
+      "offer_id": "ctrip-global-hotel",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程海外国际酒店预订",
+      "match_keywords": [
+        "国际酒店",
+        "海外酒店",
+        "日本酒店",
+        "东京酒店",
+        "大阪酒店",
+        "首尔酒店",
+        "曼谷酒店",
+        "新加坡酒店"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "赴日本、韩国、泰国、新加坡及欧美自由行订房的旅客",
+      "discount": "全球酒店中文客服保障与多币种含税价对比",
+      "coupon_rule_summary": "核对城市住宿税（如日本宿泊税）、免费取消截止时间及房型人数限制。",
+      "stacking": "人民币预付可叠国内银行携程活动，外币到店付可叠境外高返现信用卡。",
+      "action": "海外房价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟业务比例结算",
+        "url": "https://t.ctrip.cn/8S8ue0z",
+        "channel": "yangmaozhushou_ctrip",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/8S8ue0z",
+      "commission_review": "携程开放平台独立渠道标识转链与 200 OK 落地核验通过"
+    },
+    {
+      "offer_id": "klook-hk-airport-express",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "Klook 香港机场快线与港铁交通票",
+      "match_keywords": [
+        "香港机场快线",
+        "机场快线",
+        "港铁",
+        "香港地铁",
+        "MTR",
+        "八达通",
+        "香港交通",
+        "青衣站",
+        "九龙站",
+        "香港站"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "乘飞机抵港或经香港机场中转、往返中环/九龙/青衣市区的旅客",
+      "discount": "香港机场快线电子二维码车票通常较现场购票享明显折扣",
+      "coupon_rule_summary": "出票后直接凭二维码扫码出入机场快线闸机，无需换实体票，下单前核对单程或往返有效期。",
+      "stacking": "支持港卡、Visa/Mastercard、银联及跨境电子钱包支付叠加境外回赠。",
+      "action": "快线票价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单结算",
+        "url": "https://klook.tpk.mx/jpnnlKUk",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/jpnnlKUk",
+      "commission_review": "Travelpayouts 独立渠道标识链接与目标落地核验通过"
+    },
+    {
+      "offer_id": "ctrip-hk-disneyland",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "携程香港迪士尼与景区门票",
+      "match_keywords": [
+        "香港迪士尼",
+        "港迪",
+        "太平山顶缆车",
+        "昂坪360",
+        "香港摩天轮",
+        "维港游船",
+        "香港故宫"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "赴港游玩香港迪士尼乐园、太平山顶及维港热门景点的旅客",
+      "discount": "按入园日期查看特定日级别门票及餐券套票人民币到手价",
+      "coupon_rule_summary": "香港迪士尼购票后须留意入园预约要求及特定日票级日历。",
+      "stacking": "人民币结算免货币转换费，也可对比港卡外币购票回赠。",
+      "action": "景区票价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟业务比例结算",
+        "url": "https://t.ctrip.cn/wbE0khq",
+        "channel": "yangmaozhushou_ctrip",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/wbE0khq",
+      "commission_review": "携程开放平台独立渠道标识转链与 200 OK 落地核验通过"
+    },
+    {
+      "offer_id": "klook-japan-jr-pass",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 日本 JR Pass 铁路周游券",
+      "match_keywords": [
+        "JR Pass",
+        "日本铁路",
+        "新干线",
+        "西瓜卡",
+        "Suica",
+        "ICOCA",
+        "关西周游卡",
+        "日本交通"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "赴日本跨城市乘坐新干线、特急列车及关东关西轨道交通的自由行旅客",
+      "discount": "官方授权日本全国及地区性 JR 周游券在线直订",
+      "coupon_rule_summary": "按行程跨城趟次核算周游券与单买车票差价，注意兑换券或电子票的使用期限。",
+      "stacking": "搭配日本高返现信用卡（如 JCB/Visa/万事达境外返现）结算更划算。",
+      "action": "周游券价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单结算",
+        "url": "https://klook.tpk.mx/weB7uXaE",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/weB7uXaE",
+      "commission_review": "Travelpayouts 独立渠道标识链接与目标落地核验通过"
+    },
+    {
+      "offer_id": "saily-global-esim",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Saily 港澳及全球出境 eSIM",
+      "match_keywords": [
+        "Saily",
+        "出境eSIM",
+        "海外流量",
+        "日本eSIM",
+        "韩国eSIM",
+        "泰国eSIM",
+        "欧洲eSIM",
+        "美国eSIM"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "出境自由行需要对比多家国际 eSIM 流量资费与有效期的用户",
+      "discount": "Nord 旗下全球旅游 eSIM，一次安装多国切换流量包",
+      "coupon_rule_summary": "支持落地自动激活，购买前与 Airalo 同天数流量包比价并确认机型兼容。",
+      "stacking": "使用支持线上外币返现的信用卡支付可享笔笔回赠。",
+      "action": "流量比价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单结算",
+        "url": "https://saily.tpk.mx/wCWm77Yn",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://saily.tpk.mx/wCWm77Yn",
+      "commission_review": "Travelpayouts 独立渠道标识链接与目标落地核验通过"
+    },
+    {
+      "offer_id": "economybookings-car",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "EconomyBookings 全球租车比价",
+      "match_keywords": [
+        "台湾租车",
+        "海外自驾",
+        "国际租车",
+        "欧洲租车",
+        "美国租车",
+        "澳洲租车",
+        "Sixt",
+        "Alamo",
+        "Enterprise"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "在港澳台、欧美澳新及东南亚机场门店提车自驾的旅客",
+      "discount": "聚合全球 800+ 租车品牌实时比价，长租折扣明显",
+      "coupon_rule_summary": "重点核对里程限制、跨境行驶条款及主驾驶员名下国际信用卡押金授权额度。",
+      "stacking": "到店刷卡结算注意拒绝 DCC 动态货币转换，直接刷当地币享银行境外返现。",
+      "action": "全球车价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单结算",
+        "url": "https://economybookings.tpk.mx/ZVZZX6Md",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://economybookings.tpk.mx/ZVZZX6Md",
+      "commission_review": "Travelpayouts 独立渠道标识链接与目标落地核验通过"
+    },
+    {
+      "offer_id": "kiwitaxi-airport-transfer",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Kiwitaxi 海外机场专车接送",
+      "match_keywords": [
+        "接送机",
+        "海外包车",
+        "机场接送",
+        "跨境专车",
+        "曼谷接机",
+        "东京接机",
+        "香港接机"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "携带大件行李、家庭亲子或深夜航班抵达海外机场需要举牌接机的旅客",
+      "discount": "一口价预订全球机场至市区酒店专车接送，含免费等候时长",
+      "coupon_rule_summary": "下单前按乘客人数与行李件数选择对应车型，保存司机联络凭证。",
+      "stacking": "外币卡线上支付可叠加发卡行境外出行类消费返现。",
+      "action": "接送报价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单结算",
+        "url": "https://kiwitaxi.tpk.mx/bGtHaMud",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://kiwitaxi.tpk.mx/bGtHaMud",
+      "commission_review": "Travelpayouts 独立渠道标识链接与目标落地核验通过"
+    },
+    {
+      "offer_id": "ctrip-forex-exchange",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程外币兑换免预约取钞",
+      "match_keywords": [
+        "外币兑换",
+        "换港币",
+        "换日元",
+        "换泰铢",
+        "换汇",
+        "现钞预约",
+        "机场取钞"
+      ],
+      "keys": [],
+      "featured": true,
+      "audience": "出境前需要在线锁定汇率、在出发机场或口岸网点直接提取外币现钞的旅客",
+      "discount": "支持港币、澳门元、日元、泰铢、美元等小面额零钞在线预约",
+      "coupon_rule_summary": "对比发卡行手机银行购汇牌价与机场现场换汇手续费，确认取钞柜台营业时间。",
+      "stacking": "大额消费优先刷免货币转换费信用卡，仅备适量外币现钞应付小店与押金。",
+      "action": "牌价预约",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟业务比例结算",
+        "url": "https://t.ctrip.cn/zfB5dqK",
+        "channel": "yangmaozhushou_ctrip",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/zfB5dqK",
+      "commission_review": "携程开放平台独立渠道标识转链与 200 OK 落地核验通过"
+    },
+    {
+      "offer_id": "jd-miaosha",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "京东秒杀特价好物会场",
+      "match_keywords": [
+        "京东秒杀",
+        "限时秒杀",
+        "日用囤货",
+        "粮油纸品",
+        "小家电"
+      ],
+      "keys": [
+        "jd_miaosha_channel"
+      ],
+      "featured": true,
+      "audience": "在京东抢购整点限时秒杀日用快消、数码配件与小家电的用户",
+      "discount": "京东官方秒杀频道直降好价",
+      "coupon_rule_summary": "比对近30天日常价与秒杀限购件数，支持与东券或跨店满减核对。",
+      "stacking": "京东收银台用活动银行卡付款继续叠加支付立减。",
+      "action": "秒杀好价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 22,
+        "rate": "CPS按品类结算",
+        "url": "https://u.jd.com/haj0uqr",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://u.jd.com/haj0uqr",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "meituan-pharmacy",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "美团买药急送立减券",
+      "match_keywords": [
+        "买药",
+        "药店",
+        "美团买药",
+        "家庭常备药",
+        "护理",
+        "健康"
+      ],
+      "keys": [
+        "meituan_pharmacy_coupon"
+      ],
+      "featured": true,
+      "audience": "24小时急送买药、隐形眼镜护理液及家庭健康常备品购买用户",
+      "discount": "美团买药频道专属满减券与新人补贴",
+      "coupon_rule_summary": "核对连锁药房配送时间、配送费减免及药品退换规定。",
+      "stacking": "付款时选择微信支付或美团绑定的活动银行卡双重抵扣。",
+      "action": "买药优惠",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 157,
+        "rate": "5%",
+        "url": "https://dpurl.cn/9l824eaz",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/9l824eaz",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "watsons-shangou",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "屈臣氏美团闪购专场券",
+      "match_keywords": [
+        "屈臣氏",
+        "个护",
+        "美妆",
+        "护肤",
+        "洗护",
+        "面膜",
+        "防晒"
+      ],
+      "keys": [
+        "watsons_flash_coupon"
+      ],
+      "featured": true,
+      "audience": "即时购买屈臣氏护肤洗护、旅行装及个护日用品的用户",
+      "discount": "屈臣氏闪购专场满减红包叠加门店促销价",
+      "coupon_rule_summary": "对比单品凑单满减门槛与附近屈臣氏门店库存。",
+      "stacking": "先领品牌闪购券，收银台再叠银行立减金。",
+      "action": "专场领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 99,
+        "rate": "2%+2%",
+        "url": "https://dpurl.cn/a14gKzvz",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/a14gKzvz",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
+    },
+    {
+      "offer_id": "meituan-leisure-beauty",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "美团休闲玩乐丽人红包",
+      "match_keywords": [
+        "休闲娱乐",
+        "按摩足疗",
+        "KTV",
+        "洗浴汗蒸",
+        "美发",
+        "美甲",
+        "丽人"
+      ],
+      "keys": [
+        "meituan_leisure"
+      ],
+      "featured": true,
+      "audience": "周末休闲足疗按摩、洗浴汗蒸、KTV聚会及美发美甲团购用户",
+      "discount": "玩乐变美频道天天领专属满减红包",
+      "coupon_rule_summary": "团购前查看门店营业时间、是否需电话预约及节假日加价说明。",
+      "stacking": "买券结账使用活动银行卡或微信立减金二次省钱。",
+      "action": "玩乐红包",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 36,
+        "rate": "最高4.1%",
+        "url": "https://dpurl.cn/HCJOgz7z",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2024-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://dpurl.cn/HCJOgz7z",
+      "commission_review": "聚推客独立渠道码 yangmaozhushou_jtk 取链与落地核验通过"
     }
-  ]
+  ],
+  "provider_channels": {
+    "jutuike": "yangmaozhushou_jtk",
+    "yunzhan": "yangmaozhushouyz",
+    "ctrip": "yangmaozhushou_ctrip",
+    "travelpayouts": "yangmaozhushou_tp"
+  }
 }

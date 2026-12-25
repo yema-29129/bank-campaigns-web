@@ -24,7 +24,10 @@ TOP_TEN = ("activities/", "activities/759.html", *(
     ("dining-vouchers", "alipay", "unionpay", "cmb", "icbc", "wechat-pay", "abc", "payment-limits")
 ))
 HK = {"hk-credit-card-rewards", "boc-chill-card", "aeon-card", "citic-motion"}
-GUIDES = HK | {"overseas-deals", "travel-card-offers", "hk-overseas", "sg-banks", "utility-bills", "alipay-rules"}
+GUIDES = HK | {
+    "overseas-deals", "travel-card-offers", "hk-overseas", "sg-banks", "utility-bills", "alipay-rules",
+    "shanghai-metro", "shanghai-taxi", "guangzhou-metro", "shenzhen-transit", "beijing-transit", "hk-mtr", "hk-hotels",
+}
 
 
 class Page(HTMLParser):

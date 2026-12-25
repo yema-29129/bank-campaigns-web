@@ -10,6 +10,12 @@ from site_topic_menu import MENU_ASSETS, topic_menu
 
 ROOT = Path(__file__).resolve().parents[1]
 CHANNEL = "yangmaozhushou"
+PROVIDER_CHANNELS = {
+    "jutuike": "yangmaozhushou_jtk",
+    "yunzhan": "yangmaozhushouyz",
+    "ctrip": "yangmaozhushou_ctrip",
+    "travelpayouts": "yangmaozhushou_tp",
+}
 REL = 'rel="sponsored nofollow noopener"'
 CENTER = "/coupons.html"
 CATEGORIES = {
@@ -47,18 +53,18 @@ SHOPPING_FALLBACK_ORDER = (
 )
 HK_FALLBACK_ORDER = (
     "ctrip-hk-hotel",
+    "klook-hk-airport-express",
     "klook-outbound-deals",
     "tongcheng-outbound-hotel",
     "airalo-hong-kong-esim",
-    "kkday-outbound-tours",
     "ctrip-hk-ocean-park",
 )
 OUTBOUND_FALLBACK_ORDER = (
+    "ctrip-macau-hotel",
     "tongcheng-outbound-hotel",
+    "ctrip-global-hotel",
     "klook-outbound-deals",
-    "kkday-outbound-tours",
     "airalo-global-esim",
-    "fliggy-visa",
     "qeeq-global-car",
 )
 
@@ -85,8 +91,9 @@ def choose_provider(offer, day):
         clicks = metrics.get("eligible_clicks", 0)
         orders = metrics.get("settled_orders", 0)
         commission = metrics.get("net_commission_cny", -1)
+        expected_ch = PROVIDER_CHANNELS[provider]
         if (
-            not source.get("url") or source.get("channel") != CHANNEL or
+            not source.get("url") or source.get("channel") != expected_ch or
             day < (source.get("start") or "") or day > (source.get("expires") or "9999-12-31") or
             not isinstance(clicks, int) or not isinstance(orders, int) or
             not isinstance(commission, (int, float)) or not 0 < orders <= clicks or commission < 0
@@ -100,7 +107,7 @@ def choose_provider(offer, day):
 def active_offers(as_of, root=ROOT):
     day = as_of.isoformat()
     catalog = read_catalog(root)
-    if catalog["channel"] != CHANNEL:
+    if catalog.get("channel") != CHANNEL or catalog.get("provider_channels") != PROVIDER_CHANNELS:
         raise ValueError("Affiliate channel mismatch")
     offers = []
     seen = set()
@@ -121,8 +128,9 @@ def active_offers(as_of, root=ROOT):
         source = offer.get(f"{provider}_rate_and_url") or {}
         if provider != configured:
             offer = {**offer, "active_provider": provider, "active_url": source.get("url", "")}
+        expected_channel = PROVIDER_CHANNELS.get(provider)
         url = urlsplit(offer["active_url"])
-        if (source.get("channel") != CHANNEL or source.get("url") != offer["active_url"] or
+        if (not expected_channel or source.get("channel") != expected_channel or source.get("url") != offer["active_url"] or
                 url.scheme != "https" or not url.hostname or url.hostname == "bank.vooqqqm.com" or
                 url.username or url.password or url.port):
             raise ValueError(f"Unverified tracking link for {slug}")
@@ -250,7 +258,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
 
     nav, sections = [], []
     for key, (heading, intro) in CATEGORIES.items():
-        selected = [offer for offer in offers if offer["category"] == key and offer.get("featured")][:6]
+        selected = [offer for offer in offers if offer["category"] == key and offer.get("featured")][:18]
         nav.append(
             f'<a href="#{key}"><span>{heading}</span>'
             f'<span class="coupon-cat-count">{len(selected)}</span></a>'
@@ -449,12 +457,18 @@ def coupon_center(offers, as_of_str="2026-12-25"):
         </div>
       </div>
       <div class="coupon-related-hub">
+        <a href="/activities/topics/shanghai-metro.html">上海地铁调价优惠</a>
+        <a href="/activities/topics/shanghai-taxi.html">上海打车优惠汇总</a>
+        <a href="/activities/topics/guangzhou-metro.html">广州地铁乘车优惠</a>
+        <a href="/activities/topics/shenzhen-transit.html">深圳地铁与口岸交通</a>
+        <a href="/activities/topics/beijing-transit.html">北京地铁公交优惠</a>
+        <a href="/activities/topics/hk-mtr.html">香港地铁MTR优惠</a>
+        <a href="/activities/topics/hk-hotels.html">香港澳门酒店优惠</a>
         <a href="/activities/topics/wechat-pay.html">微信立减金汇总</a>
         <a href="/activities/topics/alipay.html">支付宝银行卡满减</a>
         <a href="/activities/topics/unionpay.html">云闪付政府消费券</a>
         <a href="/activities/topics/credit-card.html">信用卡刷卡金返现</a>
         <a href="/activities/topics/hk-overseas.html">港卡与出境游返现</a>
-        <a href="/activities/topics/travel-card-offers.html">酒店订房信用卡优惠码</a>
       </div>
     </section>
 
