@@ -471,9 +471,9 @@ def coupon_center(offers, as_of_str="2026-12-25"):
   <meta name="twitter:description" content="{escape(description)}">
   <link rel="icon" href="/assets/logo-lijianjin.png" type="image/png">
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261225-ui3">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261225-ui3">
-  <link rel="stylesheet" href="/assets/coupon-center.css?v=20261225-ui3">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261225-ui4">
+  <link rel="stylesheet" href="/assets/theme.css?v=20261225-ui4">
+  <link rel="stylesheet" href="/assets/coupon-center.css?v=20261225-ui4">
   <script type="application/ld+json">{schema_json}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
 {MENU_ASSETS}

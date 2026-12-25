@@ -1,4 +1,4 @@
-@import url("/assets/theme.css?v=20261225-ui3");
+@import url("/assets/theme.css?v=20261225-ui4");
 
 .activity-copy + .activity-copy {
   margin-top: 0.75em;
@@ -409,4 +409,15 @@
 .seo-facts td {
   color: #0f172a;
   font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .seo-facts th,
+  .seo-facts td {
+    padding: 0.52rem 0.7rem;
+    font-size: 0.84rem;
+  }
+  .seo-facts th {
+    width: 102px;
+  }
 }

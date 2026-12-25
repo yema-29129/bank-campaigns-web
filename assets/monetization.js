@@ -25,7 +25,7 @@
     if (document.querySelector('link[href^="/assets/monetization.css"]')) return;
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = '/assets/monetization.css?v=20261225-ui3';
+    styles.href = '/assets/monetization.css?v=20261225-ui4';
     document.head.append(styles);
   }
 
@@ -383,10 +383,10 @@
     if (!/^\/activities\/[0-9]+\.html$/.test(location.pathname)) return;
     if (window.JutuikePartner && Array.isArray(window.CPS_OFFERS)) return;
     const s1 = document.createElement('script');
-    s1.src = '/assets/cps-catalog.js?v=20261225-ui3';
+    s1.src = '/assets/cps-catalog.js?v=20261225-ui4';
     s1.onload = () => {
       const s2 = document.createElement('script');
-      s2.src = '/assets/jutuike-partner.js?v=20261225-ui3';
+      s2.src = '/assets/jutuike-partner.js?v=20261225-ui4';
       s2.onload = () => {
         document.querySelectorAll(rootSelector).forEach((root) => {
           const end = expiresOn(root);

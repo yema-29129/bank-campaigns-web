@@ -967,7 +967,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
 
     og_type = "article" if lastmod else "website"
     robots = INDEX_ROBOTS if indexable else ARCHIVE_ROBOTS
-    styles = "/assets/styles.css?v=20261225-ui3"
+    styles = "/assets/styles.css?v=20261225-ui4"
     kw_tag = f'\n  <meta name="keywords" content="{escape(keywords)}">' if keywords else ""
     published_tag = f'\n  <meta property="article:published_time" content="{date_published}">' if date_published else ""
     modified_tag = f'\n  <meta property="article:modified_time" content="{lastmod}">' if date_published and lastmod else ""
@@ -1004,8 +1004,8 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <link rel="alternate" type="application/json" href="https://bank.vooqqqm.com/activities/feed.json" title="银行优惠活动结构化数据">
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
   <link rel="stylesheet" href="{styles}">
-  <link rel="stylesheet" href="/activities/styles.css?v=20261225-ui3">
-  <link rel="stylesheet" href="/assets/monetization.css?v=20261225-ui3">
+  <link rel="stylesheet" href="/activities/styles.css?v=20261225-ui4">
+  <link rel="stylesheet" href="/assets/monetization.css?v=20261225-ui4">
   <script type="application/ld+json">{schema_text}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
@@ -1063,7 +1063,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
       <a href="/contact.html">联系方式</a>
     </div>
   </footer>
-  <script defer src="/assets/monetization.js?v=20261225-ui3"></script>
+  <script defer src="/assets/monetization.js?v=20261225-ui4"></script>
   <script>(function(){{function openM(){{var m=document.getElementById("mpQrModal");if(!m){{m=document.createElement("div");m.id="mpQrModal";m.className="mp-qr-modal hidden";m.setAttribute("aria-hidden","true");m.innerHTML='<div class="mp-qr-backdrop" data-close-mp-qr="true"></div><div class="mp-qr-dialog" role="dialog" aria-modal="true" aria-label="微信小程序二维码"><img src="/assets/miniprogram-qr.jpg" alt="好羊毛助手微信小程序码" width="250" height="264"><p class="mp-qr-title">好羊毛助手小程序</p><p class="mp-qr-hint">微信内可长按图片识别 · 或微信扫一扫</p><button type="button" class="mp-qr-close" data-close-mp-qr="true">关闭</button></div>';document.body.appendChild(m);}}m.classList.remove("hidden");m.setAttribute("aria-hidden","false");}}function closeM(){{var m=document.getElementById("mpQrModal");if(m){{m.classList.add("hidden");m.setAttribute("aria-hidden","true");}}}}document.addEventListener("click",function(e){{var pb=e.target.closest("[data-open-poster-id]");if(pb){{var pid=pb.getAttribute("data-open-poster-id");window.location.assign("/activity-view.html?id="+encodeURIComponent(pid));return;}}if(e.target.closest('[data-close-mp-qr="true"]')){{closeM();return;}}var q=e.target.closest(".site-nav-qr");document.querySelectorAll(".site-nav-qr.is-open").forEach(function(el){{if(el!==q)el.classList.remove("is-open");}});if(q&&e.target.closest(".site-nav-qr-btn")){{if(window.matchMedia("(max-width: 860px)").matches){{openM();return;}}var o=q.classList.toggle("is-open");var b=q.querySelector(".site-nav-qr-btn");if(b)b.setAttribute("aria-expanded",String(o));}}}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")closeM();}});}})();</script>
 </body>
 </html>
@@ -2284,6 +2284,7 @@ def web_list_feed(entries, generated_on):
     optional_fields = (
         "consumeChannel", "cardOrg", "cashbackRate", "cashbackText",
         "recurringType", "recurringText",
+        "minAmount", "discountAmount", "discountMin", "discountMax",
     )
     for entry in entries:
         item = {

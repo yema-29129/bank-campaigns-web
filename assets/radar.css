@@ -1034,15 +1034,15 @@ body.radar-page {
 
 .radar-row {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
+  grid-template-columns: 50px minmax(0, 1fr) 124px;
   align-items: center;
-  gap: 13px;
-  padding: 13px 18px;
-  border-radius: 14px;
+  gap: 12px;
+  padding: 12px 16px 12px 16px;
+  border-radius: 15px;
   background: #ffffff;
-  border: 1px solid #e3ebf5;
-  border-left: 3px solid #dbe6f5;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.025);
+  border: 1px solid #dce6f3;
+  border-left: 3.5px solid #cbd9ee;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
   text-decoration: none;
   color: inherit;
   transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
@@ -1217,46 +1217,99 @@ body.radar-page {
   font-variant-numeric: tabular-nums;
 }
 
-.radar-row-side {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 12px;
+.radar-meta-time {
   color: #94a3b8;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
 }
 
-.radar-deal-pill {
-  display: inline-flex;
+.radar-row-side {
+  display: flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #fff1f2 0%, #fff7ed 100%);
-  border: 1px solid #fecdd3;
-  color: #e11d48;
+  justify-content: center;
+  align-self: stretch;
+  padding-left: 13px;
+  border-left: 1.5px dashed #dce5f1;
+}
+
+/* 图2小程序同款：双行直观大红字优惠券面（数字放大 + 门槛/官方渠道副标题） */
+.radar-coupon-stub {
+  width: 100%;
+  min-height: 50px;
+  padding: 6px 6px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #f3fcf6 0%, #fff7f5 100%);
+  border: 1px solid #d5f0de;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.radar-row:hover .radar-coupon-stub {
+  border-color: #86efac;
+  background: linear-gradient(145deg, #ecfdf3 0%, #fff1ee 100%);
+}
+
+.radar-coupon-stub.is-expired {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.radar-stub-main {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  color: #e1251b;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.radar-stub-main small {
   font-size: 12px;
+  font-weight: 700;
+  color: #e1251b;
+}
+
+.radar-stub-main b {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: #e1251b;
+  font-variant-numeric: tabular-nums;
+  font-family: "DIN Alternate", "SF Pro Display", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.radar-stub-main.is-label strong {
+  font-size: 15.5px;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
+  color: #e1251b;
+  line-height: 1.25;
 }
 
-.radar-row-jump {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  font-size: 12.5px;
+.radar-coupon-stub.is-expired .radar-stub-main,
+.radar-coupon-stub.is-expired .radar-stub-main strong {
   color: #64748b;
-  transition: background 0.14s, color 0.14s, transform 0.14s;
 }
 
-.radar-row:hover .radar-row-jump {
-  background: #1d4ed8;
-  color: #ffffff;
-  transform: translate(1px, -1px);
+.radar-stub-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #df5448;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.radar-coupon-stub.is-expired .radar-stub-sub {
+  color: #94a3b8;
 }
 
 /* 已过期折叠区块 */
@@ -1836,29 +1889,48 @@ body.radar-page {
 
   .radar-bento-hero {
     grid-template-columns: 1fr;
-    gap: 9px;
-    padding: 10px 12px 6px;
+    gap: 8px;
+    padding: 8px 12px 5px;
   }
 
   .radar-bento-lead {
-    padding: 13px 15px;
-    border-radius: 14px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    gap: 3px;
+  }
+
+  .radar-bento-headline {
+    font-size: 14.5px;
+  }
+
+  .radar-bento-sub {
+    display: none;
   }
 
   .radar-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
+    gap: 6px;
   }
 
   .radar-bento-card {
-    padding: 8px 10px;
-    gap: 8px;
+    padding: 7px 9px;
+    gap: 7px;
+    border-radius: 11px;
   }
 
   .radar-bento-ico {
-    width: 30px;
-    height: 30px;
-    font-size: 15px;
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .radar-bento-text strong {
+    font-size: 12.5px;
+  }
+
+  .radar-bento-text small {
+    font-size: 10.5px;
   }
 
   .radar-sidebar-backdrop {
@@ -2226,42 +2298,78 @@ body.radar-page {
   }
 
   .radar-list {
-    padding: 8px 12px 16px;
+    padding: 8px 10px 16px;
     gap: 8px;
   }
 
   .radar-row {
-    grid-template-columns: 44px minmax(0, 1fr) auto;
-    gap: 9px;
-    padding: 12px 12px;
-    align-items: flex-start;
+    grid-template-columns: 36px minmax(0, 1fr) 96px;
+    gap: 8px;
+    padding: 11px 10px;
+    align-items: center;
     border-radius: 13px;
   }
 
   .radar-rank {
-    height: 26px;
-    padding: 0 6px;
-    gap: 4px;
+    height: 24px;
+    padding: 0 4px;
+    gap: 3px;
+    border-radius: 7px;
+  }
+
+  .radar-status-dot {
+    width: 5px;
+    height: 5px;
   }
 
   .radar-num {
-    font-size: 12px;
+    font-size: 11.5px;
+  }
+
+  .radar-row-title {
+    font-size: 14.2px;
+    line-height: 1.38;
+  }
+
+  .radar-row-meta {
+    margin-top: 5px;
+    gap: 4px;
+    font-size: 11.2px;
+  }
+
+  .radar-meta-bank,
+  .radar-meta-chan {
+    padding: 1px 5px;
+    font-size: 10.8px;
+    max-width: 120px;
   }
 
   .radar-row-side {
-    padding-top: 2px;
-    gap: 5px;
+    padding-left: 8px;
+    padding-top: 0;
   }
 
-  .radar-deal-pill {
-    padding: 3px 8px;
-    font-size: 11px;
+  .radar-coupon-stub {
+    min-height: 46px;
+    padding: 5px 4px;
+    border-radius: 10px;
   }
 
-  .radar-row-jump {
-    width: 24px;
-    height: 24px;
-    font-size: 11.5px;
+  .radar-stub-main small {
+    font-size: 10.8px;
+  }
+
+  .radar-stub-main b {
+    font-size: 18px;
+  }
+
+  .radar-stub-main.is-label strong {
+    font-size: 13.8px;
+  }
+
+  .radar-stub-sub {
+    margin-top: 2px;
+    font-size: 10.5px;
   }
 
   .radar-feed-wrap > .state-card,

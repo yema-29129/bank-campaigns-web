@@ -718,14 +718,14 @@ function getDiscountMetrics(item = {}) {
 
   return {
     discountRate: Math.round(rate * 100) / 100,
-    discountAmount: amount
+    metricDiscountAmount: amount
   };
 }
 
 function compareDiscount(a, b) {
   const rateDiff = (b.discountRate || 0) - (a.discountRate || 0);
   if (rateDiff) return rateDiff;
-  const amountDiff = (b.discountAmount || 0) - (a.discountAmount || 0);
+  const amountDiff = (b.metricDiscountAmount || 0) - (a.metricDiscountAmount || 0);
   if (amountDiff) return amountDiff;
   return 0;
 }
@@ -1497,23 +1497,81 @@ function renderCards() {
   }
 }
 
-const DEAL_PILL_PATTERNS = [
-  /满\d+(?:\.\d+)?[万千百]?元?(?:立?减|返|赠)(?:至高|最高)?\d+(?:\.\d+)?元?起?/,
-  /(?:至高|最高|随机)?(?:立减|减|返|抽最高|抽|领|抢)\d+(?:\.\d+)?(?:元|%|折)起?/,
-  /\d+(?:\.\d+)?%\s*(?:补贴|返现|回赠|立减)/,
-  /0元抢|\d+(?:\.\d+)?折起?|免单|1分(?:钱|购|抽|乘车)/
-];
+function cleanPositiveNumber(val) {
+  if (val === null || val === undefined || val === '') return '';
+  const raw = String(val).trim().replace(/,/g, '');
+  if (!/^\d+(?:\.\d+)?$/.test(raw)) return '';
+  const num = Number(raw);
+  if (!Number.isFinite(num) || num <= 0) return '';
+  return Number.isInteger(num) ? String(num) : String(Number(num.toFixed(2)));
+}
 
-function extractDealHighlight(item) {
-  const raw = String(item?.title || '');
-  const afterDot = raw.includes('·') ? raw.split('·').slice(1).join('·') : raw;
-  for (const pat of DEAL_PILL_PATTERNS) {
-    const m = afterDot.match(pat) || raw.match(pat);
-    if (m && m[0].trim().length <= 14) return m[0].trim();
+function parseCouponStub(item) {
+  const titleRaw = String(item?.title || '');
+  const afterDot = titleRaw.includes('·') ? titleRaw.split('·').slice(1).join('·') : titleRaw;
+  const dAmt = cleanPositiveNumber(item?.discountAmount);
+  const dMin = cleanPositiveNumber(item?.discountMin);
+  const dMax = cleanPositiveNumber(item?.discountMax);
+  const mAmt = cleanPositiveNumber(item?.minAmount);
+
+  if (dAmt) {
+    return { prefix: '减', num: dAmt, unit: '元', sub: mAmt ? `满${mAmt}元可用` : '官方渠道' };
   }
-  const disc = buildDiscountText(item);
-  if (disc && disc !== '--' && disc.length <= 12) return disc;
-  return '';
+  if (dMax) {
+    return { prefix: '至高', num: dMax, unit: '元', sub: mAmt ? `满${mAmt}元可用` : '随机立减' };
+  }
+
+  for (const src of [afterDot, titleRaw]) {
+    let m = src.match(/满(\d+(?:\.\d+)?[万千百]?)元?(?:立减|减|返|赠)(至高|最高)?(\d+(?:\.\d+)?)元?/);
+    if (m && Number(m[3]) > 0) {
+      const prefix = m[2] ? '至高' : (m[0].includes('返') ? '返' : '减');
+      return { prefix, num: m[3], unit: '元', sub: `满${m[1]}元可用` };
+    }
+
+    m = src.match(/满(\d+(?:\.\d+)?[万千百]?)元?享(\d+(?:\.\d+)?)%\s*(补贴|返现|回赠|立减)?/);
+    if (m && Number(m[2]) > 0) {
+      return { prefix: m[3] || '立减', num: `${m[2]}%`, unit: '', sub: `满${m[1]}元可用` };
+    }
+
+    m = src.match(/抽\d+(?:\.\d+)?至(\d+(?:\.\d+)?)元/);
+    if (m && Number(m[1]) > 0 && !/体验金|模拟金/.test(src)) {
+      return { prefix: '至高', num: m[1], unit: '元', sub: '随机立减' };
+    }
+
+    m = src.match(/(随机减至|抽最高|至高减|最高减|立减|减|返|领|赠)(\d+(?:\.\d+)?)元(?!体验金|模拟金)/);
+    if (m && Number(m[2]) > 0 && !/体验金|模拟金|积\d*分/.test(src)) {
+      const act = m[1];
+      const prefix = (act.includes('高') || act.includes('至')) ? '至高' : (act === '领' ? '领' : (act === '返' ? '返' : '减'));
+      const sub = mAmt ? `满${mAmt}元可用` : (act.includes('随机') ? '随机立减' : '官方渠道');
+      return { prefix, num: m[2], unit: '元', sub };
+    }
+
+    m = src.match(/(?!0(?:\.0+)?元)(\d+(?:\.\d+)?)元(?:吃|购|享|抢|喝|看|特惠|套餐)/);
+    if (m && Number(m[1]) > 0) {
+      return { prefix: '减', num: m[1], unit: '元', sub: `满${mAmt || m[1]}元可用` };
+    }
+
+    m = src.match(/(\d+(?:\.\d+)?)折(?:封顶(?:减)?(\d+(?:\.\d+)?)元?)?/);
+    if (m && Number(m[1]) > 0) {
+      const sub = m[2] ? `封顶${m[2]}元` : (mAmt ? `满${mAmt}元可用` : '官方渠道');
+      return { prefix: '', num: m[1], unit: '折', sub };
+    }
+
+    m = src.match(/(最高减|立减|返现|返|补贴)?(\d+(?:\.\d+)?)%\s*(补贴|返现|回赠|立减)?/);
+    if (m && (m[1] || m[3]) && Number(m[2]) > 0) {
+      const p = m[1] === '最高减' ? '最高减' : (m[3] || m[1] || '优惠');
+      return { prefix: p, num: `${m[2]}%`, unit: '', sub: mAmt ? `满${mAmt}元可用` : '官方渠道' };
+    }
+  }
+
+  return { text: '限时优惠', sub: '官方渠道' };
+}
+
+function renderCouponStubHtml(stub) {
+  const main = stub.num
+    ? `<span class="radar-stub-main">${stub.prefix ? `<small>${escapeHtml(stub.prefix)}</small>` : ''}<b>${escapeHtml(stub.num)}</b>${stub.unit ? `<small>${escapeHtml(stub.unit)}</small>` : ''}</span>`
+    : `<span class="radar-stub-main is-label"><strong>${escapeHtml(stub.text || '限时优惠')}</strong></span>`;
+  return `<div class="radar-coupon-stub">${main}<span class="radar-stub-sub">${escapeHtml(stub.sub || '官方渠道')}</span></div>`;
 }
 
 function buildRow(item, index) {
@@ -1556,6 +1614,7 @@ function buildRow(item, index) {
   const bankLabel = item.bankName || '银行活动';
   const chanLabel = item.channel || item.consumeChannel || '';
   const regionLabel = item.region || '';
+  const relTime = formatRelativeTime(item);
   const metaSpans = [`<span class="radar-meta-bank">${escapeHtml(bankLabel)}</span>`];
   const seenMeta = new Set([bankLabel]);
   if (chanLabel && !seenMeta.has(chanLabel)) {
@@ -1569,9 +1628,13 @@ function buildRow(item, index) {
   if (dateRange && !seenMeta.has(dateRange)) {
     metaSpans.push(`<span class="radar-meta-date">${escapeHtml(dateRange)}</span>`);
   }
+  if (relTime) {
+    metaSpans.push(`<span class="radar-meta-time">${escapeHtml(relTime)}</span>`);
+  }
 
-  const relTime = formatRelativeTime(item);
-  const dealHighlight = !item.isExpired ? extractDealHighlight(item) : '';
+  const stubHtml = item.isExpired
+    ? '<div class="radar-coupon-stub is-expired"><span class="radar-stub-main is-label"><strong>已结束</strong></span><span class="radar-stub-sub">历史归档</span></div>'
+    : renderCouponStubHtml(parseCouponStub(item));
   const rankTier = index <= 3 ? ` is-top${index}` : '';
 
   row.innerHTML = `
@@ -1587,9 +1650,7 @@ function buildRow(item, index) {
       <div class="radar-row-meta">${metaSpans.join(' <span class="radar-meta-dot" aria-hidden="true">·</span> ')}</div>
     </div>
     <div class="radar-row-side">
-      ${dealHighlight ? `<span class="radar-deal-pill">${escapeHtml(dealHighlight)}</span>` : ''}
-      ${relTime ? `<span class="radar-row-time">${escapeHtml(relTime)}</span>` : ''}
-      <span class="radar-row-jump" aria-hidden="true">↗</span>
+      ${stubHtml}
     </div>
   `;
 
@@ -1664,11 +1725,15 @@ function resolvePosterUrl(activity) {
 }
 
 function buildDiscountText(activity) {
-  if (activity.discountMin || activity.discountMin === 0) {
-    return `${activity.discountMin} ~ ${activity.discountMax} 元`;
+  const dMin = cleanPositiveNumber(activity.discountMin);
+  const dMax = cleanPositiveNumber(activity.discountMax);
+  if (dMin && dMax) {
+    return dMin !== dMax ? `${dMin} ~ ${dMax} 元` : `${dMax} 元`;
   }
-  if (activity.discountAmount || activity.discountAmount === 0) {
-    return `${activity.discountAmount} 元`;
+  if (dMax) return `最高 ${dMax} 元`;
+  const dAmt = cleanPositiveNumber(activity.discountAmount);
+  if (dAmt) {
+    return `${dAmt} 元`;
   }
   return '--';
 }
@@ -1827,7 +1892,8 @@ function renderCleanSteps(text) {
 function renderCleanDetailBody(data, rulesNotice = '') {
   const discount = buildDiscountText(data);
   const amountVal = discount !== '--' ? discount : (data.cashbackRate || '');
-  const minVal = (data.minAmount || data.minAmount === 0) ? `${data.minAmount} 元` : '';
+  const minClean = cleanPositiveNumber(data.minAmount);
+  const minVal = minClean ? `${minClean} 元` : '';
   const timeVal = (data.validFrom || data.validTo) ? `${data.validFrom || '--'} 至 ${data.validTo || '--'}` : '';
   const channelVal = data.channel || data.consumeChannel || '';
   const regionVal = data.region || '';
@@ -2652,9 +2718,9 @@ function websiteOverseasCampaign(item) {
   };
 }
 
-const WEBLIST_HEAD_STORAGE_KEY = 'yangmao_latest_head_v1';
-const WEBLIST_SWR_CACHE_NAME = 'yangmao-weblist-swr-v1';
-const WEBLIST_SWR_CACHE_URL = '/__swr__/web-list-v1.json';
+const WEBLIST_HEAD_STORAGE_KEY = 'yangmao_latest_head_v2';
+const WEBLIST_SWR_CACHE_NAME = 'yangmao-weblist-swr-v2';
+const WEBLIST_SWR_CACHE_URL = '/__swr__/web-list-v2.json';
 const WEBLIST_SWR_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 
 function buildCampaignListDigest(items) {
@@ -2715,6 +2781,10 @@ function writeCachedHeadPreview(items) {
       isCredit: item.isCredit ? 1 : 0,
       recurringType: item.recurringType || '',
       recurringText: item.recurringText || '',
+      minAmount: item.minAmount || '',
+      discountAmount: item.discountAmount || '',
+      discountMin: item.discountMin || '',
+      discountMax: item.discountMax || '',
       desc: item.desc || ''
     }));
     window.localStorage.setItem(WEBLIST_HEAD_STORAGE_KEY, JSON.stringify({
@@ -2870,15 +2940,52 @@ async function fetchCampaigns() {
     if (winner.source !== 'live' && !liveSettled) {
       void livePromise.then((liveItems) => {
         if (requestVersion !== campaignRequestVersion) return;
-        const liveDigest = buildCampaignListDigest(liveItems);
+        const amtById = new Map(latestSharedItems.map((x) => [String(x.id), x]));
+        const mergedLive = liveItems.map((x) => {
+          const prev = amtById.get(String(x.id));
+          return prev ? {
+            ...x,
+            minAmount: x.minAmount ?? prev.minAmount,
+            discountAmount: x.discountAmount ?? prev.discountAmount,
+            discountMin: x.discountMin ?? prev.discountMin,
+            discountMax: x.discountMax ?? prev.discountMax
+          } : x;
+        });
+        const liveDigest = buildCampaignListDigest(mergedLive);
         if (liveDigest !== latestDigest) {
-          latestSharedItems = liveItems;
+          latestSharedItems = mergedLive;
           latestDigest = liveDigest;
+          writeCachedHeadPreview(mergedLive);
           if (!selectedId) renderSources();
         }
       }).catch(() => {});
     } else {
-      void staticPromise.catch(() => {});
+      startStatic();
+      void staticPromise.then((staticItems) => {
+        if (requestVersion !== campaignRequestVersion) return;
+        const amtById = new Map(staticItems.map((x) => [String(x.id), x]));
+        let enriched = false;
+        latestSharedItems = latestSharedItems.map((x) => {
+          const st = amtById.get(String(x.id));
+          if (!st || x.discountAmount || x.minAmount) return x;
+          if (st.discountAmount || st.minAmount || st.discountMax) {
+            enriched = true;
+            return {
+              ...x,
+              minAmount: st.minAmount,
+              discountAmount: st.discountAmount,
+              discountMin: st.discountMin,
+              discountMax: st.discountMax
+            };
+          }
+          return x;
+        });
+        if (enriched) {
+          writeCachedHeadPreview(latestSharedItems);
+          void writeSwrCachedWebList(latestSharedItems);
+          if (!selectedId) renderSources();
+        }
+      }).catch(() => {});
     }
     void swrCachePromise.catch(() => {});
 

@@ -111,23 +111,76 @@ def prerender_home(path, entries):
         year, month, day = match.groups()
         return f"{month}-{day}" if year == current_year else f"{year}-{month}-{day}"
 
-    deal_patterns = (
-        re.compile(r"满\d+(?:\.\d+)?[万千百]?元?(?:立?减|返|赠)(?:至高|最高)?\d+(?:\.\d+)?元?起?"),
-        re.compile(r"(?:至高|最高|随机)?(?:立减|减|返|抽最高|抽|领|抢)\d+(?:\.\d+)?(?:元|%|折)起?"),
-        re.compile(r"\d+(?:\.\d+)?%\s*(?:补贴|返现|回赠|立减)"),
-        re.compile(r"0元抢|\d+(?:\.\d+)?折起?|免单|1分(?:钱|购|抽|乘车)"),
-    )
+    def clean_num(val):
+        raw = str(val or "").strip().replace(",", "")
+        if not re.fullmatch(r"\d+(?:\.\d+)?", raw):
+            return ""
+        num = float(raw)
+        if num <= 0:
+            return ""
+        return str(int(num)) if num == int(num) else f"{num:.2f}".rstrip("0").rstrip(".")
 
-    def extract_deal_pill(title_text):
-        raw = str(title_text or "")
-        after_dot = raw.split("·", 1)[1] if "·" in raw else raw
-        for pat in deal_patterns:
-            m = pat.search(after_dot) or pat.search(raw)
-            if m:
-                val = m.group(0).strip()
-                if len(val) <= 14:
-                    return val
-        return ""
+    def extract_coupon_stub(entry):
+        title_raw = str(entry.get("title") or "")
+        after_dot = title_raw.split("·", 1)[1] if "·" in title_raw else title_raw
+        d_amt = clean_num(entry.get("discountAmount"))
+        d_min = clean_num(entry.get("discountMin"))
+        d_max = clean_num(entry.get("discountMax"))
+        m_amt = clean_num(entry.get("minAmount"))
+
+        if d_amt:
+            sub = f"满{m_amt}元可用" if m_amt else "官方渠道"
+            return {"prefix": "减", "num": d_amt, "unit": "元", "sub": sub}
+        if d_max:
+            sub = f"满{m_amt}元可用" if m_amt else "随机立减"
+            return {"prefix": "至高", "num": d_max, "unit": "元", "sub": sub}
+
+        for src in (after_dot, title_raw):
+            m = re.search(r"满(\d+(?:\.\d+)?[万千百]?)元?(?:立减|减|返|赠)(至高|最高)?(\d+(?:\.\d+)?)元?", src)
+            if m and float(m.group(3)) > 0:
+                th, hi, amt = m.group(1), m.group(2), m.group(3)
+                prefix = "至高" if hi else ("返" if "返" in m.group(0) else "减")
+                return {"prefix": prefix, "num": amt, "unit": "元", "sub": f"满{th}元可用"}
+
+            m = re.search(r"满(\d+(?:\.\d+)?[万千百]?)元?享(\d+(?:\.\d+)?)%\s*(补贴|返现|回赠|立减)?", src)
+            if m and float(m.group(2)) > 0:
+                return {"prefix": m.group(3) or "立减", "num": f"{m.group(2)}%", "unit": "", "sub": f"满{m.group(1)}元可用"}
+
+            m = re.search(r"抽\d+(?:\.\d+)?至(\d+(?:\.\d+)?)元", src)
+            if m and float(m.group(1)) > 0 and not re.search(r"体验金|模拟金", src):
+                return {"prefix": "至高", "num": m.group(1), "unit": "元", "sub": "随机立减"}
+
+            m = re.search(r"(随机减至|抽最高|至高减|最高减|立减|减|返|领|赠)(\d+(?:\.\d+)?)元(?!体验金|模拟金)", src)
+            if m and float(m.group(2)) > 0 and not re.search(r"体验金|模拟金|积\d*分", src):
+                act, amt = m.group(1), m.group(2)
+                prefix = "至高" if ("高" in act or "至" in act) else ("领" if act == "领" else ("返" if act == "返" else "减"))
+                sub = f"满{m_amt}元可用" if m_amt else ("随机立减" if "随机" in act else "官方渠道")
+                return {"prefix": prefix, "num": amt, "unit": "元", "sub": sub}
+
+            m = re.search(r"(?!0(?:\.0+)?元)(\d+(?:\.\d+)?)元(?:吃|购|享|抢|喝|看|特惠|套餐)", src)
+            if m and float(m.group(1)) > 0:
+                return {"prefix": "减", "num": m.group(1), "unit": "元", "sub": f"满{m_amt or m.group(1)}元可用"}
+
+            m = re.search(r"(\d+(?:\.\d+)?)折(?:封顶(?:减)?(\d+(?:\.\d+)?)元?)?", src)
+            if m and float(m.group(1)) > 0:
+                sub = f"封顶{m.group(2)}元" if m.group(2) else (f"满{m_amt}元可用" if m_amt else "官方渠道")
+                return {"prefix": "", "num": m.group(1), "unit": "折", "sub": sub}
+
+            m = re.search(r"(最高减|立减|返现|返|补贴)?(\d+(?:\.\d+)?)%\s*(补贴|返现|回赠|立减)?", src)
+            if m and (m.group(1) or m.group(3)) and float(m.group(2)) > 0:
+                p = "最高减" if m.group(1) == "最高减" else (m.group(3) or m.group(1) or "优惠")
+                return {"prefix": p, "num": f"{m.group(2)}%", "unit": "", "sub": f"满{m_amt}元可用" if m_amt else "官方渠道"}
+
+        return {"text": "限时优惠", "sub": "官方渠道"}
+
+    def render_stub_html(stub):
+        if stub.get("num"):
+            pre = f'<small>{escape(stub["prefix"])}</small>' if stub.get("prefix") else ""
+            uni = f'<small>{escape(stub["unit"])}</small>' if stub.get("unit") else ""
+            main = f'<span class="radar-stub-main">{pre}<b>{escape(stub["num"])}</b>{uni}</span>'
+        else:
+            main = f'<span class="radar-stub-main is-label"><strong>{escape(stub["text"])}</strong></span>'
+        return f'<div class="radar-coupon-stub">{main}<span class="radar-stub-sub">{escape(stub["sub"])}</span></div>'
 
     def render_row(entry, index):
         from_text = format_row_date(entry.get("validFrom"))
@@ -151,8 +204,7 @@ def prerender_home(path, entries):
         credit_text = (entry.get("cardType") or "") + (entry.get("title") or "")
         is_credit = bool(entry.get("isCredit")) or ("信用卡" in credit_text)
         credit_tag = '<span class="radar-tag is-credit">信用卡</span>' if is_credit else ""
-        deal_pill = extract_deal_pill(entry.get("title"))
-        deal_html = f'<span class="radar-deal-pill">{escape(deal_pill)}</span>' if deal_pill else ""
+        stub_html = render_stub_html(extract_coupon_stub(entry))
         rank_tier = f" is-top{index}" if index <= 3 else ""
         return (
             f'<a class="radar-row" href="/activities/{entry["id"]}.html" data-id="{entry["id"]}">\n'
@@ -162,7 +214,7 @@ def prerender_home(path, entries):
             f'    <div class="radar-row-line1"><span class="radar-row-title">{escape(entry["title"])}</span>{credit_tag}</div>\n'
             f'    <div class="radar-row-meta">{meta_html}</div>\n'
             '  </div>\n'
-            f'  <div class="radar-row-side">{deal_html}<span class="radar-row-jump" aria-hidden="true">↗</span></div>\n'
+            f'  <div class="radar-row-side">{stub_html}</div>\n'
             '</a>'
         )
 
