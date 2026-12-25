@@ -76,6 +76,10 @@
       "url": "https://t.ctrip.cn/pQ0yuzS",
       "expires": null
     },
+    "ctrip-international-flight": {
+      "url": "https://t.ctrip.cn/vu8xh4F",
+      "expires": null
+    },
     "ctrip-train": {
       "url": "https://t.ctrip.cn/vVBkuQT",
       "expires": null
@@ -255,6 +259,70 @@
     "getrentacar-global": {
       "url": "https://getrentacar.tpk.mx/cKpfQG6p",
       "expires": null
+    },
+    "ctrip-japan-hotel": {
+      "url": "https://t.ctrip.cn/8jSjeh6",
+      "expires": null
+    },
+    "ctrip-korea-hotel": {
+      "url": "https://t.ctrip.cn/tZn4457",
+      "expires": null
+    },
+    "ctrip-singapore-hotel": {
+      "url": "https://t.ctrip.cn/fLgE7hJ",
+      "expires": null
+    },
+    "ctrip-cruise": {
+      "url": "https://t.ctrip.cn/lyTA1O0",
+      "expires": null
+    },
+    "ctrip-airport-transfer": {
+      "url": "https://t.ctrip.cn/5jvCzYD",
+      "expires": null
+    },
+    "klook-eu-rail-pass": {
+      "url": "https://klook.tpk.mx/peFyd9an",
+      "expires": null
+    },
+    "klook-tw-highspeed-rail": {
+      "url": "https://klook.tpk.mx/vySrtXgA",
+      "expires": null
+    },
+    "autoeurope-car-rental": {
+      "url": "https://autoeurope.tpk.mx/do4tKx1a",
+      "expires": null
+    },
+    "aviasales-intl-flights": {
+      "url": "https://aviasales.tpk.mx/ReAtDAcN",
+      "expires": null
+    },
+    "gettransfer-charter": {
+      "url": "https://gettransfer.tpk.mx/QDc2o51T",
+      "expires": null
+    },
+    "radical-storage-luggage": {
+      "url": "https://radicalstorage.tpk.mx/oC5WbYiy",
+      "expires": null
+    },
+    "wegottrip-audio-tours": {
+      "url": "https://wegotrip.tpk.mx/ScUZuBb9",
+      "expires": null
+    },
+    "fliggy-88vip-hotel": {
+      "url": "https://a.feizhu.com/45iRjC",
+      "expires": "2027-12-31"
+    },
+    "fliggy-hotel-pass": {
+      "url": "https://a.feizhu.com/1YvlFD",
+      "expires": "2027-12-31"
+    },
+    "fliggy-miles-hotel": {
+      "url": "https://a.feizhu.com/4Mikgt",
+      "expires": "2027-12-31"
+    },
+    "tongcheng-global-hotel-early": {
+      "url": "https://kurl04.cn/thyPJz",
+      "expires": "2027-12-31"
     }
   }
 }

@@ -99,18 +99,18 @@ MACAU_FALLBACK_ORDER = (
     "ctrip-forex-exchange",
 )
 JAPAN_FALLBACK_ORDER = (
-    "ctrip-global-hotel",
+    "ctrip-japan-hotel",
     "klook-japan-jr-pass",
-    "tongcheng-outbound-hotel",
+    "ctrip-global-hotel",
     "airalo-global-esim",
     "yesim-global-esim",
-    "kiwi-intl-flights",
+    "ctrip-international-flight",
 )
 OUTBOUND_FALLBACK_ORDER = (
+    "ctrip-international-flight",
     "ctrip-global-hotel",
-    "tongcheng-outbound-hotel",
+    "tongcheng-global-hotel-early",
     "klook-outbound-deals",
-    "kiwi-intl-flights",
     "airalo-global-esim",
     "qeeq-global-car",
 )
@@ -121,7 +121,13 @@ SCENE_HINTS = (
     (re.compile(r"八达通|octopus", re.I), ("klook-hk-octopus",)),
     (re.compile(r"港铁|机场快线|香港地铁|mtr", re.I), ("klook-hk-airport-express", "klook-hk-octopus")),
     (re.compile(r"澳门|威尼斯人|伦敦人|巴黎人|金沙|银河|新濠|永利|美高梅"), ("ctrip-macau-hotel", "klook-macau-tickets")),
-    (re.compile(r"日本|东京|大阪|京都|北海道|冲绳"), ("klook-japan-jr-pass", "ctrip-global-hotel")),
+    (re.compile(r"日本|东京|大阪|京都|北海道|冲绳"), ("ctrip-japan-hotel", "klook-japan-jr-pass")),
+    (re.compile(r"韩国|首尔|济州|釜山|仁川"), ("ctrip-korea-hotel", "klook-outbound-deals")),
+    (re.compile(r"新加坡|马来西亚|泰国|曼谷|普吉|吉隆坡"), ("ctrip-singapore-hotel", "tongcheng-global-hotel-early")),
+    (re.compile(r"台湾|台北|高雄|台铁|台湾高铁"), ("klook-tw-highspeed-rail", "klook-outbound-deals")),
+    (re.compile(r"欧洲|申根|英国|伦敦|巴黎|瑞士|意大利|德国"), ("klook-eu-rail-pass", "autoeurope-car-rental", "wegottrip-audio-tours")),
+    (re.compile(r"邮轮|游轮|加勒比|魔都号"), ("ctrip-cruise",)),
+    (re.compile(r"88vip|万豪|希尔顿|洲际|凯悦|高星酒店|囤房", re.I), ("fliggy-88vip-hotel", "fliggy-hotel-pass")),
     (re.compile(r"上海.*(?:酒店|住宿|文旅|迪士尼)|迪士尼.*上海"), ("ctrip-shanghai-hotel", "fliggy-scenic-tickets")),
     (re.compile(r"广州.*(?:酒店|住宿|文旅|长隆)|长隆"), ("ctrip-guangzhou-hotel", "fliggy-scenic-tickets")),
     (re.compile(r"电影|影城|猫眼|淘票票|观影"), ("movie-tickets",)),

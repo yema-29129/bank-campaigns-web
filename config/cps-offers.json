@@ -749,32 +749,38 @@
     },
     {
       "offer_id": "ctrip-international-flight",
-      "category": "outbound",
+      "category": "flights",
       "region_scope": "outbound",
-      "title": "携程国际机票比价",
+      "title": "携程国际及港澳台机票大屏比价",
       "match_keywords": [
-        "携程国际机票",
-        "携程出境机票"
+        "国际机票",
+        "香港机票",
+        "特价机票",
+        "往返机票",
+        "开口程机票",
+        "跨境航班",
+        "出境机票"
       ],
       "keys": [],
       "featured": true,
-      "audience": "从内地出发、以中文和人民币比价的旅客",
-      "discount": "按航线日期报价，无统一公开券额",
-      "coupon_rule_summary": "比较同一航班的含税价、托运行李和退改费，再核对出发机场。",
-      "stacking": "指定银行机票满减以银行规则规定的预订和支付渠道为准。",
-      "action": "机票价格",
+      "audience": "在电脑大屏对比多航司国际及港澳台含税票价、行李额与退改条款的出境旅客",
+      "discount": "支持多程/开口程与含税总价同屏对比，可叠加银行收银台立减",
+      "coupon_rule_summary": "核对免费托运行李件数、中转联程是否直挂及退改签手续费。",
+      "stacking": "付款选用带航班延误险的白金信用卡或香港高回赠网购信用卡。",
+      "action": "机票比价",
       "checked": "2026-12-25",
       "jutuike_rate_and_url": null,
       "yunzhan_rate_and_url": null,
       "ctrip_rate_and_url": {
-        "rate": "按业务与实际订单结算",
-        "url": "https://t.ctrip.cn/cuYVqMg",
+        "rate": "按携程联盟国际机票实际结算规则计佣",
+        "url": "https://t.ctrip.cn/vu8xh4F",
         "channel": "yangmaozhushou_ctrip",
+        "start": "2026-12-25",
         "expires": null
       },
-      "active_provider": null,
-      "active_url": null,
-      "commission_review": "携程转链成功，公开落地校验返回 HTTP 432，暂停显示。"
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/vu8xh4F",
+      "commission_review": "携程联盟 yangmaozhushou 站点转链核验通过"
     },
     {
       "offer_id": "ctrip-train",
@@ -2439,6 +2445,582 @@
       "active_provider": "travelpayouts",
       "active_url": "https://getrentacar.tpk.mx/cKpfQG6p",
       "commission_review": "Travelpayouts 活动站已开通项目直链核验通过"
+    },
+    {
+      "offer_id": "ctrip-japan-hotel",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程日本（东京/大阪/京都）酒店专场",
+      "match_keywords": [
+        "日本酒店",
+        "东京酒店",
+        "大阪酒店",
+        "京都酒店",
+        "北海道温泉",
+        "冲绳酒店",
+        "日本自由行"
+      ],
+      "keys": [
+        "ctrip_japan_hotel"
+      ],
+      "featured": true,
+      "audience": "赴日本东京、大阪、京都、北海道自由行对比地铁口星级酒店与温泉旅馆的港人及内地旅客",
+      "discount": "精选日本热门商圈高分酒店与连住早鸟特惠，支持中文客服与免费取消筛选",
+      "coupon_rule_summary": "留意日本酒店按人头计价规则（单人与双人入住总价不同）及当地住宿税说明。",
+      "stacking": "可搭配免 1.95% 外币手续费银联卡、多币种扣账卡或全币种信用卡结算。",
+      "action": "日本订房",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟海外酒店实际结算规则计佣",
+        "url": "https://t.ctrip.cn/8jSjeh6",
+        "channel": "yangmaozhushou_ctrip",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/8jSjeh6",
+      "commission_review": "携程联盟 yangmaozhushou 站点转链核验通过"
+    },
+    {
+      "offer_id": "ctrip-korea-hotel",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程韩国（首尔/济州岛）酒店专场",
+      "match_keywords": [
+        "韩国酒店",
+        "首尔酒店",
+        "济州岛酒店",
+        "明洞酒店",
+        "弘大酒店",
+        "釜山酒店",
+        "韩国旅游"
+      ],
+      "keys": [
+        "ctrip_korea_hotel"
+      ],
+      "featured": true,
+      "audience": "前往首尔明洞/弘大/江南及济州岛免签度假购物的旅客",
+      "discount": "首尔地铁直达商圈酒店与济州海景度假村连住折扣",
+      "coupon_rule_summary": "预订前核对入住时间、免费取消截止点以及是否含早。",
+      "stacking": "搭配信用卡境外返现活动及韩国市区即时退税更划算。",
+      "action": "韩国订房",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟海外酒店实际结算规则计佣",
+        "url": "https://t.ctrip.cn/tZn4457",
+        "channel": "yangmaozhushou_ctrip",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/tZn4457",
+      "commission_review": "携程联盟 yangmaozhushou 站点转链核验通过"
+    },
+    {
+      "offer_id": "ctrip-singapore-hotel",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程新加坡与新马泰度假酒店专场",
+      "match_keywords": [
+        "新加坡酒店",
+        "圣淘沙酒店",
+        "吉隆坡酒店",
+        "曼谷酒店",
+        "普吉岛酒店",
+        "东南亚酒店"
+      ],
+      "keys": [
+        "ctrip_singapore_hotel"
+      ],
+      "featured": true,
+      "audience": "前往新加坡、马来西亚、泰国免签亲子游或商务出行的旅客",
+      "discount": "覆盖滨海湾、圣淘沙、乌节路及曼谷吉隆坡五星酒店特惠房型",
+      "coupon_rule_summary": "新加坡酒店需留意含税总价（10% 服务费 + 9% GST 是否已含在展示结算价内）。",
+      "stacking": "配合新马泰境外刷卡阶梯返现或港卡网购 4%—6% 回赠可显著回血。",
+      "action": "新马泰订房",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟海外酒店实际结算规则计佣",
+        "url": "https://t.ctrip.cn/fLgE7hJ",
+        "channel": "yangmaozhushou_ctrip",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/fLgE7hJ",
+      "commission_review": "携程联盟 yangmaozhushou 站点转链核验通过"
+    },
+    {
+      "offer_id": "ctrip-cruise",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "携程国际豪华邮轮舱房大屏预订",
+      "match_keywords": [
+        "邮轮",
+        "游轮",
+        "皇家加勒比",
+        "爱达魔都号",
+        "MSC地中海邮轮",
+        "日韩邮轮",
+        "香港母港邮轮"
+      ],
+      "keys": [
+        "ctrip_cruise"
+      ],
+      "featured": true,
+      "audience": "在上海、深圳、香港母港或海外登船预订全家阳台房/套房邮轮假期的用户",
+      "discount": "支持按甲板楼层与舱房房型大屏比价，覆盖日韩免签航线与东南亚航线",
+      "coupon_rule_summary": "核对船票是否已含港务税费、船上小费（服务费）标准及岸上观光政策。",
+      "stacking": "邮轮客单价普遍数千至上万元，最适合用来一次性刷满信用卡大额消费返现或迎新签账门槛。",
+      "action": "选舱比价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟邮轮产线实际结算规则计佣",
+        "url": "https://t.ctrip.cn/lyTA1O0",
+        "channel": "yangmaozhushou_ctrip",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/lyTA1O0",
+      "commission_review": "携程联盟 yangmaozhushou 站点转链核验通过"
+    },
+    {
+      "offer_id": "ctrip-airport-transfer",
+      "category": "flights",
+      "region_scope": "outbound",
+      "title": "携程全球及港澳机场一口价接送机",
+      "match_keywords": [
+        "接送机",
+        "机场接机",
+        "香港机场包车",
+        "跨境七座车",
+        "东京接机",
+        "曼谷接机",
+        "专车接送"
+      ],
+      "keys": [
+        "ctrip_transfer"
+      ],
+      "featured": true,
+      "audience": "红眼航班落地、携带老人儿童或大件行李往返国内外及港澳机场的旅客",
+      "discount": "一口价含高速过路费，按航班号动态追踪延误免费等待",
+      "coupon_rule_summary": "下单时按同行人数与行李箱尺寸（如 24/28 寸件数）选定舒适型或商务七座车。",
+      "stacking": "订完机票后顺手预订，可叠加银行出行类消费返现或立减。",
+      "action": "预约接送",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "ctrip_rate_and_url": {
+        "rate": "按携程联盟用车产线实际结算规则计佣",
+        "url": "https://t.ctrip.cn/5jvCzYD",
+        "channel": "yangmaozhushou_ctrip",
+        "start": "2026-12-25",
+        "expires": null
+      },
+      "active_provider": "ctrip",
+      "active_url": "https://t.ctrip.cn/5jvCzYD",
+      "commission_review": "携程联盟 yangmaozhushou 站点转链核验通过"
+    },
+    {
+      "offer_id": "klook-eu-rail-pass",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 欧洲铁路通票（Eurail Pass）",
+      "match_keywords": [
+        "欧洲铁路通票",
+        "Eurail",
+        "欧洲火车票",
+        "瑞士旅行通票",
+        "Swiss Travel Pass",
+        "欧洲自由行",
+        "英国火车票"
+      ],
+      "keys": [
+        "klook_eu_rail"
+      ],
+      "featured": true,
+      "audience": "赴欧洲申根多国或瑞士、法国、意大利跨城乘高铁自由行的香港及内地旅客",
+      "discount": "全中文界面购买 Eurail 欧铁全境/单国通票与瑞士通票，手机激活电子票免邮寄",
+      "coupon_rule_summary": "部分欧洲跨国高速列车（如 Eurostar、TGV）持通票仍需提前在线预约座位费。",
+      "stacking": "客单价常达 HK$2,000—$5,000，刷 HSBC Red（4%）或信银 Motion（6%）网购回赠极高。",
+      "action": "欧铁通票",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts Klook 项目 2%—5% 结算",
+        "url": "https://klook.tpk.mx/peFyd9an",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/peFyd9an",
+      "commission_review": "Travelpayouts Klook 欧铁通票直链核验通过"
+    },
+    {
+      "offer_id": "klook-tw-highspeed-rail",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 台湾高铁（THSR）85折乘车券",
+      "match_keywords": [
+        "台湾高铁",
+        "台北到高雄",
+        "台湾自由行",
+        "THSR",
+        "台湾交通",
+        "台北旅游"
+      ],
+      "keys": [
+        "klook_tw_hsr"
+      ],
+      "featured": true,
+      "audience": "持入台证或港澳居民赴台旅游往返台北、台中、台南、左营（高雄）的自由行旅客",
+      "discount": "外籍与港澳旅客专享台湾高铁单程 85 折或买一送一不定期大促",
+      "coupon_rule_summary": "购买电子兑换码后可直接在台湾高铁官网在线划位，入闸核验通行证件即可。",
+      "stacking": "在香港站以港币结算可避开 1.95% 外币手续费并稳拿港卡本地网购回赠。",
+      "action": "高铁85折",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts Klook 项目 2%—5% 结算",
+        "url": "https://klook.tpk.mx/vySrtXgA",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/vySrtXgA",
+      "commission_review": "Travelpayouts Klook 台湾高铁直链核验通过"
+    },
+    {
+      "offer_id": "autoeurope-car-rental",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "AutoEurope 英国与欧洲自驾租车比价",
+      "match_keywords": [
+        "英国租车",
+        "欧洲租车",
+        "AutoEurope",
+        "德国自驾",
+        "意大利租车",
+        "法国自驾",
+        "伦敦租车"
+      ],
+      "keys": [
+        "autoeurope_car"
+      ],
+      "featured": true,
+      "audience": "赴英国、德国、法国、意大利、西班牙自驾探亲或深度游、习惯在电脑大屏核对保险条款的用户",
+      "discount": "老牌欧美租车比价平台，同屏对比 Avis、Europcar、Hertz、Sixt 含零免赔全险套餐",
+      "coupon_rule_summary": "提车务必携带主驾驶员本人名下带凸字或芯片的实体国际信用卡（借记卡常无法做押金预授权）。",
+      "stacking": "优先选择免外币转换费的 Visa / Mastercard 全币种白金卡锁汇并享境外消费返现。",
+      "action": "英欧租车",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts AutoEurope 项目 4.4%—8% 结算",
+        "url": "https://autoeurope.tpk.mx/do4tKx1a",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://autoeurope.tpk.mx/do4tKx1a",
+      "commission_review": "Travelpayouts AutoEurope 直链核验通过"
+    },
+    {
+      "offer_id": "aviasales-intl-flights",
+      "category": "flights",
+      "region_scope": "outbound",
+      "title": "Aviasales 全球国际机票低价日历比价",
+      "match_keywords": [
+        "Aviasales",
+        "国际机票比价",
+        "欧洲机票",
+        "中亚机票",
+        "中东转机",
+        "廉航比价",
+        "全球机票"
+      ],
+      "keys": [
+        "aviasales_flights"
+      ],
+      "featured": true,
+      "audience": "灵活调整出发日期、在电脑端用月度低价日历搜寻洲际长途与海外境内段便宜机票的旅客",
+      "discount": "横向聚合全球传统航司、廉价航空与海外票代含税底价，无比价加点",
+      "coupon_rule_summary": "跳转至最终出票航司或代理前，核对票规中的手提与托运行李重量上限。",
+      "stacking": "外币出票建议刷免货币转换费信用卡，并留存电子客票行程单以备退税或延误险核验。",
+      "action": "低价日历",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts Aviasales 40% 分润结算",
+        "url": "https://aviasales.tpk.mx/ReAtDAcN",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://aviasales.tpk.mx/ReAtDAcN",
+      "commission_review": "Travelpayouts Aviasales 直链核验通过"
+    },
+    {
+      "offer_id": "gettransfer-charter",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "GetTransfer 全球跨城包车与专车竞价",
+      "match_keywords": [
+        "GetTransfer",
+        "海外包车",
+        "跨城接送",
+        "欧洲包车",
+        "日本包车",
+        "家庭出游包车",
+        "商务接机"
+      ],
+      "keys": [
+        "gettransfer_car"
+      ],
+      "featured": true,
+      "audience": "4—8 人家庭或团队出境游需要跨城点对点包车、查看实车照片与司机评分的旅客",
+      "discount": "发布行程后由当地认证车队报价竞标，长途跨城常比现场打表省 30% 以上",
+      "coupon_rule_summary": "出发前可在后台查看承运车辆实拍图、儿童安全座椅配置及司机语言能力。",
+      "stacking": "支持主流国际信用卡线上预付锁定一口价，避免到达当地现金换汇损耗。",
+      "action": "包车报价",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts GetTransfer 4%—25% 结算",
+        "url": "https://gettransfer.tpk.mx/QDc2o51T",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://gettransfer.tpk.mx/QDc2o51T",
+      "commission_review": "Travelpayouts GetTransfer 直链核验通过"
+    },
+    {
+      "offer_id": "radical-storage-luggage",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Radical Storage 全球车站商圈行李寄存",
+      "match_keywords": [
+        "行李寄存",
+        "东京站寄存",
+        "伦敦行李寄存",
+        "巴黎行李寄存",
+        "香港行李寄存",
+        "Radical Storage"
+      ],
+      "keys": [
+        "radical_storage"
+      ],
+      "featured": true,
+      "audience": "早班机抵达或退房后晚班机离开、车站投币储物柜已满的大件行李自由行旅客",
+      "discount": "按天固定一口价不限行李箱尺寸重量，含每件最高 €3,000 保障",
+      "coupon_rule_summary": "在线地图选定火车站旁合作酒店或商铺网点并预约件数，凭二维码扫码存取。",
+      "stacking": "留意寄存点营业打烊时间，适合搭配高返现外币信用卡小额线上支付。",
+      "action": "查寄存点",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts Radical Storage 10% 结算",
+        "url": "https://radicalstorage.tpk.mx/oC5WbYiy",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://radicalstorage.tpk.mx/oC5WbYiy",
+      "commission_review": "Travelpayouts Radical Storage 直链核验通过"
+    },
+    {
+      "offer_id": "wegottrip-audio-tours",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "WeGoTrip 海外景点免排队票+手机语音导览",
+      "match_keywords": [
+        "WeGoTrip",
+        "语音导览",
+        "博物馆讲解",
+        "欧洲自由行景点",
+        "大英博物馆",
+        "罗马斗兽场"
+      ],
+      "keys": [
+        "wegotrip_tours"
+      ],
+      "featured": true,
+      "audience": "在欧洲、北美及日韩深度逛博物馆与历史街区、不愿跟团但需要专业讲解与电子门票的游客",
+      "discount": "门票加离线 GPS 语音导览打包价，无需现场租借讲解器押证件",
+      "coupon_rule_summary": "购票后提前在酒店 Wi-Fi 下载离线语音包并自备蓝牙耳机。",
+      "stacking": "使用免转汇费全币种卡或港卡网购支付可叠加线上外币回赠。",
+      "action": "门票导览",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts WeGoTrip 6.6%—41.5% 结算",
+        "url": "https://wegotrip.tpk.mx/ScUZuBb9",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://wegotrip.tpk.mx/ScUZuBb9",
+      "commission_review": "Travelpayouts WeGoTrip 直链核验通过"
+    },
+    {
+      "offer_id": "fliggy-88vip-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "飞猪 88VIP 万豪/希尔顿高星酒店专享",
+      "match_keywords": [
+        "88VIP",
+        "万豪",
+        "希尔顿",
+        "雅高",
+        "洲际",
+        "高星酒店",
+        "酒店会籍"
+      ],
+      "keys": [
+        "fliggy_88vip_hotel"
+      ],
+      "featured": true,
+      "audience": "持有淘宝 88VIP 或计划预订万豪、希尔顿、洲际等高星连锁酒店的商旅与度假用户",
+      "discount": "专享高星酒店大额红包、会员挑战与双早房型升级礼遇",
+      "coupon_rule_summary": "核对具体房型是否标注累积集团SNP（房晚与积分）及免费取消时限。",
+      "stacking": "支付宝收银台可叠加指定银行信用卡满减或花呗分期免息活动。",
+      "action": "领专享券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 120,
+        "rate": "3.6-7.5%",
+        "url": "https://a.feizhu.com/45iRjC",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2026-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/45iRjC",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "fliggy-hotel-pass",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "飞猪高星酒店通兑囤房套餐（不约可退）",
+      "match_keywords": [
+        "酒店通兑",
+        "囤房卡",
+        "酒店预售",
+        "不约可退",
+        "周末度假套餐",
+        "亲子酒店套餐"
+      ],
+      "keys": [
+        "fliggy_hotel_pass"
+      ],
+      "featured": true,
+      "audience": "节假日或周末出游前习惯在电脑/手机提前囤多晚含早含晚餐高星套餐的用户",
+      "discount": "多城连锁酒店 1—2 晚含早通兑券包，未预约或过期均支持全额原路退",
+      "coupon_rule_summary": "重点查看节假日加价日历表与需提前几天在线预约房态。",
+      "stacking": "若支持花呗囤券（核销才入账），不占用当期现金流，核销时仍享信用卡还款优惠。",
+      "action": "看通兑卡",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 91,
+        "rate": "3.6-7.5%",
+        "url": "https://a.feizhu.com/1YvlFD",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2026-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/1YvlFD",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "fliggy-miles-hotel",
+      "category": "hotels",
+      "region_scope": "domestic",
+      "title": "飞猪航司里程/积分抵房费高星专场",
+      "match_keywords": [
+        "里程抵房费",
+        "飞猪里程",
+        "航司联名卡",
+        "积分换酒店",
+        "商旅酒店"
+      ],
+      "keys": [
+        "fliggy_miles_hotel"
+      ],
+      "featured": true,
+      "audience": "常旅客与信用卡积分玩家希望用账户里程叠加现金立减预订品牌酒店的用户",
+      "discount": "支持飞猪里程直接抵扣部分房费并领专属满减券",
+      "coupon_rule_summary": "对比纯现金券后价与“里程+现金”折算比例，确保每万里使用价值高于均值。",
+      "stacking": "尾款走支付宝绑定商旅/航司联名信用卡支付可双向回血。",
+      "action": "里程订房",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 141,
+        "rate": "3.6-7.5%",
+        "url": "https://a.feizhu.com/4Mikgt",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2026-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://a.feizhu.com/4Mikgt",
+      "commission_review": "聚推客取链已核验"
+    },
+    {
+      "offer_id": "tongcheng-global-hotel-early",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "同程全球海外酒店早鸟立减专场",
+      "match_keywords": [
+        "海外酒店早鸟",
+        "春节海外酒店",
+        "泰国酒店红包",
+        "马来西亚酒店",
+        "同程国际酒店"
+      ],
+      "keys": [
+        "tc_global_early_hotel"
+      ],
+      "featured": true,
+      "audience": "提前规划寒暑假、春节及小长假港澳与东南亚日韩住宿的自由行用户",
+      "discount": "人民币直付免换汇，早鸟预订享专属阶梯立减红包",
+      "coupon_rule_summary": "与外币结算 OTA 同步对比含税人民币总价与免费取消日期。",
+      "stacking": "支持微信支付收银台直接勾选境内银行微信立减金或信用卡满减。",
+      "action": "早鸟领券",
+      "checked": "2026-12-25",
+      "jutuike_rate_and_url": {
+        "id": 152,
+        "rate": "2-5%",
+        "url": "https://kurl04.cn/thyPJz",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2026-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl04.cn/thyPJz",
+      "commission_review": "聚推客取链已核验"
     }
   ],
   "provider_channels": {

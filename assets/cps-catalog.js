@@ -391,6 +391,23 @@ window.CPS_OFFERS = [
     "generic_fallback": false
   },
   {
+    "offer_id": "ctrip-international-flight",
+    "title": "携程国际及港澳台机票大屏比价",
+    "match_keywords": [
+      "国际机票",
+      "香港机票",
+      "特价机票",
+      "往返机票",
+      "开口程机票",
+      "跨境航班",
+      "出境机票"
+    ],
+    "region_scope": "outbound",
+    "keys": [],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
     "offer_id": "ctrip-train",
     "title": "携程火车票查询",
     "match_keywords": [
@@ -1271,6 +1288,301 @@ window.CPS_OFFERS = [
     "region_scope": "outbound",
     "keys": [],
     "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-japan-hotel",
+    "title": "携程日本（东京/大阪/京都）酒店专场",
+    "match_keywords": [
+      "日本酒店",
+      "东京酒店",
+      "大阪酒店",
+      "京都酒店",
+      "北海道温泉",
+      "冲绳酒店",
+      "日本自由行"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "ctrip_japan_hotel"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-korea-hotel",
+    "title": "携程韩国（首尔/济州岛）酒店专场",
+    "match_keywords": [
+      "韩国酒店",
+      "首尔酒店",
+      "济州岛酒店",
+      "明洞酒店",
+      "弘大酒店",
+      "釜山酒店",
+      "韩国旅游"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "ctrip_korea_hotel"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-singapore-hotel",
+    "title": "携程新加坡与新马泰度假酒店专场",
+    "match_keywords": [
+      "新加坡酒店",
+      "圣淘沙酒店",
+      "吉隆坡酒店",
+      "曼谷酒店",
+      "普吉岛酒店",
+      "东南亚酒店"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "ctrip_singapore_hotel"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-cruise",
+    "title": "携程国际豪华邮轮舱房大屏预订",
+    "match_keywords": [
+      "邮轮",
+      "游轮",
+      "皇家加勒比",
+      "爱达魔都号",
+      "MSC地中海邮轮",
+      "日韩邮轮",
+      "香港母港邮轮"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "ctrip_cruise"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "ctrip-airport-transfer",
+    "title": "携程全球及港澳机场一口价接送机",
+    "match_keywords": [
+      "接送机",
+      "机场接机",
+      "香港机场包车",
+      "跨境七座车",
+      "东京接机",
+      "曼谷接机",
+      "专车接送"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "ctrip_transfer"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-eu-rail-pass",
+    "title": "Klook 欧洲铁路通票（Eurail Pass）",
+    "match_keywords": [
+      "欧洲铁路通票",
+      "Eurail",
+      "欧洲火车票",
+      "瑞士旅行通票",
+      "Swiss Travel Pass",
+      "欧洲自由行",
+      "英国火车票"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_eu_rail"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-tw-highspeed-rail",
+    "title": "Klook 台湾高铁（THSR）85折乘车券",
+    "match_keywords": [
+      "台湾高铁",
+      "台北到高雄",
+      "台湾自由行",
+      "THSR",
+      "台湾交通",
+      "台北旅游"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_tw_hsr"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "autoeurope-car-rental",
+    "title": "AutoEurope 英国与欧洲自驾租车比价",
+    "match_keywords": [
+      "英国租车",
+      "欧洲租车",
+      "AutoEurope",
+      "德国自驾",
+      "意大利租车",
+      "法国自驾",
+      "伦敦租车"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "autoeurope_car"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "aviasales-intl-flights",
+    "title": "Aviasales 全球国际机票低价日历比价",
+    "match_keywords": [
+      "Aviasales",
+      "国际机票比价",
+      "欧洲机票",
+      "中亚机票",
+      "中东转机",
+      "廉航比价",
+      "全球机票"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "aviasales_flights"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "gettransfer-charter",
+    "title": "GetTransfer 全球跨城包车与专车竞价",
+    "match_keywords": [
+      "GetTransfer",
+      "海外包车",
+      "跨城接送",
+      "欧洲包车",
+      "日本包车",
+      "家庭出游包车",
+      "商务接机"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "gettransfer_car"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "radical-storage-luggage",
+    "title": "Radical Storage 全球车站商圈行李寄存",
+    "match_keywords": [
+      "行李寄存",
+      "东京站寄存",
+      "伦敦行李寄存",
+      "巴黎行李寄存",
+      "香港行李寄存",
+      "Radical Storage"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "radical_storage"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "wegottrip-audio-tours",
+    "title": "WeGoTrip 海外景点免排队票+手机语音导览",
+    "match_keywords": [
+      "WeGoTrip",
+      "语音导览",
+      "博物馆讲解",
+      "欧洲自由行景点",
+      "大英博物馆",
+      "罗马斗兽场"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "wegotrip_tours"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "fliggy-88vip-hotel",
+    "title": "飞猪 88VIP 万豪/希尔顿高星酒店专享",
+    "match_keywords": [
+      "88VIP",
+      "万豪",
+      "希尔顿",
+      "雅高",
+      "洲际",
+      "高星酒店",
+      "酒店会籍"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "fliggy_88vip_hotel"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "fliggy-hotel-pass",
+    "title": "飞猪高星酒店通兑囤房套餐（不约可退）",
+    "match_keywords": [
+      "酒店通兑",
+      "囤房卡",
+      "酒店预售",
+      "不约可退",
+      "周末度假套餐",
+      "亲子酒店套餐"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "fliggy_hotel_pass"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "fliggy-miles-hotel",
+    "title": "飞猪航司里程/积分抵房费高星专场",
+    "match_keywords": [
+      "里程抵房费",
+      "飞猪里程",
+      "航司联名卡",
+      "积分换酒店",
+      "商旅酒店"
+    ],
+    "region_scope": "domestic",
+    "keys": [
+      "fliggy_miles_hotel"
+    ],
+    "expires": "2027-12-31",
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "tongcheng-global-hotel-early",
+    "title": "同程全球海外酒店早鸟立减专场",
+    "match_keywords": [
+      "海外酒店早鸟",
+      "春节海外酒店",
+      "泰国酒店红包",
+      "马来西亚酒店",
+      "同程国际酒店"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "tc_global_early_hotel"
+    ],
+    "expires": "2027-12-31",
     "generic_fallback": false
   }
 ];
