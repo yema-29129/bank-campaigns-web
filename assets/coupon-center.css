@@ -475,6 +475,12 @@
   }
 }
 
+@media (max-width: 860px) {
+  .coupon-categories {
+    top: 86px;
+  }
+}
+
 @media (max-width: 620px) {
   .coupon-page .coupon-shell {
     width: calc(100% - 24px);
@@ -484,7 +490,7 @@
     grid-template-columns: 1fr;
   }
   .coupon-categories {
-    top: 58px;
+    top: 86px;
     padding: 8px 10px;
   }
   .coupon-editorial-box {

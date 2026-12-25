@@ -78,9 +78,11 @@
 /* =========================================================
    顶部菜单栏：不增加菜单项，原「微信小程序」升级为「加微信群 / 小程序」双码引流浮层
    ========================================================= */
-.site-nav .site-nav-qr-btn {
+.site-nav .site-nav-qr-btn,
+.radar-mobile-site-nav .site-nav-qr-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   background: #ecfdf5 !important;
   color: #047857 !important;
@@ -90,6 +92,41 @@
   height: 33px !important;
   font-weight: 700 !important;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.radar-mobile-site-nav .site-nav-qr-btn {
+  width: 100%;
+  border-radius: 10px !important;
+  height: 36px !important;
+}
+
+.ym-mobile-top-wx-btn {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .ym-mobile-top-wx-btn {
+    margin-left: auto;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid #a7f3d0;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: inherit;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ym-mobile-top-wx-btn:active {
+    background: #d1fae5;
+  }
 }
 
 .site-nav .site-nav-qr:hover .site-nav-qr-btn,

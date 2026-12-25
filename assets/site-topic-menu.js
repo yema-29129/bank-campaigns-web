@@ -154,6 +154,19 @@
         `;
       }
     });
+
+    // 手机端首页（.radar-page <= 860px）顶部导航被折叠进汉堡菜单，因此在顶部品牌栏右侧补一个首屏直达「加微信」绿色胶囊按钮
+    const radarBrandBar = document.querySelector('.radar-page .site-brand-bar');
+    if (radarBrandBar && !radarBrandBar.querySelector('.ym-mobile-top-wx-btn')) {
+      const mobileTopBtn = document.createElement('button');
+      mobileTopBtn.type = 'button';
+      mobileTopBtn.className = 'ym-mobile-top-wx-btn';
+      mobileTopBtn.setAttribute('data-ym-mobile-wx-open', '1');
+      mobileTopBtn.setAttribute('aria-label', '加个人微信进群或打开小程序');
+      mobileTopBtn.innerHTML = `${WX_ICON}<span>加微信群</span>`;
+      radarBrandBar.appendChild(mobileTopBtn);
+    }
+
     ensureMobileHubModal();
   }
 
@@ -188,6 +201,13 @@
       event.preventDefault();
       event.stopPropagation();
       closeMobileHubModal();
+      return;
+    }
+
+    if (event.target.closest('[data-ym-mobile-wx-open]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      openMobileHubModal('wx');
       return;
     }
 
