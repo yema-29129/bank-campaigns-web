@@ -159,7 +159,7 @@ def coupon_center(offers):
                 ("有效状态", f'可查 · 核验日期 {offer["checked"]}'),
             )
             info = "".join(f"<dt>{label}</dt><dd>{escape(value)}</dd>" for label, value in data)
-            cards.append(f'<article class="coupon-card"><h3>{escape(offer["title"])}</h3><dl>{info}</dl><a class="coupon-cta" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">查看{escape(offer["action"])}</a></article>')
+            cards.append(f'<article class="coupon-card"><h3>{escape(offer["title"])}</h3><dl>{info}</dl><a class="coupon-cta primary-btn" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">查看{escape(offer["action"])}</a></article>')
         content = f'<div class="coupon-grid">{"".join(cards)}</div>' if cards else '<p>暂无已核验的推广入口。</p>'
         sections.append(f'<section class="coupon-section" id="{key}"><h2>{heading}</h2><p>{intro}</p>{content}</section>')
     description = "按餐饮、打车、住宿、交通、港澳出境和生活权益整理领券入口。先查使用门槛、有效状态和支付优惠叠加条件，再决定下单。"
@@ -172,19 +172,59 @@ def coupon_center(offers):
 <meta name="description" content="{description}">
 <link rel="canonical" href="https://bank.vooqqqm.com{CENTER}">
 <link rel="icon" href="/assets/logo-lijianjin.png" type="image/png">
-<link rel="stylesheet" href="/assets/coupon-center.css">
+<link rel="stylesheet" href="/assets/styles.css?v=20261118-price1">
+<link rel="stylesheet" href="/assets/theme.css?v=20261118-mobileopt2">
+<link rel="stylesheet" href="/assets/coupon-center.css?v=20261225-site1">
 </head>
-<body>
-<header class="coupon-header"><nav class="coupon-wrap" aria-label="主导航"><a href="/">羊毛助手</a><a href="/activities/">银行活动</a><a href="{CENTER}" aria-current="page">领券中心</a></nav></header>
-<main class="coupon-wrap">
-<section class="coupon-hero"><h1>领券中心</h1><p>{description}</p><p>标注的券额是平台公布的适用口径，实际领取金额、名额和库存以购买页面为准。部分链接含推广佣金。</p></section>
+<body class="coupon-page">
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/">
+      <span class="site-brand-mark" aria-hidden="true"><img src="/assets/logo-lijianjin.png" alt="" width="42" height="42"></span>
+      <span class="site-brand-copy"><strong>羊毛助手·羊毛线报活动站</strong><small>银行优惠 / 微信立减金 / 信用卡返现</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav-link" href="/">首页</a>
+      <a class="site-nav-link is-active" href="{CENTER}" aria-current="page">领券中心</a>
+      <a class="site-nav-link" href="/activities/">活动总目录</a>
+      <a class="site-nav-link" href="/activities/topics/">优惠专题</a>
+      <a class="site-nav-link" href="/contact.html">联系方式</a>
+    </nav>
+  </div>
+</header>
+<main class="info-shell coupon-shell">
+<section class="coupon-hero"><h1>领券中心</h1><p>{description}</p>
+<p class="coupon-disclosure">通过推广链接完成符合条件的交易，本站可能获得佣金。实际券额、名额和库存以领券页为准。<a href="/disclaimer.html">合作披露</a></p></section>
 <nav class="coupon-categories" aria-label="券品分类">{"".join(nav)}</nav>
 {"".join(sections)}
 </main>
-<footer class="coupon-footer"><div class="coupon-wrap"><a href="/disclaimer.html">合作披露</a> · <a href="/contact.html">反馈无效券或错误条件</a></div></footer>
+<footer class="site-footer"><div class="site-footer-inner coupon-footer-links"><a href="/">羊毛助手·羊毛线报活动站</a><a href="/disclaimer.html">合作披露</a><a href="/contact.html">反馈无效券或错误条件</a></div></footer>
 </body>
 </html>
 '''
+
+EVERGREEN_CATEGORIES = {"waimai", "dache", "travel", "creditcard"}
+
+
+def extend_evergreen_routes(root, routes):
+    config_file = root / "config/monetization.json"
+    if not config_file.is_file():
+        return
+    config = json.loads(config_file.read_text(encoding="utf-8"))
+    for item in config.get("evergreenCpsList", []):
+        url = str(item.get("url") or "").strip()
+        category = item.get("category")
+        if not url or category not in EVERGREEN_CATEGORIES or url.startswith("/go/"):
+            continue
+        try:
+            target = urlsplit(url)
+            if (target.scheme != "https" or not target.hostname or target.hostname == "bank.vooqqqm.com"
+                    or target.username or target.password or target.port):
+                continue
+        except ValueError:
+            continue
+        routes.setdefault(f"evergreen-{category}", {"url": url, "expires": None})
+
 
 def generate(as_of, root=ROOT):
     offers = active_offers(as_of, root)
@@ -199,6 +239,7 @@ def generate(as_of, root=ROOT):
         public.append({**{k: offer[k] for k in ("offer_id", "title", "match_keywords", "region_scope")},
                        "keys": offer.get("keys", []), "expires": route["expires"],
                        "generic_fallback": offer.get("generic_fallback", False)})
+    extend_evergreen_routes(root, routes)
     (root / "assets/cps-routes.json").write_text(json.dumps({"routes": routes}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (root / "assets/cps-catalog.js").write_text(
         "window.CPS_OFFERS = " + json.dumps(public, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")

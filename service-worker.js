@@ -1,12 +1,12 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v58';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v58';
+const STATIC_CACHE = 'yangmao-assistant-static-v59';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v59';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/assets/styles.css',
   '/assets/theme.css?v=20261118-contactfix1',
   '/assets/radar.css?v=20261211-nobf1',
-  '/assets/app.js?v=20261225-cps2',
+  '/assets/app.js?v=20261225-monetization1',
   '/assets/jutuike-partner.js?v=20261225-cps2',
   '/assets/logo-lijianjin.png'
 ];
@@ -37,6 +37,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin || url.pathname.startsWith('/go/')) return;
 
   const isWebsiteOfferSource =
+    url.pathname === '/config/monetization.json' ||
+    url.pathname === '/assets/cps-routes.json' ||
     url.pathname === '/assets/cps-catalog.js' ||
     url.pathname === '/activities/web-list.json' ||
     url.pathname === '/activities/feed.json' ||

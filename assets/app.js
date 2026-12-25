@@ -4,7 +4,7 @@ const WEB_LIST_SNAPSHOT_PATH = './activities/web-list.json';
 const EXPIRING_SOON_DAYS = 20;
 const DEFAULT_SORT_MODE = 'added';
 const SORT_MODES = new Set([DEFAULT_SORT_MODE, 'recommended', 'ending', 'starting', 'discount', 'merchant']);
-const GROUP_QR_URL = 'https://github.com/yema-29129/bank-campaigns-web/blob/main/assets/group-wechat-qr.png?raw=true';
+const GROUP_QR_URL = '/assets/group-wechat-qr.webp?v=20261118-contactfix1';
 const WECHAT_CONTACT_QR_URL = './assets/wechat-contact-qr.jpg';
 const RETIRED_VPN_OR_BF_RE = /黑[五伍]|黑色星期五|Black[\s-]*Friday|BlackFriday|Cyber[\s-]*Monday|网络星期一|\bVPN\b|Surfshark|NordVPN|CyberGhost|AdGuard|ExpressVPN|Proton\s*VPN|PureVPN/i;
 
@@ -1814,7 +1814,7 @@ function renderCleanDetailBody(data, rulesNotice = '') {
   const stepsHtml = renderCleanSteps(data.pathDesc);
 
   return `
-    <div class="clean-detail">
+    <div class="clean-detail" data-monetization-root data-monetization-end="${escapeAttribute(data.validTo || data.endDate || data.expireAt || '')}">
       ${renderCleanTopCommunity()}
       <h2 class="clean-title">${escapeHtml(data.title || '活动详情')}</h2>
       ${data.desc ? `<p class="clean-desc">${escapeHtml(data.desc)}</p>` : ''}
@@ -2198,7 +2198,7 @@ function openLightbox(src, type = 'poster') {
   els.lightboxError.classList.add('hidden');
   els.lightboxImage.classList.remove('hidden');
   els.lightboxImage.src = src;
-  els.lightboxRawLink.href = src;
+  els.lightboxRawLink.href = type === 'group' ? '/assets/group-wechat-qr.png?v=20261118-contactfix1' : src;
   els.lightbox.classList.remove('hidden');
   els.lightbox.setAttribute('aria-hidden', 'false');
 }

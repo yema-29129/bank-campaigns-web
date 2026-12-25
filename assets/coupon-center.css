@@ -1,23 +1,51 @@
-:root { color-scheme: light; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; color: #192438; background: #f6f7f4; }
-* { box-sizing: border-box; }
-body { margin: 0; }
-a { color: inherit; }
-.coupon-wrap { max-width: 1140px; margin: auto; padding: 0 clamp(16px, 4vw, 36px); }
-.coupon-header { padding: 22px 0; border-bottom: 1px solid #dfe5e1; }
-.coupon-header nav, .coupon-categories { display: flex; flex-wrap: wrap; gap: 12px 22px; }
-.coupon-hero { padding: clamp(36px, 7vw, 78px) 0 26px; }
-.coupon-hero h1 { margin: 0 0 12px; font-size: clamp(2.1rem, 6vw, 4.1rem); line-height: 1.08; letter-spacing: -.045em; }
-.coupon-hero p, .coupon-section > p, .coupon-card dd { line-height: 1.6; color: #4a5661; }
-.coupon-categories a { border: 1px solid #c7d7cf; background: #fff; border-radius: 30px; padding: 9px 14px; text-decoration: none; }
-.coupon-section { scroll-margin-top: 20px; padding: 28px 0; }
-.coupon-section h2 { font-size: 1.65rem; margin: 0 0 6px; }
-.coupon-section > p { margin: 0 0 16px; }
-.coupon-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); }
-.coupon-card { min-height: 282px; background: #fff; border: 1px solid #dfe5e1; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
-.coupon-card h3 { margin: 0 0 13px; font-size: 1.13rem; }
-.coupon-card dl { margin: 0 0 16px; display: grid; grid-template-columns: max-content 1fr; gap: 7px 11px; font-size: .88rem; }
-.coupon-card dt { font-weight: 650; line-height: 1.6; }
+.coupon-page .coupon-shell { margin: 24px auto 48px; }
+.coupon-page .coupon-hero {
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius);
+  background: var(--panel);
+  box-shadow: var(--t-shadow);
+}
+.coupon-hero h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.15; }
+.coupon-hero p, .coupon-section > p, .coupon-card dd { color: var(--t-ink-2); line-height: 1.6; }
+.coupon-hero p { margin: 10px 0 0; }
+.coupon-hero .coupon-disclosure { font-size: .84rem; }
+.coupon-disclosure a { color: var(--t-brand); text-decoration: underline; }
+.coupon-categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
+.coupon-categories a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  border: 1px solid var(--t-line);
+  border-radius: 999px;
+  padding: 6px 13px;
+  color: var(--t-brand);
+  background: var(--t-brand-soft);
+  font-weight: 650;
+}
+.coupon-section { scroll-margin-top: 92px; padding: 22px 0; }
+.coupon-section h2 { font-size: 1.55rem; margin: 0 0 6px; }
+.coupon-section > p { margin: 0 0 14px; }
+.coupon-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); }
+.coupon-card {
+  min-height: 260px;
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius);
+  background: var(--panel);
+  box-shadow: var(--t-shadow);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.coupon-card h3 { margin: 0 0 12px; font-size: 1.12rem; }
+.coupon-card dl { margin: 0 0 14px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 11px; font-size: .88rem; }
+.coupon-card dt { color: var(--t-ink); font-weight: 650; line-height: 1.6; }
 .coupon-card dd { margin: 0; overflow-wrap: anywhere; }
-.coupon-cta { margin-top: auto; align-self: flex-start; background: #115b46; color: white; border-radius: 9px; text-decoration: none; padding: 10px 13px; font-size: .9rem; font-weight: 650; }
-a:focus-visible { outline: 3px solid #8b540c; outline-offset: 3px; }
-.coupon-footer { border-top: 1px solid #dfe5e1; margin-top: 24px; padding: 24px 0 36px; color: #4a5661; }
+.coupon-card .coupon-cta { margin-top: auto; align-self: flex-start; }
+.coupon-page a:focus-visible { outline: 2px solid var(--t-brand); outline-offset: 3px; }
+.coupon-page .coupon-footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+@media (max-width: 600px) {
+  .coupon-page .coupon-shell { margin-top: 14px; }
+  .coupon-section { scroll-margin-top: 116px; }
+  .coupon-card { min-height: 0; }
+}

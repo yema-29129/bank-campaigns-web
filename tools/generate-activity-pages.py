@@ -1423,7 +1423,7 @@ def detail(entry, groups, page_published=None):
       <a class="ghost-btn" href="https://t.me/yangmaozhushou">订阅 Telegram 优惠提醒</a>
     </aside>
     <main class="detail-root">
-      <article class="detail-card">
+      <article class="detail-card" data-monetization-root data-monetization-end="{escape(entry['validTo'])}">
         <header class="detail-hero">
           <div class="detail-hero-copy">
             {topic_pills_html}
@@ -1465,6 +1465,7 @@ def detail(entry, groups, page_published=None):
                 </div>
               </section>
 {related_coupons_html}
+              <a class="ghost-btn ym-center-link" data-monetization-center href="/coupons.html">领券中心</a>
 {related_html}
             </div>
             <aside class="detail-side">
