@@ -21,19 +21,6 @@ PROVIDER_CHANNELS = {
 }
 REL = 'rel="sponsored nofollow noopener"'
 CENTER = "/coupons.html"
-TP_DRIVE_URL = "https://emrldtp.cc/NjA3NjE3.js?t=607617"
-TP_DRIVE_SCRIPT = """  <!-- tp-drive-start -->
-  <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
-    (function () {
-        var script = document.createElement("script");
-        script.async = 1;
-        script.setAttribute("data-cmp-ab","2");
-        script.src = '""" + TP_DRIVE_URL + """';
-        document.head.appendChild(script);
-    })();
-  </script>
-  <!-- tp-drive-end -->"""
-
 CATEGORIES = {
     "food": ("餐饮美食", "外卖红包与到店餐饮团购分开核销，先领平台神券再在收银台叠加银行卡或微信立减金。"),
     "rides": ("打车出行", "建议先用同一路线对比券后预估价，再核对网约车、一口价或站点接驳券的可用时段。"),
@@ -509,7 +496,6 @@ def coupon_center(offers, as_of_str="2026-12-25"):
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
 {MENU_ASSETS}
   <script defer src="https://yunmai.vooqqqm.com/s.js"></script>
-{TP_DRIVE_SCRIPT}
 </head>
 <body class="coupon-page">
   <header class="site-header">
