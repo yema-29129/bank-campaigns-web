@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 from coupon_catalog import active_offers, coupon_keys, generate as generate_coupons, read_catalog, render_activity_links
+from coupon_catalog import TP_DRIVE_SCRIPT, TP_DRIVE_URL
 from seo_geo import TITLES, llms_full, llms_index, prerender_home, revise_metadata, sitemap_xml, write_llms
 from seo_guides import GUIDES, build_guides, render_guide_coupons
 from site_topic_menu import MENU_ASSETS, topic_menu
@@ -1011,6 +1012,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
 {MENU_ASSETS}
   <script defer src="https://yunmai.vooqqqm.com/s.js"></script>
+{TP_DRIVE_SCRIPT}
 </head>
 <body>
   <header class="site-header">
@@ -1532,8 +1534,15 @@ def detail(entry, groups, page_published=None):
     )
 
 
+def ensure_travelpayouts_drive(html):
+    if TP_DRIVE_URL.removeprefix("https://") not in html:
+        html = html.replace("</head>", TP_DRIVE_SCRIPT + "\n</head>", 1)
+    return html
+
+
 def preserve_detail(html, status):
     # Archived pages can be carried forward without regenerating their original rules.
+    html = ensure_travelpayouts_drive(html)
     html = re.sub(r'<section\b[^>]*id="partner-booking-tools"[^>]*>.*?</section>', '', html, flags=re.S)
     html = re.sub(r'<div class="jtk-partner-box"[^>]*><div>.*?</div>\s*<p.*?</p></div>', '', html, flags=re.S)
     html = re.sub(r'<aside class="jtk-partner-box"[^>]*>.*?</aside>', '', html, flags=re.S)
@@ -1920,6 +1929,7 @@ MANUAL_TOPIC_COUPONS = {
 
 
 def patch_manual_topic_cps(html, slug, active_coupons):
+    html = ensure_travelpayouts_drive(html)
     cids = MANUAL_TOPIC_COUPONS.get(slug)
     if not cids or not active_coupons:
         return html
