@@ -1800,5 +1800,337 @@ window.CPS_OFFERS = [
     ],
     "expires": "2027-03-31",
     "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-china-inbound-esim",
+    "title": "Klook 中国内地免翻墙 5G 漫游 eSIM（回国/入境必备）",
+    "match_keywords": [
+      "回国eSIM",
+      "入境中国",
+      "中国eSIM",
+      "内地漫游",
+      "海外华人回国",
+      "外籍来华",
+      "免翻墙流量卡",
+      "China eSIM"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_china_esim"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "airalo-china-inbound-esim",
+    "title": "Airalo 中国内地漫游 eSIM（Chinacom 免实名直连）",
+    "match_keywords": [
+      "Airalo中国",
+      "Chinacom",
+      "回国上网",
+      "海外回国流量",
+      "中国漫游eSIM",
+      "入境上网"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "airalo_china_esim"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "yesim-china-asia-esim",
+    "title": "Yesim 中国内地与亚太跨国不限量 eSIM",
+    "match_keywords": [
+      "Yesim中国",
+      "亚太eSIM",
+      "跨国流量卡",
+      "中港澳eSIM",
+      "不限量回国eSIM"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "yesim_china_esim"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "gigsky-cruise-inflight-esim",
+    "title": "GigSky 全球邮轮海上 & 国际航班机上漫游 eSIM",
+    "match_keywords": [
+      "邮轮WiFi",
+      "邮轮上网",
+      "海上eSIM",
+      "飞机上网",
+      "GigSky",
+      "皇家加勒比上网",
+      "欧美eSIM",
+      "北美eSIM"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "gigsky_cruise_esim"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "drimsim-global-roaming-esim",
+    "title": "Drimsim 全球 190 国无月租按量计费漫游 eSIM",
+    "match_keywords": [
+      "Drimsim",
+      "全球通用eSIM",
+      "按量计费流量",
+      "多国转机上网",
+      "保号漫游卡"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "drimsim_global"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "welcome-pickups-airport-transfer",
+    "title": "Welcome Pickups 欧洲/日本/东南亚英语司导专车接送机",
+    "match_keywords": [
+      "Welcome Pickups",
+      "欧洲接机",
+      "巴黎接机",
+      "伦敦接机",
+      "罗马接机",
+      "雅典接机",
+      "海外专车接送机",
+      "英语司机接机"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "welcome_pickups"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "intui-airport-hotel-transfer",
+    "title": "Intui.travel 全球 175 国机场直达度假酒店接驳预订",
+    "match_keywords": [
+      "Intui",
+      "机场拼车巴士",
+      "度假村接送",
+      "马尔代夫接送",
+      "普吉岛接送机",
+      "巴厘岛接机",
+      "阿尔卑斯滑雪接送"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "intui_transfer"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "compensair-eu-flight-claim",
+    "title": "Compensair 欧盟/英国/土耳其国际航班延误最高 €600 索赔",
+    "match_keywords": [
+      "Compensair",
+      "欧盟航班索赔",
+      "EC261赔偿",
+      "英国航班延误赔偿",
+      "国际航班取消理赔",
+      "土耳其航班延误"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "compensair_claim"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-hk-macau-ferry",
+    "title": "Klook 港澳船票特惠（金光飞航 / 喷射飞航电子票）",
+    "match_keywords": [
+      "金光飞航",
+      "喷射飞航",
+      "港澳船票",
+      "香港去澳门船票",
+      "澳门去香港船票",
+      "港澳码头",
+      "氹仔码头",
+      "TurboJET",
+      "Cotai Water Jet"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [
+      "klook_hk_macau_ferry"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-hk-peak-ngongping",
+    "title": "Klook 香港太平山顶缆车 & 昂坪 360 水晶缆车免排队套票",
+    "match_keywords": [
+      "太平山顶缆车",
+      "凌霄阁摩天台",
+      "昂坪360",
+      "水晶缆车",
+      "维多利亚港游船",
+      "香港景点套票",
+      "大屿山大佛"
+    ],
+    "region_scope": "hong-kong",
+    "keys": [
+      "klook_hk_attractions"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-japan-tokyo-skyliner",
+    "title": "Klook 日本东京成田 Skyliner 特急 + 东京地铁 24/48/72h 券",
+    "match_keywords": [
+      "Skyliner",
+      "京成电铁",
+      "成田机场交通",
+      "东京地铁券",
+      "Tokyo Subway Ticket",
+      "涩谷Sky",
+      "Shibuya Sky",
+      "东京哈利波特影城",
+      "东京迪士尼"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_tokyo_pass"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-japan-usj-osaka",
+    "title": "Klook 日本大阪环球影城 USJ 门票 & 快通 / 关西机场 Haruka",
+    "match_keywords": [
+      "大阪环球影城",
+      "USJ门票",
+      "USJ快速通关",
+      "超级任天堂世界",
+      "Haruka",
+      "关西机场特快",
+      "大阪周游卡",
+      "京都奈良一日游"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_osaka_usj"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-korea-arex-tmoney",
+    "title": "Klook 韩国首尔仁川机场快线 AREX & T-money 交通卡优惠",
+    "match_keywords": [
+      "AREX",
+      "仁川机场快线",
+      "T-money",
+      "韩国交通卡",
+      "WOWPASS",
+      "首尔转转卡",
+      "乐天世界",
+      "爱宝乐园",
+      "南怡岛"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_korea_arex"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-singapore-uss-gardens",
+    "title": "Klook 新加坡环球影城 USS & 滨海湾花园 / 樟宜流量交通卡",
+    "match_keywords": [
+      "新加坡环球影城",
+      "圣淘沙",
+      "滨海湾花园",
+      "夜间野生动物园",
+      "樟宜机场SIM卡",
+      "EZ-Link",
+      "新加坡门票"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_singapore_uss"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "klook-thailand-bangkok-bts",
+    "title": "Klook 泰国曼谷 BTS 轻轨兔子卡 & 素万那普接送机 / 一日游",
+    "match_keywords": [
+      "曼谷BTS",
+      "兔子卡",
+      "Rabbit Card",
+      "泰国旅游",
+      "素万那普接机",
+      "廊曼机场接机",
+      "大皇宫",
+      "湄南河夜游",
+      "普吉岛出海"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "klook_thailand_bts"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "kkday-taiwan-easycard-mrt",
+    "title": "KKday 台湾桃园机场捷运 & 悠游卡 EasyCard / 九份包车",
+    "match_keywords": [
+      "悠游卡",
+      "EasyCard",
+      "桃园机场捷运",
+      "台北101",
+      "台湾包车",
+      "九份十分一日游",
+      "阿里山",
+      "日月潭",
+      "花莲包车"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "kkday_taiwan_mrt"
+    ],
+    "expires": null,
+    "generic_fallback": false
+  },
+  {
+    "offer_id": "gocity-london-paris-ny-pass",
+    "title": "Go City 伦敦 / 巴黎 / 纽约 / 新加坡多景点一卡通畅游票",
+    "match_keywords": [
+      "伦敦通票",
+      "London Pass",
+      "巴黎通票",
+      "Paris Pass",
+      "纽约通票",
+      "New York Pass",
+      "欧美景点通票",
+      "留学探亲旅游"
+    ],
+    "region_scope": "outbound",
+    "keys": [
+      "gocity_eu_us"
+    ],
+    "expires": null,
+    "generic_fallback": false
   }
 ];

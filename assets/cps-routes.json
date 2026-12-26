@@ -371,6 +371,74 @@
     "worldfirst-hk-overseas-account": {
       "url": "https://s.worldfirst.com.cn/PGbfd?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
       "expires": "2027-03-31"
+    },
+    "klook-china-inbound-esim": {
+      "url": "https://klook.tpk.mx/bQTTqDZX",
+      "expires": null
+    },
+    "airalo-china-inbound-esim": {
+      "url": "https://airalo.tpk.mx/Jd5jULfE",
+      "expires": null
+    },
+    "yesim-china-asia-esim": {
+      "url": "https://yesim.tpk.mx/YZaFhE6R",
+      "expires": null
+    },
+    "gigsky-cruise-inflight-esim": {
+      "url": "https://gigsky.tpk.mx/EKoHeVXW",
+      "expires": null
+    },
+    "drimsim-global-roaming-esim": {
+      "url": "https://drimsim.tpk.mx/cj5rO2jW",
+      "expires": null
+    },
+    "welcome-pickups-airport-transfer": {
+      "url": "https://tpk.mx/QjmJVZv0",
+      "expires": null
+    },
+    "intui-airport-hotel-transfer": {
+      "url": "https://intui.tpk.mx/Tia4puV4",
+      "expires": null
+    },
+    "compensair-eu-flight-claim": {
+      "url": "https://compensair.tpk.mx/Lvvi4ZwH",
+      "expires": null
+    },
+    "klook-hk-macau-ferry": {
+      "url": "https://klook.tpk.mx/mPVwso52",
+      "expires": null
+    },
+    "klook-hk-peak-ngongping": {
+      "url": "https://klook.tpk.mx/nqZO0wWR",
+      "expires": null
+    },
+    "klook-japan-tokyo-skyliner": {
+      "url": "https://klook.tpk.mx/jwpyEkWJ",
+      "expires": null
+    },
+    "klook-japan-usj-osaka": {
+      "url": "https://klook.tpk.mx/jMNQklo7",
+      "expires": null
+    },
+    "klook-korea-arex-tmoney": {
+      "url": "https://klook.tpk.mx/gm7GVLnD",
+      "expires": null
+    },
+    "klook-singapore-uss-gardens": {
+      "url": "https://klook.tpk.mx/SrafEb44",
+      "expires": null
+    },
+    "klook-thailand-bangkok-bts": {
+      "url": "https://klook.tpk.mx/x9AuYteX",
+      "expires": null
+    },
+    "kkday-taiwan-easycard-mrt": {
+      "url": "https://kkday.tpk.mx/ereXSaKT",
+      "expires": null
+    },
+    "gocity-london-paris-ny-pass": {
+      "url": "https://gocity.tpk.mx/kF9lxMXv",
+      "expires": null
     }
   }
 }
