@@ -30,7 +30,7 @@ GUIDES = {
                     ("中銀香港回贈條款", "https://www.bochk.com/dam/boccreditcard/chillcard/chill_tnc_TC.pdf")),
         "parent": "hk-credit-card-rewards",
         "match": r"Chill Card",
-        "coupons": ("ctrip-hk-hotel", "klook-hk-airport-express", "klook-outbound-deals", "airalo-hong-kong-esim"),
+        "coupons": ("klook-hk-airport-express", "klook-hk-macau-ferry", "klook-hk-peak-ngongping", "klook-japan-usj-osaka", "airalo-hong-kong-esim", "ctrip-hk-hotel"),
     },
     "aeon-card": {
         "lang": "zh-HK",
@@ -57,7 +57,7 @@ GUIDES = {
                     ("AEON 紫賞生活條款", "https://www.aeon.com.hk/tc/privilege/promotion_purplepremium.html")),
         "parent": "hk-credit-card-rewards",
         "match": r"AEON",
-        "coupons": ("ctrip-hk-hotel", "klook-japan-jr-pass", "klook-outbound-deals", "airalo-global-esim"),
+        "coupons": ("klook-japan-tokyo-skyliner", "klook-japan-usj-osaka", "klook-japan-jr-pass", "ctrip-hk-hotel", "kkday-taiwan-easycard-mrt", "airalo-global-esim"),
     },
     "citic-motion": {
         "lang": "zh-HK",
@@ -82,7 +82,7 @@ GUIDES = {
         "sources": (("信銀國際 Motion 官方權益", "https://www.cncbinternational.com/personal/promotions/motion_credit_card/tc/index.html"),),
         "parent": "hk-credit-card-rewards",
         "match": r"Motion",
-        "coupons": ("ctrip-hk-hotel", "ctrip-hk-disneyland", "klook-outbound-deals", "kkday-outbound-tours"),
+        "coupons": ("klook-hk-macau-ferry", "ctrip-hk-hotel", "ctrip-hk-disneyland", "klook-korea-arex-tmoney", "kkday-taiwan-easycard-mrt", "klook-outbound-deals"),
     },
     "sg-banks": {
         "group": "card",
@@ -105,7 +105,7 @@ GUIDES = {
         "sources": (("中国工商银行新加坡分行", "https://singapore.icbc.com.cn/"),),
         "parent": "travel-card-offers",
         "match": r"新加坡|Singapore|SGD",
-        "coupons": ("ctrip-global-hotel", "tongcheng-outbound-hotel", "klook-outbound-deals", "airalo-global-esim"),
+        "coupons": ("klook-singapore-uss-gardens", "ctrip-singapore-hotel", "klook-china-inbound-esim", "klook-thailand-bangkok-bts", "airalo-global-esim", "gocity-sightseeing-pass"),
     },
     "utility-bills": {
         "group": "payment",
@@ -267,7 +267,7 @@ GUIDES = {
                     ("深圳市深圳通有限公司官网", "https://www.shenzhentong.com/")),
         "parent": "travel-fuel",
         "match": r"深圳.*(?:地铁|公交|出行|口岸|机场|巴士|乘车)|41城地铁",
-        "coupons": ("didi-ride", "t3-ride", "huaxiaozhu-ride", "klook-hk-airport-express", "ctrip-hk-hotel"),
+        "coupons": ("klook-hk-airport-express", "klook-hk-macau-ferry", "klook-hk-octopus", "klook-china-inbound-esim", "didi-ride", "ctrip-hk-hotel"),
     },
     "beijing-transit": {
         "group": "platform",
@@ -321,7 +321,7 @@ GUIDES = {
                     ("八达通旅客及Apple Pay服务", "https://www.octopus.com.hk/tc/consumer/tourist/index.html")),
         "parent": "overseas-deals",
         "match": r"香港.*(?:交通|八达通|港铁|地铁|乘车|巴士|机场)|八达通|粤惠全球",
-        "coupons": ("klook-hk-airport-express", "klook-outbound-deals", "airalo-hong-kong-esim", "ctrip-hk-hotel", "ctrip-hk-disneyland"),
+        "coupons": ("klook-hk-airport-express", "klook-hk-octopus", "klook-hk-macau-ferry", "klook-hk-peak-ngongping", "airalo-hong-kong-esim", "ctrip-hk-hotel"),
     },
     "hk-hotels": {
         "group": "card",
@@ -350,7 +350,7 @@ GUIDES = {
                     ("澳门特别行政区政府旅游局酒店名录", "https://www.macaotourism.gov.mo/zh-hans/accommodation")),
         "parent": "overseas-deals",
         "match": r"(?:香港|澳门|港澳).*(?:酒店|住宿|万豪|金沙|威尼斯人|伦敦人|喜来登|美高梅|新濠|永利|度假)|境外机酒",
-        "coupons": ("ctrip-hk-hotel", "ctrip-macau-hotel", "tongcheng-outbound-hotel", "klook-hk-airport-express", "ctrip-hk-disneyland", "ctrip-hk-ocean-park"),
+        "coupons": ("ctrip-hk-hotel", "ctrip-macau-hotel", "klook-hk-macau-ferry", "tongcheng-outbound-hotel", "klook-hk-peak-ngongping", "ctrip-hk-disneyland"),
     },
 }
 

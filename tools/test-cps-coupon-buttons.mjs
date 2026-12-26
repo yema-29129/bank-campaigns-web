@@ -28,6 +28,9 @@ assertValidOffers({ title: '滴滴打车支付优惠', region: '全国' }, 'didi
 assertValidOffers({ title: '香港滴滴打车与香港海洋公园门票', region: '香港' }, 'ctrip-hk-ocean-park');
 assertValidOffers({ title: '澳门金沙·满3000减至高680元', region: '中国澳门', channel: '支付宝' }, 'ctrip-macau-hotel');
 assertValidOffers({ title: '银联卡·日本扫码最高减10%', region: '日本', channel: '云闪付' }, 'klook-japan-jr-pass');
+assertValidOffers({ title: '香港往返澳门金光飞航刷卡优惠', region: '香港', channel: 'Mastercard' }, 'klook-hk-macau-ferry');
+assertValidOffers({ title: '外卡绑微信支付入境中国消费满减', region: '境外', audienceScope: 'international' }, 'klook-china-inbound-esim');
+assertValidOffers({ title: '新加坡圣淘沙万事达返现', region: '新加坡', channel: 'Mastercard' }, 'klook-singapore-uss-gardens');
 assertValidOffers({ title: '柳州银行社保卡·桂林公交减1.99元', region: '广西桂林', channel: '云闪付' }, 'didi-ride');
 assertValidOffers({ title: '冬游四川·11万张门票0元抢', region: '四川省', channel: '美团,飞猪' }, 'fliggy-scenic-tickets');
 assertValidOffers({ title: '泉州数码·满6000享10%补贴', region: '福建省泉州市', channel: '云闪付' }, 'jd-mall-subsidy');
@@ -45,7 +48,7 @@ assert.match(center, /rel="canonical" href="https:\/\/bank\.vooqqqm\.com\/coupon
 const featured = [...center.matchAll(/<section class="coupon-section" id="([^"]+)">(.*?)<\/section>/gs)]
   .map(([, category, html]) => [category, (html.match(/class="coupon-card"/g) || []).length]);
 assert.deepEqual(featured.map(([category]) => category), ['food', 'rides', 'hotels', 'flights', 'outbound', 'life']);
-assert.ok(featured.every(([, count]) => count >= 3 && count <= 45));
+assert.ok(featured.every(([, count]) => count >= 3 && count <= 60));
 for (const [anchor, href] of center.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
   assert.ok(href.startsWith('/') || href.startsWith('#'), href);
   if (href.startsWith('/go/')) {

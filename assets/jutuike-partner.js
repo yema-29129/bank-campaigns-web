@@ -55,49 +55,56 @@
     'didi-ride'
   ];
   const HK_FALLBACK = [
-    'ctrip-hk-hotel',
     'klook-hk-airport-express',
+    'klook-hk-macau-ferry',
     'klook-hk-octopus',
-    'ctrip-hk-disneyland',
-    'airalo-hong-kong-esim',
-    'klook-outbound-deals'
+    'klook-hk-peak-ngongping',
+    'ctrip-hk-hotel',
+    'airalo-hong-kong-esim'
   ];
   const MACAU_FALLBACK = [
+    'klook-hk-macau-ferry',
     'ctrip-macau-hotel',
     'klook-macau-tickets',
     'tongcheng-outbound-hotel',
-    'klook-outbound-deals',
     'airalo-global-esim',
     'ctrip-forex-exchange'
   ];
   const JAPAN_FALLBACK = [
-    'ctrip-japan-hotel',
+    'klook-japan-usj-osaka',
+    'klook-japan-tokyo-skyliner',
     'klook-japan-jr-pass',
-    'ctrip-global-hotel',
+    'ctrip-japan-hotel',
     'airalo-global-esim',
-    'yesim-global-esim',
-    'ctrip-international-flight'
+    'welcome-pickups-airport-transfer'
   ];
   const OUTBOUND_FALLBACK = [
+    'klook-china-inbound-esim',
     'ctrip-international-flight',
     'ctrip-global-hotel',
-    'tongcheng-global-hotel-early',
-    'klook-outbound-deals',
+    'klook-singapore-uss-gardens',
     'airalo-global-esim',
     'qeeq-global-car'
   ];
   const SCENE_HINTS = [
+    [/回国|入境中国|外卡绑|外籍来华|内地漫游|China eSIM/i, ['klook-china-inbound-esim', 'airalo-china-inbound-esim', 'yesim-china-asia-esim']],
+    [/金光飞航|喷射飞航|港澳船票|港澳码头|氹仔码头|外港码头/, ['klook-hk-macau-ferry', 'klook-macau-tickets']],
+    [/山顶缆车|太平山|昂坪360|水晶缆车|维港/, ['klook-hk-peak-ngongping', 'ctrip-hk-disneyland']],
     [/迪士尼/, ['ctrip-hk-disneyland']],
     [/海洋公园/, ['ctrip-hk-ocean-park']],
-    [/八达通|octopus/i, ['klook-hk-octopus']],
-    [/港铁|机场快线|香港地铁|mtr/i, ['klook-hk-airport-express', 'klook-hk-octopus']],
-    [/澳门|威尼斯人|伦敦人|巴黎人|金沙|银河|新濠|永利|美高梅/, ['ctrip-macau-hotel', 'klook-macau-tickets']],
-    [/日本|东京|大阪|京都|北海道|冲绳/, ['ctrip-japan-hotel', 'klook-japan-jr-pass']],
-    [/韩国|首尔|济州|釜山|仁川/, ['ctrip-korea-hotel', 'klook-outbound-deals']],
-    [/新加坡|马来西亚|泰国|曼谷|普吉|吉隆坡/, ['ctrip-singapore-hotel', 'tongcheng-global-hotel-early']],
-    [/台湾|台北|高雄|台铁|台湾高铁/, ['klook-tw-highspeed-rail', 'klook-outbound-deals']],
-    [/欧洲|申根|英国|伦敦|巴黎|瑞士|意大利|德国/, ['klook-eu-rail-pass', 'autoeurope-car-rental', 'wegottrip-audio-tours']],
-    [/邮轮|游轮|加勒比|魔都号/, ['ctrip-cruise']],
+    [/八达通|octopus/i, ['klook-hk-octopus', 'klook-hk-airport-express']],
+    [/港铁|机场快线|香港地铁|mtr/i, ['klook-hk-airport-express', 'klook-hk-octopus', 'klook-hk-macau-ferry']],
+    [/澳门|威尼斯人|伦敦人|巴黎人|金沙|银河|新濠|永利|美高梅/, ['klook-hk-macau-ferry', 'ctrip-macau-hotel', 'klook-macau-tickets']],
+    [/环球影城|USJ|关西|大阪|京都|Haruka/i, ['klook-japan-usj-osaka', 'ctrip-japan-hotel', 'klook-japan-jr-pass']],
+    [/日本|东京|北海道|冲绳|Skyliner|成田|羽田/i, ['klook-japan-tokyo-skyliner', 'klook-japan-jr-pass', 'ctrip-japan-hotel']],
+    [/韩国|首尔|济州|釜山|仁川|AREX|T-money/i, ['klook-korea-arex-tmoney', 'ctrip-korea-hotel', 'klook-outbound-deals']],
+    [/新加坡|圣淘沙|樟宜|滨海湾/, ['klook-singapore-uss-gardens', 'ctrip-singapore-hotel', 'gocity-sightseeing-pass']],
+    [/泰国|曼谷|普吉|清迈|兔子卡|BTS/i, ['klook-thailand-bangkok-bts', 'welcome-pickups-airport-transfer', 'tongcheng-global-hotel-early']],
+    [/马来西亚|吉隆坡|巴厘岛|东南亚/, ['ctrip-singapore-hotel', 'intui-airport-hotel-transfer', 'tongcheng-global-hotel-early']],
+    [/台湾|台北|高雄|台铁|台湾高铁|悠游卡|桃园/, ['kkday-taiwan-easycard-mrt', 'klook-tw-highspeed-rail', 'klook-outbound-deals']],
+    [/欧洲|申根|英国|伦敦|巴黎|瑞士|意大利|德国|美国|纽约/, ['klook-eu-rail-pass', 'gocity-london-paris-ny-pass', 'autoeurope-car-rental', 'welcome-pickups-airport-transfer']],
+    [/航班延误|取消赔偿|索赔|EC261/i, ['compensair-eu-flight-claim', 'airhelp-flight-claim']],
+    [/邮轮|游轮|加勒比|魔都号|光谱号|MSC/i, ['gigsky-cruise-inflight-esim', 'ctrip-cruise']],
     [/88vip|万豪|希尔顿|洲际|凯悦|高星酒店|囤房/i, ['fliggy-88vip-hotel', 'fliggy-hotel-pass']],
     [/上海.*(?:酒店|住宿|文旅|迪士尼)|迪士尼.*上海/, ['ctrip-shanghai-hotel', 'fliggy-scenic-tickets']],
     [/广州.*(?:酒店|住宿|文旅|长隆)|长隆/, ['ctrip-guangzhou-hotel', 'fliggy-scenic-tickets']],

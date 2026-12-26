@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 
 from coupon_catalog import active_offers, coupon_keys, generate as generate_coupons, read_catalog, render_activity_links
 from seo_geo import TITLES, llms_full, llms_index, prerender_home, revise_metadata, sitemap_xml, write_llms
-from seo_guides import GUIDES, build_guides
+from seo_guides import GUIDES, build_guides, render_guide_coupons
 from site_topic_menu import MENU_ASSETS, topic_menu
 
 SITE = "https://bank.vooqqqm.com"
@@ -1748,7 +1748,7 @@ def overseas_groups(activities, as_of):
     return classified
 
 
-def write_overseas_pages(activities, as_of):
+def write_overseas_pages(activities, as_of, active_coupons=()):
     published = PublishedTravelOffers()
     published.feed((TOPICS_OUTPUT / "travel-card-offers.html").read_text(encoding="utf-8"))
     by_id = {item["id"]: item for item in activities}
@@ -1760,12 +1760,12 @@ def write_overseas_pages(activities, as_of):
         "categories": {item["id"]: group for (group, _), items in groups.items() for item in items},
         "websiteOffers": [item for items in groups.values() for item in items if item.get("webId")],
     }
-    topic_html = overseas_hub_page(selected, as_of)
+    topic_html = overseas_hub_page(selected, as_of, active_coupons)
     (OUTPUT / "overseas-catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (TOPICS_OUTPUT / "overseas-deals.html").write_text(topic_html, encoding="utf-8")
 
 
-def overseas_hub_page(activities, as_of):
+def overseas_hub_page(activities, as_of, active_coupons=()):
     url = f'{TOPICS_URL}{OVERSEAS_TOPIC["slug"]}.html'
     today = as_of.isoformat()
     classified = overseas_groups(activities, as_of)
@@ -1843,6 +1843,15 @@ def overseas_hub_page(activities, as_of):
         <p class="seo-card-meta">{related}</p>
       </section>""")
 
+    overseas_cps_box = render_guide_coupons((
+        "klook-china-inbound-esim",
+        "klook-hk-airport-express",
+        "klook-hk-macau-ferry",
+        "klook-japan-usj-osaka",
+        "klook-singapore-uss-gardens",
+        "airalo-global-esim",
+    ), active_coupons)
+
     body = f"""  <main class="info-shell">
     <article class="info-card">
       <nav class="seo-breadcrumb" aria-label="面包屑导航">
@@ -1854,6 +1863,7 @@ def overseas_hub_page(activities, as_of):
       <nav class="topic-category-nav" aria-label="海外活动分类">
 {section_links}
       </nav>
+      {overseas_cps_box}
       <details id="selection-rules">
         <summary>哪些优惠会收录？</summary>
         <p>收录有官方来源、参与资格、实际优惠和有效期明确的香港、澳门、跨境网购及出境旅行优惠。按实际使用场景归类，发卡地区和账户资格请查看活动详情。常驻列表只展示有效期内的活动。</p>
@@ -1888,7 +1898,65 @@ def overseas_hub_page(activities, as_of):
                     "CollectionPage", body, lastmod=today, keywords=overseas_kw, extra_graph=[breadcrumb, items])
 
 
-def build_topic_page(spec, active_entries, generated_on):
+TOPIC_COUPON_MAP = {
+    "hk-overseas": ("klook-china-inbound-esim", "klook-hk-airport-express", "klook-hk-macau-ferry", "klook-japan-tokyo-skyliner", "klook-singapore-uss-gardens", "airalo-global-esim"),
+    "credit-card": ("klook-hk-airport-express", "klook-hk-macau-ferry", "fliggy-88vip-hotel", "jd-mall-subsidy", "meituan-delivery", "didi-ride"),
+    "travel-fuel": ("didi-ride", "t3-ride", "ctrip-train", "meituan-flight", "fliggy-hotel", "didi-station-bus"),
+    "jd-douyin-meituan": ("jd-mall-subsidy", "meituan-delivery", "pdd-coupon-center", "jd-delivery", "meituan-tuangou", "eleme-delivery"),
+    "alipay": ("eleme-delivery", "fliggy-hotel", "taobao-shangou", "didi-ride", "fliggy-88vip-hotel", "movie-tickets"),
+    "unionpay": ("jd-mall-subsidy", "meituan-delivery", "didi-ride", "fliggy-scenic-tickets", "klook-hk-octopus", "pdd-coupon-center"),
+    "boc": ("klook-hk-airport-express", "klook-hk-macau-ferry", "ctrip-hk-hotel", "meituan-delivery", "jd-mall-subsidy", "didi-ride"),
+    "icbc": ("klook-singapore-uss-gardens", "klook-hk-airport-express", "meituan-delivery", "jd-mall-subsidy", "didi-ride", "ctrip-train"),
+    "cmb": ("fliggy-88vip-hotel", "movie-tickets", "meituan-drinks-cafe", "meituan-delivery", "didi-ride", "klook-japan-usj-osaka"),
+}
+DEFAULT_TOPIC_COUPONS = ("meituan-delivery", "jd-mall-subsidy", "didi-ride", "eleme-delivery", "pdd-coupon-center", "fliggy-hotel")
+
+MANUAL_TOPIC_COUPONS = {
+    "travel-card-offers": ("ctrip-hk-hotel", "ctrip-japan-hotel", "klook-hk-macau-ferry", "klook-japan-usj-osaka", "klook-singapore-uss-gardens", "airalo-global-esim"),
+    "hk-credit-card-rewards": ("klook-hk-airport-express", "klook-hk-macau-ferry", "klook-hk-octopus", "klook-hk-peak-ngongping", "klook-japan-tokyo-skyliner", "airalo-hong-kong-esim"),
+    "dining-vouchers": ("meituan-delivery", "eleme-delivery", "jd-delivery", "meituan-tuangou", "meituan-drinks-cafe", "jd-drinks-cafe"),
+    "payment-limits": ("jd-mall-subsidy", "pdd-coupon-center", "meituan-delivery", "taobao-shangou", "didi-ride", "worldfirst-developer-account"),
+}
+
+
+def patch_manual_topic_cps(html, slug, active_coupons):
+    cids = MANUAL_TOPIC_COUPONS.get(slug)
+    if not cids or not active_coupons:
+        return html
+    if "/assets/monetization.css" not in html:
+        html = html.replace(
+            '</head>',
+            '  <link rel="stylesheet" href="/assets/monetization.css?v=20261225-ui4">\n</head>',
+            1,
+        )
+    if "https://yunmai.vooqqqm.com/s.js" not in html:
+        html = html.replace(
+            '</head>',
+            '  <script defer src="https://yunmai.vooqqqm.com/s.js"></script>\n</head>',
+            1,
+        )
+    if 'href="/coupons.html">领券中心</a>' not in html:
+        html = html.replace(
+            '<a class="site-nav-link" href="/">首页</a>',
+            '<a class="site-nav-link" href="/">首页</a>\n        <a class="site-nav-link" href="/coupons.html">领券中心</a>',
+            1,
+        )
+    html = re.sub(r"\s*<!-- topic-cps-start -->.*?<!-- topic-cps-end -->", "", html, flags=re.S)
+    box = f"<!-- topic-cps-start -->\n      {render_guide_coupons(cids, active_coupons)}\n      <!-- topic-cps-end -->"
+    if '<nav class="seo-topic-pills"' in html:
+        html = re.sub(
+            r'(<nav class="seo-topic-pills"[^>]*>.*?</nav>)',
+            r"\1\n      " + box,
+            html,
+            count=1,
+            flags=re.S,
+        )
+    elif "</h1>" in html:
+        html = re.sub(r"(</h1>\s*<p>.*?</p>)", r"\1\n      " + box, html, count=1, flags=re.S)
+    return html
+
+
+def build_topic_page(spec, active_entries, generated_on, active_coupons=()):
     matched_active = [e for e in active_entries if spec["match"](e)]
     url = f'{TOPICS_URL}{spec["slug"]}.html'
     lastmod = matched_active[0]["lastmod"] if matched_active else generated_on.isoformat()
@@ -2006,6 +2074,11 @@ def build_topic_page(spec, active_entries, generated_on):
         for q, a in faq_pairs
     )
 
+    topic_cps_box = render_guide_coupons(
+        TOPIC_COUPON_MAP.get(spec["slug"], DEFAULT_TOPIC_COUPONS),
+        active_coupons,
+    )
+
     body = f"""  <main class="info-shell">
     <section class="info-card">
       <nav class="seo-breadcrumb" aria-label="面包屑导航">
@@ -2018,6 +2091,7 @@ def build_topic_page(spec, active_entries, generated_on):
       <div class="seo-ai-summary">
         <p><strong>专题数据速览（更新于 {generated_on.isoformat()}）：</strong>当前共有 <strong>{len(matched_active)}</strong> 项正在进行的{escape(spec["short"])}活动（信用卡专属约 {credit_cnt} 项，借记卡及通用约 {debit_cnt} 项；主要覆盖机构：{escape(top_banks_txt)}）。点击任一活动卡片即可查看完整领取入口、名额限制与核销规则；也可<a href="/">返回首页使用多维实时筛选器</a>。</p>
       </div>
+      {topic_cps_box}
       <h2>全部优惠专题快速切换</h2>
       {topic_hub_nav_markup(spec["slug"])}
 {comparison_table_html}
@@ -2402,7 +2476,7 @@ def main():
     topic_pages = {}
     topic_stats = []
     for spec in TOPIC_SPECS:
-        t_html, active_count, t_lastmod = build_topic_page(spec, current, args.as_of)
+        t_html, active_count, t_lastmod = build_topic_page(spec, current, args.as_of, ACTIVE_COUPONS)
         topic_pages[spec["slug"]] = t_html
         topic_stats.append((spec, active_count, t_lastmod))
     topics_home_html = topics_index_page(topic_stats, len(current), args.as_of)
@@ -2438,7 +2512,7 @@ def main():
         write_if_changed(OUTPUT / f"{activity_id}.html", html)
     for slug, html in topic_pages.items():
         write_if_changed(TOPICS_OUTPUT / f"{slug}.html", html)
-    write_overseas_pages(ai_feed(active + ended, args.as_of)["activities"], args.as_of)
+    write_overseas_pages(ai_feed(active + ended, args.as_of)["activities"], args.as_of, ACTIVE_COUPONS)
     write_if_changed(TOPICS_OUTPUT / "index.html", topics_home_html)
 
     write_if_changed(OUTPUT / "index.html", directory_html)
@@ -2457,7 +2531,8 @@ def main():
     for slug, (title, description) in TITLES.items():
         path = TOPICS_OUTPUT / f"{slug}.html"
         lang = "zh-HK" if slug == "hk-credit-card-rewards" else None
-        write_if_changed(path, revise_metadata(path.read_text(), title, description, lang))
+        patched = patch_manual_topic_cps(path.read_text(encoding="utf-8"), slug, ACTIVE_COUPONS)
+        write_if_changed(path, revise_metadata(patched, title, description, lang))
     for slug, html in build_guides(document, current, args.as_of, ACTIVE_COUPONS):
         write_if_changed(TOPICS_OUTPUT / f"{slug}.html", html)
     prerender_home(OUTPUT.parent / "index.html", current)

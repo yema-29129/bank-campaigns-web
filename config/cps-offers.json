@@ -3453,6 +3453,627 @@
       "active_provider": "worldfirst",
       "active_url": "https://s.worldfirst.com.cn/PGbfd?default_source=WF-Vk000015LUCb&referral_id=WF-Vk000015LUCb",
       "commission_review": "万里汇海外好友推荐计划官方专属链接已核验"
+    },
+    {
+      "offer_id": "klook-china-inbound-esim",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 中国内地免翻墙 5G 漫游 eSIM（回国/入境必备）",
+      "match_keywords": [
+        "回国eSIM",
+        "入境中国",
+        "中国eSIM",
+        "内地漫游",
+        "海外华人回国",
+        "外籍来华",
+        "免翻墙流量卡",
+        "China eSIM"
+      ],
+      "keys": [
+        "klook_china_esim"
+      ],
+      "featured": true,
+      "audience": "从港澳台、北美、欧洲、新马澳回国探亲出差或外籍人士入境中国内地旅行的用户",
+      "discount": "自带跨境漫游路由直连 WhatsApp/Google/Gmail，免换实体卡扫码即用",
+      "coupon_rule_summary": "采用中国联通/移动 5G 漫游网络，落地自动激活，无需前往内地营业厅实名办卡，支持按天数与流量包自由选购。",
+      "stacking": "支持海外 Visa/Mastercard、Apple Pay、港卡及 AlipayHK 支付并叠加信用卡外币/网购高回赠。",
+      "action": "回国eSIM",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/bQTTqDZX",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/bQTTqDZX",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "airalo-china-inbound-esim",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Airalo 中国内地漫游 eSIM（Chinacom 免实名直连）",
+      "match_keywords": [
+        "Airalo中国",
+        "Chinacom",
+        "回国上网",
+        "海外回国流量",
+        "中国漫游eSIM",
+        "入境上网"
+      ],
+      "keys": [
+        "airalo_china_esim"
+      ],
+      "featured": true,
+      "audience": "长居海外华人、留学生及国际商务旅客短期入境中国内地需要稳定国际网络连接的用户",
+      "discount": "1GB 至 20GB 及无限流量多档可选，App 内一键安装随时续费充值",
+      "coupon_rule_summary": "出发前在海外或机场 Wi-Fi 环境下安装二维码，飞抵北京/上海/广州/深圳开机即连，原手机号码仍可正常收海外银行验证码。",
+      "stacking": "使用海外无外币手续费信用卡或香港 HSBC Red / Chill Card 网上签账可享 4%–5% 回赠。",
+      "action": "套餐报价",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://airalo.tpk.mx/Jd5jULfE",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://airalo.tpk.mx/Jd5jULfE",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "yesim-china-asia-esim",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Yesim 中国内地与亚太跨国不限量 eSIM",
+      "match_keywords": [
+        "Yesim中国",
+        "亚太eSIM",
+        "跨国流量卡",
+        "中港澳eSIM",
+        "不限量回国eSIM"
+      ],
+      "keys": [
+        "yesim_china_esim"
+      ],
+      "featured": true,
+      "audience": "一次行程同时串联香港、澳门、中国内地及日韩新马泰的跨国差旅人士",
+      "discount": "支持单国不限量包与亚太区域通票，附带虚拟号码增值选项",
+      "coupon_rule_summary": "适合重度视频与移动办公人群，下单前核对设备是否属于无锁版支持 eSIM 机型（注：国行双实体卡槽 iPhone 不支持 eSIM，港澳及海外版支持）。",
+      "stacking": "欧元或美元结算建议搭配免货币转换费信用卡避免汇损。",
+      "action": "不限量价",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://yesim.tpk.mx/YZaFhE6R",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://yesim.tpk.mx/YZaFhE6R",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "gigsky-cruise-inflight-esim",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "GigSky 全球邮轮海上 & 国际航班机上漫游 eSIM",
+      "match_keywords": [
+        "邮轮WiFi",
+        "邮轮上网",
+        "海上eSIM",
+        "飞机上网",
+        "GigSky",
+        "皇家加勒比上网",
+        "欧美eSIM",
+        "北美eSIM"
+      ],
+      "keys": [
+        "gigsky_cruise_esim"
+      ],
+      "featured": true,
+      "audience": "搭乘皇家加勒比、MSC、嘉年华等国际邮轮出海（海上公海不断网）或赴欧美澳加跨洋飞行的旅客",
+      "discount": "比邮轮船方昂贵船上 Wi-Fi 套餐省 40%–60%，一张 eSIM 同时包办海上航行+靠岸陆地流量",
+      "coupon_rule_summary": "独家接入 Cellular at Sea 海事卫星移动网络与 AeroMobile 机上网络，选购前在页面核对所乘邮轮船司及船名在支持列表内。",
+      "stacking": "美元线上结算，搭配海外旅行高回赠信用卡（如 HSBC EveryMile / Red / 全币种卡）双重省钱。",
+      "action": "邮轮流量",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://gigsky.tpk.mx/EKoHeVXW",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://gigsky.tpk.mx/EKoHeVXW",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "drimsim-global-roaming-esim",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Drimsim 全球 190 国无月租按量计费漫游 eSIM",
+      "match_keywords": [
+        "Drimsim",
+        "全球通用eSIM",
+        "按量计费流量",
+        "多国转机上网",
+        "保号漫游卡"
+      ],
+      "keys": [
+        "drimsim_global"
+      ],
+      "featured": true,
+      "audience": "经常多国中转过境、不想每次出国重复买固定天数套餐的环球常旅客与机组外贸人员",
+      "discount": "0 月租、按实际消耗 MB 秒级计费，账户余额不清零不过期，落地 190+ 国家自动切当地运营商",
+      "coupon_rule_summary": "一次安装长期留存手机作为备用跨国数据副卡，每到一个国家 App 透明展示当地每 MB 单价。",
+      "stacking": "欧元充值建议用 0% 外币转换费的万事达/Visa 信用卡或香港多币种扣账卡扣款。",
+      "action": "全球资费",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://drimsim.tpk.mx/cj5rO2jW",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://drimsim.tpk.mx/cj5rO2jW",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "welcome-pickups-airport-transfer",
+      "category": "flights",
+      "region_scope": "outbound",
+      "title": "Welcome Pickups 欧洲/日本/东南亚英语司导专车接送机",
+      "match_keywords": [
+        "Welcome Pickups",
+        "欧洲接机",
+        "巴黎接机",
+        "伦敦接机",
+        "罗马接机",
+        "雅典接机",
+        "海外专车接送机",
+        "英语司机接机"
+      ],
+      "keys": [
+        "welcome_pickups"
+      ],
+      "featured": true,
+      "audience": "带老人孩子或大件行李飞抵欧洲、英国、日本、泰国等国际机场，担心深夜黑车绕路或语言不通的家庭旅客",
+      "discount": "一口价含税费无隐藏加价，航班实时追踪延误免费等候 60 分钟，严选英语沟通认证司机举牌接机",
+      "coupon_rule_summary": "支持免费预订儿童安全座椅，出发前规定时限内可灵活退改，适合 2–4 人同行平摊车费。",
+      "stacking": "刷带境外交通/旅行类别加码回赠的信用卡线上预付锁定一口价。",
+      "action": "查接机价",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://tpk.mx/QjmJVZv0",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://tpk.mx/QjmJVZv0",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "intui-airport-hotel-transfer",
+      "category": "flights",
+      "region_scope": "outbound",
+      "title": "Intui.travel 全球 175 国机场直达度假酒店接驳预订",
+      "match_keywords": [
+        "Intui",
+        "机场拼车巴士",
+        "度假村接送",
+        "马尔代夫接送",
+        "普吉岛接送机",
+        "巴厘岛接机",
+        "阿尔卑斯滑雪接送"
+      ],
+      "keys": [
+        "intui_transfer"
+      ],
+      "featured": true,
+      "audience": "前往海岛度假村、欧洲滑雪场或海外城市酒店需要对比廉价拼车巴士（Shuttle）与独立包车的旅客",
+      "discount": "同时提供单人几美元起的机场共享巴士与门到门商务包车，输入酒店名称自动精准匹配车型",
+      "coupon_rule_summary": "下单后生成多语言电子乘车凭证（含上车汇合点图文指引），免去落地现场议价烦恼。",
+      "stacking": "支持多币种信用卡直付，注意选原币种结算规避 DCC 汇率加点。",
+      "action": "接驳比价",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://intui.tpk.mx/Tia4puV4",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://intui.tpk.mx/Tia4puV4",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "compensair-eu-flight-claim",
+      "category": "flights",
+      "region_scope": "outbound",
+      "title": "Compensair 欧盟/英国/土耳其国际航班延误最高 €600 索赔",
+      "match_keywords": [
+        "Compensair",
+        "欧盟航班索赔",
+        "EC261赔偿",
+        "英国航班延误赔偿",
+        "国际航班取消理赔",
+        "土耳其航班延误"
+      ],
+      "keys": [
+        "compensair_claim"
+      ],
+      "featured": true,
+      "audience": "过去 2–6 年内乘坐欧盟航司、或从欧盟/英国/土耳其机场出发遭遇延误超 3 小时、临时取消或超售拒载的乘客",
+      "discount": "免费输入航班号 1 分钟测算法定赔偿资格（最高 €600 / £520），不成功获赔 0 收费",
+      "coupon_rule_summary": "依据欧盟 EC 261/2004 与英国 UK261 法规代理向航司追偿，与您个人购买的信用卡航班延误险互不冲突，可两头同时获赔！",
+      "stacking": "建议与购票信用卡自带的航班延误险理赔同步申请，实现航司法定赔偿+保险双份赔付。",
+      "action": "免费测算",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://compensair.tpk.mx/Lvvi4ZwH",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://compensair.tpk.mx/Lvvi4ZwH",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "klook-hk-macau-ferry",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "Klook 港澳船票特惠（金光飞航 / 喷射飞航电子票）",
+      "match_keywords": [
+        "金光飞航",
+        "喷射飞航",
+        "港澳船票",
+        "香港去澳门船票",
+        "澳门去香港船票",
+        "港澳码头",
+        "氹仔码头",
+        "TurboJET",
+        "Cotai Water Jet"
+      ],
+      "keys": [
+        "klook_hk_macau_ferry"
+      ],
+      "featured": true,
+      "audience": "往返香港（上环港澳码头/尖沙咀中港城/香港国际机场）与澳门（氹仔码头/外港码头）的自由行及商务旅客",
+      "discount": "金光飞航与喷射飞航普通位/头等舱线上常设折扣及往返套票优惠，电子二维码免排队换票直刷入闸",
+      "coupon_rule_summary": "去威尼斯人/伦敦人/银河建议选「澳门氹仔码头」；去大三巴/新葡京建议选「澳门外港码头」，约 55 分钟航程直达市中心。",
+      "stacking": "支持港币（HKD）刷香港 HSBC Red / Chill Card / Motion 享 4%–6% 网购回赠，或用银联/支付宝享跨境满减。",
+      "action": "船票时刻",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/mPVwso52",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/mPVwso52",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "klook-hk-peak-ngongping",
+      "category": "outbound",
+      "region_scope": "hong-kong",
+      "title": "Klook 香港太平山顶缆车 & 昂坪 360 水晶缆车免排队套票",
+      "match_keywords": [
+        "太平山顶缆车",
+        "凌霄阁摩天台",
+        "昂坪360",
+        "水晶缆车",
+        "维多利亚港游船",
+        "香港景点套票",
+        "大屿山大佛"
+      ],
+      "keys": [
+        "klook_hk_attractions"
+      ],
+      "featured": true,
+      "audience": "周末赴港打卡太平山顶维港夜景、大屿山昂坪 360 水晶车厢、天际 100 及香港海洋公园的旅客",
+      "discount": "缆车来回+摩天台 428 联票较现场窗口分开买更省，且凭电子二维码走预购通道省去旺季长龙购票",
+      "coupon_rule_summary": "昂坪 360 距离东荟城名店仓奥特莱斯与香港机场仅数分钟车程，非常适合抵港首日或离港当天顺路安排。",
+      "stacking": "结账可叠加 Klook 银行优惠码（如 AEON / HSBC / 恒生 / 银联）与港卡线上签账高回赠。",
+      "action": "缆车套票",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/nqZO0wWR",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/nqZO0wWR",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "klook-japan-tokyo-skyliner",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 日本东京成田 Skyliner 特急 + 东京地铁 24/48/72h 券",
+      "match_keywords": [
+        "Skyliner",
+        "京成电铁",
+        "成田机场交通",
+        "东京地铁券",
+        "Tokyo Subway Ticket",
+        "涩谷Sky",
+        "Shibuya Sky",
+        "东京哈利波特影城",
+        "东京迪士尼"
+      ],
+      "keys": [
+        "klook_tokyo_pass"
+      ],
+      "featured": true,
+      "audience": "飞抵东京成田/羽田机场，前往上野、新宿、涩谷、浅草、银座自由行的香港、台湾、海外及内地旅客",
+      "discount": "成田机场 41 分钟直达上野 Skyliner 电子兑换券折扣价 + 东京地铁不限次通票（每日坐 3 趟即回本）",
+      "coupon_rule_summary": "涩谷 Sky 日落时段门票极度抢手，建议至少提前 2–4 周在线锁定场次；东京地铁券覆盖都营地铁与东京 Metro 全线。",
+      "stacking": "搭配日本旅行高返现信用卡或香港免外币手续费银联/Mastercard 结算折上折。",
+      "action": "东京票券",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/jwpyEkWJ",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/jwpyEkWJ",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "klook-japan-usj-osaka",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 日本大阪环球影城 USJ 门票 & 快通 / 关西机场 Haruka",
+      "match_keywords": [
+        "大阪环球影城",
+        "USJ门票",
+        "USJ快速通关",
+        "超级任天堂世界",
+        "Haruka",
+        "关西机场特快",
+        "大阪周游卡",
+        "京都奈良一日游"
+      ],
+      "keys": [
+        "klook_osaka_usj"
+      ],
+      "featured": true,
+      "audience": "赴日本关西（大阪、京都、神户、奈良）游玩超级任天堂世界、哈利波特园区及跨城观光的旅客",
+      "discount": "官方授权大阪环球影城 1 日/1.5 日电子门票与 Express 快速通关券即买即出票，搭配关西机场 Haruka 特急折扣票",
+      "coupon_rule_summary": "USJ 实行浮动票价（A/B/C/D 级日期），旺季快速通关券常提前售罄，务必在订妥机票后第一时间锁定入园日。",
+      "stacking": "用支持外币或港币高回赠的网购信用卡一次买齐门票+快通，单笔即可吃满月度网购回赠额度。",
+      "action": "USJ门票",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/jMNQklo7",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/jMNQklo7",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "klook-korea-arex-tmoney",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 韩国首尔仁川机场快线 AREX & T-money 交通卡优惠",
+      "match_keywords": [
+        "AREX",
+        "仁川机场快线",
+        "T-money",
+        "韩国交通卡",
+        "WOWPASS",
+        "首尔转转卡",
+        "乐天世界",
+        "爱宝乐园",
+        "南怡岛"
+      ],
+      "keys": [
+        "klook_korea_arex"
+      ],
+      "featured": true,
+      "audience": "飞抵韩国首尔仁川/金浦机场或济州岛、釜山自由行购物观光的旅客",
+      "discount": "仁川机场 43 分钟直达首尔站 AREX 直通列车折扣电子票 + 机场即取韩国 T-money 交通流量一体卡",
+      "coupon_rule_summary": "AREX 购买后在线选座生成乘车二维码直接扫码进站，比搭机场大巴省一半时间且不受首尔市区堵车影响。",
+      "stacking": "支持港币、新台币、美元及人民币多币种结算，叠加境外网购返现信用卡更划算。",
+      "action": "首尔票券",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/gm7GVLnD",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/gm7GVLnD",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "klook-singapore-uss-gardens",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 新加坡环球影城 USS & 滨海湾花园 / 樟宜流量交通卡",
+      "match_keywords": [
+        "新加坡环球影城",
+        "圣淘沙",
+        "滨海湾花园",
+        "夜间野生动物园",
+        "樟宜机场SIM卡",
+        "EZ-Link",
+        "新加坡门票"
+      ],
+      "keys": [
+        "klook_singapore_uss"
+      ],
+      "featured": true,
+      "audience": "赴新加坡免签亲子度假、圣淘沙游玩或经樟宜机场转机顺道一日游的全球华人旅客",
+      "discount": "新加坡环球影城、滨海湾花园云雾林花穹、夜间动物园与天际线斜坡滑车电子联票立减，免现场烈日排队",
+      "coupon_rule_summary": "新加坡本地景点门市价较高（新币汇率坚挺），提前在线打包购买多景点通票通常比单买省 15%–30%。",
+      "stacking": "配合新加坡/海外高返现万事达、Visa 或香港网购 4%–6% 信用卡结算立省。",
+      "action": "狮城门票",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/SrafEb44",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/SrafEb44",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "klook-thailand-bangkok-bts",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Klook 泰国曼谷 BTS 轻轨兔子卡 & 素万那普接送机 / 一日游",
+      "match_keywords": [
+        "曼谷BTS",
+        "兔子卡",
+        "Rabbit Card",
+        "泰国旅游",
+        "素万那普接机",
+        "廊曼机场接机",
+        "大皇宫",
+        "湄南河夜游",
+        "普吉岛出海"
+      ],
+      "keys": [
+        "klook_thailand_bts"
+      ],
+      "featured": true,
+      "audience": "赴泰国曼谷、普吉岛、清迈、芭提雅免签自由行度假的旅客",
+      "discount": "素万那普机场柜台即领曼谷 BTS 空铁 Rabbit 兔子卡（免每站排队换硬币买票）+ 湄南河游船自助餐与包车特惠",
+      "coupon_rule_summary": "曼谷高峰期路面极易拥堵，市区逛暹罗商圈/恰图恰首选 BTS 空铁兔子卡；红眼航班抵泰强烈建议提前订好一口价专车接机。",
+      "stacking": "线上信用卡预付免去携带大量泰铢现钞换汇差价，并稳拿银行跨境返现。",
+      "action": "泰国玩乐",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://klook.tpk.mx/x9AuYteX",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://klook.tpk.mx/x9AuYteX",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "kkday-taiwan-easycard-mrt",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "KKday 台湾桃园机场捷运 & 悠游卡 EasyCard / 九份包车",
+      "match_keywords": [
+        "悠游卡",
+        "EasyCard",
+        "桃园机场捷运",
+        "台北101",
+        "台湾包车",
+        "九份十分一日游",
+        "阿里山",
+        "日月潭",
+        "花莲包车"
+      ],
+      "keys": [
+        "kkday_taiwan_mrt"
+      ],
+      "featured": true,
+      "audience": "从香港、澳门、新马及欧美赴台湾自由行（台北、台中、高雄、花东）的港澳及海外华人旅客",
+      "discount": "KKday 台湾主场优势：桃园机场捷运来回票+预设储值悠游卡套票特惠，及野柳九份十分拼车/包车中文司导",
+      "coupon_rule_summary": "落地桃园机场 T1/T2 柜台直接扫码领卡即刷捷运、台北捷运与全台四大超商（7-11/全家），省去现场找零。",
+      "stacking": "香港及海外信用卡线上刷港币或新台币享旅行网购高回赠。",
+      "action": "台湾票券",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://kkday.tpk.mx/ereXSaKT",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://kkday.tpk.mx/ereXSaKT",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
+    },
+    {
+      "offer_id": "gocity-london-paris-ny-pass",
+      "category": "outbound",
+      "region_scope": "outbound",
+      "title": "Go City 伦敦 / 巴黎 / 纽约 / 新加坡多景点一卡通畅游票",
+      "match_keywords": [
+        "伦敦通票",
+        "London Pass",
+        "巴黎通票",
+        "Paris Pass",
+        "纽约通票",
+        "New York Pass",
+        "欧美景点通票",
+        "留学探亲旅游"
+      ],
+      "keys": [
+        "gocity_eu_us"
+      ],
+      "featured": true,
+      "audience": "赴英国伦敦、法国巴黎、美国纽约/洛杉矶/波士顿、澳洲悉尼旅游或探望留学生的海外及跨境家庭",
+      "discount": "按天数（1–10 日畅游）或按自选景点数打包，欧美高票价博物馆、观景台与观光巴士通算最高省 50%",
+      "coupon_rule_summary": "欧美单个观景台或地标门票动辄 $35–$55 / £30+，每天打卡 2–3 个大景点即可大幅跑赢单买票价，App 内直接出示二维码入场。",
+      "stacking": "英镑/欧元/美元大额订单建议配合免 1.95% 外币手续费信用卡或境外阶梯返现卡支付。",
+      "action": "欧美通票",
+      "checked": "2026-12-26",
+      "jutuike_rate_and_url": null,
+      "yunzhan_rate_and_url": null,
+      "travelpayouts_rate_and_url": {
+        "rate": "按 Travelpayouts 品牌项目实际订单美元/欧元结算",
+        "url": "https://gocity.tpk.mx/kF9lxMXv",
+        "channel": "yangmaozhushou_tp",
+        "expires": null
+      },
+      "active_provider": "travelpayouts",
+      "active_url": "https://gocity.tpk.mx/kF9lxMXv",
+      "commission_review": "Travelpayouts Partner Links API 官方短链生成与 SubID 核验通过"
     }
   ],
   "provider_channels": {
