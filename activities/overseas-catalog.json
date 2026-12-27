@@ -253,7 +253,6 @@
     "web-overseas-agoda-tw-mastercard-world-2027": "travel",
     "web-overseas-agoda-apac-world-legend-2027": "travel",
     "web-overseas-bochk-agoda-7pct-2028": "travel",
-    "web-overseas-dbs-sg-agoda-sunday-2026": "travel",
     "web-overseas-hsbc-hk-trip-annual-2026": "travel",
     "web-overseas-bea-hk-trip-annual-2026": "travel",
     "web-overseas-citi-hk-trip-monthly-2027": "travel",
@@ -274,10 +273,8 @@
     "4250": "macau",
     "4249": "macau",
     "3542": "macau",
-    "2291": "macau",
     "2269": "macau",
     "2247": "macau",
-    "2217": "macau",
     "1767": "macau",
     "864": "macau",
     "106": "macau",
@@ -305,14 +302,12 @@
     "web-overseas-dbs-hk-apple-flexi-110": "hong-kong",
     "4045": "hong-kong",
     "2095": "hong-kong",
-    "2094": "hong-kong",
     "2048": "hong-kong",
     "1104": "hong-kong",
     "749": "hong-kong",
     "572": "hong-kong",
     "462": "hong-kong",
     "260": "hong-kong",
-    "244": "hong-kong",
     "211": "hong-kong",
     "193": "hong-kong",
     "108": "hong-kong",
@@ -844,28 +839,6 @@
       "rules": [
         "选择带「中银信用卡全年 93 折优惠」标记的境外预付房。税费及服务费不计入折扣，每笔最多减 HK$780，中文条款同时列明每位客户整期最高总折扣 HK$780。入住截至 2028 年 9 月 30 日。",
         "用香港发行、印有中银标志的合资格信用卡或双币信用卡，以港币直接付款。内地或澳门发行卡、指定非消费卡及电子钱包交易排除。香港本地酒店、到店付款、已确认订单不适用。"
-      ]
-    },
-    {
-      "id": "web-overseas-dbs-sg-agoda-sunday-2026",
-      "webId": "dbs-sg-agoda-sunday-2026",
-      "url": "/activities/topics/travel-card-offers.html#dbs-sg-agoda-sunday-2026",
-      "title": "新加坡星展／POSB 卡 · Agoda 周日酒店满 S$200 减 50%，最高减 S$100",
-      "institution": "新加坡星展／POSB 卡",
-      "region": "新加坡发行的合资格 DBS／POSB 卡 · Agoda 周日订房专页 · 2026-01-25 至 2026-12-27",
-      "summary": "新加坡星展或 POSB 指定卡周日经 Agoda 专页订房满 S$200，最多减 S$100。",
-      "validFrom": "2026-01-25",
-      "validTo": "2026-12-27",
-      "channel": "官网 / App",
-      "createdAt": null,
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.agoda.com/dbssunday",
-        "https://www.dbs.com.sg/personal/promotion/card-privileges-ylagoda2"
-      ],
-      "rules": [
-        "每周日 01:00（新加坡时间）在活动专页顶部更新当周券码。选标有可用券的酒店及房型，在优惠区输入或选用当周券码并用合资格星展／POSB 卡结账。限量先到先得。",
-        "可留在网页预订，也可从专页跳转 Agoda App，直接打开 App 预订不参加此优惠。入住须在 2027 年 6 月 30 日或之前。"
       ]
     },
     {
