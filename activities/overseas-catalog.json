@@ -1,5 +1,9 @@
 {
   "categories": {
+    "4722": "travel",
+    "4721": "travel",
+    "4713": "travel",
+    "4709": "travel",
     "4699": "travel",
     "4692": "travel",
     "4690": "travel",
@@ -208,6 +212,48 @@
     "web-overseas-aeon-hk-jcb-jpy-37-5x": "travel",
     "web-overseas-taishin-applecare-dataexpress": "travel",
     "web-overseas-esun-tw-unicard-apple-45": "travel",
+    "4716": "hong-kong",
+    "4045": "hong-kong",
+    "2095": "hong-kong",
+    "2048": "hong-kong",
+    "1104": "hong-kong",
+    "749": "hong-kong",
+    "572": "hong-kong",
+    "462": "hong-kong",
+    "260": "hong-kong",
+    "211": "hong-kong",
+    "193": "hong-kong",
+    "108": "hong-kong",
+    "web-overseas-citybus-hkmm-ticket-discount-2026": "hong-kong",
+    "4710": "hong-kong",
+    "4658": "hong-kong",
+    "3240": "hong-kong",
+    "1771": "hong-kong",
+    "222": "hong-kong",
+    "221": "hong-kong",
+    "1113": "hong-kong",
+    "1112": "hong-kong",
+    "1105": "hong-kong",
+    "1093": "hong-kong",
+    "557": "hong-kong",
+    "301": "hong-kong",
+    "261": "hong-kong",
+    "246": "hong-kong",
+    "206": "hong-kong",
+    "4708": "hong-kong",
+    "2304": "hong-kong",
+    "2275": "hong-kong",
+    "2274": "hong-kong",
+    "243": "hong-kong",
+    "172": "hong-kong",
+    "508": "hong-kong",
+    "503": "hong-kong",
+    "490": "hong-kong",
+    "225": "hong-kong",
+    "204": "hong-kong",
+    "web-overseas-hk-tsim-sha-tsui-empire-dining-2026": "hong-kong",
+    "web-overseas-hktb-mcdonalds-big-mac-winter-2026": "hong-kong",
+    "web-overseas-hktb-alipayplus-qts-winter-2026": "hong-kong",
     "4685": "travel",
     "4280": "travel",
     "3340": "travel",
@@ -246,20 +292,6 @@
     "web-overseas-hsbc-sg-trip-friday-2026": "travel",
     "web-overseas-boc-macau-taobao-trip-2026": "travel",
     "web-overseas-mastercard-hk-mo-trip-2027": "travel",
-    "4658": "hong-kong",
-    "3240": "hong-kong",
-    "1771": "hong-kong",
-    "222": "hong-kong",
-    "221": "hong-kong",
-    "1113": "hong-kong",
-    "1112": "hong-kong",
-    "1105": "hong-kong",
-    "1093": "hong-kong",
-    "557": "hong-kong",
-    "301": "hong-kong",
-    "261": "hong-kong",
-    "246": "hong-kong",
-    "206": "hong-kong",
     "4418": "travel",
     "4407": "travel",
     "4315": "travel",
@@ -330,34 +362,9 @@
     "238": "hong-kong",
     "207": "hong-kong",
     "web-overseas-dbs-hk-apple-flexi-110": "hong-kong",
-    "4045": "hong-kong",
-    "2095": "hong-kong",
-    "2048": "hong-kong",
-    "1104": "hong-kong",
-    "749": "hong-kong",
-    "572": "hong-kong",
-    "462": "hong-kong",
-    "260": "hong-kong",
-    "211": "hong-kong",
-    "193": "hong-kong",
-    "108": "hong-kong",
-    "web-overseas-citybus-hkmm-ticket-discount-2026": "hong-kong",
     "3463": "macau",
     "2686": "macau",
     "262": "macau",
-    "2304": "hong-kong",
-    "2275": "hong-kong",
-    "2274": "hong-kong",
-    "243": "hong-kong",
-    "172": "hong-kong",
-    "508": "hong-kong",
-    "503": "hong-kong",
-    "490": "hong-kong",
-    "225": "hong-kong",
-    "204": "hong-kong",
-    "web-overseas-hk-tsim-sha-tsui-empire-dining-2026": "hong-kong",
-    "web-overseas-hktb-mcdonalds-big-mac-winter-2026": "hong-kong",
-    "web-overseas-hktb-alipayplus-qts-winter-2026": "hong-kong",
     "2303": "shopping",
     "952": "shopping",
     "213": "shopping",
@@ -492,6 +499,96 @@
       "rules": [
         "最高档由一般消费 1% 和 UP 选百大指定消费加码 3.5% 组成。一般消费这一档要求开通电子账单与玉山台币账户自动扣缴。加码每账户每月最多 5,000 点，1 点玉山 e point 抵新台币 1 元。",
         "银行示例：合资格的一次付清 NT$20,000 可得 900 点。分期按另一规则，最高 3.5%。实际积分按所选方案、消费方式和剩余上限计算。"
+      ]
+    },
+    {
+      "id": "web-overseas-citybus-hkmm-ticket-discount-2026",
+      "webId": "citybus-hkmm-ticket-discount-2026",
+      "url": "/activities/topics/travel-card-offers.html#citybus-hkmm-ticket-discount-2026",
+      "title": "香港城巴巴士通票 · 凭海事博物馆票尾减 HK$10",
+      "institution": "城巴 / 香港海事博物馆",
+      "region": "香港中环天星码头观光城巴服务站、香港海事博物馆",
+      "summary": "持香港海事博物馆票尾到中环城巴服务站，购买全港游巴士通票可减 HK$10。",
+      "validFrom": "2026-04-17",
+      "validTo": "2026-12-31",
+      "channel": "中环服务站／博物馆售票处",
+      "createdAt": "2026-11-22",
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.hkmaritimemuseum.org/special-ann-12-citybus-promotion/details?lang=zh",
+        "https://www.citybus.com.hk/tc/uploadedPressRelease/22224_20260427_CHI.pdf"
+      ],
+      "rules": [
+        "先参观博物馆：购票日起 7 天内，带门票存根到中环天星码头观光城巴服务站，购买 24、48 或 72 小时城巴全港游通票时减 HK$10。",
+        "先买巴士通票：购票日起 7 天内，到中环 8 号码头的香港海事博物馆售票处出示有效通票二维码，成人门票半价，减 HK$15。",
+        "购票当天计作第 1 天，须在活动结束前兑换。每张票尾限用一次，且不可叠加其他优惠。购票前可向售票处确认票种和退改条件。"
+      ]
+    },
+    {
+      "id": "web-overseas-hk-tsim-sha-tsui-empire-dining-2026",
+      "webId": "hk-tsim-sha-tsui-empire-dining-2026",
+      "url": "/activities/topics/travel-card-offers.html#hk-tsim-sha-tsui-empire-dining-2026",
+      "title": "香港尖沙咀中心及帝国中心 · 指定餐饮满 HK$500 换 HK$50 餐饮券",
+      "institution": "尖沙咀中心 / 帝国中心",
+      "region": "香港尖沙咀中心及帝国中心指定餐饮商户",
+      "summary": "顾客在两座商场的指定餐厅单笔电子支付满 HK$500，凭当日收据换 HK$50 餐饮券。",
+      "validFrom": "2026-11-17",
+      "validTo": "2027-01-03",
+      "channel": "指定餐厅现场电子支付／商场礼宾处",
+      "createdAt": "2026-11-22",
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.tsimshatsuicentre.com.hk/tc/promotions/hong-kong-spectacular-rewards-phase-4/",
+        "https://www.tsimshatsuicentre.com.hk/AcceptedMerchantsListAndTnC.pdf"
+      ],
+      "rules": [
+        "凭本人当天机印收据正本及付款凭证到尖沙咀中心地下礼宾处换领，开放时间为 10:00–22:00。支付方式包括合资格银行卡、Apple Pay、支付宝、微信支付和八达通等。现金、网上付款和分拆支付不参加，每人每日限换一张，名额先到先得。",
+        "券限在官方名单所列商户堂食满 HK$100 时用一张，可能与发券商户名单不同。请核对券面期限及商户条件。按活动条款，已登记单据不能再要求商户退款，券不可兑换现金。"
+      ]
+    },
+    {
+      "id": "web-overseas-hktb-mcdonalds-big-mac-winter-2026",
+      "webId": "hktb-mcdonalds-big-mac-winter-2026",
+      "url": "/activities/topics/travel-card-offers.html#hktb-mcdonalds-big-mac-winter-2026",
+      "title": "香港麦当劳冬日赏 · 巨无霸套餐买一送一，HK$44.50",
+      "institution": "香港麦当劳 / 香港旅游发展局",
+      "region": "香港指定麦当劳餐厅 · 香港居民及访港旅客",
+      "summary": "香港居民及访港旅客用合资格电子钱包在参与门店扫码，可用 HK$44.50 买两份巨无霸套餐。",
+      "validFrom": "2026-11-18",
+      "validTo": "2027-01-05",
+      "channel": "AlipayHK／内地支付宝／指定 Alipay+ 电子钱包",
+      "createdAt": "2026-11-21",
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/deals-alipay.html",
+        "https://www.discoverhongkong.com/content/dam/dhk/intl/corporate/newsroom/press-release/hktb/2026/11-Hong-Kong-WinterFest-Photo-Release-E.pdf"
+      ],
+      "rules": [
+        "可使用 AlipayHK、内地支付宝或参加活动的 Alipay+ 电子钱包。到店先确认门店参与，再用钱包扫店内冬日赏活动码，打开麦当劳商户优惠，点餐时按活动页提示核销及付款。",
+        "旅发局列出的两份套餐原价合计 HK$89 起。下单前请查看钱包内显示的优惠可用状态及门店条件，并确认优惠已在结账时应用。"
+      ]
+    },
+    {
+      "id": "web-overseas-hktb-alipayplus-qts-winter-2026",
+      "webId": "hktb-alipayplus-qts-winter-2026",
+      "url": "/activities/topics/travel-card-offers.html#hktb-alipayplus-qts-winter-2026",
+      "title": "香港冬日優惠 · Alipay+ 合作錢包到店消費八折，最多減 HK$100",
+      "institution": "香港旅遊發展局 / Alipay+",
+      "region": "香港指定 QTS 餐飲及零售門店 · 訪港旅客",
+      "summary": "訪港旅客用指定 Alipay+ 錢包在參與門店掃碼領券，餐飲或購物付款即時減 20%。",
+      "validFrom": "2026-11-18",
+      "validTo": "2027-01-05",
+      "channel": "指定 Alipay+ 合作電子錢包",
+      "createdAt": "2026-11-20",
+      "distributionScope": "web_only",
+      "sources": [
+        "https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/deals-alipay.html",
+        "https://mdn.alipayobjects.com/huamei_lmoe19/afts/file/A*c_VlTJ2hPQ8AAAAAR_AAAAgAerF6AQ/QTS%20Merchant%20Coupon%20for%20Alipay%2B%20users_vF.pdf"
+      ],
+      "rules": [
+        "指定錢包包括澳門 MPay、GCash、Kakao Pay、MoMo、OCBC、Toss Pay、Touch ’n Go eWallet 及 TrueMoney。付款前用錢包掃活動碼領券，OCBC 請從 OCBC Cross Border 領取。使用領券的同一錢包在指定實體門店付款。",
+        "每人活動期可領用一次，沒有指定消費門檻，單筆最多扣 HK$100。券發出後 7 日有效，並須於活動期內用完。名額由合作錢包共用，先到先得，實際抵扣以付款頁為準。",
+        "一般不可與其他優惠同用。全額或部分退款只退實際付款額，券不補發。涉及換匯時以錢包收據為準。"
       ]
     },
     {
@@ -963,96 +1060,6 @@
       "rules": [
         "适用香港 Apple 门店、网店或 Apple Store App。单笔满 HK$500 可申请有一次性手续费的 6 或 12 期，按月收息的 18 至 60 期另有单笔 HK$2,000 门槛。DBS Live Fresh、商业卡及私人品牌卡除外。",
         "只计活动期内首次成功申请涉及的最高单笔合资格交易，费用回赠最迟 2027 年 3 月 31 日入账。分期仍按银行批准的手续费或利率收费。"
-      ]
-    },
-    {
-      "id": "web-overseas-citybus-hkmm-ticket-discount-2026",
-      "webId": "citybus-hkmm-ticket-discount-2026",
-      "url": "/activities/topics/travel-card-offers.html#citybus-hkmm-ticket-discount-2026",
-      "title": "香港城巴巴士通票 · 凭海事博物馆票尾减 HK$10",
-      "institution": "城巴 / 香港海事博物馆",
-      "region": "香港中环天星码头观光城巴服务站、香港海事博物馆",
-      "summary": "持香港海事博物馆票尾到中环城巴服务站，购买全港游巴士通票可减 HK$10。",
-      "validFrom": "2026-04-17",
-      "validTo": "2026-12-31",
-      "channel": "中环服务站／博物馆售票处",
-      "createdAt": "2026-11-22",
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.hkmaritimemuseum.org/special-ann-12-citybus-promotion/details?lang=zh",
-        "https://www.citybus.com.hk/tc/uploadedPressRelease/22224_20260427_CHI.pdf"
-      ],
-      "rules": [
-        "先参观博物馆：购票日起 7 天内，带门票存根到中环天星码头观光城巴服务站，购买 24、48 或 72 小时城巴全港游通票时减 HK$10。",
-        "先买巴士通票：购票日起 7 天内，到中环 8 号码头的香港海事博物馆售票处出示有效通票二维码，成人门票半价，减 HK$15。",
-        "购票当天计作第 1 天，须在活动结束前兑换。每张票尾限用一次，且不可叠加其他优惠。购票前可向售票处确认票种和退改条件。"
-      ]
-    },
-    {
-      "id": "web-overseas-hk-tsim-sha-tsui-empire-dining-2026",
-      "webId": "hk-tsim-sha-tsui-empire-dining-2026",
-      "url": "/activities/topics/travel-card-offers.html#hk-tsim-sha-tsui-empire-dining-2026",
-      "title": "香港尖沙咀中心及帝国中心 · 指定餐饮满 HK$500 换 HK$50 餐饮券",
-      "institution": "尖沙咀中心 / 帝国中心",
-      "region": "香港尖沙咀中心及帝国中心指定餐饮商户",
-      "summary": "顾客在两座商场的指定餐厅单笔电子支付满 HK$500，凭当日收据换 HK$50 餐饮券。",
-      "validFrom": "2026-11-17",
-      "validTo": "2027-01-03",
-      "channel": "指定餐厅现场电子支付／商场礼宾处",
-      "createdAt": "2026-11-22",
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.tsimshatsuicentre.com.hk/tc/promotions/hong-kong-spectacular-rewards-phase-4/",
-        "https://www.tsimshatsuicentre.com.hk/AcceptedMerchantsListAndTnC.pdf"
-      ],
-      "rules": [
-        "凭本人当天机印收据正本及付款凭证到尖沙咀中心地下礼宾处换领，开放时间为 10:00–22:00。支付方式包括合资格银行卡、Apple Pay、支付宝、微信支付和八达通等。现金、网上付款和分拆支付不参加，每人每日限换一张，名额先到先得。",
-        "券限在官方名单所列商户堂食满 HK$100 时用一张，可能与发券商户名单不同。请核对券面期限及商户条件。按活动条款，已登记单据不能再要求商户退款，券不可兑换现金。"
-      ]
-    },
-    {
-      "id": "web-overseas-hktb-mcdonalds-big-mac-winter-2026",
-      "webId": "hktb-mcdonalds-big-mac-winter-2026",
-      "url": "/activities/topics/travel-card-offers.html#hktb-mcdonalds-big-mac-winter-2026",
-      "title": "香港麦当劳冬日赏 · 巨无霸套餐买一送一，HK$44.50",
-      "institution": "香港麦当劳 / 香港旅游发展局",
-      "region": "香港指定麦当劳餐厅 · 香港居民及访港旅客",
-      "summary": "香港居民及访港旅客用合资格电子钱包在参与门店扫码，可用 HK$44.50 买两份巨无霸套餐。",
-      "validFrom": "2026-11-18",
-      "validTo": "2027-01-05",
-      "channel": "AlipayHK／内地支付宝／指定 Alipay+ 电子钱包",
-      "createdAt": "2026-11-21",
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/deals-alipay.html",
-        "https://www.discoverhongkong.com/content/dam/dhk/intl/corporate/newsroom/press-release/hktb/2026/11-Hong-Kong-WinterFest-Photo-Release-E.pdf"
-      ],
-      "rules": [
-        "可使用 AlipayHK、内地支付宝或参加活动的 Alipay+ 电子钱包。到店先确认门店参与，再用钱包扫店内冬日赏活动码，打开麦当劳商户优惠，点餐时按活动页提示核销及付款。",
-        "旅发局列出的两份套餐原价合计 HK$89 起。下单前请查看钱包内显示的优惠可用状态及门店条件，并确认优惠已在结账时应用。"
-      ]
-    },
-    {
-      "id": "web-overseas-hktb-alipayplus-qts-winter-2026",
-      "webId": "hktb-alipayplus-qts-winter-2026",
-      "url": "/activities/topics/travel-card-offers.html#hktb-alipayplus-qts-winter-2026",
-      "title": "香港冬日優惠 · Alipay+ 合作錢包到店消費八折，最多減 HK$100",
-      "institution": "香港旅遊發展局 / Alipay+",
-      "region": "香港指定 QTS 餐飲及零售門店 · 訪港旅客",
-      "summary": "訪港旅客用指定 Alipay+ 錢包在參與門店掃碼領券，餐飲或購物付款即時減 20%。",
-      "validFrom": "2026-11-18",
-      "validTo": "2027-01-05",
-      "channel": "指定 Alipay+ 合作電子錢包",
-      "createdAt": "2026-11-20",
-      "distributionScope": "web_only",
-      "sources": [
-        "https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/deals-alipay.html",
-        "https://mdn.alipayobjects.com/huamei_lmoe19/afts/file/A*c_VlTJ2hPQ8AAAAAR_AAAAgAerF6AQ/QTS%20Merchant%20Coupon%20for%20Alipay%2B%20users_vF.pdf"
-      ],
-      "rules": [
-        "指定錢包包括澳門 MPay、GCash、Kakao Pay、MoMo、OCBC、Toss Pay、Touch ’n Go eWallet 及 TrueMoney。付款前用錢包掃活動碼領券，OCBC 請從 OCBC Cross Border 領取。使用領券的同一錢包在指定實體門店付款。",
-        "每人活動期可領用一次，沒有指定消費門檻，單筆最多扣 HK$100。券發出後 7 日有效，並須於活動期內用完。名額由合作錢包共用，先到先得，實際抵扣以付款頁為準。",
-        "一般不可與其他優惠同用。全額或部分退款只退實際付款額，券不補發。涉及換匯時以錢包收據為準。"
       ]
     },
     {
