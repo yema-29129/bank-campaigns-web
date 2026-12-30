@@ -2526,9 +2526,21 @@ def main():
             path.unlink()
     write_if_changed(OUTPUT / "archive.html", archive_html)
     write_if_changed(OUTPUT / "feed.json", feed_json)
+    full_web_list = web_list_feed(active, args.as_of)
     write_if_changed(
         OUTPUT / "web-list.json",
-        json.dumps(web_list_feed(active, args.as_of), ensure_ascii=False, separators=(",", ":")) + "\n",
+        json.dumps(full_web_list, ensure_ascii=False, separators=(",", ":")) + "\n",
+    )
+    head_web_list = {
+        "code": 0,
+        "generatedAt": full_web_list["generatedAt"],
+        "total": full_web_list["total"],
+        "partial": True,
+        "data": full_web_list["data"][:150],
+    }
+    write_if_changed(
+        OUTPUT / "web-list-head.json",
+        json.dumps(head_web_list, ensure_ascii=False, separators=(",", ":")) + "\n",
     )
     for slug, (title, description) in TITLES.items():
         path = TOPICS_OUTPUT / f"{slug}.html"

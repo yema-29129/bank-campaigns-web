@@ -1,6 +1,8 @@
 const API_BASE = 'https://mini.vooqqqm.com/api';
 const OVERSEAS_CATALOG_PATH = './activities/overseas-catalog.json';
 const WEB_LIST_SNAPSHOT_PATH = './activities/web-list.json';
+const WEB_LIST_HEAD_PATH = './activities/web-list-head.json';
+const RENDER_BATCH_SIZE = 50;
 const EXPIRING_SOON_DAYS = 20;
 const DEFAULT_SORT_MODE = 'added';
 const SORT_MODES = new Set([DEFAULT_SORT_MODE, 'recommended', 'ending', 'starting', 'discount', 'merchant']);
@@ -1456,9 +1458,19 @@ function formatRelativeTime(item) {
   return formatRowDate(d);
 }
 
+let renderMoreObserver = null;
+
+function disconnectRenderObserver() {
+  if (renderMoreObserver) {
+    renderMoreObserver.disconnect();
+    renderMoreObserver = null;
+  }
+}
+
 function renderCards() {
   if (!els.grid) return;
 
+  disconnectRenderObserver();
   els.grid.innerHTML = '';
   const activeItems = state.filtered.filter((item) => !item.isExpired);
   const expiredItems = state.filtered.filter((item) => item.isExpired);
@@ -1466,10 +1478,52 @@ function renderCards() {
   if (activeItems.length) {
     const list = document.createElement('div');
     list.className = 'radar-list';
-    activeItems.forEach((item, idx) => {
-      list.appendChild(buildRow(item, idx + 1));
-    });
+    let renderedCount = 0;
+
+    const appendNextBatch = () => {
+      const nextEnd = Math.min(renderedCount + RENDER_BATCH_SIZE, activeItems.length);
+      if (nextEnd <= renderedCount) return;
+      const frag = document.createDocumentFragment();
+      for (let i = renderedCount; i < nextEnd; i++) {
+        frag.appendChild(buildRow(activeItems[i], i + 1));
+      }
+      list.appendChild(frag);
+      renderedCount = nextEnd;
+      updateLoadMoreBar();
+    };
+
+    const loadMoreWrap = document.createElement('div');
+    loadMoreWrap.className = 'radar-load-more';
+    loadMoreWrap.style.cssText = 'padding:14px 0 6px;text-align:center;';
+    const loadMoreBtn = document.createElement('button');
+    loadMoreBtn.type = 'button';
+    loadMoreBtn.className = 'radar-load-more-btn';
+    loadMoreBtn.style.cssText = 'padding:8px 18px;border-radius:999px;border:1px solid var(--border,#e5e7eb);background:var(--surface,#fff);color:var(--ink-2,#475569);font-size:13px;cursor:pointer;';
+    loadMoreBtn.addEventListener('click', appendNextBatch);
+    loadMoreWrap.appendChild(loadMoreBtn);
+
+    const updateLoadMoreBar = () => {
+      const remaining = activeItems.length - renderedCount;
+      if (remaining <= 0) {
+        disconnectRenderObserver();
+        loadMoreWrap.remove();
+      } else {
+        loadMoreBtn.textContent = `加载更多（已显示 ${renderedCount} / ${activeItems.length} 条）`;
+      }
+    };
+
     els.grid.appendChild(list);
+    els.grid.appendChild(loadMoreWrap);
+    appendNextBatch();
+
+    if (renderedCount < activeItems.length && 'IntersectionObserver' in window) {
+      renderMoreObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          appendNextBatch();
+        }
+      }, { rootMargin: '500px 0px' });
+      renderMoreObserver.observe(loadMoreWrap);
+    }
   }
 
   if (expiredItems.length) {
@@ -1485,9 +1539,13 @@ function renderCards() {
     els.grid.appendChild(expiredSection);
 
     const expiredGrid = expiredSection.querySelector('#expiredGrid');
-    expiredItems.forEach((item, idx) => {
-      expiredGrid.appendChild(buildRow(item, idx + 1));
-    });
+    if (state.showExpired) {
+      const frag = document.createDocumentFragment();
+      expiredItems.slice(0, 120).forEach((item, idx) => {
+        frag.appendChild(buildRow(item, idx + 1));
+      });
+      expiredGrid.appendChild(frag);
+    }
 
     const expiredToggleBtn = expiredSection.querySelector('#expiredToggleBtn');
     expiredToggleBtn.addEventListener('click', () => {
@@ -1689,11 +1747,21 @@ function applyFilters() {
 
   const activeCount = result.filter((item) => !item.isExpired).length;
   if (els.resultSummary) {
-    els.resultSummary.textContent = hasDefaultFilters()
-      ? `当前有效 ${activeCount} 条`
-      : `符合条件 ${activeCount} 条`;
+    if (state.isPartialData && hasDefaultFilters() && state.partialTotal > activeCount) {
+      els.resultSummary.textContent = `已加载 ${activeCount} / ${state.partialTotal} 条（全量同步中…）`;
+    } else {
+      els.resultSummary.textContent = hasDefaultFilters()
+        ? `当前有效 ${activeCount} 条`
+        : `符合条件 ${activeCount} 条`;
+    }
   }
-  if (els.mobileResultCount) els.mobileResultCount.textContent = String(activeCount);
+  if (els.mobileResultCount) {
+    els.mobileResultCount.textContent = String(
+      state.isPartialData && hasDefaultFilters() && state.partialTotal > activeCount
+        ? state.partialTotal
+        : activeCount
+    );
+  }
   const category = TOP_CATEGORIES.find((option) => option.scene === state.scene && option.cashback === state.cashback);
   bankLookupForm?.showResultCount(state.bankLookup, activeCount, result.length - activeCount, category || TOP_CATEGORIES[0]);
 
@@ -2667,28 +2735,31 @@ async function fetchLiveWebList() {
   const payload = await fetchJsonWithTimeout(
     `${API_BASE}/campaigns.php?view=web-list`,
     { credentials: 'omit', cache: 'no-store' },
-    8000
+    12000
   );
   return requireCampaignItems(payload);
 }
 
+async function fetchHeadWebList() {
+  const payload = await fetchJsonWithTimeout(
+    WEB_LIST_HEAD_PATH,
+    { cache: 'default' },
+    8000
+  );
+  const items = requireCampaignItems(payload);
+  return {
+    items,
+    total: Number(payload && payload.total) || items.length
+  };
+}
+
 async function fetchStaticWebList() {
-  try {
-    const snapshot = await fetchJsonWithTimeout(
-      WEB_LIST_SNAPSHOT_PATH,
-      { cache: 'no-cache' },
-      15000
-    );
-    return requireCampaignItems(snapshot);
-  } catch (snapshotError) {
-    console.warn('轻量活动快照暂不可用，自动切换至完整静态 feed.json', snapshotError);
-    const fallback = await fetchJsonWithTimeout(
-      './activities/feed.json',
-      { cache: 'no-cache' },
-      15000
-    );
-    return requireCampaignItems(fallback);
-  }
+  const snapshot = await fetchJsonWithTimeout(
+    WEB_LIST_SNAPSHOT_PATH,
+    { cache: 'default' },
+    20000
+  );
+  return requireCampaignItems(snapshot);
 }
 
 async function fetchOverseasCatalog(parentSignal = null) {
@@ -2871,6 +2942,7 @@ async function fetchCampaigns() {
     let startStatic = () => {};
     const rawLivePromise = fetchLiveWebList();
     const swrCachePromise = readSwrCachedWebList();
+    const headPromise = fetchHeadWebList();
     const staticPromise = new Promise((resolve, reject) => {
       startStatic = () => {
         if (staticStarted) return;
@@ -2879,7 +2951,7 @@ async function fetchCampaigns() {
       };
       hedgeTimer = setTimeout(() => {
         if (!liveSettled) startStatic();
-      }, 350);
+      }, 200);
     });
     const livePromise = rawLivePromise.then(
       (items) => {
@@ -2900,6 +2972,7 @@ async function fetchCampaigns() {
     let latestOverseas = state.overseasCatalog;
     let latestSharedItems = [];
     let latestDigest = '';
+    let hasFullData = false;
 
     const overseasCatalogPromise = fetchOverseasCatalog().catch((error) => {
       console.warn('海外活动目录暂未载入', error);
@@ -2924,42 +2997,66 @@ async function fetchCampaigns() {
     };
 
     const winner = await Promise.any([
-      livePromise.then((items) => ({ source: 'live', items })),
       swrCachePromise.then((items) => ({ source: 'cache', items })),
+      headPromise.then(({ items, total }) => ({ source: 'head', items, total })),
+      livePromise.then((items) => ({ source: 'live', items })),
       staticPromise.then((items) => ({ source: 'static', items }))
     ]);
-    clearTimeout(hedgeTimer);
     latestSharedItems = winner.items;
     latestDigest = buildCampaignListDigest(latestSharedItems);
+    hasFullData = winner.source !== 'head';
+    state.isPartialData = winner.source === 'head';
+    state.partialTotal = winner.source === 'head' ? (winner.total || winner.items.length) : 0;
+
     if (winner.source === 'static') {
       writeCachedHeadPreview(latestSharedItems);
       void writeSwrCachedWebList(latestSharedItems);
     }
     renderSources();
 
-    if (winner.source !== 'live' && !liveSettled) {
-      void livePromise.then((liveItems) => {
-        if (requestVersion !== campaignRequestVersion) return;
-        const amtById = new Map(latestSharedItems.map((x) => [String(x.id), x]));
-        const mergedLive = liveItems.map((x) => {
-          const prev = amtById.get(String(x.id));
-          return prev ? {
-            ...x,
-            minAmount: x.minAmount ?? prev.minAmount,
-            discountAmount: x.discountAmount ?? prev.discountAmount,
-            discountMin: x.discountMin ?? prev.discountMin,
-            discountMax: x.discountMax ?? prev.discountMax
-          } : x;
-        });
-        const liveDigest = buildCampaignListDigest(mergedLive);
-        if (liveDigest !== latestDigest) {
-          latestSharedItems = mergedLive;
-          latestDigest = liveDigest;
-          writeCachedHeadPreview(mergedLive);
-          if (!selectedId) renderSources();
-        }
+    const applyFullItems = (fullItems, sourceName) => {
+      if (requestVersion !== campaignRequestVersion) return;
+      const prevMap = new Map(latestSharedItems.map((x) => [String(x.id), x]));
+      const merged = fullItems.map((x) => {
+        const prev = prevMap.get(String(x.id));
+        if (!prev) return x;
+        return {
+          ...x,
+          minAmount: x.minAmount ?? prev.minAmount,
+          discountAmount: x.discountAmount ?? prev.discountAmount,
+          discountMin: x.discountMin ?? prev.discountMin,
+          discountMax: x.discountMax ?? prev.discountMax
+        };
+      });
+      const digest = buildCampaignListDigest(merged);
+      const upgradingFromPartial = !hasFullData;
+      hasFullData = true;
+      state.isPartialData = false;
+      state.partialTotal = 0;
+      if (sourceName === 'static' || sourceName === 'live') {
+        writeCachedHeadPreview(merged);
+        void writeSwrCachedWebList(merged);
+      }
+      if (upgradingFromPartial || digest !== latestDigest) {
+        latestSharedItems = merged;
+        latestDigest = digest;
+        if (!selectedId) renderSources();
+      }
+    };
+
+    if (winner.source === 'head') {
+      startStatic();
+      void staticPromise.then((staticItems) => {
+        if (!liveSettled || !hasFullData) applyFullItems(staticItems, 'static');
       }).catch(() => {});
-    } else {
+      void livePromise.then((liveItems) => {
+        applyFullItems(liveItems, 'live');
+      }).catch(() => {});
+    } else if (winner.source !== 'live' && !liveSettled) {
+      void livePromise.then((liveItems) => {
+        applyFullItems(liveItems, 'live');
+      }).catch(() => {});
+    } else if (winner.source === 'live') {
       startStatic();
       void staticPromise.then((staticItems) => {
         if (requestVersion !== campaignRequestVersion) return;
@@ -2988,6 +3085,7 @@ async function fetchCampaigns() {
       }).catch(() => {});
     }
     void swrCachePromise.catch(() => {});
+    void headPromise.catch(() => {});
 
     void overseasCatalogPromise.then((overseas) => {
       if (requestVersion !== campaignRequestVersion) return;
