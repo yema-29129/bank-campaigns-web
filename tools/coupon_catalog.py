@@ -21,9 +21,10 @@ PROVIDER_CHANNELS = {
 }
 REL = 'rel="sponsored noopener noreferrer"'
 CENTER = "/coupons.html"
-AGGREGATE_IDS = ("jutuike-mall", "jutuike-hotel-hub", "jutuike-meituan-picks")
+AGGREGATE_IDS = ("jutuike-meituan-hidden", "jutuike-taobao-flash", "jutuike-mall", "jutuike-hotel-hub", "jutuike-meituan-picks")
 HOTEL_INTENT = re.compile(r"酒店|住宿|民宿|订房")
-FOOD_INTENT = re.compile(r"餐饮|外卖|美食|到店|咖啡|奶茶|商超|本地生活")
+FOOD_INTENT = re.compile(r"餐饮|外卖|美食|到店|咖啡|奶茶|茶饮|本地生活")
+SHOPPING_INTENT = re.compile(r"淘宝|天猫|闪购|商超|超市|便利店|日用品|即时零售|百货")
 CATEGORIES = {
     "food": ("餐饮美食", "外卖红包与到店餐饮团购分开核销，先领平台神券再在收银台叠加银行卡或微信立减金。"),
     "rides": ("打车出行", "建议先用同一路线对比券后预估价，再核对网约车、一口价或站点接驳券的可用时段。"),
@@ -310,14 +311,18 @@ def match_offers(entry, offers, min_count=4, max_count=6):
         if HOTEL_INTENT.search(combined_text):
             priority = [by_id["jutuike-hotel-hub"]] if "jutuike-hotel-hub" in by_id else []
         elif FOOD_INTENT.search(combined_text):
-            priority = [by_id[oid] for oid in ("jutuike-meituan-picks", "jutuike-mall") if oid in by_id]
+            priority = [by_id[oid] for oid in ("jutuike-meituan-hidden", "jutuike-meituan-picks", "jutuike-taobao-flash") if oid in by_id]
+        elif SHOPPING_INTENT.search(combined_text):
+            priority = [by_id[oid] for oid in ("jutuike-taobao-flash", "jutuike-meituan-hidden", "jutuike-mall") if oid in by_id]
         else:
             priority = []
+        if FOOD_INTENT.search(combined_text) and re.search(r"打车|滴滴|出行", combined_text):
+            priority = priority[:2]
         if priority:
             chosen = priority + [offer for offer in chosen if offer["offer_id"] not in {o["offer_id"] for o in priority}]
             seen.update(o["offer_id"] for o in priority)
         elif not chosen:
-            return aggregate[:max_count]
+            return aggregate[:min(4, max_count)]
         if len(chosen) >= min_count:
             return chosen[:max_count]
 
@@ -345,7 +350,7 @@ def match_offers(entry, offers, min_count=4, max_count=6):
             fallback_ids = DOMESTIC_FALLBACK_ORDER
         target = max(min_count, min(5, max_count))
         if scope == "domestic" and FOOD_INTENT.search(combined_text) and not HOTEL_INTENT.search(combined_text):
-            fallback_ids = ("jutuike-meituan-picks", "jutuike-mall") + tuple(fallback_ids)
+            fallback_ids = ("jutuike-meituan-hidden", "jutuike-meituan-picks", "jutuike-taobao-flash", "jutuike-mall") + tuple(fallback_ids)
         for oid in fallback_ids:
             offer = by_id.get(oid)
             if offer and oid not in seen:
@@ -395,7 +400,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
     )
     canonical = f"https://bank.vooqqqm.com{CENTER}"
     aggregate_cards = []
-    for oid, tag in zip(AGGREGATE_IDS, ("全品类一站领券", "三平台酒店比价", "美团热门选品")):
+    for oid, tag in zip(AGGREGATE_IDS, ("查隐藏大额券", "闪购免单红包", "全品类一站领券", "三平台酒店比价", "美团热门选品")):
         offer = next((item for item in offers if item["offer_id"] == oid), None)
         if not offer:
             continue
@@ -529,7 +534,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
   <link rel="stylesheet" href="/assets/styles.css?v=20270101-cps1">
   <link rel="stylesheet" href="/assets/theme.css?v=20270101-cps1">
-  <link rel="stylesheet" href="/assets/coupon-center.css?v=20270101-cps3">
+  <link rel="stylesheet" href="/assets/coupon-center.css?v=20270101-cps4">
   <script type="application/ld+json">{schema_json}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
 {MENU_ASSETS}

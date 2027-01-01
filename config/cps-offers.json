@@ -4158,6 +4158,62 @@
       "active_url": "https://kurl04.cn/t9MgDg",
       "backup_url": "https://s.t28.cn/xiWyGOz7",
       "commission_review": "用户提供的聚推客个人商城入口"
+    },
+    {
+      "offer_id": "jutuike-meituan-hidden",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "美团商家隐藏券",
+      "match_keywords": [],
+      "keys": [],
+      "featured": false,
+      "audience": "点美团外卖前想查店铺隐藏券、叠加外卖红包的用户",
+      "discount": "复制美团外卖店铺链接一键查商家隐藏券，可叠加美团通用红包与甄选好店大额红包",
+      "coupon_rule_summary": "先领取平台券，按页面确认商家与使用条件",
+      "stacking": "收银台核对实际可叠加的银行卡优惠。",
+      "action": "领券",
+      "checked": "2027-01-01",
+      "jutuike_rate_and_url": {
+        "id": 0,
+        "rate": "聚合入口",
+        "url": "https://kurl05.cn/th6k1a",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2027-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl05.cn/th6k1a",
+      "backup_url": "https://s.t28.cn/al8ltyWq",
+      "commission_review": "用户提供的聚推客聚合入口"
+    },
+    {
+      "offer_id": "jutuike-taobao-flash",
+      "category": "life",
+      "region_scope": "domestic",
+      "title": "淘宝闪购",
+      "match_keywords": [],
+      "keys": [],
+      "featured": false,
+      "audience": "淘宝闪购、商超百货、日用即时零售及日常消费领红包的用户",
+      "discount": "淘宝闪购活动中心，天天领全场景通用红包（最高抢大额红包）、品牌日满减叠加及免单福利",
+      "coupon_rule_summary": "先领取平台券，按页面确认商家与使用条件",
+      "stacking": "收银台核对实际可叠加的银行卡优惠。",
+      "action": "领券",
+      "checked": "2027-01-01",
+      "jutuike_rate_and_url": {
+        "id": 0,
+        "rate": "聚合入口",
+        "url": "https://kurl05.cn/th6dnL",
+        "channel": "yangmaozhushou_jtk",
+        "start": "2027-01-01",
+        "expires": "2027-12-31"
+      },
+      "yunzhan_rate_and_url": null,
+      "active_provider": "jutuike",
+      "active_url": "https://kurl05.cn/th6dnL",
+      "backup_url": "https://s.t28.cn/eDes0VBW",
+      "commission_review": "用户提供的聚推客聚合入口"
     }
   ],
   "provider_channels": {

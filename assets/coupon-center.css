@@ -11,7 +11,7 @@
 
 .aggregate-section { margin: 22px 0; padding: 22px; border: 1px solid #bfdbfe; border-radius: 20px; background: #f8fbff; box-shadow: 0 8px 28px rgba(30,64,175,.07); }
 .aggregate-section .coupon-section-head { margin-bottom: 14px; }
-.aggregate-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.aggregate-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 14px; }
 .aggregate-card { display: flex; flex-direction: column; gap: 9px; padding: 19px; border: 1px solid #dbeafe; border-radius: 16px; background: #fff; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
 .aggregate-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(30, 64, 175, 0.12); border-color: #93c5fd; }
 .aggregate-card h3 { margin: 0; color: #10234e; font-size: 18px; }
@@ -21,7 +21,7 @@
 .aggregate-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 8px; margin-top: auto; }
 .aggregate-backup { color: #94a3b8; font-size: 12px; font-weight: 400; text-decoration: none; }
 .aggregate-backup:hover { color: #64748b; text-decoration: underline; }
-@media (max-width: 760px) { .aggregate-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .aggregate-grid { grid-template-columns: 1fr; } }
 
 .coupon-page .coupon-shell {
   width: min(1160px, calc(100% - 32px));

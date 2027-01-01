@@ -1,17 +1,17 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v68';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v68';
+const STATIC_CACHE = 'yangmao-assistant-static-v69';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v69';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/assets/styles.css?v=20270101-cps1',
-  '/assets/coupon-center.css?v=20270101-cps3',
+  '/assets/coupon-center.css?v=20270101-cps4',
   '/assets/theme.css?v=20270101-cps1',
   '/assets/radar.css?v=20270101-cps1',
   '/assets/monetization.css?v=20270101-cps2',
-  '/assets/cps-catalog.js?v=20270101-cps1',
-  '/assets/jutuike-partner.js?v=20270101-cps1',
+  '/assets/cps-catalog.js?v=20270101-cps4',
+  '/assets/jutuike-partner.js?v=20270101-cps4',
   '/assets/app.js?v=20261231-perf1',
-  '/assets/monetization.js?v=20270101-cps1',
+  '/assets/monetization.js?v=20270101-cps4',
   '/assets/site-topic-menu.css?v=2',
   '/assets/site-topic-menu.js?v=2',
   '/assets/logo-lijianjin.png',

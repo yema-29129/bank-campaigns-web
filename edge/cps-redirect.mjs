@@ -31,7 +31,8 @@ export default {
         return new Response('Offer unavailable', { status: 404, headers: HEADERS });
       }
 
-      const destination = new URL(url.searchParams.get('backup') === '1' && offer.backup_url ? offer.backup_url : offer.url);
+      const useBackup = url.searchParams.get('backup') === '1' && Boolean(offer.backup_url);
+      const destination = new URL(useBackup ? offer.backup_url : offer.url);
       if (destination.protocol !== 'https:' || destination.username || destination.password ||
           destination.port || destination.hostname === HOST) return unavailable();
       return new Response(null, {

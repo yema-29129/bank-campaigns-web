@@ -2162,5 +2162,25 @@ window.CPS_OFFERS = [
     "expires": "2027-12-31",
     "generic_fallback": false,
     "backup_url": "https://s.t28.cn/xiWyGOz7"
+  },
+  {
+    "offer_id": "jutuike-meituan-hidden",
+    "title": "美团商家隐藏券",
+    "match_keywords": [],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": "2027-12-31",
+    "generic_fallback": false,
+    "backup_url": "https://s.t28.cn/al8ltyWq"
+  },
+  {
+    "offer_id": "jutuike-taobao-flash",
+    "title": "淘宝闪购",
+    "match_keywords": [],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": "2027-12-31",
+    "generic_fallback": false,
+    "backup_url": "https://s.t28.cn/eDes0VBW"
   }
 ];

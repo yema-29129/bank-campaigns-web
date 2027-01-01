@@ -38,17 +38,20 @@ assertValidOffers({ title: '工行信用卡·星巴克瑞幸满30减10', region:
 assert.ok(ids({ title: '某行活动', relatedCoupons: ['meituan_waimai'] })[0] === 'meituan-delivery');
 assert.deepEqual(ids({ title: '滴滴打车、京东外卖、饿了么', status: 'ended' }), []);
 assertValidOffers({ title: '滴滴打车、京东外卖、饿了么' }, 'didi-ride');
-assert.deepEqual(ids({ title: '顺手领立减金', category: '通用立减金' }), ['jutuike-mall', 'jutuike-hotel-hub', 'jutuike-meituan-picks']);
+assert.deepEqual(ids({ title: '顺手领立减金', category: '通用立减金' }), ['jutuike-meituan-hidden', 'jutuike-taobao-flash', 'jutuike-mall', 'jutuike-hotel-hub']);
 assert.equal(ids({ title: '周末酒店住宿订房优惠' })[0], 'jutuike-hotel-hub');
-assert.deepEqual(ids({ title: '咖啡奶茶到店立减' }).slice(0, 2), ['jutuike-meituan-picks', 'jutuike-mall']);
+assert.deepEqual(ids({ title: '淘宝闪购商超日用品立减' }).slice(0, 3), ['jutuike-taobao-flash', 'jutuike-meituan-hidden', 'jutuike-mall']);
+assert.deepEqual(ids({ title: '咖啡奶茶到店立减' }).slice(0, 2), ['jutuike-meituan-hidden', 'jutuike-meituan-picks']);
 for (const [id, url, backup] of [
+  ['jutuike-meituan-hidden', 'https://kurl05.cn/th6k1a', 'https://s.t28.cn/al8ltyWq'],
+  ['jutuike-taobao-flash', 'https://kurl05.cn/th6dnL', 'https://s.t28.cn/eDes0VBW'],
   ['jutuike-mall', 'https://kurl04.cn/t9MRzi', 'https://s.t28.cn/dg1E0s0h'],
   ['jutuike-hotel-hub', 'https://kurl04.cn/thzEFe', 'https://s.t28.cn/3G5RcQ5A'],
   ['jutuike-meituan-picks', 'https://kurl04.cn/t9MgDg', 'https://s.t28.cn/xiWyGOz7']
 ]) {
   assert.equal(routes[id].url, url);
   assert.equal(routes[id].backup_url, backup);
-  assert.match(partner.render({ title: '顺手领立减金' }), new RegExp(`/go/${id}\\?backup=1`));
+  assert.match(partner.render({ title: id === 'jutuike-meituan-picks' ? '咖啡奶茶到店立减' : '顺手领立减金' }), new RegExp(`/go/${id}\\?backup=1`));
 }
 assert.match(partner.renderRuleCouponButtons('关联领券：美团(meituan_waimai)', {}), /\/go\/meituan-delivery/);
 

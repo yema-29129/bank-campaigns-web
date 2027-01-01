@@ -378,10 +378,10 @@
     if (!/^\/activities\/[0-9]+\.html$/.test(location.pathname)) return;
     if (window.JutuikePartner && Array.isArray(window.CPS_OFFERS)) return;
     const s1 = document.createElement('script');
-    s1.src = '/assets/cps-catalog.js?v=20270101-cps1';
+    s1.src = '/assets/cps-catalog.js?v=20270101-cps4';
     s1.onload = () => {
       const s2 = document.createElement('script');
-      s2.src = '/assets/jutuike-partner.js?v=20270101-cps1';
+      s2.src = '/assets/jutuike-partner.js?v=20270101-cps4';
       s2.onload = () => {
         document.querySelectorAll(rootSelector).forEach((root) => {
           const end = expiresOn(root);

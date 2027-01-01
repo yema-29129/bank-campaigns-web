@@ -3,9 +3,10 @@
 
   const overseas = /香港|港澳|澳[门門]|台[湾灣]|境外|海外|出[境国]|国际航班|国际酒店|日本|韩国|泰国|新加坡|马来西亚|欧洲|美国|英国|澳洲|澳大利亚|新西兰|加拿大|阿联酋|迪拜|Trip\.com|Agoda|Klook|KKday/i;
   const shoppingHint = /京东|拼多多|淘宝|天猫|网购|电商|购物|猫超|商超|超市/i;
-  const AGGREGATE_IDS = ['jutuike-mall', 'jutuike-hotel-hub', 'jutuike-meituan-picks'];
+  const AGGREGATE_IDS = ['jutuike-meituan-hidden', 'jutuike-taobao-flash', 'jutuike-mall', 'jutuike-hotel-hub', 'jutuike-meituan-picks'];
   const HOTEL_INTENT = /酒店|住宿|民宿|订房/;
-  const FOOD_INTENT = /餐饮|外卖|美食|到店|咖啡|奶茶|商超|本地生活/;
+  const FOOD_INTENT = /餐饮|外卖|美食|到店|咖啡|奶茶|茶饮|本地生活/;
+  const SHOPPING_INTENT = /淘宝|天猫|闪购|商超|超市|便利店|日用品|即时零售|百货/;
   const REL = 'sponsored noopener noreferrer';
   const TICKET_SVG = '<svg class="jtk-coupon-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h11A1.5 1.5 0 0 1 17 6.5v1.6a1.9 1.9 0 0 0 0 3.8v1.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-1.6a1.9 1.9 0 0 0 0-3.8V6.5Z"/><path d="M8.5 5.5v9" stroke-dasharray="2 2"/></svg>';
 
@@ -256,13 +257,15 @@
     if (scope === 'domestic') {
       const aggregates = AGGREGATE_IDS.map(id => byId.get(id)).filter(Boolean);
       const priorityIds = HOTEL_INTENT.test(combinedText) ? ['jutuike-hotel-hub'] :
-        (FOOD_INTENT.test(combinedText) ? ['jutuike-meituan-picks', 'jutuike-mall'] : []);
+        (FOOD_INTENT.test(combinedText) ? ['jutuike-meituan-hidden', 'jutuike-meituan-picks', 'jutuike-taobao-flash'] :
+        (SHOPPING_INTENT.test(combinedText) ? ['jutuike-taobao-flash', 'jutuike-meituan-hidden', 'jutuike-mall'] : []));
+      if (FOOD_INTENT.test(combinedText) && /打车|滴滴|出行/.test(combinedText)) priorityIds.splice(2);
       const priority = priorityIds.map(id => byId.get(id)).filter(Boolean);
       if (priority.length) {
         chosen.splice(0, chosen.length, ...priority, ...chosen.filter(offer => !priorityIds.includes(offer.offer_id)));
         priorityIds.forEach(id => seen.add(id));
       } else if (!chosen.length) {
-        return aggregates.slice(0, maxCount);
+        return aggregates.slice(0, Math.min(4, maxCount));
       }
       if (chosen.length >= minCount) return chosen.slice(0, maxCount);
     }
@@ -287,7 +290,7 @@
         fallbackOrder = FOOD_FALLBACK;
       }
       if (scope === 'domestic' && FOOD_INTENT.test(combinedText) && !HOTEL_INTENT.test(combinedText)) {
-        fallbackOrder = ['jutuike-meituan-picks', 'jutuike-mall', ...fallbackOrder];
+        fallbackOrder = ['jutuike-meituan-hidden', 'jutuike-meituan-picks', 'jutuike-taobao-flash', 'jutuike-mall', ...fallbackOrder];
       }
       const target = Math.max(minCount, Math.min(5, maxCount));
       for (const oid of fallbackOrder) {

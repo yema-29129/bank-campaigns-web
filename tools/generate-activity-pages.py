@@ -1063,7 +1063,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
       <a href="/contact.html">联系方式</a>
     </div>
   </footer>
-  <script defer src="/assets/monetization.js?v=20270101-cps1"></script>
+  <script defer src="/assets/monetization.js?v=20270101-cps4"></script>
   <script>(function(){{function openM(){{var m=document.getElementById("mpQrModal");if(!m){{m=document.createElement("div");m.id="mpQrModal";m.className="mp-qr-modal hidden";m.setAttribute("aria-hidden","true");m.innerHTML='<div class="mp-qr-backdrop" data-close-mp-qr="true"></div><div class="mp-qr-dialog" role="dialog" aria-modal="true" aria-label="微信小程序二维码"><img src="/assets/miniprogram-qr.jpg" alt="好羊毛助手微信小程序码" width="250" height="264"><p class="mp-qr-title">好羊毛助手小程序</p><p class="mp-qr-hint">微信内可长按图片识别 · 或微信扫一扫</p><button type="button" class="mp-qr-close" data-close-mp-qr="true">关闭</button></div>';document.body.appendChild(m);}}m.classList.remove("hidden");m.setAttribute("aria-hidden","false");}}function closeM(){{var m=document.getElementById("mpQrModal");if(m){{m.classList.add("hidden");m.setAttribute("aria-hidden","true");}}}}document.addEventListener("click",function(e){{var pb=e.target.closest("[data-open-poster-id]");if(pb){{var pid=pb.getAttribute("data-open-poster-id");window.location.assign("/activity-view.html?id="+encodeURIComponent(pid));return;}}if(e.target.closest('[data-close-mp-qr="true"]')){{closeM();return;}}var q=e.target.closest(".site-nav-qr");document.querySelectorAll(".site-nav-qr.is-open").forEach(function(el){{if(el!==q)el.classList.remove("is-open");}});if(q&&e.target.closest(".site-nav-qr-btn")){{if(window.matchMedia("(max-width: 860px)").matches){{openM();return;}}var o=q.classList.toggle("is-open");var b=q.querySelector(".site-nav-qr-btn");if(b)b.setAttribute("aria-expanded",String(o));}}}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")closeM();}});}})();</script>
 </body>
 </html>
@@ -1910,13 +1910,13 @@ TOPIC_COUPON_MAP = {
     "icbc": ("klook-singapore-uss-gardens", "klook-hk-airport-express", "meituan-delivery", "jd-mall-subsidy", "didi-ride", "ctrip-train"),
     "cmb": ("fliggy-88vip-hotel", "movie-tickets", "meituan-drinks-cafe", "meituan-delivery", "didi-ride", "klook-japan-usj-osaka"),
 }
-DEFAULT_TOPIC_COUPONS = ("meituan-delivery", "jd-mall-subsidy", "didi-ride", "eleme-delivery", "pdd-coupon-center", "fliggy-hotel")
+DEFAULT_TOPIC_COUPONS = ("jutuike-meituan-hidden", "jutuike-taobao-flash", "jutuike-mall", "jutuike-hotel-hub")
 
 MANUAL_TOPIC_COUPONS = {
     "travel-card-offers": ("ctrip-hk-hotel", "ctrip-japan-hotel", "klook-hk-macau-ferry", "klook-japan-usj-osaka", "klook-singapore-uss-gardens", "airalo-global-esim"),
     "hk-credit-card-rewards": ("klook-hk-airport-express", "klook-hk-macau-ferry", "klook-hk-octopus", "klook-hk-peak-ngongping", "klook-japan-tokyo-skyliner", "airalo-hong-kong-esim"),
-    "dining-vouchers": ("meituan-delivery", "eleme-delivery", "jd-delivery", "meituan-tuangou", "meituan-drinks-cafe", "jd-drinks-cafe"),
-    "payment-limits": ("jd-mall-subsidy", "pdd-coupon-center", "meituan-delivery", "taobao-shangou", "didi-ride", "worldfirst-developer-account"),
+    "dining-vouchers": ("jutuike-meituan-hidden", "jutuike-meituan-picks", "jutuike-taobao-flash", "jutuike-mall", "meituan-delivery", "meituan-tuangou"),
+    "payment-limits": ("jutuike-meituan-hidden", "jutuike-taobao-flash", "jutuike-mall", "jutuike-hotel-hub"),
 }
 
 
