@@ -19,8 +19,11 @@ PROVIDER_CHANNELS = {
     "tencent": "yangmaozhushou_tencent",
     "worldfirst": "yangmaozhushou_wf",
 }
-REL = 'rel="sponsored nofollow noopener"'
+REL = 'rel="sponsored noopener noreferrer"'
 CENTER = "/coupons.html"
+AGGREGATE_IDS = ("jutuike-mall", "jutuike-hotel-hub", "jutuike-meituan-picks")
+HOTEL_INTENT = re.compile(r"酒店|住宿|民宿|订房")
+FOOD_INTENT = re.compile(r"餐饮|外卖|美食|到店|咖啡|奶茶|商超|本地生活")
 CATEGORIES = {
     "food": ("餐饮美食", "外卖红包与到店餐饮团购分开核销，先领平台神券再在收银台叠加银行卡或微信立减金。"),
     "rides": ("打车出行", "建议先用同一路线对比券后预估价，再核对网约车、一口价或站点接驳券的可用时段。"),
@@ -300,7 +303,23 @@ def match_offers(entry, offers, min_count=4, max_count=6):
             seen.add(oid)
             chosen.append(offer)
             if len(chosen) >= max_count:
-                return chosen
+                break
+
+    if scope == "domestic":
+        aggregate = [by_id[oid] for oid in AGGREGATE_IDS if oid in by_id]
+        if HOTEL_INTENT.search(combined_text):
+            priority = [by_id["jutuike-hotel-hub"]] if "jutuike-hotel-hub" in by_id else []
+        elif FOOD_INTENT.search(combined_text):
+            priority = [by_id[oid] for oid in ("jutuike-meituan-picks", "jutuike-mall") if oid in by_id]
+        else:
+            priority = []
+        if priority:
+            chosen = priority + [offer for offer in chosen if offer["offer_id"] not in {o["offer_id"] for o in priority}]
+            seen.update(o["offer_id"] for o in priority)
+        elif not chosen:
+            return aggregate[:max_count]
+        if len(chosen) >= min_count:
+            return chosen[:max_count]
 
     if len(chosen) < min_count:
         if scope == "hong-kong":
@@ -325,6 +344,8 @@ def match_offers(entry, offers, min_count=4, max_count=6):
         else:
             fallback_ids = DOMESTIC_FALLBACK_ORDER
         target = max(min_count, min(5, max_count))
+        if scope == "domestic" and FOOD_INTENT.search(combined_text) and not HOTEL_INTENT.search(combined_text):
+            fallback_ids = ("jutuike-meituan-picks", "jutuike-mall") + tuple(fallback_ids)
         for oid in fallback_ids:
             offer = by_id.get(oid)
             if offer and oid not in seen:
@@ -349,10 +370,12 @@ def render_activity_links(entry, offers):
     if not matches:
         return ""
     cards = "".join(
+        '<div class="jtk-coupon-entry">'
         f'<a class="jtk-coupon-item" href="/go/{escape(offer["offer_id"])}" {REL} target="_blank">'
         f'<span class="jtk-coupon-label">{TICKET_SVG}<span>{escape(offer["title"])}</span></span>'
         '<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>'
-        for offer in matches
+        + (f'<a class="jtk-backup-link" href="/go/{escape(offer["offer_id"])}?backup=1" {REL} target="_blank">打不开？切换备用链接 ↗</a>' if offer.get("backup_url") else '')
+        + '</div>' for offer in matches
     )
     return (
         '<aside class="jtk-partner-box" data-nosnippet aria-label="相关领券">'
@@ -371,6 +394,21 @@ def coupon_center(offers, as_of_str="2026-12-25"):
         "酒店景区、机票高铁及港澳出境官方领券入口，附双重叠加实操规则与有效状态核验。"
     )
     canonical = f"https://bank.vooqqqm.com{CENTER}"
+    aggregate_cards = []
+    for oid, tag in zip(AGGREGATE_IDS, ("全品类一站领券", "三平台酒店比价", "美团热门选品")):
+        offer = next((item for item in offers if item["offer_id"] == oid), None)
+        if not offer:
+            continue
+        aggregate_cards.append(
+            '<article class="aggregate-card">'
+            f'<span class="aggregate-tag">{tag}</span><h3>{escape(offer["title"])}</h3>'
+            f'<p>{escape(offer["discount"])}</p><small>适用场景：{escape(offer["audience"])}</small>'
+            '<div class="aggregate-actions">'
+            f'<a class="coupon-cta" href="/go/{oid}" {REL} target="_blank">进入商城 ↗</a>'
+            f'<a class="aggregate-backup" href="/go/{oid}?backup=1" {REL} target="_blank">打不开？切换备用链接 ↗</a>'
+            '</div></article>'
+        )
+    aggregate_html = '<section class="aggregate-section" aria-labelledby="aggregate-title"><div class="coupon-section-head"><h2 id="aggregate-title">一站式聚合商城</h2><p>先选场景领平台券，再核对银行卡支付优惠。</p></div><div class="aggregate-grid">' + ''.join(aggregate_cards) + '</div></section>'
 
     nav, sections = [], []
     for key, (heading, intro) in CATEGORIES.items():
@@ -489,9 +527,9 @@ def coupon_center(offers, as_of_str="2026-12-25"):
   <meta name="twitter:description" content="{escape(description)}">
   <link rel="icon" href="/assets/logo-lijianjin.png" type="image/png">
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261225-ui4">
-  <link rel="stylesheet" href="/assets/theme.css?v=20261225-ui4">
-  <link rel="stylesheet" href="/assets/coupon-center.css?v=20261225-ui4">
+  <link rel="stylesheet" href="/assets/styles.css?v=20270101-cps1">
+  <link rel="stylesheet" href="/assets/theme.css?v=20270101-cps1">
+  <link rel="stylesheet" href="/assets/coupon-center.css?v=20270101-cps1">
   <script type="application/ld+json">{schema_json}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
 {MENU_ASSETS}
@@ -551,6 +589,8 @@ def coupon_center(offers, as_of_str="2026-12-25"):
       </div>
       <p class="coupon-disclosure">透明披露：通过本页部分官方合作推广入口下单，本站可能获得联盟佣金（不增加您的任何支付成本）。实际券额、库存及叠加规则以各平台收银台实时显示为准，详见<a href="/disclaimer.html">合作与免责声明</a>。</p>
     </section>
+
+    {aggregate_html}
 
     <nav class="coupon-categories" aria-label="券品分类">{"".join(nav)}</nav>
 
@@ -646,12 +686,18 @@ def generate(as_of, root=ROOT):
             "url": offer["active_url"],
             "expires": offer[f'{offer["active_provider"]}_rate_and_url'].get("expires"),
         }
+        if offer.get("backup_url"):
+            backup = urlsplit(offer["backup_url"])
+            if backup.scheme != "https" or not backup.hostname or backup.username or backup.password or backup.port:
+                raise ValueError(f"Invalid backup URL for {offer['offer_id']}")
+            route["backup_url"] = offer["backup_url"]
         routes[offer["offer_id"]] = route
         public.append({
             **{k: offer[k] for k in ("offer_id", "title", "match_keywords", "region_scope")},
             "keys": offer.get("keys", []),
             "expires": route["expires"],
             "generic_fallback": offer.get("generic_fallback", False),
+            **({"backup_url": offer["backup_url"]} if offer.get("backup_url") else {}),
         })
     extend_evergreen_routes(root, routes)
     (root / "assets/cps-routes.json").write_text(json.dumps({"routes": routes}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

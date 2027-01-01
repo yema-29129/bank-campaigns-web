@@ -9,6 +9,18 @@
   color: #0f1b2d;
 }
 
+.aggregate-section { margin: 22px 0; padding: 22px; border: 1px solid #bfdbfe; border-radius: 20px; background: #f8fbff; box-shadow: 0 8px 28px rgba(30,64,175,.07); }
+.aggregate-section .coupon-section-head { margin-bottom: 14px; }
+.aggregate-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.aggregate-card { display: flex; flex-direction: column; gap: 9px; padding: 19px; border: 1px solid #dbeafe; border-radius: 16px; background: #fff; }
+.aggregate-card h3 { margin: 0; color: #10234e; font-size: 18px; }
+.aggregate-card p { margin: 0; color: #334155; line-height: 1.55; }
+.aggregate-card small { color: #64748b; line-height: 1.5; }
+.aggregate-tag { width: fit-content; padding: 4px 9px; border-radius: 999px; color: #1d4ed8; background: #dbeafe; font-size: 12px; font-weight: 750; }
+.aggregate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; }
+.aggregate-backup { color: #1d4ed8; font-size: 12px; text-decoration: underline; }
+@media (max-width: 760px) { .aggregate-grid { grid-template-columns: 1fr; } }
+
 .coupon-page .coupon-shell {
   width: min(1160px, calc(100% - 32px));
   margin: 22px auto 56px;

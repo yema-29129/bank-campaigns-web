@@ -3,6 +3,10 @@
 
   const overseas = /香港|港澳|澳[门門]|台[湾灣]|境外|海外|出[境国]|国际航班|国际酒店|日本|韩国|泰国|新加坡|马来西亚|欧洲|美国|英国|澳洲|澳大利亚|新西兰|加拿大|阿联酋|迪拜|Trip\.com|Agoda|Klook|KKday/i;
   const shoppingHint = /京东|拼多多|淘宝|天猫|网购|电商|购物|猫超|商超|超市/i;
+  const AGGREGATE_IDS = ['jutuike-mall', 'jutuike-hotel-hub', 'jutuike-meituan-picks'];
+  const HOTEL_INTENT = /酒店|住宿|民宿|订房/;
+  const FOOD_INTENT = /餐饮|外卖|美食|到店|咖啡|奶茶|商超|本地生活/;
+  const REL = 'sponsored noopener noreferrer';
   const TICKET_SVG = '<svg class="jtk-coupon-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h11A1.5 1.5 0 0 1 17 6.5v1.6a1.9 1.9 0 0 0 0 3.8v1.6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5v-1.6a1.9 1.9 0 0 0 0-3.8V6.5Z"/><path d="M8.5 5.5v9" stroke-dasharray="2 2"/></svg>';
 
   const DOMESTIC_FALLBACK = [
@@ -245,8 +249,22 @@
       if (!seen.has(offer.offer_id)) {
         seen.add(offer.offer_id);
         chosen.push(offer);
-        if (chosen.length >= maxCount) return chosen;
+        if (chosen.length >= maxCount) break;
       }
+    }
+
+    if (scope === 'domestic') {
+      const aggregates = AGGREGATE_IDS.map(id => byId.get(id)).filter(Boolean);
+      const priorityIds = HOTEL_INTENT.test(combinedText) ? ['jutuike-hotel-hub'] :
+        (FOOD_INTENT.test(combinedText) ? ['jutuike-meituan-picks', 'jutuike-mall'] : []);
+      const priority = priorityIds.map(id => byId.get(id)).filter(Boolean);
+      if (priority.length) {
+        chosen.splice(0, chosen.length, ...priority, ...chosen.filter(offer => !priorityIds.includes(offer.offer_id)));
+        priorityIds.forEach(id => seen.add(id));
+      } else if (!chosen.length) {
+        return aggregates.slice(0, maxCount);
+      }
+      if (chosen.length >= minCount) return chosen.slice(0, maxCount);
     }
 
     if (chosen.length < minCount) {
@@ -267,6 +285,9 @@
         fallbackOrder = SHOPPING_FALLBACK;
       } else if (/餐饮|外卖|美食|堂食|火锅|烧烤|茶饮|咖啡|奶茶|肯德基|麦当劳|必胜客|团购/.test(combinedText)) {
         fallbackOrder = FOOD_FALLBACK;
+      }
+      if (scope === 'domestic' && FOOD_INTENT.test(combinedText) && !HOTEL_INTENT.test(combinedText)) {
+        fallbackOrder = ['jutuike-meituan-picks', 'jutuike-mall', ...fallbackOrder];
       }
       const target = Math.max(minCount, Math.min(5, maxCount));
       for (const oid of fallbackOrder) {
@@ -322,9 +343,11 @@
     const matches = matchOffers(activity);
     if (!matches.length) return '';
     const cards = matches.map(offer =>
-      `<a class="jtk-coupon-item" href="/go/${escapeHtml(offer.offer_id)}" target="_blank" rel="sponsored nofollow noopener">` +
+      '<div class="jtk-coupon-entry">' +
+      `<a class="jtk-coupon-item" href="/go/${escapeHtml(offer.offer_id)}" target="_blank" rel="${REL}">` +
       `<span class="jtk-coupon-label">${TICKET_SVG}<span>${escapeHtml(offer.title)}</span></span>` +
-      `<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>`
+      `<span class="jtk-coupon-go" aria-hidden="true">去领券 ↗</span></a>` +
+      (offer.backup_url ? `<a class="jtk-backup-link" href="/go/${escapeHtml(offer.offer_id)}?backup=1" target="_blank" rel="${REL}">打不开？切换备用链接 ↗</a>` : '') + '</div>'
     ).join('');
     return (
       '<aside class="jtk-partner-box" data-nosnippet aria-label="相关领券">' +

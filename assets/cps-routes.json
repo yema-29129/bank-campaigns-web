@@ -439,6 +439,21 @@
     "gocity-london-paris-ny-pass": {
       "url": "https://gocity.tpk.mx/kF9lxMXv",
       "expires": null
+    },
+    "jutuike-mall": {
+      "url": "https://kurl04.cn/t9MRzi",
+      "expires": "2027-12-31",
+      "backup_url": "https://s.t28.cn/dg1E0s0h"
+    },
+    "jutuike-hotel-hub": {
+      "url": "https://kurl04.cn/thzEFe",
+      "expires": "2027-12-31",
+      "backup_url": "https://s.t28.cn/3G5RcQ5A"
+    },
+    "jutuike-meituan-picks": {
+      "url": "https://kurl04.cn/t9MgDg",
+      "expires": "2027-12-31",
+      "backup_url": "https://s.t28.cn/xiWyGOz7"
     }
   }
 }

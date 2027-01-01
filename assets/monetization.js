@@ -25,7 +25,7 @@
     if (document.querySelector('link[href^="/assets/monetization.css"]')) return;
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = '/assets/monetization.css?v=20261225-ui4';
+    styles.href = '/assets/monetization.css?v=20270101-cps1';
     document.head.append(styles);
   }
 
@@ -284,11 +284,6 @@
       return;
     }
     const existingBox = root.querySelector('.jtk-partner-box');
-    const existingLinks = existingBox ? existingBox.querySelectorAll('a[href^="/go/"]').length : 0;
-    if (existingLinks >= 3) {
-      positionCouponBoxBelowParticipation(root, existingBox);
-      return;
-    }
     if (!window.JutuikePartner || !Array.isArray(window.CPS_OFFERS) || !window.CPS_OFFERS.length) {
       return;
     }
@@ -383,10 +378,10 @@
     if (!/^\/activities\/[0-9]+\.html$/.test(location.pathname)) return;
     if (window.JutuikePartner && Array.isArray(window.CPS_OFFERS)) return;
     const s1 = document.createElement('script');
-    s1.src = '/assets/cps-catalog.js?v=20261225-ui4';
+    s1.src = '/assets/cps-catalog.js?v=20270101-cps1';
     s1.onload = () => {
       const s2 = document.createElement('script');
-      s2.src = '/assets/jutuike-partner.js?v=20261225-ui4';
+      s2.src = '/assets/jutuike-partner.js?v=20270101-cps1';
       s2.onload = () => {
         document.querySelectorAll(rootSelector).forEach((root) => {
           const end = expiresOn(root);

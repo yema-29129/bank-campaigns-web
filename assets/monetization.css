@@ -331,6 +331,10 @@
   margin: 7px 0;
 }
 
+.jtk-coupon-entry { min-width: 0; }
+.jtk-coupon-entry .jtk-coupon-item { width: 100%; }
+.jtk-backup-link { display: inline-block; margin: 4px 0 0 10px; color: #9a3412 !important; font-size: 11px; text-decoration: underline !important; }
+
 .jtk-coupon-item {
   display: flex;
   align-items: center;

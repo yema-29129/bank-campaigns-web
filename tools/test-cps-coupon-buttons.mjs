@@ -14,7 +14,7 @@ const ids = entry => Array.from(partner.matchOffers(entry, today), offer => offe
 const routes = JSON.parse(await text('../assets/cps-routes.json')).routes;
 const assertValidOffers = (entry, mustInclude) => {
   const list = ids(entry);
-  assert.ok(list.length >= 4 && list.length <= 6, `Expected 4..6 offers for ${entry.title}, got ${list.length}`);
+  assert.ok(list.length >= 3 && list.length <= 6, `Expected 3..6 offers for ${entry.title}, got ${list.length}`);
   for (const oid of list) {
     assert.ok(routes[oid] && routes[oid].url.startsWith('https://'), `Missing route for ${oid}`);
   }
@@ -38,7 +38,18 @@ assertValidOffers({ title: '工行信用卡·星巴克瑞幸满30减10', region:
 assert.ok(ids({ title: '某行活动', relatedCoupons: ['meituan_waimai'] })[0] === 'meituan-delivery');
 assert.deepEqual(ids({ title: '滴滴打车、京东外卖、饿了么', status: 'ended' }), []);
 assertValidOffers({ title: '滴滴打车、京东外卖、饿了么' }, 'didi-ride');
-assertValidOffers({ title: '顺手领立减金', category: '通用立减金' }, 'meituan-delivery');
+assert.deepEqual(ids({ title: '顺手领立减金', category: '通用立减金' }), ['jutuike-mall', 'jutuike-hotel-hub', 'jutuike-meituan-picks']);
+assert.equal(ids({ title: '周末酒店住宿订房优惠' })[0], 'jutuike-hotel-hub');
+assert.deepEqual(ids({ title: '咖啡奶茶到店立减' }).slice(0, 2), ['jutuike-meituan-picks', 'jutuike-mall']);
+for (const [id, url, backup] of [
+  ['jutuike-mall', 'https://kurl04.cn/t9MRzi', 'https://s.t28.cn/dg1E0s0h'],
+  ['jutuike-hotel-hub', 'https://kurl04.cn/thzEFe', 'https://s.t28.cn/3G5RcQ5A'],
+  ['jutuike-meituan-picks', 'https://kurl04.cn/t9MgDg', 'https://s.t28.cn/xiWyGOz7']
+]) {
+  assert.equal(routes[id].url, url);
+  assert.equal(routes[id].backup_url, backup);
+  assert.match(partner.render({ title: '顺手领立减金' }), new RegExp(`/go/${id}\\?backup=1`));
+}
 assert.match(partner.renderRuleCouponButtons('关联领券：美团(meituan_waimai)', {}), /\/go\/meituan-delivery/);
 
 const center = await text('../coupons.html');
@@ -52,8 +63,8 @@ assert.ok(featured.every(([, count]) => count >= 3 && count <= 60));
 for (const [anchor, href] of center.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
   assert.ok(href.startsWith('/') || href.startsWith('#'), href);
   if (href.startsWith('/go/')) {
-    assert.match(anchor, /rel="sponsored nofollow noopener"/);
-    assert.ok(routes[href.slice(4)]);
+    assert.match(anchor, /rel="sponsored noopener noreferrer"/);
+    assert.ok(routes[href.slice(4).split('?')[0]]);
   }
 }
 
@@ -62,7 +73,7 @@ try {
   globalThis.fetch = async url => {
     assert.equal(url, 'https://bank.vooqqqm.com/assets/cps-routes.json');
     return Response.json({ routes: {
-      valid: { url: 'https://merchant.example/promo?affiliate=yangmaozhushou', expires: '2099-01-01' },
+      valid: { url: 'https://merchant.example/promo?affiliate=yangmaozhushou', backup_url: 'https://backup.example/promo', expires: '2099-01-01' },
       old: { url: 'https://merchant.example/old', expires: '2000-01-01' },
       insecure: { url: 'http://merchant.example/offer', expires: '2099-01-01' }
     } });
@@ -71,6 +82,7 @@ try {
   const result = await call('/go/valid?url=https://invalid.example');
   assert.equal(result.status, 302);
   assert.equal(result.headers.get('Location'), 'https://merchant.example/promo?affiliate=yangmaozhushou');
+  assert.equal((await call('/go/valid?backup=1')).headers.get('Location'), 'https://backup.example/promo');
   assert.equal(result.headers.get('X-Robots-Tag'), 'noindex, nofollow');
   assert.equal(result.headers.get('Cache-Control'), 'no-store');
   assert.equal((await call('/go/valid', 'HEAD')).status, 302);

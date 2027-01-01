@@ -2132,5 +2132,35 @@ window.CPS_OFFERS = [
     ],
     "expires": null,
     "generic_fallback": false
+  },
+  {
+    "offer_id": "jutuike-mall",
+    "title": "一站式综合领券商城",
+    "match_keywords": [],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": "2027-12-31",
+    "generic_fallback": false,
+    "backup_url": "https://s.t28.cn/dg1E0s0h"
+  },
+  {
+    "offer_id": "jutuike-hotel-hub",
+    "title": "酒店综合活动",
+    "match_keywords": [],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": "2027-12-31",
+    "generic_fallback": false,
+    "backup_url": "https://s.t28.cn/3G5RcQ5A"
+  },
+  {
+    "offer_id": "jutuike-meituan-picks",
+    "title": "美团选品",
+    "match_keywords": [],
+    "region_scope": "domestic",
+    "keys": [],
+    "expires": "2027-12-31",
+    "generic_fallback": false,
+    "backup_url": "https://s.t28.cn/xiWyGOz7"
   }
 ];
