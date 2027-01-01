@@ -12,14 +12,13 @@
 .aggregate-section { margin: 22px 0; padding: 22px; border: 1px solid #bfdbfe; border-radius: 20px; background: #f8fbff; box-shadow: 0 8px 28px rgba(30,64,175,.07); }
 .aggregate-section .coupon-section-head { margin-bottom: 14px; }
 .aggregate-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-.aggregate-card { display: flex; flex-direction: column; gap: 9px; padding: 19px; border: 1px solid #dbeafe; border-radius: 16px; background: #fff; }
+.aggregate-card { display: flex; flex-direction: column; gap: 9px; padding: 19px; border: 1px solid #dbeafe; border-radius: 16px; background: #fff; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.aggregate-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(30, 64, 175, 0.12); border-color: #93c5fd; }
 .aggregate-card h3 { margin: 0; color: #10234e; font-size: 18px; }
 .aggregate-card p { margin: 0; color: #334155; line-height: 1.55; }
 .aggregate-card small { color: #64748b; line-height: 1.5; }
 .aggregate-tag { width: fit-content; padding: 4px 9px; border-radius: 999px; color: #1d4ed8; background: #dbeafe; font-size: 12px; font-weight: 750; }
-.aggregate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; }
-.aggregate-actions .coupon-cta { color: #1e3a8a; font-weight: 750; text-decoration: none; }
-.aggregate-actions .coupon-cta:hover { color: #1d4ed8; text-decoration: underline; }
+.aggregate-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 8px; margin-top: auto; }
 .aggregate-backup { color: #94a3b8; font-size: 12px; font-weight: 400; text-decoration: none; }
 .aggregate-backup:hover { color: #64748b; text-decoration: underline; }
 @media (max-width: 760px) { .aggregate-grid { grid-template-columns: 1fr; } }
@@ -368,7 +367,7 @@
   color: #94a3b8;
 }
 
-.coupon-card .coupon-cta {
+.coupon-card .coupon-cta, .aggregate-actions .coupon-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -385,7 +384,7 @@
   transition: background 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
 }
 
-.coupon-card .coupon-cta:hover {
+.coupon-card .coupon-cta:hover, .aggregate-actions .coupon-cta:hover {
   background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28);

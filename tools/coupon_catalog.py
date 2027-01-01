@@ -404,7 +404,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
             f'<span class="aggregate-tag">{tag}</span><h3>{escape(offer["title"])}</h3>'
             f'<p>{escape(offer["discount"])}</p><small>适用场景：{escape(offer["audience"])}</small>'
             '<div class="aggregate-actions">'
-            f'<a class="coupon-cta" href="/go/{oid}" {REL} target="_blank">进入商城 ↗</a>'
+            f'<a class="coupon-cta" href="/go/{oid}" {REL} target="_blank">立即领券 ↗</a>'
             f'<a class="aggregate-backup" href="/go/{oid}?backup=1" {REL} target="_blank">打不开？切换备用链接 ↗</a>'
             '</div></article>'
         )
@@ -529,7 +529,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
   <link rel="stylesheet" href="/assets/styles.css?v=20270101-cps1">
   <link rel="stylesheet" href="/assets/theme.css?v=20270101-cps1">
-  <link rel="stylesheet" href="/assets/coupon-center.css?v=20270101-cps2">
+  <link rel="stylesheet" href="/assets/coupon-center.css?v=20270101-cps3">
   <script type="application/ld+json">{schema_json}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
 {MENU_ASSETS}

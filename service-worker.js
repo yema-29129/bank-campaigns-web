@@ -1,9 +1,10 @@
-const STATIC_CACHE = 'yangmao-assistant-static-v67';
-const RUNTIME_CACHE = 'yangmao-assistant-runtime-v67';
+const STATIC_CACHE = 'yangmao-assistant-static-v68';
+const RUNTIME_CACHE = 'yangmao-assistant-runtime-v68';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/assets/styles.css?v=20270101-cps1',
+  '/assets/coupon-center.css?v=20270101-cps3',
   '/assets/theme.css?v=20270101-cps1',
   '/assets/radar.css?v=20270101-cps1',
   '/assets/monetization.css?v=20270101-cps2',
