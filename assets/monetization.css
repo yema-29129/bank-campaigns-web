@@ -333,7 +333,8 @@
 
 .jtk-coupon-entry { min-width: 0; }
 .jtk-coupon-entry .jtk-coupon-item { width: 100%; }
-.jtk-backup-link { display: inline-block; margin: 4px 0 0 10px; color: #9a3412 !important; font-size: 11px; text-decoration: underline !important; }
+.jtk-backup-link { display: inline-block; margin: 4px 0 0 10px; color: #94a3b8 !important; font-size: 12px; font-weight: 400; text-decoration: none !important; }
+.jtk-backup-link:hover { color: #64748b !important; text-decoration: underline !important; }
 
 .jtk-coupon-item {
   display: flex;

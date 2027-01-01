@@ -18,7 +18,10 @@
 .aggregate-card small { color: #64748b; line-height: 1.5; }
 .aggregate-tag { width: fit-content; padding: 4px 9px; border-radius: 999px; color: #1d4ed8; background: #dbeafe; font-size: 12px; font-weight: 750; }
 .aggregate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; }
-.aggregate-backup { color: #1d4ed8; font-size: 12px; text-decoration: underline; }
+.aggregate-actions .coupon-cta { color: #1e3a8a; font-weight: 750; text-decoration: none; }
+.aggregate-actions .coupon-cta:hover { color: #1d4ed8; text-decoration: underline; }
+.aggregate-backup { color: #94a3b8; font-size: 12px; font-weight: 400; text-decoration: none; }
+.aggregate-backup:hover { color: #64748b; text-decoration: underline; }
 @media (max-width: 760px) { .aggregate-grid { grid-template-columns: 1fr; } }
 
 .coupon-page .coupon-shell {

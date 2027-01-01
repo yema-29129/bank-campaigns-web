@@ -25,7 +25,7 @@
     if (document.querySelector('link[href^="/assets/monetization.css"]')) return;
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = '/assets/monetization.css?v=20270101-cps1';
+    styles.href = '/assets/monetization.css?v=20270101-cps2';
     document.head.append(styles);
   }
 

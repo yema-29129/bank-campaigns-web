@@ -529,7 +529,7 @@ def coupon_center(offers, as_of_str="2026-12-25"):
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
   <link rel="stylesheet" href="/assets/styles.css?v=20270101-cps1">
   <link rel="stylesheet" href="/assets/theme.css?v=20270101-cps1">
-  <link rel="stylesheet" href="/assets/coupon-center.css?v=20270101-cps1">
+  <link rel="stylesheet" href="/assets/coupon-center.css?v=20270101-cps2">
   <script type="application/ld+json">{schema_json}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
 {MENU_ASSETS}

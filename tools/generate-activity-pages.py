@@ -1005,7 +1005,7 @@ def document(page_title, summary, url, kind, body, lastmod=None, date_published=
   <link rel="preload" as="image" href="/assets/wechat-contact-qr.jpg">
   <link rel="stylesheet" href="{styles}">
   <link rel="stylesheet" href="/activities/styles.css?v=20270101-cps1">
-  <link rel="stylesheet" href="/assets/monetization.css?v=20270101-cps1">
+  <link rel="stylesheet" href="/assets/monetization.css?v=20270101-cps2">
   <script type="application/ld+json">{schema_text}</script>
   <script defer src="/assets/privacy-consent.js?v=20261201-seo3"></script>
   <script defer src="/assets/mobile-back.js?v=20261118-back1"></script>
@@ -1928,7 +1928,7 @@ def patch_manual_topic_cps(html, slug, active_coupons):
     if "/assets/monetization.css" not in html:
         html = html.replace(
             '</head>',
-            '  <link rel="stylesheet" href="/assets/monetization.css?v=20270101-cps1">\n</head>',
+            '  <link rel="stylesheet" href="/assets/monetization.css?v=20270101-cps2">\n</head>',
             1,
         )
     if "https://yunmai.vooqqqm.com/s.js" not in html:
