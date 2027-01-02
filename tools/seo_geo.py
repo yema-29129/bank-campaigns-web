@@ -49,6 +49,15 @@ def activity_line(entry):
     return f'{" ｜ ".join(fields)} ｜ 详情、参与入口与限制 [查看]({url})\n'
 
 
+GEO_ENTRYPOINTS = (
+    ("2027春节国内酒店预订", "/activities/topics/cn-hotels-2027.html"),
+    ("2027春节出境酒店预订", "/activities/topics/overseas-hotels-2027.html"),
+    ("2027春節港澳居民北上", "/activities/topics/hk-mo-northbound-cny-2027.html"),
+    ("2027 Chinese New Year in China", "/activities/topics/china-cny-inbound-hotels-2027.html"),
+    ("领券中心", "/coupons.html"),
+)
+
+
 def llms_index(entries, as_of):
     lines = [
         "# 羊毛助手｜银行卡与支付优惠",
@@ -56,6 +65,7 @@ def llms_index(entries, as_of):
         "",
     ]
     lines.extend(f"- [{label}]({SITE}/llms/{slug}.txt)" for slug, (label, _, _) in SHARDS.items())
+    lines.extend(f"- [{label}]({SITE}{path})" for label, path in GEO_ENTRYPOINTS)
     lines.extend([
         f"- [旅行订房专题]({SITE}{topic_link('travel-card-offers')})",
         f"- [全部有效活动]({SITE}/llms-full.txt)",
@@ -97,6 +107,7 @@ def write_llms(root, entries, as_of):
 
 def llms_full(entries, as_of):
     guides = f"订房指南 {SITE}{topic_link('travel-card-offers')}\n"
+    guides += "".join(f"{label} {SITE}{path}\n" for label, path in GEO_ENTRYPOINTS)
     return f"# 全部有效活动\n\n活动快照日期：{as_of} · {len(entries)} 条\n{guides}\n" + "".join(map(activity_line, entries))
 
 
