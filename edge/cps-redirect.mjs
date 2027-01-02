@@ -1,5 +1,6 @@
 const HOST = 'bank.vooqqqm.com';
 const CATALOG_URL = 'https://bank.vooqqqm.com/assets/cps-routes.json';
+const SEO_ROUTES_URL = 'https://bank.vooqqqm.com/assets/seo-redirects.json';
 const SLUG = /^\/go\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const HEADERS = {
   'Cache-Control': 'no-store',
@@ -10,6 +11,20 @@ const HEADERS = {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.hostname === HOST && /^\/activities\/[1-9][0-9]*\.html$/.test(url.pathname)) {
+      if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405 });
+      try {
+        const upstream = await fetch(SEO_ROUTES_URL, { redirect: 'error' });
+        if (!upstream.ok) return fetch(request);
+        const { routes } = await upstream.json();
+        const rule = Object.hasOwn(routes, url.pathname) ? routes[url.pathname] : null;
+        if (!rule) return fetch(request);
+        if (rule.status === 301 && /^\/activities\/[1-9][0-9]*\.html$/.test(rule.location)) {
+          return new Response(null, { status: 301, headers: { Location: new URL(rule.location, url.origin).href, 'Cache-Control': 'public, max-age=3600' } });
+        }
+        return new Response('Gone', { status: 410, headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': 'public, max-age=3600' } });
+      } catch { return fetch(request); }
+    }
     const match = url.pathname.match(SLUG);
     if (url.hostname !== HOST || !match || match[1].length > 80) {
       return new Response('Not found', { status: 404, headers: HEADERS });

@@ -558,8 +558,11 @@ def short_title(title):
 
 
 def build_seo_title(entry, search_title, bank_short=None):
-    if entry["id"] == "759":
-        return "悠游吉林冰雪旅游消费券：云闪付微信85折领取｜羊毛助手"
+    deadline = f'截至{entry["validTo"]}'
+    core = re.sub(r"20(?:25|26)年(?:最新|活动|优惠)?", "", clean_line(search_title)).strip("： ")
+    suffix = "｜羊毛助手"
+    core = truncate_clean(core, max(8, 32 - len(deadline) - len(suffix) - 1))
+    return f"{core} {deadline}{suffix}"
     candidate = clean_line(search_title)
     candidate = re.sub(r"^吉林省文化和旅游厅：吉林省文旅厅：", "吉林省文旅厅：", candidate)
     candidate = re.sub(r"^([^：]{2,16})：\1：", r"\1：", candidate)
@@ -815,13 +818,10 @@ def _normalized_created_ts(entry):
 
 def mark_exact_duplicates(entries):
     """Consolidate equivalent campaign records into one canonical page."""
-    fields = (
-        "title", "bankName", "validFrom", "validTo", "desc", "awardDesc",
-        "pathDesc", "region", "channel", "consumeChannel", "cardOrg",
-    )
+    fields = ("bankName", "title", "validFrom", "validTo", "desc", "awardDesc", "region", "minAmount", "discountAmount", "discountMax")
     groups = {}
     for entry in entries:
-        key = tuple(entry.get(field, "") for field in fields)
+        key = tuple(re.sub(r"[\s，,。:：·•！!（）()]+", "", str(entry.get(field, ""))).lower() for field in fields)
         groups.setdefault(key, []).append(entry)
     for group in groups.values():
         if len(group) < 2:
@@ -887,7 +887,7 @@ def parse_entry(activity_id, row, as_of):
     ))
 
     status = "ended" if end < as_of else "upcoming" if start > as_of else "current"
-    page_lastmod = max(lastmod, min(SEO_REVISION_DATE, as_of))
+    page_lastmod = lastmod
     entry.update(
         id=activity_id,
         validFrom=start.isoformat(),
@@ -929,7 +929,11 @@ def select_activities(feed, as_of):
             raise ValueError("The campaign feed contains an invalid or duplicate ID.")
         seen.add(activity_id)
         try:
-            selected[activity_id] = parse_entry(activity_id, row, as_of)
+            entry = parse_entry(activity_id, row, as_of)
+            if entry["sources"]:
+                selected[activity_id] = entry
+            else:
+                rejected += 1
         except (AttributeError, KeyError, TypeError, ValueError):
             rejected += 1
     mark_exact_duplicates(selected.values())
@@ -2416,8 +2420,13 @@ def main():
         for row in feed["data"]:
             rule = rules_by_id.get(str(row["id"]), {})
             row.update({key: rule[key] for key in rule_fields if rule.get(key)})
+        feed["data"] = [row for row in feed["data"] if str(row["id"]) in rules_by_id]
     elif not any(row.get("awardDesc") or row.get("pathDesc") for row in feed.get("data", [])):
         raise ValueError("A summary-only feed needs --rules-feed to preserve public activity rules.")
+    manifest_path = OUTPUT / "manifest.json"
+    previous = json.loads(manifest_path.read_text(encoding="utf-8"))["activities"] if manifest_path.exists() else []
+    previously_published = {entry["id"] for entry in previous}
+    feed["data"] = [row for row in feed["data"] if str(row["id"]) in previously_published]
     ACTIVE_COUPONS = active_offers(args.as_of)
     generate_coupons(args.as_of)
     selected, rejected = select_activities(feed, args.as_of)
@@ -2435,8 +2444,6 @@ def main():
     if not active:
         raise ValueError("No current, complete activities found; published files are untouched.")
 
-    manifest_path = OUTPUT / "manifest.json"
-    previous = json.loads(manifest_path.read_text(encoding="utf-8"))["activities"] if manifest_path.exists() else []
     for old in previous:
         entry = selected.get(old["id"])
         if entry and old.get("pagePublished"):
@@ -2446,30 +2453,23 @@ def main():
     groups = related_index(current)
     pages = {
         entry["id"]: detail(entry, groups, page_published=entry.get("pagePublished"))
-        for entry in selected.values()
+        for entry in active
     }
+    # Retired and duplicate URLs are handled by the edge map, not published as
+    # stale HTML. Keep the map in the static origin for the Worker to fetch.
+    redirects_path = OUTPUT.parent / "assets" / "seo-redirects.json"
+    redirects = json.loads(redirects_path.read_text(encoding="utf-8")).get("routes", {}) if redirects_path.exists() else {}
+    for entry in selected.values():
+        source = f'/activities/{entry["id"]}.html'
+        if entry.get("duplicate_of"):
+            redirects[source] = {"status": 301, "location": f'/activities/{entry["duplicate_of"]}.html'}
+        elif entry["status"] == "ended":
+            redirects[source] = {"status": 410}
     for old in previous:
-        activity_id = old["id"]
-        if not re.fullmatch(r"[1-9][0-9]*", activity_id):
-            raise ValueError("Invalid ID in the activity manifest.")
-        if activity_id in published:
-            continue
-        page_path = OUTPUT / f"{activity_id}.html"
-        if not page_path.exists():
-            continue
-        html = page_path.read_text(encoding="utf-8")
-        title_match = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
-        h1_match = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.I | re.S)
-        title_or_h1 = " ".join(
-            match.group(1) for match in (title_match, h1_match) if match
-        )
-        if RETIRED_VPN_OR_BF_RE.search(title_or_h1) or RETIRED_VPN_OR_BF_RE.search(html):
-            page_path.unlink()
-            continue
-        status = "ended" if date.fromisoformat(old["validTo"]) < args.as_of else "unavailable"
-        entry = {**old, "status": status}
-        pages[activity_id] = preserve_detail(html, status)
-        published[activity_id] = entry
+        source = f'/activities/{old["id"]}.html'
+        if old["id"] not in selected:
+            redirects[source] = {"status": 410}
+    published = {entry["id"]: entry for entry in active}
 
     for page_path in OUTPUT.glob("*.html"):
         if page_path.stem.isdigit() and page_path.stem not in pages:
@@ -2488,7 +2488,7 @@ def main():
         for entry in published.values()
     ]}
     directory_html = directory(current, args.as_of)
-    archive_html = archive_directory(ended, args.as_of)
+    archive_html = archive_directory([], args.as_of)
     feed = ai_feed(current, args.as_of)
     feed_json = json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
     llms_text = llms_index(current, args.as_of)
@@ -2514,7 +2514,7 @@ def main():
         write_if_changed(OUTPUT / f"{activity_id}.html", html)
     for slug, html in topic_pages.items():
         write_if_changed(TOPICS_OUTPUT / f"{slug}.html", html)
-    write_overseas_pages(ai_feed(active + ended, args.as_of)["activities"], args.as_of, ACTIVE_COUPONS)
+    write_overseas_pages(ai_feed(active, args.as_of)["activities"], args.as_of, ACTIVE_COUPONS)
     write_if_changed(TOPICS_OUTPUT / "index.html", topics_home_html)
 
     write_if_changed(OUTPUT / "index.html", directory_html)
@@ -2557,6 +2557,7 @@ def main():
     write_if_changed(well_known / "llms.txt", llms_text)
     write_if_changed(OUTPUT.parent / "llms-full.txt", llms_full_text)
     write_if_changed(manifest_path, json.dumps(manifest, indent=2) + "\n")
+    write_if_changed(redirects_path, json.dumps({"routes": redirects}, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(
         f"Wrote {len(active)} current/upcoming pages, {len(ended)} historical pages, "
         f"{len(topic_pages) + 1} topic hub pages, and {len(published) - len(selected)} preserved pages."

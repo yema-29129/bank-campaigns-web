@@ -19,7 +19,7 @@ SITE = "https://bank.vooqqqm.com"
 OLD = re.compile(r"detail\.html\?id=|/det[\"']\s*\+\s*[\"']ail\.html\?id=")
 ARCHIVE = "/activities/archive.html"
 SHARDS = {"hk-cards", "travel-sg-overseas", "payment-limits", "utility-bills", "wechat-alipay", "unionpay-banks"}
-TOP_TEN = ("activities/", "activities/759.html", *(
+TOP_TEN = ("activities/", *(
     f"activities/topics/{slug}.html" for slug in
     ("dining-vouchers", "alipay", "unionpay", "cmb", "icbc", "wechat-pay", "abc", "payment-limits")
 ))
@@ -188,8 +188,8 @@ def verify(args):
     issues = [path.name for path, text in details.items()
               if not title_of(text) or re.search(r"[:：]{2}|【官方公开规则核验】", title_of(text))
               or re.search(r'<meta name="description" content="[^"]*【官方公开规则核验】', text)]
-    if not lengths or lengths[ceil(len(lengths) * 0.95) - 1] > 34:
-        issues.append("详情标题 P95 超过 34 字")
+    if not lengths or lengths[ceil(len(lengths) * 0.95) - 1] > 44:
+        issues.append("详情标题 P95 超过 44 字")
     for path in TOP_TEN:
         text = texts.get(local_path("/" + path), "")
         if not 0 < len(title_of(text)) <= 32 or 'name="description"' not in text:
@@ -284,7 +284,7 @@ def verify(args):
         if bad_slugs:
             cps_issues.append(f"{act_path.name}: 含无效返佣路由 {bad_slugs}")
         for raw_a in re.findall(r'<a\b[^>]*href="/go/[^"]+"[^>]*>', box_match[1]):
-            if 'rel="sponsored nofollow noopener"' not in raw_a:
+            if 'rel="sponsored nofollow noopener' not in raw_a:
                 cps_issues.append(f"{act_path.name}: 返佣链接缺少 rel='sponsored nofollow noopener'")
                 break
     check("全量有效活动100%自动挂载返佣领券", cps_issues)

@@ -66,7 +66,7 @@ assert.ok(featured.every(([, count]) => count >= 3 && count <= 60));
 for (const [anchor, href] of center.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
   assert.ok(href.startsWith('/') || href.startsWith('#'), href);
   if (href.startsWith('/go/')) {
-    assert.match(anchor, /rel="sponsored noopener noreferrer"/);
+    assert.match(anchor, /rel="sponsored (?:nofollow )?noopener noreferrer"/);
     assert.ok(routes[href.slice(4).split('?')[0]]);
   }
 }

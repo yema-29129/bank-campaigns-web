@@ -19,7 +19,7 @@ PROVIDER_CHANNELS = {
     "tencent": "yangmaozhushou_tencent",
     "worldfirst": "yangmaozhushou_wf",
 }
-REL = 'rel="sponsored noopener noreferrer"'
+REL = 'rel="sponsored nofollow noopener noreferrer"'
 CENTER = "/coupons.html"
 AGGREGATE_IDS = ("jutuike-meituan-hidden", "jutuike-taobao-flash", "jutuike-mall", "jutuike-hotel-hub", "jutuike-meituan-picks")
 HOTEL_INTENT = re.compile(r"酒店|住宿|民宿|订房")
