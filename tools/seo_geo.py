@@ -259,7 +259,7 @@ def sitemap_xml(root, entries):
         ET.SubElement(node, "loc").text = url
         if path.stem.isdigit():
             ET.SubElement(node, "lastmod").text = entries[path.stem]["lastmod"]
-        elif path.stem == "travel-card-offers":
+        elif path.stem in {"travel-card-offers", "cn-hotels-2027", "overseas-hotels-2027", "hk-mo-northbound-cny-2027", "china-cny-inbound-hotels-2027"}:
             # These hand-maintained topics carry an editorial date in their visible copy.
             date_match = re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">', html)
             if date_match:

@@ -70,6 +70,10 @@ OVERSEAS_SUBCATEGORIES = {
 }
 
 MANUAL_TOPICS = (
+    {"slug": "cn-hotels-2027", "h1": "2027春节国内酒店预订与订房省钱攻略", "desc": "国内酒店比价、退改和支付立减", "lastmod": "2027-01-02", "group": "platform"},
+    {"slug": "overseas-hotels-2027", "h1": "2027春节出境酒店预订指南", "desc": "港澳台、日韩及东南亚酒店比价", "lastmod": "2027-01-02", "group": "card"},
+    {"slug": "hk-mo-northbound-cny-2027", "h1": "2027春節港澳居民北上攻略", "desc": "內地酒店、高鐵與支付核對", "lastmod": "2027-01-02", "group": "card"},
+    {"slug": "china-cny-inbound-hotels-2027", "h1": "2027 Chinese New Year in China", "desc": "Hotels, high-speed rail and payments", "lastmod": "2027-01-02", "group": "card"},
     {
         "slug": "dining-vouchers",
         "h1": "餐饮与到店消费券",

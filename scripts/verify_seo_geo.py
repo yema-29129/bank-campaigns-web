@@ -23,8 +23,10 @@ TOP_TEN = ("activities/", *(
     f"activities/topics/{slug}.html" for slug in
     ("dining-vouchers", "alipay", "unionpay", "cmb", "icbc", "wechat-pay", "abc", "payment-limits")
 ))
-HK = {"hk-credit-card-rewards", "boc-chill-card", "aeon-card", "citic-motion"}
+HK = {"hk-credit-card-rewards", "boc-chill-card", "aeon-card", "citic-motion", "hk-mo-northbound-cny-2027"}
+EN = {"china-cny-inbound-hotels-2027"}
 GUIDES = HK | {
+    "cn-hotels-2027", "overseas-hotels-2027", "china-cny-inbound-hotels-2027",
     "overseas-deals", "travel-card-offers", "hk-overseas", "sg-banks", "utility-bills", "alipay-rules",
     "shanghai-metro", "shanghai-taxi", "guangzhou-metro", "shenzhen-transit", "beijing-transit", "hk-mtr", "hk-hotels",
 }
@@ -179,7 +181,7 @@ def verify(args):
     issues.extend(query for query, count in query_counts.items() if not query or count != 1)
     for slug in GUIDES:
         path = activities / "topics" / f"{slug}.html"
-        if path not in pages or pages[path].lang != ("zh-HK" if slug in HK else "zh-CN"):
+        if path not in pages or pages[path].lang != ("zh-HK" if slug in HK else "en" if slug in EN else "zh-CN"):
             issues.append(slug)
     check("关键词唯一映射与专题语种", issues)
 

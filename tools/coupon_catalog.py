@@ -597,6 +597,8 @@ def coupon_center(offers, as_of_str="2026-12-25"):
 
     {aggregate_html}
 
+    <section class="coupon-editorial-box" aria-label="2027春节酒店与出行专题"><h2>2027春节酒店与出行专题</h2><div class="coupon-related-hub"><a href="/activities/topics/cn-hotels-2027.html">国内春节订房</a><a href="/activities/topics/overseas-hotels-2027.html">港澳台与海外酒店</a><a href="/activities/topics/hk-mo-northbound-cny-2027.html">港澳居民北上</a><a href="/activities/topics/china-cny-inbound-hotels-2027.html">Chinese New Year in China</a></div></section>
+
     <nav class="coupon-categories" aria-label="券品分类">{"".join(nav)}</nav>
 
     {"".join(sections)}
